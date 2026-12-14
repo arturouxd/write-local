@@ -82,6 +82,35 @@ learned models come later, only if they beat the baseline on a
 native-scored eval. Humans validate exceptions and cultural risk,
 not every entry.
 
+## Ingestion — dynamic data measures (v4)
+
+`tools/ingest.py` counts known local forms in dated, placed samples
+(JSONL: text, country, region, date, source, register) and updates
+each entry's `frequency` (per 10k tokens), `first_seen`/`last_seen`,
+`trend`, and confidence decay. Evidence is aggregate only — raw text
+is counted and discarded, never stored. Informal local sources carry
+authenticity weight; formal sources carry register weight.
+`tools/trend_report.py` reports rising/fading/stable forms, stale
+entries, and the human exception queue (cultural-risk, low
+confidence, conflicts).
+
+```bash
+# synthetic demo: invented samples, proves mechanics, real data untouched
+python3 tools/ingest.py data/samples/demo-ecuador-samples.jsonl \
+    --out-dir data/samples/demo-output --report
+python3 tools/trend_report.py --demo
+# one real sample, dry-run
+python3 tools/ingest.py --text "Ya llegué, ñaña, ¿me das una yapa veci?" \
+    --country EC --date 2026-12-14 --source "manual sample" \
+    --register informal --dry-run
+```
+
+Demo evidence is marked `synthetic_demo: true` with zero weight and
+can be stripped with `--reset-demo`; it never masquerades as real
+frequency. Real collectors (CEREAL aggregates, public local media,
+radio transcripts) plug in as JSONL adapters under their own terms —
+designed in `DYNAMIC-DATA.md`, not built yet.
+
 **Honest limits.** v1 rules catch known failure types, not everything.
 The eval measures the checker against its own case set; the rubric
 measures Claude with/without the skill, scored by a native speaker.

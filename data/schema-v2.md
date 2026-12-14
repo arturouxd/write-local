@@ -20,8 +20,9 @@ or renamed, so checker.py and mcp_server.py keep working unchanged.
 
 - `first_seen` / `last_seen`: ISO dates of earliest/latest evidence.
   Migration defaults both to the entry's source date.
-- `frequency`: occurrences per million words in the place corpus for
-  the latest period. `null` until measured — never guessed.
+- `frequency`: occurrences per 10k tokens in the latest measured
+  period (`frequency_unit: "per_10k_tokens"`, set by
+  `tools/ingest.py`). `null` until measured — never guessed.
 - `trend`: `rising` | `stable` | `fading` | `unknown`. Default
   `unknown` until at least two periods are measured.
 - `evidence`: dated observations. Ingestion appends; nothing is

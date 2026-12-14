@@ -91,3 +91,71 @@ APIs stay paid/approval). Contributors are credited with permission or
 anonymous by choice. Frequency is evidence, not a norm: internet
 writing skews young, urban, informal, and location signals are noisy —
 confidence levels say so on every entry.
+
+## Pipeline — now exists (v4)
+
+`tools/ingest.py` is the measuring instrument; `tools/trend_report.py`
+is the plain report. No dependencies, no downloads, no scraping built in.
+
+- **Input:** JSONL samples `{text, country, region, city, date, source,
+  source_type, register}` or one `--text` sample with metadata flags.
+  Real sources plug in by producing that JSONL (see below).
+- **Counting:** known entry terms only, accent-insensitive,
+  word-boundary, variants split (`ñaño / ñaña`, `yapa (ñapa)`).
+  Region/city entries are measured in their place; country-level
+  samples count, other-region samples do not.
+- **Evidence:** samples group into observation periods
+  (date × source × place × register). Each period appends one aggregate
+  record per measured entry — `{source, date, place, count, tokens,
+  frequency_per_10k, register, authenticity_weight, register_weight}` —
+  zeros included, because searched-and-not-found is fading evidence.
+  Raw sample text is counted and discarded, never stored.
+- **Weights:** informal local sources (public local posts, radio,
+  crónica roja) carry high authenticity weight; dictionaries/academies
+  carry register weight. Both are recorded; neither erases the other.
+- **Derived fields:** `frequency` = latest period, per 10k tokens
+  (`frequency_unit` says so); `first_seen`/`last_seen` move only on
+  observed hits; `trend` compares token-weighted recent vs older half
+  of measured periods (≥1.5× rising, ≤0.67× fading, else stable;
+  never-observed stays `unknown`, no trend claim);
+  `confidence_decay` steps effective confidence down per ~24 months
+  without fresh evidence, without overwriting the human-set value.
+- **Output safety:** default writes `.ingested.json` copies;
+  `--out-dir` for a chosen folder; `--in-place` only when explicit;
+  `--dry-run` writes nothing.
+- **Report:** rising/fading/stable/unknown, stale/unmeasured entries,
+  and the exception queue (cultural-risk, low effective confidence,
+  term conflicts) — the only part a human must touch.
+
+### Synthetic demo — mechanics, not evidence
+`data/samples/demo-ecuador-samples.jsonl` is invented text with
+controlled counts over four periods. It proves the pipeline end to end:
+
+```bash
+python3 tools/ingest.py data/samples/demo-ecuador-samples.jsonl \
+    --out-dir data/samples/demo-output --report
+python3 tools/trend_report.py --demo
+```
+
+Every demo record and every derived evidence record is marked
+`synthetic_demo: true` with zero weights; the report warns loudly;
+`tools/ingest.py --reset-demo` strips demo evidence and recomputes.
+Demo frequencies are large because demo samples are small — per-10k
+arithmetic on ~300-token periods, not real usage rates.
+
+### How real sources plug in
+Each source becomes a small adapter that emits the JSONL above, under
+its own terms: CEREAL country slices as aggregate counts only (never
+republished raw text), public local-media/crónica-roja pages, public
+local radio transcripts, DAE/ASALE as the dictionary layer. No private
+users, no login scraping, no personal data; platform terms bind.
+Adapters are future work — v4 ships the counter, not the collectors.
+
+### Honest limits (v4)
+- Counts known terms only; discovering new candidate forms from
+  frequency contrast across places is designed, not built.
+- No learned ML model and no running scheduled ingestion yet; this is
+  careful statistics a human triggers. Scheduling + adapters are next.
+- Accent-insensitive matching folds ñ→n, so rare collisions are possible.
+- Small samples give noisy per-10k frequencies; confidence and token
+  denominators are recorded so nobody has to guess.
