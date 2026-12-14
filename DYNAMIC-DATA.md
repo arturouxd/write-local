@@ -159,3 +159,20 @@ Adapters are future work — v4 ships the counter, not the collectors.
 - Accent-insensitive matching folds ñ→n, so rare collisions are possible.
 - Small samples give noisy per-10k frequencies; confidence and token
   denominators are recorded so nobody has to guess.
+
+## Cross-reference quorum — approval by use
+
+A form is approved by the system when enough people in the place demonstrably
+use it. No single reviewer, dictionary, or source decides. The system checks
+all reference points — corpora, public local media, radio, dictionaries,
+native reviewers — and approves when evidence reaches quorum:
+
+- at least 3 independent sources showing use in the place,
+- across at least 2 observation periods (language moves; one moment is not a norm),
+- at least 20 authenticity-weighted occurrences (informal, no-pressure local
+  communication weighs most; formal sources weigh for register).
+
+Below quorum: candidate, more local evidence needed. No evidence: unmeasured,
+never invented. Cultural-risk and source conflicts always go to a human.
+`tools/quorum.py` applies this judgment to entry evidence. Thresholds are
+tunable; the principle is not: use by enough locals is the justification.

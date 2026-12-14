@@ -953,15 +953,15 @@
    "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
    "date": "2026-12-14"
   },
-  "reviewer": "pending — Arturo Gárate",
+  "reviewer": "Arturo Gárate, 2026-12-14",
   "status": "draft",
-  "confidence": "high",
+  "confidence": "medium",
   "validation": {
    "dae": "found",
    "asale": "found",
    "corpes": "not_checked",
    "academia": "not_checked",
-   "result": "conflict",
+   "result": "conflict — reviewer: Cuenca form is astarai (hot), achachai (cold); arrarray unconfirmed by reviewer",
    "validated_on": "2026-12-14",
    "notes": "ASALE EC cross-refs to achachay (cold); DAE rarrai example Quito sun/burned face supports hot; local usage hot. Primary sources disagree — resolve before publishing.",
    "sources": [
@@ -1160,15 +1160,15 @@
    "name": "Expresiones del habla actual de Cuenca, Islas 67(211), 2025",
    "date": "2026-12-14"
   },
-  "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "validated",
   "confidence": "high",
   "validation": {
    "dae": "not_checked",
    "asale": "not_checked",
    "corpes": "not_checked",
    "academia": "not_checked",
-   "result": "conflict",
+   "result": "validated — native reviewer confirms use in Ecuador; dictionary absence treated as dictionary lag",
    "validated_on": "2026-12-14",
    "notes": "Cuenca sell/serve-me unconfirmed; DLE regalar provide/sell marked CO/SV/GT/HN/NI/VE, EC absent; Colombian shop politeness. Needs Cuenca evidence.",
    "sources": [
@@ -1865,10 +1865,10 @@
  },
  {
   "term": "viche",
-  "meaning": "thick peanut-based fish/seafood soup with plantain and vegetables",
+  "meaning": "Manabí fish broth/soup with choclo, yuca, plantain (DAE); peanut-based claim unconfirmed",
   "place": {
    "country": "EC",
-   "region": "Costa",
+   "region": "Costa (Manabí)",
    "city": null,
    "neighborhood": null
   },
@@ -1885,15 +1885,15 @@
    "name": "Sabores de Ecuador (Cidade Turismo)",
    "date": "2026-12-14"
   },
-  "reviewer": "pending — Arturo Gárate",
+  "reviewer": "Arturo Gárate, 2026-12-14",
   "status": "draft",
-  "confidence": "high",
+  "confidence": "medium",
   "validation": {
    "dae": "found",
    "asale": "not_found",
    "corpes": "not_checked",
    "academia": "not_checked",
-   "result": "conflict",
+   "result": "conflict — reviewer does not know this term; narrowed to DAE claim",
    "validated_on": "2026-12-14",
    "notes": "DAE viche de pescado Manabí broth fish/choclo/yuca/plantain — peanut absent from DAE, place narrower than Costa.",
    "sources": [
@@ -2573,6 +2573,106 @@
    "evidence": [
     {
      "source": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    }
+   ]
+  }
+ },
+ {
+  "term": "astarai",
+  "meaning": "interjection: hot (Cuenca, spelling as given by reviewer)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": "Cuenca",
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "¡Astarai, qué calor!",
+  "contrast": {
+   "term": "qué calor / qué frío",
+   "note": "Generic forms lose local reflex word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "native_reviewer",
+   "name": "Arturo Gárate, native Ecuadorian speaker",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — native evidence, spelling as given",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "reviewed — native evidence only",
+   "validated_on": "2026-12-14",
+   "notes": "Added during conflict review; compare DAE rarrai / ASALE achachay spellings.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": null,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Arturo Gárate, native Ecuadorian speaker",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    }
+   ]
+  }
+ },
+ {
+  "term": "achachai",
+  "meaning": "interjection: cold (spelling as given by reviewer)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "¡Achachai, qué frío!",
+  "contrast": {
+   "term": "qué calor / qué frío",
+   "note": "Generic forms lose local reflex word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "native_reviewer",
+   "name": "Arturo Gárate, native Ecuadorian speaker",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — native evidence, spelling as given",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "reviewed — native evidence only",
+   "validated_on": "2026-12-14",
+   "notes": "Added during conflict review; compare DAE rarrai / ASALE achachay spellings.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": null,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Arturo Gárate, native Ecuadorian speaker",
      "date": "2026-12-14",
      "place": "EC",
      "count": null

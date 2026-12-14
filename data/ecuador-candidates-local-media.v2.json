@@ -434,8 +434,8 @@
   }
  },
  {
-  "term": "foco / foquear",
-  "meaning": "an awkward moment; to be put on the spot / show off",
+  "term": "foca / focasa",
+  "meaning": "shame, embarrassment; focasa = big foca",
   "place": {
    "country": "EC",
    "region": "Costa",
@@ -444,10 +444,10 @@
   },
   "register": "informal",
   "who_uses_it": "youth/general",
-  "example": "Qué foco, llegué con la camisa al revés.",
+  "example": "¡Qué foca, loco!",
   "contrast": {
-   "term": "momento incómodo",
-   "note": "Descriptive phrase, loses slang sense"
+   "term": "qué vergüenza",
+   "note": "Standard; foca is local slang"
   },
   "classification_if_mismatched": "LOCALE",
   "source": {
@@ -456,9 +456,9 @@
    "date": "2026-12-14",
    "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
   },
-  "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
-  "confidence": "low",
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "validated",
+  "confidence": "high",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
   "evidence_phrase": "Foco o foquear",
   "validation": {
@@ -466,7 +466,7 @@
    "asale": "not_checked",
    "corpes": "not_checked",
    "academia": "not_checked",
-   "result": "conflict",
+   "result": "validated — DAE foquearse shame/embarrassment; reviewer confirms foca, qué foca loco, focasa",
    "validated_on": "2026-12-14",
    "notes": "DAE foquearse feel shame/embarrassment, not awkward moment noun; gloss should be embarrassment.",
    "sources": [
@@ -740,7 +740,7 @@
    "asale": "not_checked",
    "corpes": "not_checked",
    "academia": "not_checked",
-   "result": "conflict",
+   "result": "conflict — reviewer does not know kill sense in Ecuador; warnings-only, unconfirmed for EC",
    "validated_on": "2026-12-14",
    "notes": "WARNINGS-ONLY. Kill sense primary Co/ES/Gu, no EC primary confirmation; do not present as Ecuadorian without local evidence.",
    "sources": [
@@ -817,7 +817,7 @@
  },
  {
   "term": "patalear",
-  "meaning": "to fight back, resist, keep struggling (often legal/political)",
+  "meaning": "to protest/complain, often futile (general Spanish, same in Ecuador)",
   "place": {
    "country": "EC",
    "region": "Costa",
@@ -838,8 +838,8 @@
    "date": "2026-12-14",
    "url": "https://globalnewspapers.today/ecuador/diario-extra/"
   },
-  "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "validated",
   "confidence": "medium",
   "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm. Aggregator copy, verify against extra.ec before publishing.",
   "evidence_phrase": "ha ‘pataleado’; ¡TODAVÍA PATALEA!",
@@ -848,7 +848,7 @@
    "asale": "not_checked",
    "corpes": "not_checked",
    "academia": "not_checked",
-   "result": "conflict",
+   "result": "validated — reviewer: same general sense; fight-back gloss corrected",
    "validated_on": "2026-12-14",
    "notes": "General Spanish protest/complain often futile DLE, not EC-specific; fight-back gloss overstates.",
    "sources": [
@@ -980,7 +980,7 @@
  },
  {
   "term": "bochinche",
-  "meaning": "gossip, rumor, noisy talk",
+  "meaning": "relajo: lively mess/party chaos; se armó un bochinche = chaos broke out",
   "place": {
    "country": "EC",
    "region": "Costa",
@@ -989,10 +989,10 @@
   },
   "register": "informal",
   "who_uses_it": "general",
-  "example": "No hagas bochinche, cuenta bien qué pasó.",
+  "example": "Vamos al bochinche. / Se armó un bochinche.",
   "contrast": {
-   "term": "chisme",
-   "note": "Standard in Ecuador too; bochinche is Esmeraldas-flavored"
+   "term": "relajo / caos",
+   "note": "Reviewer gloss; gossip sense not confirmed for EC"
   },
   "classification_if_mismatched": "LOCALE",
   "source": {
@@ -1001,9 +1001,9 @@
    "date": "2026-12-14",
    "url": "https://www.facebook.com/PrefecturaEsmeraldas/videos/1328379015345821/"
   },
-  "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
-  "confidence": "medium",
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "validated",
+  "confidence": "high",
   "skew_note": "Public local social post: informal, identity-performance skew; aggregate term only, no personal data.",
   "evidence_phrase": "bochinche as gossip",
   "validation": {
@@ -1011,7 +1011,7 @@
    "asale": "found",
    "corpes": "not_checked",
    "academia": "not_checked",
-   "result": "conflict",
+   "result": "validated — reviewer: bochinche is like relajo, chaos; ASALE EC noisy fight aligns",
    "validated_on": "2026-12-14",
    "notes": "ASALE Ec noisy fight; gossip Pa/RD/PR only. Esmeraldas secondary lists gossip+uproar.",
    "sources": [
