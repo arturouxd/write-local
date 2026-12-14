@@ -53,6 +53,10 @@ Local forms are identity to conserve, not errors to fix.</p>
 <option value="AR">Argentina</option><option value="CO">Colombia</option>
 <option value="ES">Spain</option><option value="UY">Uruguay</option>
 <option value="US">United States</option></select></div>
+<div><label for="city">City (optional)</label>
+<select id="city"><option value="">Whole country</option><option>Cuenca</option>
+<option>Quito</option><option>Guayaquil</option><option>Mexico City</option>
+<option>Monterrey</option><option>Buenos Aires</option><option>Córdoba</option></select></div>
 <div><label for="audience">Who is this for?</label>
 <select id="audience"><option value="formal">Customers / clients</option>
 <option value="formal">Official / business</option>
@@ -64,6 +68,12 @@ Local forms are identity to conserve, not errors to fix.</p>
 <a onclick="ex('MX','formal','Hola, ¿tienes un minuto? Vale, te llamo luego.')">Mexico, formal</a> ·
 <a onclick="ex('EC','informal','Ya llegué, ñaña, ¿me das una yapa veci?')">Ecuador, informal</a> ·
 <a onclick="ex('AR','informal','Che, ¿tenés un minuto? Dale, te llamo.')">Argentina, informal</a></p>
+<details open><summary><b>Localize from English</b></summary>
+<p>Write in English, get Spanish that sounds from the place you chose,
+with local expressions explained.</p>
+<textarea id="en" rows="3" placeholder="Neighbor, come try our fresh bread today!">Neighbor, come try our fresh bread today, friend!</textarea>
+<button onclick="localize()">Localize</button>
+<div id="loc-result"></div></details>
 <div id="result" aria-live="polite"></div>
 <details><summary><b>How we check your writing</b></summary>
 <p>Write Local checks three things separately: is it correct, does it sound
@@ -172,6 +182,25 @@ function ex(c, r, m){
   document.getElementById("country").value = c;
   document.getElementById("audience").value = r;
   document.getElementById("msg").value = m; run();
+}
+const LOCALIZE = {
+ EC:{neighbor:["veci","warm Cuenca/Ecuador way to address a neighbor"],friend:["ñaño","brother/sister; warm vocative for a close friend in Ecuador"],today:["hoy mismo","today, with local urgency"],"come try":["ven a probar","come and try, informal community register"],"fresh bread":["pan recién horneado","fresh-baked bread"]},
+ MX:{neighbor:["vecino","neighbor"],friend:["amigo","friend; güey only with close friends, never customers"],today:["hoy mismo","today"],"come try":["ven a probar","come and try"],"fresh bread":["pan recién horneado","fresh-baked bread"]},
+ AR:{neighbor:["vecino","neighbor"],friend:["che","warm vocative in Argentina; informal only"],today:["hoy mismo","today"],"come try":["vení a probar","come and try, voseo form for Argentina"],"fresh bread":["pan recién horneado","fresh-baked bread"]}};
+function localize(){
+  const country=document.getElementById("country").value;
+  const city=document.getElementById("city").value;
+  let text=document.getElementById("en").value; const notes=[];
+  const map=LOCALIZE[country]||LOCALIZE.EC;
+  for(const [en,[es,why]] of Object.entries(map)){
+    const re=new RegExp(en,"gi");
+    if(re.test(text)){text=text.replace(re,es);notes.push("<b>"+es+"</b> — "+why);}
+  }
+  document.getElementById("loc-result").innerHTML=
+    "<p><b>"+esc(text)+"</b></p><p>Localized for "+country+(city?", "+city:"")+
+    ". Local choices: "+(notes.join("; ")||"none matched yet — phrase-level v1, growing with reviewer and quorum data")+
+    ".</p><p>Then run Check above on the Spanish before sending.</p>";
+  document.getElementById("msg").value=text;
 }
 function reviewer(){
   const place=document.getElementById("rev-place").value.trim();
