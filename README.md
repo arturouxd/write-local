@@ -96,3 +96,21 @@ candidates show existence, not frequency.
 PASS · STYLE (low) · LOCALE (medium) · REGISTER (high) · CULTURAL RISK
 (critical). Principle: correct Spanish ≠ locally natural Spanish ≠
 socially appropriate Spanish. Judge all three independently.
+
+## Use it as /write-local
+
+Inside Claude Code, install the slash command so the tool is one name away:
+
+```bash
+mkdir -p ~/.claude/commands
+cp .claude/commands/write-local.md ~/.claude/commands/
+```
+
+Then, in Claude Code:
+
+```text
+/write-local MX formal Hola, ¿tienes un minuto? Vale, te llamo luego.
+/write-local EC informal Ya llegué, ñaña, ¿me das una yapa veci?
+```
+
+The command loads the same Write Local rules (`skills/write-local/SKILL.md`, mirrored from root `SKILL.md`) and checks the message for that audience.

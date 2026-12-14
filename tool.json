@@ -1,0 +1,20 @@
+{
+  "name": "write-local",
+  "invoke": "/write-local",
+  "display_name": "Write Local",
+  "tagline": "AI writing that sounds like home, not like a translation.",
+  "description": "Check writing for a place and audience: correct vs locally natural vs socially appropriate, judged independently. Local forms are conserved, not corrected away.",
+  "usage": "/write-local [country] [formal|informal] [message]",
+  "examples": [
+    "/write-local MX formal Hola, ¿tienes un minuto? Vale, te llamo luego.",
+    "/write-local EC informal Ya llegué, ñaña, ¿me das una yapa veci?"
+  ],
+  "entrypoints": {
+    "slash_command": ".claude/commands/write-local.md",
+    "skill": "skills/write-local/SKILL.md",
+    "mcp_server": "mcp_server.py",
+    "cli": "checker.py"
+  },
+  "data": "data/",
+  "eval": "evals/run_eval.py"
+}
