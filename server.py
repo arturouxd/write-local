@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Write Local hosted server — dependency-free HTTP, ready to deploy.
 
-Mirrors the MCP tools over HTTP (see openapi.yaml):
+Mirrors the MCP tools over HTTP (see openapi.yaml and CONTRACT.md):
   POST /check    {text, country, register} -> flags + conserved forms
+  POST /mcp      remote MCP (stateless JSON-RPC: initialize, ping,
+                 tools/list, tools/call — same three tools as stdio)
   GET  /lookup?term=veci&country=EC        -> sourced entries
   GET  /forms?country=MX&region=&limit=50  -> local forms
   GET  /health                             -> {"ok": true, ...}
@@ -20,11 +22,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from checker import check
+from mcp_server import handle as mcp_handle
 from mcp_server import tool_lookup_local_form, tool_list_local_forms
 
 DOORS = {"tool": "write-local",
          "tagline": "AI writing that sounds like home, not like a translation.",
-         "endpoints": ["POST /check", "GET /lookup?term=&country=",
+         "contract": "v1 (CONTRACT.md) — add-only, never rename or remove",
+         "endpoints": ["POST /check", "POST /mcp (remote MCP)",
+                       "GET /lookup?term=&country=",
                        "GET /forms?country=&region=&limit=", "GET /health"],
          "static_api": "https://arturouxd.github.io/write-local/api/index.json",
          "web": "https://arturouxd.github.io/write-local/",
@@ -38,7 +43,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers",
+                         "Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -68,12 +74,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        if u.path != "/check":
+        if u.path not in ("/check", "/mcp"):
             self._send(404, {"error": "not found", "doors": DOORS["endpoints"]})
             return
         try:
             n = int(self.headers.get("Content-Length") or 0)
             args = json.loads(self.rfile.read(n) or b"{}")
+            if u.path == "/mcp":
+                # Remote MCP, stateless: one JSON-RPC message in, one out.
+                # Notifications (no id) get 202 and no body, per MCP HTTP.
+                resp = mcp_handle(args)
+                if resp is None:
+                    self.send_response(202)
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                else:
+                    self._send(200, resp)
+                return
             if args.get("register") not in ("formal", "informal"):
                 raise ValueError("register must be formal or informal")
             self._send(200, check(args["text"], args["country"], args["register"]))

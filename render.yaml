@@ -1,0 +1,12 @@
+# Render free web service — one-click deploy of the hosted doors.
+# POST /check + POST /mcp (remote MCP) + GET /lookup, /forms, /health.
+# Free tier: no card to start, sleeps after 15 idle minutes (~1 min wake),
+# 750 free instance hours/month. Nothing is stored by server.py.
+services:
+  - type: web
+    name: write-local
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python3 server.py
+    healthCheckPath: /health

@@ -8,14 +8,14 @@ carrying rules in by hand.
 | Door | Who it's for | Status |
 |---|---|---|
 | Web app | People: paste, pick country + register, check | **Live**: https://arturouxd.github.io/write-local/ |
-| Static read-only API (`api/`) | Any AI/system: GET local forms with sources | **Live on GitHub Pages** once v9 is pushed: https://arturouxd.github.io/write-local/api/index.json |
+| Static read-only API (`api/`) | Any AI/system: GET local forms with sources | **Live on GitHub Pages**: https://arturouxd.github.io/write-local/api/index.json |
 | MCP server (`mcp_server.py`) | AI platforms/assistants call it themselves, mid-conversation | In repo, tested; runs locally in the client's config |
 | `/write-local` named command | Internal company AI, accessed by name like Meta's internal tools | In repo; install one-liners below |
 | Claude Skill (`skills/write-local/SKILL.md`) | Claude reviews with Write Local rules every time | In repo, measured 53/60 -> 58/60 |
 | Tool manifest (`tool.json`) | Internal AI directories register the tool from one file | In repo |
 | Install pack (`dist/write-local-install.zip`) | Command + skill + MCP config in one download | In repo |
 | Hosted HTTP API (`server.py` + `openapi.yaml`) | Any platform: POST /check, GET /lookup, GET /forms | Ready to deploy, tested locally; **not hosted yet** — needs an account approval (below) |
-| Remote MCP | AI clients connect over HTTPS, no local files | Not live; same hosting decision as the HTTP API |
+| Remote MCP (`POST /mcp` in `server.py`) | AI clients connect over HTTPS, no local files | Built and tested locally (stateless JSON-RPC, same three tools); goes live with the same hosting decision as the HTTP API |
 | CLI (`checker.py`) | Terminal, scripts, CI checks on customer copy | In repo, tested |
 | GitHub repo | Proof, source, contributions | Live: https://github.com/arturouxd/write-local |
 | Data files (`data/*.json`) | Researchers, other tools, quorum evidence | In repo; EC part-validated, MX/AR sourced drafts |
@@ -112,14 +112,16 @@ only with the owner's approval. Free paths, honestly:
 
 Recommendation: Render free first (zero code change, one deploy), move to
 Cloudflare/Fly when traffic or sleep latency matters. Remote MCP rides
-the same host: wrap the same three tools in an HTTPS MCP endpoint once
-the server is live. Until then, MCP runs locally and the static API +
+the same host: `POST /mcp` in `server.py` already serves the same three
+tools over HTTPS (stateless JSON-RPC), tested locally. `render.yaml`
+makes the Render deploy one click; `CONTRACT.md` freezes contract v1
+(add-only) so improving the engine never breaks a door. Until then, MCP runs locally and the static API +
 web app are the public doors. No account has been created and nothing
 has been spent.
 
 ## Honest status
 
-Live today: web app, GitHub repo, and (once v9 pushes) the static API.
+Live today: web app, GitHub repo, and the static API (v9/v10 pushed 2026-12-14).
 In repo and tested: MCP, `/write-local`, Skill, manifest, install pack,
-CLI, data, deploy-ready server. Spec/decision only: hosted POST API and
-remote MCP. MX/AR data are sourced drafts; EC is part-validated.
+CLI, data, deploy-ready server. Decision only: hosting the POST API +
+remote MCP (both built and tested; `render.yaml` ready). MX/AR data are sourced drafts; EC is part-validated.
