@@ -40,6 +40,48 @@ python3 checker.py --country EC --register informal --text "Ya llegué, ñaña. 
 python3 evals/run_eval.py
 ```
 
+## MCP server — AI platforms call Write Local directly
+
+`mcp_server.py` is a dependency-free MCP server (stdio, JSON-RPC).
+An AI assistant connects once and can then call three tools
+mid-conversation, no human pasting:
+
+- `check_writing` — text + country + register → flags with reasons,
+  plus conserved local forms to keep.
+- `lookup_local_form` — term + country → sourced entries with
+  meaning, place, example, source, status, confidence.
+- `list_local_forms` — country (+ optional region) → local forms.
+
+Claude Desktop / Claude Code config snippet (adjust the path):
+
+```json
+{
+  "mcpServers": {
+    "write-local": {
+      "command": "python3",
+      "args": ["/absolute/path/to/write-local/mcp_server.py"]
+    }
+  }
+}
+```
+
+## Dynamic data — the source of truth evolves
+
+Language moves; the database moves with it. Design in
+`DYNAMIC-DATA.md`: ingestion from public sources only (corpora,
+crónica roja / local media public pages, local radio, dictionaries),
+per-entry `first_seen` / `last_seen` / `frequency` / `trend`
+(schema v2, `data/schema-v2.md`, migration in
+`tools/migrate_schema.py`), confidence that decays without fresh
+evidence, and drift detection for rising and fading forms. The
+reference is what locals actually use, in the moment, in the time,
+in the place — natural, no-pressure communication weighted for
+authenticity, formal sources weighted for register. Machine learning
+today is honest statistics (frequency comparison across places);
+learned models come later, only if they beat the baseline on a
+native-scored eval. Humans validate exceptions and cultural risk,
+not every entry.
+
 **Honest limits.** v1 rules catch known failure types, not everything.
 The eval measures the checker against its own case set; the rubric
 measures Claude with/without the skill, scored by a native speaker.
