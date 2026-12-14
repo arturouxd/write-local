@@ -119,7 +119,7 @@ function find(t, phrase){
 function check(text, country, register){
   const t = " " + text.toLowerCase() + " "; const flags = [];
   const english = [" the "," that "," sounds "," writing "," your "," with "," for "," and "].filter(w=>t.includes(w)).length;
-  if (english >= 2) flags.push({cls:"LOCALE",sev:"high",term:"English text",why:"This is English, not Spanish for "+country+". Use Localize from English below."});
+  if (english >= 2) flags.push({cls:"LOCALE",sev:"high",term:"English text",why:"This is English, not Spanish for "+country+". Localize it first, then check."});
   const add = (cls, sev, term, why) => flags.push({cls, sev, term, why});
   if (country !== "ES") for (const [term, why] of Object.entries(PENINSULAR))
     if (find(t, term)) add(term === "coger" ? "CULTURAL RISK" : "LOCALE",
@@ -179,15 +179,29 @@ function ex(c, r, m){
   document.getElementById("audience").value = r;
   document.getElementById("msg").value = m; run();
 }
+const BASE = {"ai writing":"escritura con IA","that sounds like home":"que suena a casa","not like a translation":"no como una traducción","welcome":"bienvenidos","thank you":"gracias","please":"por favor","new":"nuevo","best":"mejor","free":"gratis","offer":"oferta","discount":"descuento","visit us":"visítanos","open":"abierto","now":"ahora","here":"aquí","your":"tu","our":"nuestro","come":"ven","try":"prueba","fresh":"fresco","bread":"pan","coffee":"café","food":"comida","home":"casa","family":"familia","friends":"amigos","neighbor":"vecino","friend":"amigo","today":"hoy","tomorrow":"mañana","morning":"mañana","good":"bueno","great":"genial","love":"amor","made":"hecho","with":"con","for":"para","and":"y","the":"el","is":"es","are":"son","you":"tú","we":"nosotros"};
 const LOCALIZE = {
  EC:{neighbor:["veci","warm Cuenca/Ecuador way to address a neighbor"],friend:["ñaño","brother/sister; warm vocative for a close friend in Ecuador"],today:["hoy mismo","today, with local urgency"],"come try":["ven a probar","come and try, informal community register"],"fresh bread":["pan recién horneado","fresh-baked bread"]},
  MX:{neighbor:["vecino","neighbor"],friend:["amigo","friend; güey only with close friends, never customers"],today:["hoy mismo","today"],"come try":["ven a probar","come and try"],"fresh bread":["pan recién horneado","fresh-baked bread"]},
  AR:{neighbor:["vecino","neighbor"],friend:["che","warm vocative in Argentina; informal only"],today:["hoy mismo","today"],"come try":["vení a probar","come and try, voseo form for Argentina"],"fresh bread":["pan recién horneado","fresh-baked bread"]}};
-function localize(){
+async function localize(){
   const country=document.getElementById("country").value;
+  try{
+    const resp=await fetch("https://write-local.onrender.com/localize",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text:document.getElementById("msg").value,country,city:document.getElementById("city").value,register:document.getElementById("audience").value})});
+    const ai=await resp.json();
+    if(ai.localized){
+      let h="<p><b>"+esc(ai.localized)+"</b></p><p>Localized by AI for "+country+". Choices: "+(ai.choices||[]).map(esc).join("; ")+"</p>";
+      if(ai.check&&ai.check.ok)h+='<div class="pass"><b>Checked inside</b> — natural and appropriate for this place.</div>';
+      document.getElementById("result").innerHTML=h;return;
+    }
+  }catch(e){}
   const city=document.getElementById("city").value;
   let text=document.getElementById("msg").value; const notes=[];
   const map=LOCALIZE[country]||LOCALIZE.EC;
+  for(const [en,es] of Object.entries(BASE).sort((a,b)=>b[0].length-a[0].length)){
+    text=text.replace(new RegExp("\\b"+en+"\\b","gi"),es);
+  }
   for(const [en,[es,why]] of Object.entries(map)){
     const re=new RegExp(en,"gi");
     if(re.test(text)){text=text.replace(re,es);notes.push("<b>"+es+"</b> — "+why);}

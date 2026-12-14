@@ -17,7 +17,7 @@ Deploy anywhere that runs Python (Fly, Render, Railway, a VPS) with
 start command `python3 server.py`. Nothing is stored; text is checked
 and discarded.
 """
-import json, os
+import json, os, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -28,12 +28,37 @@ from mcp_server import tool_lookup_local_form, tool_list_local_forms
 DOORS = {"tool": "write-local",
          "tagline": "AI writing that sounds like home, not like a translation.",
          "contract": "v1 (CONTRACT.md) — add-only, never rename or remove",
-         "endpoints": ["POST /check", "POST /mcp (remote MCP)",
+         "endpoints": ["POST /check", "POST /localize", "POST /mcp (remote MCP)",
                        "GET /lookup?term=&country=",
                        "GET /forms?country=&region=&limit=", "GET /health"],
          "static_api": "https://arturouxd.github.io/write-local/api/index.json",
          "web": "https://arturouxd.github.io/write-local/",
          "repo": "https://github.com/arturouxd/write-local"}
+
+
+def localize(args):
+    """AI localize via Groq free tier. Key from env only, never in code."""
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        return {"error": "AI not configured", "fallback": "phrase engine"}
+    text, country = args["text"], args["country"]
+    city, register = args.get("city") or "", args.get("register") or "formal"
+    forms = tool_list_local_forms({"country": country, "limit": 30})
+    prompt = (f"Localize this text for {country} {city}, audience register {register}. "
+              f"Sound from the place, not translated. Use local forms naturally, never force slang. "
+              f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
+              "Return JSON only with keys localized and choices, choices explain local words used. Text: " + text)
+    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
+        data=json.dumps({"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
+            "messages": [{"role": "user", "content": prompt}],
+            "response_format": {"type": "json_object"}}).encode(),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        out = json.loads(r.read())["choices"][0]["message"]["content"]
+    result = json.loads(out)
+    result["check"] = check(result.get("localized", ""), country, register)
+    result["place"] = {"country": country, "city": city}
+    return result
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -74,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        if u.path not in ("/check", "/mcp"):
+        if u.path not in ("/check", "/mcp", "/localize"):
             self._send(404, {"error": "not found", "doors": DOORS["endpoints"]})
             return
         try:
@@ -92,6 +117,8 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self._send(200, resp)
                 return
+            if u.path == "/localize":
+                self._send(200, localize(args)); return
             if args.get("register") not in ("formal", "informal"):
                 raise ValueError("register must be formal or informal")
             self._send(200, check(args["text"], args["country"], args["register"]))
