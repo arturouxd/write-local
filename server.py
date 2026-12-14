@@ -124,6 +124,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, check(args["text"], args["country"], args["register"]))
         except (KeyError, ValueError) as exc:
             self._send(400, {"error": str(exc)})
+        except Exception as exc:
+            self._send(502, {"error": "localize failed", "detail": str(exc)[:300]})
 
     def log_message(self, fmt, *args):  # quiet; hosts capture stderr anyway
         pass
