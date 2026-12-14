@@ -33,9 +33,11 @@ Local forms are identity to conserve, not errors to fix.</p>
 <option value="AR">Argentina</option><option value="CO">Colombia</option>
 <option value="ES">Spain</option><option value="UY">Uruguay</option>
 <option value="US">United States</option></select></div>
-<div><label for="register">Register</label>
-<select id="register"><option value="formal">Formal (usted)</option>
-<option value="informal">Informal (tú / vos)</option></select></div>
+<div><label for="audience">Who is this for?</label>
+<select id="audience"><option value="formal">Customers / clients</option>
+<option value="formal">Official / business</option>
+<option value="informal">Community / social</option>
+<option value="informal">Friends / family</option></select></div>
 </div>
 <button onclick="run()">Check</button>
 <p class="examples">Try:
@@ -43,6 +45,24 @@ Local forms are identity to conserve, not errors to fix.</p>
 <a onclick="ex('EC','informal','Ya llegué, ñaña, ¿me das una yapa veci?')">Ecuador, informal</a> ·
 <a onclick="ex('AR','informal','Che, ¿tenés un minuto? Dale, te llamo.')">Argentina, informal</a></p>
 <div id="result" aria-live="polite"></div>
+<details><summary><b>How we check your writing</b></summary>
+<p>Write Local checks three things separately: is it correct, does it sound
+from the place, and is it right for the relationship. Local words are
+conserved, never corrected away. A word from another country is flagged as
+foreign there. Rules are built from dictionaries, local media, and real local
+use — cross-checked across sources before the system approves them. The system
+is designed to run 90–98% on its own; people review only new words, conflicts,
+and cultural risk — not your message every time.</p></details>
+<details><summary><b>Become a reviewer</b></summary>
+<p>From Ecuador, Mexico, or Argentina? Help us learn how people really speak
+where you live. Tell us your place and words or phrases you hear there.
+Reviewers judge only their own place.</p>
+<label>Your country / city / neighborhood</label>
+<input id="rev-place" placeholder="Ecuador, Cuenca, Centro" style="width:100%;padding:10px">
+<label>Words or phrases people use there, and what they mean</label>
+<textarea id="rev-words" rows="3" placeholder="veci — neighbor, warm way to address someone nearby"></textarea>
+<button onclick="reviewer()">Send for review</button>
+<p id="rev-note"></p></details>
 <footer>Three collections live: Ecuador, Mexico, Argentina. Ecuador entries are
 part-validated; Mexico and Argentina are sourced drafts pending native review
 and cross-reference quorum. Rules catch known failure types, not everything.
@@ -116,7 +136,7 @@ function esc(s){return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&
 function run(){
   const r = check(document.getElementById("msg").value,
                   document.getElementById("country").value,
-                  document.getElementById("register").value);
+                  document.getElementById("audience").value);
   let h = "";
   for (const c of r.conserved)
     h += '<div class="cons"><span class="badge">Conserved</span> <b>' + esc(c.term) +
@@ -130,8 +150,16 @@ function run(){
 }
 function ex(c, r, m){
   document.getElementById("country").value = c;
-  document.getElementById("register").value = r;
+  document.getElementById("audience").value = r;
   document.getElementById("msg").value = m; run();
+}
+function reviewer(){
+  const place=document.getElementById("rev-place").value.trim();
+  const words=document.getElementById("rev-words").value.trim();
+  if(!place||!words){document.getElementById("rev-note").textContent="Add your place and at least one word.";return;}
+  const title=encodeURIComponent("Reviewer: "+place);
+  const body=encodeURIComponent("Place: "+place+"\n\nWords/phrases and meanings:\n"+words+"\n\nI confirm these are used where I live.");
+  window.open("https://github.com/arturouxd/write-local/issues/new?title="+title+"&body="+body,"_blank");
 }
 run();
 </script></body></html>
