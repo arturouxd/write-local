@@ -88,7 +88,8 @@ def check(text, country="MX", register="formal"):
              "register_usted_in_informal": ("REGISTER","medium"),
              "regional_peninsular": ("LOCALE","medium"), "regional_latam_in_spain": ("LOCALE","medium"),
              "spanglish_formal": ("STYLE","low"), "style_naturalness": ("STYLE","low"),
-             "local_form_wrong_country": ("LOCALE","medium")}
+             "local_form_wrong_country": ("LOCALE","medium"),
+             "english_text": ("LOCALE","high")}
     def add(cat, term, why, severity=None, secondary=None):
         cls, sev = CLASS.get(cat, ("STYLE","low"))
         if severity == "danger": cls, sev = "CULTURAL RISK", "critical"
@@ -97,6 +98,13 @@ def check(text, country="MX", register="formal"):
                       "why": why, "severity": sev,
                       "action": "optional" if cls == "STYLE" else "required",
                       "secondary": secondary})
+    # English text is not Spanish for this audience (Arturo caught the web
+    # PASS 14 Dec 2026; same rule here so CLI/MCP/API doors agree with web).
+    english = [w for w in [" the ", " that ", " sounds ", " writing ",
+                           " your ", " with ", " for ", " and "] if w in t]
+    if len(english) >= 2:
+        add("english_text", "English text",
+            f"This is English, not Spanish for {country}. Localize it first, then check.")
     if country != "ES":
         for term, why in PENINSULAR.items():
             if find(t, term):

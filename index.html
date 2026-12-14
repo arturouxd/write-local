@@ -24,8 +24,8 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;line-height:1.5}
 <p class="tag">AI writing that sounds like home, not like a translation.</p>
 <p class="sub">Correct Spanish &ne; locally natural Spanish &ne; socially appropriate Spanish.
 Local forms are identity to conserve, not errors to fix.</p>
-<label for="msg">Your message</label>
-<textarea id="msg" rows="4" placeholder="Paste a Spanish message...">Hola, ¿tienes un minuto? Vale, te llamo luego.</textarea>
+<label for="msg">Write or paste any text — we will localize it</label>
+<textarea id="msg" rows="4" placeholder="Write in English or Spanish...">Neighbor, come try our fresh bread today, friend!</textarea>
 <div class="row">
 <div><label for="country">Audience country</label>
 <select id="country">
@@ -43,17 +43,11 @@ Local forms are identity to conserve, not errors to fix.</p>
 <option value="informal">Community / social</option>
 <option value="informal">Friends / family</option></select></div>
 </div>
-<button onclick="run()">Check</button>
+<button onclick="localize()">Localize</button>
 <p class="examples">Try:
 <a onclick="ex('MX','formal','Hola, ¿tienes un minuto? Vale, te llamo luego.')">Mexico, formal</a> ·
 <a onclick="ex('EC','informal','Ya llegué, ñaña, ¿me das una yapa veci?')">Ecuador, informal</a> ·
 <a onclick="ex('AR','informal','Che, ¿tenés un minuto? Dale, te llamo.')">Argentina, informal</a></p>
-<details open><summary><b>Localize from English</b></summary>
-<p>Write in English, get Spanish that sounds from the place you chose,
-with local expressions explained.</p>
-<textarea id="en" rows="3" placeholder="Neighbor, come try our fresh bread today!">Neighbor, come try our fresh bread today, friend!</textarea>
-<button onclick="localize()">Localize</button>
-<div id="loc-result"></div></details>
 <div id="result" aria-live="polite"></div>
 <details><summary><b>How we check your writing</b></summary>
 <p>Write Local checks three things separately: is it correct, does it sound
@@ -104,6 +98,8 @@ function find(t, phrase){
 }
 function check(text, country, register){
   const t = " " + text.toLowerCase() + " "; const flags = [];
+  const english = [" the "," that "," sounds "," writing "," your "," with "," for "," and "].filter(w=>t.includes(w)).length;
+  if (english >= 2) flags.push({cls:"LOCALE",sev:"high",term:"English text",why:"This is English, not Spanish for "+country+". Use Localize from English below."});
   const add = (cls, sev, term, why) => flags.push({cls, sev, term, why});
   if (country !== "ES") for (const [term, why] of Object.entries(PENINSULAR))
     if (find(t, term)) add(term === "coger" ? "CULTURAL RISK" : "LOCALE",
@@ -170,17 +166,20 @@ const LOCALIZE = {
 function localize(){
   const country=document.getElementById("country").value;
   const city=document.getElementById("city").value;
-  let text=document.getElementById("en").value; const notes=[];
+  let text=document.getElementById("msg").value; const notes=[];
   const map=LOCALIZE[country]||LOCALIZE.EC;
   for(const [en,[es,why]] of Object.entries(map)){
     const re=new RegExp(en,"gi");
     if(re.test(text)){text=text.replace(re,es);notes.push("<b>"+es+"</b> — "+why);}
   }
-  document.getElementById("loc-result").innerHTML=
-    "<p><b>"+esc(text)+"</b></p><p>Localized for "+country+(city?", "+city:"")+
-    ". Local choices: "+(notes.join("; ")||"none matched yet — phrase-level v1, growing with reviewer and quorum data")+
-    ".</p><p>Then run Check above on the Spanish before sending.</p>";
-  document.getElementById("msg").value=text;
+  const audience=document.getElementById("audience").value;
+  const r=check(text,country,audience);
+  let h="<p><b>"+esc(text)+"</b></p><p>Localized for "+country+(city?", "+city:"")+
+    ". Local choices: "+(notes.join("; ")||"none matched yet — growing with reviewer and quorum data")+".</p>";
+  for(const c of r.conserved) h+='<div class="cons"><span class="badge">Conserved</span> <b>'+esc(c.term)+'</b> — local form ('+esc(c.meaning)+'). Keep it.</div>';
+  if(r.ok) h+='<div class="pass"><b>Checked inside</b> — natural and appropriate for this place.</div>';
+  for(const f of r.flags) h+='<div class="flag"><span class="badge">'+esc(f.cls)+' / '+esc(f.sev)+'</span> <b>'+esc(f.term)+'</b> — '+esc(f.why)+'</div>';
+  document.getElementById("result").innerHTML=h;
 }
 function reviewer(){
   const place=document.getElementById("rev-place").value.trim();
@@ -190,5 +189,5 @@ function reviewer(){
   const body=encodeURIComponent("Place: "+place+"\n\nWords/phrases and meanings:\n"+words+"\n\nI confirm these are used where I live.");
   window.open("https://github.com/arturouxd/write-local/issues/new?title="+title+"&body="+body,"_blank");
 }
-run();
+localize();
 </script></body></html>
