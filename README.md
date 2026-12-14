@@ -198,3 +198,6 @@ CORS, nothing stored), and is ready to deploy anywhere Python runs.
 Hosting needs an owner-approved account; free paths and the full door
 map are in [DOORS.md](DOORS.md). Install pack:
 `dist/write-local-install.zip`.
+
+
+Hosted door live: https://write-local.onrender.com (POST /check, POST /mcp, GET /health). Free tier sleeps when idle.

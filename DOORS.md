@@ -125,3 +125,6 @@ Live today: web app, GitHub repo, and the static API (v9/v10 pushed 2026-12-14).
 In repo and tested: MCP, `/write-local`, Skill, manifest, install pack,
 CLI, data, deploy-ready server. Decision only: hosting the POST API +
 remote MCP (both built and tested; `render.yaml` ready). MX/AR data are sourced drafts; EC is part-validated.
+
+
+Hosted door live: https://write-local.onrender.com (POST /check, POST /mcp, GET /health). Free tier sleeps when idle.
