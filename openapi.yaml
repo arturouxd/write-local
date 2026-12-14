@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: Write Local API
+  version: 0.1.0
+  description: |
+    SPEC ONLY — not hosted yet. Mirrors the MCP tools in mcp_server.py.
+    AI writing that sounds like home, not like a translation.
+paths:
+  /check:
+    post:
+      operationId: check_writing
+      summary: Check writing for a country and register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text, country, register]
+              properties:
+                text: {type: string}
+                country: {type: string, example: MX}
+                register: {type: string, enum: [formal, informal]}
+      responses:
+        '200':
+          description: PASS or flags, plus conserved local forms
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: {type: boolean}
+                  flags: {type: array, items: {type: object}}
+                  conserved_local_forms: {type: array, items: {type: object}}
+  /lookup:
+    get:
+      operationId: lookup_local_form
+      summary: Look up a local form with source and status
+      parameters:
+        - {name: term, in: query, required: true, schema: {type: string}}
+        - {name: country, in: query, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Matching sourced entries, or found 0 with no-invent note}
+  /forms:
+    get:
+      operationId: list_local_forms
+      summary: List local forms by country and optional region
+      parameters:
+        - {name: country, in: query, required: true, schema: {type: string}}
+        - {name: region, in: query, required: false, schema: {type: string}}
+        - {name: limit, in: query, required: false, schema: {type: integer}}
+      responses:
+        '200': {description: Local forms with meaning, place, status}

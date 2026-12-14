@@ -162,3 +162,25 @@ Then, in Claude Code:
 ```
 
 The command loads the same Write Local rules (`skills/write-local/SKILL.md`, mirrored from root `SKILL.md`) and checks the message for that audience.
+
+
+## Web app — three countries
+
+`index.html` is a single-file web app (no build, no external dependencies):
+paste a message, pick country (Ecuador, Mexico, Argentina, plus others the
+checker supports) and formal/informal, get PASS or flags with reasons and
+CONSERVED local forms. Regenerate after data changes:
+`python3 tools/build_web.py` (data JSON stays the source of truth).
+
+Publish it with GitHub Pages: repo **Settings > Pages > Build and deployment
+> Deploy from a branch > main / (root) > Save**. The app then lives at
+`https://arturouxd.github.io/write-local/`.
+
+Collections: Ecuador 76 entries (part-validated), Mexico 36 and Argentina 32
+(sourced drafts from ASALE/DLE/Academia Mexicana/Academia Argentina and
+reputable references; native review and cross-reference quorum pending, same
+honest path Ecuador took).
+
+## Every door
+
+Web for users; MCP, `/write-local`, Skill, manifest, and API spec for AIs. Full map with honest status per door: [DOORS.md](DOORS.md).

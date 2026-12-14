@@ -13,8 +13,16 @@
     "slash_command": ".claude/commands/write-local.md",
     "skill": "skills/write-local/SKILL.md",
     "mcp_server": "mcp_server.py",
-    "cli": "checker.py"
+    "cli": "checker.py",
+    "web": "index.html",
+    "openapi": "openapi.yaml",
+    "doors": "DOORS.md"
   },
   "data": "data/",
-  "eval": "evals/run_eval.py"
+  "eval": "evals/run_eval.py",
+  "countries": [
+    "EC",
+    "MX",
+    "AR"
+  ]
 }

@@ -42,6 +42,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DATA = [
     os.path.join(ROOT, "data", "ecuador-seed.v2.json"),
     os.path.join(ROOT, "data", "ecuador-candidates-local-media.v2.json"),
+    os.path.join(ROOT, "data", "mexico-seed.v2.json"),
+    os.path.join(ROOT, "data", "argentina-seed.v2.json"),
 ]
 FRESHNESS_DAYS = 24 * 30  # ~24 months, per data/schema-v2.md
 CONF_LEVELS = ["low", "medium", "high"]

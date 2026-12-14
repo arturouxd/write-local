@@ -12,14 +12,17 @@ Usage:
 """
 import argparse, json, os, re, sys
 
+COUNTRY_FILES = {"EC": ["ecuador-seed.json", "ecuador-candidates-local-media.json"],
+                 "MX": ["mexico-seed.json"], "AR": ["argentina-seed.json"]}
+
 def load_local_entries(country):
-    path=os.path.join(os.path.dirname(__file__),'data',f'{country.lower()}-seed.json')
-    # seed files are named by country name for the pilot
-    alt=os.path.join(os.path.dirname(__file__),'data','ecuador-seed.json')
-    for cand in (path, alt):
-        if os.path.exists(cand):
-            return [e for e in json.load(open(cand,encoding='utf-8')) if e['place']['country']==country]
-    return []
+    entries = []
+    for name in COUNTRY_FILES.get(country, []):
+        path = os.path.join(os.path.dirname(__file__), 'data', name)
+        if os.path.exists(path):
+            entries += [e for e in json.load(open(path, encoding='utf-8'))
+                        if e['place']['country'] == country]
+    return entries
 
 PENINSULAR = {
     "vale": "Spain filler. In Latin America it reads foreign; use 'de acuerdo' / 'perfecto'.",
