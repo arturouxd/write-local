@@ -24,9 +24,11 @@ says *vos*. Grammar checks pass. Trust still breaks.
   this skill, so the before/after number is honest.
 - `data/` — the Ecuador pilot: 50 seed entries plus 24 candidates found
   in public local media (crónica roja headlines, public local posts,
-  local radio). All draft; the 12 highest-priority entries (5 cultural-risk
-  warnings, 7 medium-confidence) were reviewed by a native Ecuadorian
-  speaker on 2026-12-14. Local forms are marked **CONSERVED** — keep
+  local radio). Validated entry-by-entry against DAE/ASALE/Academia
+  sources on 2026-12-14: 37 validated, 30 still draft, 7 conflicts —
+  see `data/VALIDATION-REPORT.md`. The 12 highest-priority entries
+  (5 cultural-risk warnings, 7 medium-confidence) were reviewed by a
+  native Ecuadorian speaker on 2026-12-14. Local forms are marked **CONSERVED** — keep
   them, do not correct them away. See `SOURCES-DESIGN.md`: the
   Diccionario académico de ecuatorianismos is descriptive, not
   prescriptive — it documents how Ecuadorians actually speak.
@@ -117,8 +119,10 @@ measures Claude with/without the skill, scored by a native speaker.
 Measured 2026-12-13, scored by a native speaker on the 30 cases:
 raw Claude 53/60, Claude with this skill 58/60. One run, synthetic cases,
 rubric designed by the scorer — see evals/results-2026-12-13.md for
-misses and limits. The Ecuador entries are draft: DAE full-entry and
-CORPES XXI frequency checks are the next validation step, and local-media
+misses and limits. Ecuador validation 2026-12-14: 37 of 74 entries
+primary-validated (DAE online excerpt / ASALE / Academia), 30 still
+draft, 7 conflicts; the print DAE and CORPES XXI frequency queries
+remain unchecked — see `data/VALIDATION-REPORT.md`. Local-media
 candidates show existence, not frequency.
 
 ## Classification

@@ -26,7 +26,19 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
-  "evidence_phrase": "pretencioso becomes lámpara"
+  "evidence_phrase": "pretencioso becomes lámpara",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Media show-off/liar; DAE related lamparoso boastful/liar, not lámpara.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/lamparoso-a/"
+   ]
+  }
  },
  {
   "term": "posi",
@@ -55,7 +67,17 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
-  "evidence_phrase": "todo bien becomes posi"
+  "evidence_phrase": "todo bien becomes posi",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary Guayaquil youth all-good only.",
+   "sources": []
+  }
  },
  {
   "term": "tener leona",
@@ -84,7 +106,17 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
-  "evidence_phrase": "tengo hambre becomes tengo leona"
+  "evidence_phrase": "tengo hambre becomes tengo leona",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Tener/estar con la leona very hungry media; one list narrows to cannabis munchies.",
+   "sources": []
+  }
  },
  {
   "term": "caleta",
@@ -110,10 +142,22 @@
    "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
   },
   "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "status": "validated",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
-  "evidence_phrase": "vamos a mi casa becomes vamos a mi caleta"
+  "evidence_phrase": "vamos a mi casa becomes vamos a mi caleta",
+  "validation": {
+   "dae": "found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE colloquial home/dwelling; other sense hiding place for illegal goods.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/caleta/"
+   ]
+  }
  },
  {
   "term": "la plena",
@@ -142,7 +186,17 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
-  "evidence_phrase": "instead of truth they say plena"
+  "evidence_phrase": "instead of truth they say plena",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary truth/really; broader than Costa, also Cuenca/Quito.",
+   "sources": []
+  }
  },
  {
   "term": "estar pilas",
@@ -168,10 +222,22 @@
    "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
   },
   "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "status": "validated",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
-  "evidence_phrase": "el guayaco más inteligente es pilas"
+  "evidence_phrase": "el guayaco más inteligente es pilas",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE pilas mentally agile; estar pilas be alert in EC usage cited ASALE-hosted text. Phrase not DAE lemma.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/pilas/"
+   ]
+  }
  },
  {
   "term": "gil",
@@ -200,7 +266,19 @@
   "status": "reviewed — keep as warning only, never recommended",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule. Derogatory: needs Arturo framing, not recommended usage.",
-  "evidence_phrase": "el man es gil; eres gil"
+  "evidence_phrase": "el man es gil; eres gil",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "WARNINGS-ONLY. EC media foolish insult coast+Sierra; ASALE/DHLE gil foolish other countries, no Ec mark.",
+   "sources": [
+    "RAE DHLE https://www.rae.es/dhle/gil"
+   ]
+  }
  },
  {
   "term": "ya mismo",
@@ -226,10 +304,22 @@
    "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
   },
   "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "status": "validated",
   "confidence": "medium",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "ya mismo llego"
+  "evidence_phrase": "ya mismo llego",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE under ya: in a little while + immediately — dual sense = flexible timing; not Guayaquil-only.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/wp-json/wp/v2/glossary/47821"
+   ]
+  }
  },
  {
   "term": "foco / foquear",
@@ -258,7 +348,19 @@
   "status": "draft",
   "confidence": "low",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "Foco o foquear"
+  "evidence_phrase": "Foco o foquear",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "conflict",
+   "validated_on": "2026-12-14",
+   "notes": "DAE foquearse feel shame/embarrassment, not awkward moment noun; gloss should be embarrassment.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/foquearse/"
+   ]
+  }
  },
  {
   "term": "sabroso",
@@ -287,7 +389,17 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "Ser sabroso es parte de la cultura guayaca"
+  "evidence_phrase": "Ser sabroso es parte de la cultura guayaca",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary Guayaquil pretentious/show-off only.",
+   "sources": []
+  }
  },
  {
   "term": "bacán",
@@ -313,10 +425,23 @@
    "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
   },
   "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "status": "validated",
   "confidence": "medium",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "Bacán: me gustó, 7/10"
+  "evidence_phrase": "Bacán: me gustó, 7/10",
+  "validation": {
+   "dae": "found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE colloquial very good/excellent; ASALE ¡bacán! Ec. youth approval. Broader than Costa.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/bacan/",
+    "ASALE https://www.asale.org/damer/%C2%A1bac%C3%A1n!"
+   ]
+  }
  },
  {
   "term": "vacilar",
@@ -342,10 +467,22 @@
    "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
   },
   "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "status": "validated",
   "confidence": "medium",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "tener una pareja que aún no se concreta"
+  "evidence_phrase": "tener una pareja que aún no se concreta",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE vacile fling/affair Guayaquil example; verb date casually secondary; polysemy pay attention/tease.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/vacile/"
+   ]
+  }
  },
  {
   "term": "vacuna / vacunar",
@@ -371,10 +508,22 @@
    "url": "https://www.revistaguaraguao.es/wp-content/uploads/2025/04/Guaraguao78_AvanceGratuito.pdf"
   },
   "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "status": "validated",
   "confidence": "high",
   "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm.",
-  "evidence_phrase": "les solicitaban «vacunas» –esto es, extorsiones–"
+  "evidence_phrase": "les solicitaban «vacunas» –esto es, extorsiones–",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "RAE DHLE vacuna money demanded under threat Co/Ve/Ec; ASALE 2010 only Co. Vacunar verb recent EC press. Crime-context care.",
+   "sources": [
+    "RAE DHLE https://www.rae.es/dhle/vacuna"
+   ]
+  }
  },
  {
   "term": "quebrar (a alguien)",
@@ -403,7 +552,19 @@
   "status": "reviewed — keep as warning only, never recommended",
   "confidence": "medium",
   "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm.",
-  "evidence_phrase": "¡“Quebraron” a ingeniero cuando esperaba un bus!"
+  "evidence_phrase": "¡“Quebraron” a ingeniero cuando esperaba un bus!",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "conflict",
+   "validated_on": "2026-12-14",
+   "notes": "WARNINGS-ONLY. Kill sense primary Co/ES/Gu, no EC primary confirmation; do not present as Ecuadorian without local evidence.",
+   "sources": [
+    "DLE https://dle.rae.es/quebrar"
+   ]
+  }
  },
  {
   "term": "plomo",
@@ -432,7 +593,17 @@
   "status": "reviewed — keep as warning only, never recommended",
   "confidence": "medium",
   "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm.",
-  "evidence_phrase": "¡Le partió el corazón a plomo!"
+  "evidence_phrase": "¡Le partió el corazón a plomo!",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "WARNINGS-ONLY. Plata o plomo / correrle plomo secondary; broader LatAm crime slang.",
+   "sources": []
+  }
  },
  {
   "term": "patalear",
@@ -461,7 +632,19 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm. Aggregator copy, verify against extra.ec before publishing.",
-  "evidence_phrase": "ha ‘pataleado’; ¡TODAVÍA PATALEA!"
+  "evidence_phrase": "ha ‘pataleado’; ¡TODAVÍA PATALEA!",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "conflict",
+   "validated_on": "2026-12-14",
+   "notes": "General Spanish protest/complain often futile DLE, not EC-specific; fight-back gloss overstates.",
+   "sources": [
+    "DLE https://dle.rae.es/patalear"
+   ]
+  }
  },
  {
   "term": "la Yoni",
@@ -490,7 +673,19 @@
   "status": "draft",
   "confidence": "high",
   "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm. Also a vulgar double meaning in some contexts: flag register.",
-  "evidence_phrase": "deportado de la ‘Yoni’"
+  "evidence_phrase": "deportado de la ‘Yoni’",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary incl. Tourism Ministry: USA diaspora slang; etymology disputed.",
+   "sources": [
+    "Min Turismo https://vivecuador.com/html2/esp/diccionario.htm"
+   ]
+  }
  },
  {
   "term": "cabrero",
@@ -519,7 +714,17 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Public local social post: informal, identity-performance skew; aggregate term only, no personal data.",
-  "evidence_phrase": "estoy cabrero (I'm angry)"
+  "evidence_phrase": "estoy cabrero (I'm angry)",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Estoy cabrero angry Esmeraldas media only; cabrearse broader.",
+   "sources": []
+  }
  },
  {
   "term": "bochinche",
@@ -548,7 +753,19 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Public local social post: informal, identity-performance skew; aggregate term only, no personal data.",
-  "evidence_phrase": "bochinche as gossip"
+  "evidence_phrase": "bochinche as gossip",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "conflict",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE Ec noisy fight; gossip Pa/RD/PR only. Esmeraldas secondary lists gossip+uproar.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/bochinche"
+   ]
+  }
  },
  {
   "term": "mijín",
@@ -577,7 +794,17 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
-  "evidence_phrase": "CANELA ES CANELA MIJIN"
+  "evidence_phrase": "CANELA ES CANELA MIJIN",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary affectionate friend Cuenca+Quito/Sierra; DAE mijo/a not mijín.",
+   "sources": []
+  }
  },
  {
   "term": "choro",
@@ -606,7 +833,19 @@
   "status": "reviewed — keep as warning only, never recommended",
   "confidence": "medium",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation. Derogatory in direct address: needs Arturo framing.",
-  "evidence_phrase": "Choro: palabra que quiere decir ladrón"
+  "evidence_phrase": "Choro: palabra que quiere decir ladrón",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "WARNINGS-ONLY. ASALE thief Ve/Ec/Bo/Ch/Ar/Pe broader than Costa; DAE chorear not choro.",
+   "sources": [
+    "UDEP citing ASALE https://www.udep.edu.pe/castellanoactual/chapa-tu-choro-dos-peruanismos-al-paso/"
+   ]
+  }
  },
  {
   "term": "chapa",
@@ -635,7 +874,19 @@
   "status": "reviewed — keep as warning only, never recommended",
   "confidence": "medium",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "Chapa: forma de decirle a los policías"
+  "evidence_phrase": "Chapa: forma de decirle a los policías",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "WARNINGS-ONLY. DAE colloquial police officer; DLE Ecuador same. No Sierra-only restriction.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/chapa/"
+   ]
+  }
  },
  {
   "term": "hueca",
@@ -661,10 +912,22 @@
    "url": "https://psicologiaymente.com/reflexiones/palabras-expresiones-ecuatorianas"
   },
   "reviewer": "pending — Arturo Gárate",
-  "status": "draft",
+  "status": "validated",
   "confidence": "low",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "Hueca (listed)"
+  "evidence_phrase": "Hueca (listed)",
+  "validation": {
+   "dae": "found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE colloquial small popular food/liquor place word-of-mouth; DAE example Guayaquil, not Sierra-only.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/hueca/"
+   ]
+  }
  },
  {
   "term": "chuchaqui",
@@ -693,6 +956,16 @@
   "status": "draft",
   "confidence": "medium",
   "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
-  "evidence_phrase": "Chuchaqui (listed)"
+  "evidence_phrase": "Chuchaqui (listed)",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE Ec. hangover cited secondarily, entry not directly surfaced — downgraded from validated. National EC, not Sierra-only.",
+   "sources": []
+  }
  }
 ]
