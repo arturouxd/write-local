@@ -1,0 +1,48 @@
+{
+  "tool": "write-local",
+  "term_slug": "vos",
+  "found": 1,
+  "entries": [
+    {
+      "term": "vos",
+      "meaning": "informal singular 'you' — the normal familiar address pronoun in Argentina, replacing tú",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide; peers, family, most casual service",
+      "example": "¿Vos venís mañana?",
+      "contrast": {
+        "term": "tú",
+        "note": "CONSERVED when matched to AR. Tú is understood but marks the speaker/copy as foreign; in AR customer copy tú = LOCALE, not a grammar error. Object/possessive stay te / tu (vos te llevás tu campera), prepositional form is para vos / con vos."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "RAE-ASALE Diccionario panhispánico de dudas, entrada voseo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DPD: pronominal voseo vos as subject/vocative/prepositional term, te/tu retained. Voseo is national, not only Buenos Aires; small northern variants need native review.",
+        "sources": [
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

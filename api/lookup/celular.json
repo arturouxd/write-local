@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "celular",
+  "found": 1,
+  "entries": [
+    {
+      "term": "celular",
+      "meaning": "mobile phone (not móvil)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, customer copy",
+      "example": "¿Me comparte su número de celular para el aviso?",
+      "contrast": {
+        "term": "móvil (España)",
+        "note": "Móvil as a noun reads Spain; celular is the MX norm at every register"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM), entry celular",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM sense 3: teléfono celular, with example 'Perdí mi celular en el camión'. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/ver/celular"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

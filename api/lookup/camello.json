@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "camello",
+  "found": 1,
+  "entries": [
+    {
+      "term": "camellar / camello",
+      "meaning": "to work / work, job (slang)",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Mañana camello desde temprano.",
+      "contrast": {
+        "term": "trabajar / trabajo",
+        "note": "Formal copy should use trabajar; camellar is street register"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Ecuador (HLRnet reference page)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE work senses CO/CR/SV/HN, EC absent; secondary EC/Guayaquil sources confirm camellar/camello.",
+        "sources": [
+          "DLE https://dle.rae.es/camello"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

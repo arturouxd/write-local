@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "bondi",
+  "found": 1,
+  "entries": [
+    {
+      "term": "bondi",
+      "meaning": "city bus (slang)",
+      "place": {
+        "country": "AR",
+        "region": "Rioplatense / Buenos Aires",
+        "city": "Buenos Aires",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "especially Buenos Aires/Rioplatense; youth-rescued lunfardo, now widespread",
+      "example": "Me tomo el bondi en la esquina.",
+      "contrast": {
+        "term": "colectivo (standard AR); autobús/camión (elsewhere)",
+        "note": "CONSERVED in informal AR. In formal transit/customer copy use colectivo; bondi = REGISTER there. Note regional debate: some interior speakers say colectivo is the countrywide word and bondi porteño — reviewer to confirm spread."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "BePorteño glosario; El español coloquial en Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Bondi = autobús urbano in sources; regional spread disputed in comments/secondary sources, hence medium confidence on nationwide claim.",
+        "sources": [
+          "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

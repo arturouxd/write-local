@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "regia",
+  "found": 1,
+  "entries": [
+    {
+      "term": "regio / regia",
+      "meaning": "person from Monterrey, Nuevo León (short for regiomontano/a)",
+      "place": {
+        "country": "MX",
+        "region": "Noreste",
+        "city": "Monterrey",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Monterrey identity, national media",
+      "example": "Los regios llegan mañana para la junta.",
+      "contrast": {
+        "term": "regiomontano/a; norteño/a",
+        "note": "Regio is Monterrey specifically, not all northerners; elsewhere regio can mean great/royal"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Cultura Colectiva, 'Qué significa regio en Monterrey'",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary source: AML documents regiomontano; abbreviated regio as demonym unconfirmed in AML dictionary — medium. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://culturacolectiva.com/arte/letras/que-significa-regio-monterrey/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

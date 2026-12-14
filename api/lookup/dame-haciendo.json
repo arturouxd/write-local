@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "dame-haciendo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "deme pasando / dame haciendo",
+      "meaning": "dar + gerund: softened request, 'pass me / do me the favor of...'",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general Sierra",
+      "example": "Deme pasando la sal, no sea malito.",
+      "contrast": {
+        "term": "páseme / hágame el favor de",
+        "note": "Bare imperative can sound brusque in Sierra service Spanish"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "media",
+        "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Academic linguistics confirms dar+gerund softened request Andean EC/Sierra, Quichua contact; also Andean CO.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

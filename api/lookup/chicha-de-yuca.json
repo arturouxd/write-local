@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "chicha-de-yuca",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chicha de yuca",
+      "meaning": "fermented cassava drink",
+      "place": {
+        "country": "EC",
+        "region": "Amazonía",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Amazonian communities, festivals",
+      "example": "Nos ofrecieron chicha de yuca en la comunidad.",
+      "contrast": {
+        "term": "bebida fermentada de yuca",
+        "note": "Chicha alone is ambiguous across the Andes; specify de yuca here"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE chicha incl. Ec. fermented yuca; chicha masticada Ec:O Amazonian. Exact phrase not headword.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/chicha"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "tonada-cordobesa",
+  "found": 1,
+  "entries": [
+    {
+      "term": "tonada cordobesa",
+      "meaning": "Córdoba intonation: lengthened pre-tonic vowel (cooordobés), instantly recognizable; pronunciation, not vocabulary",
+      "place": {
+        "country": "AR",
+        "region": "Córdoba (Centro)",
+        "city": "Córdoba",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Córdoba and nearby San Luis; identity marker",
+      "example": "— (spoken feature; written copy stays standard voseo)",
+      "contrast": {
+        "term": "tonada porteña (Buenos Aires intonation)",
+        "note": "Do not imitate phonetically in writing (no stretched vowels in customer copy) and do not treat Córdoba speech as 'wrong' Rioplatense. Voice/audio casting note only."
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina, región central/cordobesa; paisaje lingüístico de Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Regional variation entry: voseo is shared, prosody differs; yeísmo less rehilado than Buenos Aires.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "ahorita",
+  "found": 1,
+  "entries": [
+    {
+      "term": "ahorita",
+      "meaning": "in a little while / right now / later — deliberately elastic; exact time depends on tone and context, can shade to 'not yet / maybe never'",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, customer service",
+      "example": "Ahorita le mando la cotización. (Confirm a clock time if it matters.)",
+      "contrast": {
+        "term": "ahora mismo / enseguida",
+        "note": "Ahorita softens commitment; for a deadline write the hour, do not translate it as 'right now' by default"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entry ahorita; UNAM Global on diminutives",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Mx sense: dentro de un momento, más tarde. UNAM: minutes to hours or indefinite; signals willingness, chronology dilutes. Ambiguity is the point — flag, do not resolve silently. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/ahorita",
+          "UNAM Global https://unamglobal.unam.mx/global_revista/por-que-mexicanos-decimos-ahorita-diminutivos/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

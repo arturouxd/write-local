@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "tu-en-argentina",
+  "found": 1,
+  "entries": [
+    {
+      "term": "tú (en Argentina)",
+      "meaning": "tuteo pronoun — understood, but not the local familiar form",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "mainly foreign speakers/media; limited northern areas reported",
+      "example": "— (avoid in AR copy: use ¿vos querés…?)",
+      "contrast": {
+        "term": "vos querés",
+        "note": "Classification rule: tú + tú-verb in Argentina = LOCALE (foreign-sounding), even though correct Spanish elsewhere. Do not 'correct' vos to tú."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Mansana, Vos vs Tú vs Usted in Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Sources: tú understood everywhere but sounds from another country; voseo predominates in all social strata, usted reserved for formal/courtesy.",
+        "sources": [
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

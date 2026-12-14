@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "departamento",
+  "found": 1,
+  "entries": [
+    {
+      "term": "departamento",
+      "meaning": "apartment, flat (depa in casual speech)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, housing and addresses",
+      "example": "El departamento está en el tercer piso.",
+      "contrast": {
+        "term": "piso (España); apartamento",
+        "note": "Piso in MX = floor/storey, not the home; departamento avoids the ambiguity"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Lexical-variation references (España/América)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "MX/Argentina departamento vs Spain piso vs Colombia/Venezuela apartamento. Depa shortening secondary, reviewer to confirm register. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://conceptualia.es/ejemplos/ejemplos-de-lexico-regional-y-lexico-generacional/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

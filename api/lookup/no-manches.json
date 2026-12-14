@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "no-manches",
+  "found": 1,
+  "entries": [
+    {
+      "term": "no manches",
+      "meaning": "no way! / you're kidding / wow (softened exclamation of surprise or disbelief)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers and family",
+      "example": "¡No manches! ¿Ya te entregaron el carro?",
+      "contrast": {
+        "term": "no me digas / no puede ser",
+        "note": "Euphemism for vulgar no mames; sayable in mixed company but still informal — not for formal customer copy"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "media",
+        "name": "Cultura Colectiva, 'Qué significa no manches' (citing Academia Mexicana de la Lengua consultas)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary source reports AML documents it as euphemism of no mames; formal Diccionario de mexicanismos entry unconfirmed — hence medium, still draft. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://culturacolectiva.com/arte/letras/que-significa-no-manches/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

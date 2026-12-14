@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "que-mas-ve",
+  "found": 1,
+  "entries": [
+    {
+      "term": "¿qué más, ve?",
+      "meaning": "hi, how's it going? (informal greeting)",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": "Quito",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Quito, friends and acquaintances",
+      "example": "¿Qué más, ve? ¿Cómo te fue en el viaje?",
+      "contrast": {
+        "term": "¿cómo estás?",
+        "note": "Ve adds Quito familiarity; formal customer copy should not use it"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "media",
+        "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Academic Quito study confirms ve discourse marker + greeting; reports no CORPES cases (secondary). Oral/recent.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

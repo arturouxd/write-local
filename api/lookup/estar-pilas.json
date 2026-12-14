@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "estar-pilas",
+  "found": 1,
+  "entries": [
+    {
+      "term": "estar pilas",
+      "meaning": "to be alert, sharp, on the ball",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Ponte pilas, que ya viene el bus.",
+      "contrast": {
+        "term": "estar atento",
+        "note": "Standard; pilas is the local praise/warning"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_radio_social",
+        "name": "Radio i99 reel; Psicología y Mente Ecuador expressions list",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "medium",
+      "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
+      "evidence_phrase": "el guayaco más inteligente es pilas",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE pilas mentally agile; estar pilas be alert in EC usage cited ASALE-hosted text. Phrase not DAE lemma.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/pilas/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

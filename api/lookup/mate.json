@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "mate",
+  "found": 1,
+  "entries": [
+    {
+      "term": "mate",
+      "meaning": "yerba-mate infusion and the vessel it is drunk from; a social ritual, not just a drink",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide; home, work, gatherings",
+      "example": "¿Tomamos unos mates? Traé el mate y la yerba.",
+      "contrast": {
+        "term": "té / infusión (generic)",
+        "note": "CONSERVED — do not translate or replace with té. Offering/accepting mate is hospitality; in customer copy treat mate terms as proper local vocabulary."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Martín Fierro mate guide citing Secretaría de Cultura; Ley 26.871 infusión nacional (2013) via secondary source",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Same word for drink and vessel; shared round led by cebador. Also Uruguay/Paraguay/southern Brazil — not AR-exclusive.",
+        "sources": [
+          "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

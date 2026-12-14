@@ -1,0 +1,84 @@
+{
+  "tool": "write-local",
+  "term_slug": "mande",
+  "found": 2,
+  "entries": [
+    {
+      "term": "mande",
+      "meaning": "polite 'pardon? / yes, tell me' when called or not hearing",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, service encounters",
+      "example": "—Señora, disculpe. —Mande, dígame.",
+      "contrast": {
+        "term": "¿qué? / ¿cómo?",
+        "note": "¿Qué? alone can sound abrupt; mande is the polite local reply"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "media",
+        "name": "Guía de frases cotidianas y español ecuatoriano (Profe Sol)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — approved as written",
+      "confidence": "medium",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE polite interjection: repeat please + response when called, readiness to help.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/mande/"
+        ]
+      }
+    },
+    {
+      "term": "mande",
+      "meaning": "polite 'pardon? / yes, tell me' when called or when not hearing",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, service encounters, family",
+      "example": "—Señora, disculpe. —Mande, dígame.",
+      "contrast": {
+        "term": "¿qué? / ¿cómo?",
+        "note": "¿Qué? alone can sound abrupt; mande is the polite local reply, also in Ecuador"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM, El Colegio de México), entry mande",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM: expresión de cortesía al contestar a quien llama o cuando no se ha escuchado. Conserve in MX service dialogue. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/Ver/mande"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

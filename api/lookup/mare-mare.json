@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "mare-mare",
+  "found": 1,
+  "entries": [
+    {
+      "term": "mare (máre)",
+      "meaning": "wow! / oh my — surprise, admiration or complaint (Yucatán)",
+      "place": {
+        "country": "MX",
+        "region": "Sureste (Yucatán)",
+        "city": "Mérida",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Yucatán, Maya-influenced Spanish",
+      "example": "¡Mare, qué bien te quedó el corte!",
+      "contrast": {
+        "term": "¡órale! / ¡híjole! (general MX)",
+        "note": "Mare instantly places speech in Yucatán; general MX exclamations erase that"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Yucatecan expressions references (Descubro; Yucatán Acontece)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary regional glossaries only; spelling mare/máre/maare varies, current frequency debated — medium, native Yucatecan reviewer needed. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://descubro.mx/frases-de-yucatecos-palabras/",
+          "https://yucatanacontece.com/2024/08/influencia-de-la-cultura-maya-en-las-expresiones-yucatecas/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

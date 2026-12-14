@@ -1,0 +1,50 @@
+{
+  "tool": "write-local",
+  "term_slug": "bacan",
+  "found": 1,
+  "entries": [
+    {
+      "term": "bacán",
+      "meaning": "great, cool, enjoyable",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "La película estuvo bacán.",
+      "contrast": {
+        "term": "genial / chévere",
+        "note": "Chévere is milder; bacán grades higher locally"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_media",
+        "name": "Matador Network Guayaquil scale of bacanería; InHispania list",
+        "date": "2026-12-14",
+        "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "medium",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "Bacán: me gustó, 7/10",
+      "validation": {
+        "dae": "found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE colloquial very good/excellent; ASALE ¡bacán! Ec. youth approval. Broader than Costa.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/bacan/",
+          "ASALE https://www.asale.org/damer/%C2%A1bac%C3%A1n!"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

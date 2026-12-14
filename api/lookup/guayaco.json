@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "guayaco",
+  "found": 1,
+  "entries": [
+    {
+      "term": "guayaco / guayaca",
+      "meaning": "person from Guayaquil; Guayaquil-style",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Guayaquil identity term",
+      "example": "Soy guayaco, del barrio de toda la vida.",
+      "contrast": {
+        "term": "guayaquileño/a",
+        "note": "Guayaquileño is neutral; guayaco is the proud local name"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — approved as written",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary demonym Guayaquil; DLE guayasense=Guayas province ambiguity city vs province.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

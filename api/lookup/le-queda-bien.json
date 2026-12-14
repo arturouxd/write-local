@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "le-queda-bien",
+  "found": 1,
+  "entries": [
+    {
+      "term": "¿le queda bien?",
+      "meaning": "does that time/day work for you? (scheduling formula; also 'does it suit/fit you')",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "customer service, appointments",
+      "example": "¿Le queda bien el jueves a las cinco o el viernes a las once?",
+      "contrast": {
+        "term": "¿le viene bien? (España); ¿le conviene?",
+        "note": "Quedar bien = works for your schedule; offer concrete options, do not ask open-ended '¿cuándo puede?'"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "media",
+        "name": "Mexican appointment-booking usage examples (BookedUp México)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Attested MX service formula in booking examples. General Spanish quedar, MX scheduling preference — reviewer to confirm strength of claim; medium. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://bookeduphq.com/mx/desarrollos-a-la-medida"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

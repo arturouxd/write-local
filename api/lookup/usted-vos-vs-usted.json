@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "usted-vos-vs-usted",
+  "found": 1,
+  "entries": [
+    {
+      "term": "usted (vos vs usted)",
+      "meaning": "formal/respectful singular 'you'; vos is familiar, usted keeps distance/respect",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal",
+      "who_uses_it": "older strangers, officials, banks, hospitals, lawyers, first senior work contact",
+      "example": "Buenos días, ¿usted tiene turno para hoy?",
+      "contrast": {
+        "term": "vos (familiar)",
+        "note": "Register choice, not correctness: vos to an older stranger/official can read over-familiar (REGISTER); usted to a peer in casual service can read cold/distant. Follow the customer's lead; many workplaces/service encounters move to vos fast."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "Mansana, Vos vs Tú vs Usted in Argentina; RAE/ASALE treatment norms",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Customer-communication norm: brand voice decides — friendly brands use vos in AR, formal/institutional copy keeps usted. Never substitute tú as a 'safer informal' in AR.",
+        "sources": [
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

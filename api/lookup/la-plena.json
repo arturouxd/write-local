@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "la-plena",
+  "found": 1,
+  "entries": [
+    {
+      "term": "la plena",
+      "meaning": "the truth; the real story, straight talk",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Te digo la plena: no alcancé el bus.",
+      "contrast": {
+        "term": "la verdad",
+        "note": "Standard; plena signals candor among peers"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_radio_social",
+        "name": "Radio i99 reel; Omnia idioms (plena que / naple)",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "medium",
+      "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
+      "evidence_phrase": "instead of truth they say plena",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary truth/really; broader than Costa, also Cuenca/Quito.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

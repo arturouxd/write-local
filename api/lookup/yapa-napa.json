@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "yapa-napa",
+  "found": 1,
+  "entries": [
+    {
+      "term": "yapa (ñapa)",
+      "meaning": "small free extra added to a purchase",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "market and small-shop customers",
+      "example": "Veci, ¿y la yapita de la compra?",
+      "contrast": {
+        "term": "extra gratis",
+        "note": "No single-word equivalent in Spain/Mexico customer Spanish"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE: small free extra in a sale, usu. food. Pan-Andean; yapa Andean spelling, ñapa Caribbean.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/napa/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

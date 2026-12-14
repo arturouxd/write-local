@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "quebrar-a-alguien",
+  "found": 1,
+  "entries": [
+    {
+      "term": "quebrar (a alguien)",
+      "meaning": "to kill someone (crime slang)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "crónica roja headlines",
+      "example": "En el titular decían que lo quebraron en la esquina.",
+      "contrast": {
+        "term": "asesinar",
+        "note": "Formal verb; quebrar is headline slang, brutal tone"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "cronica_roja",
+        "name": "Diario Extra headline sample in UEES thesis on crónica roja",
+        "date": "2026-12-14",
+        "url": "http://repositorio.uees.edu.ec/bitstream/123456789/369/1/Incidencia%20de%20la%20Ley%20Org%C3%A1nica%20de%20Comunicaci%C3%B3n%20en%20los%20medios%20que%20difunden%20cr%C3%B3nica%20roja.%20Caso%20Diari.pdf"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — keep as warning only, never recommended",
+      "confidence": "medium",
+      "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm.",
+      "evidence_phrase": "¡“Quebraron” a ingeniero cuando esperaba un bus!",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "conflict — reviewer does not know kill sense in Ecuador; warnings-only, unconfirmed for EC",
+        "validated_on": "2026-12-14",
+        "notes": "WARNINGS-ONLY. Kill sense primary Co/ES/Gu, no EC primary confirmation; do not present as Ecuadorian without local evidence.",
+        "sources": [
+          "DLE https://dle.rae.es/quebrar"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

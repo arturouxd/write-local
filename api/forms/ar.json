@@ -1,0 +1,1258 @@
+{
+  "tool": "write-local",
+  "country": "AR",
+  "country_name": "Argentina",
+  "count": 32,
+  "generated": "2026-12-14",
+  "note": "Local forms are identity to conserve, not errors to fix. Entries carry source, status, and confidence; draft means draft.",
+  "entries": [
+    {
+      "term": "vos",
+      "meaning": "informal singular 'you' — the normal familiar address pronoun in Argentina, replacing tú",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide; peers, family, most casual service",
+      "example": "¿Vos venís mañana?",
+      "contrast": {
+        "term": "tú",
+        "note": "CONSERVED when matched to AR. Tú is understood but marks the speaker/copy as foreign; in AR customer copy tú = LOCALE, not a grammar error. Object/possessive stay te / tu (vos te llevás tu campera), prepositional form is para vos / con vos."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "RAE-ASALE Diccionario panhispánico de dudas, entrada voseo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DPD: pronominal voseo vos as subject/vocative/prepositional term, te/tu retained. Voseo is national, not only Buenos Aires; small northern variants need native review.",
+        "sources": [
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    },
+    {
+      "term": "vos tenés / querés / podés / sos",
+      "meaning": "voseo present indicative: final stress, no diphthong (tenés not tienes, querés, podés, sos not eres)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide, spoken and written informal",
+      "example": "¿Tenés un momento? ¿Querés que te lo mande?",
+      "contrast": {
+        "term": "tú tienes / quieres / puedes / eres",
+        "note": "CONSERVED when matched to AR. Tú-forms in AR copy = LOCALE mismatch; mixing vos with tienes is the tell of non-local copy."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "RAE-ASALE Diccionario panhispánico de dudas, voseo; Nueva gramática",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Present endings -ás/-és/-ís, diphthong undone. Subjunctive in careful standard usually tú-like (que vengas); colloquial voseante subjunctive exists — do not generate it in customer copy without reviewer.",
+        "sources": [
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
+          "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
+        ]
+      }
+    },
+    {
+      "term": "mirá / vení / decime",
+      "meaning": "voseo affirmative imperative: mirá, vení, decí/decime, sentate (final stress; enclitic pronoun drops the written accent)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general; friendly instructions, ads, service prompts",
+      "example": "Mirá, vení un segundo y decime qué necesitás.",
+      "contrast": {
+        "term": "mira / ven / dime",
+        "note": "CONSERVED when matched to AR informal. Mira/ven/dime with vos, or in AR-facing informal copy, = LOCALE. Formal copy switches the whole frame to usted (mire, venga), not to tú."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "RAE-ASALE Diccionario panhispánico de dudas, voseo verbal en el imperativo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DPD lists decí, salí, vení, tené, hacé, poné vs tuteo di, sal, ven, ten, haz, pon.",
+        "sources": [
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
+          "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
+        ]
+      }
+    },
+    {
+      "term": "usted (vos vs usted)",
+      "meaning": "formal/respectful singular 'you'; vos is familiar, usted keeps distance/respect",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal",
+      "who_uses_it": "older strangers, officials, banks, hospitals, lawyers, first senior work contact",
+      "example": "Buenos días, ¿usted tiene turno para hoy?",
+      "contrast": {
+        "term": "vos (familiar)",
+        "note": "Register choice, not correctness: vos to an older stranger/official can read over-familiar (REGISTER); usted to a peer in casual service can read cold/distant. Follow the customer's lead; many workplaces/service encounters move to vos fast."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "Mansana, Vos vs Tú vs Usted in Argentina; RAE/ASALE treatment norms",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Customer-communication norm: brand voice decides — friendly brands use vos in AR, formal/institutional copy keeps usted. Never substitute tú as a 'safer informal' in AR.",
+        "sources": [
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo"
+        ]
+      }
+    },
+    {
+      "term": "tú (en Argentina)",
+      "meaning": "tuteo pronoun — understood, but not the local familiar form",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "mainly foreign speakers/media; limited northern areas reported",
+      "example": "— (avoid in AR copy: use ¿vos querés…?)",
+      "contrast": {
+        "term": "vos querés",
+        "note": "Classification rule: tú + tú-verb in Argentina = LOCALE (foreign-sounding), even though correct Spanish elsewhere. Do not 'correct' vos to tú."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Mansana, Vos vs Tú vs Usted in Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Sources: tú understood everywhere but sounds from another country; voseo predominates in all social strata, usted reserved for formal/courtesy.",
+        "sources": [
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    },
+    {
+      "term": "ustedes (sin vosotros)",
+      "meaning": "plural 'you' for every register; Argentina has no vosotros",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide",
+      "example": "¿Ustedes ya pidieron?",
+      "contrast": {
+        "term": "vosotros (España)",
+        "note": "Vosotros in AR copy = LOCALE (Spain). Ustedes + third-person plural verb is the only local plural."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Mansana, Vos vs Tú vs Usted in Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Pan-American plural; noted here because Spain-localized copy often leaks vosotros into AR.",
+        "sources": [
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina"
+        ]
+      }
+    },
+    {
+      "term": "che",
+      "meaning": "hey — vocative/interjection to call attention, greet, or add emphasis/surprise",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, Rioplatense-wide; friends and acquaintances",
+      "example": "Che, ¿venís mañana al asado?",
+      "contrast": {
+        "term": "oye / hey",
+        "note": "CONSERVED in informal AR voice. In formal/customer copy che can read too familiar (REGISTER) — brand-dependent, not wrong."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "DLE (RAE-ASALE), entrada che",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE: interjection Argentina, Bolivia, Paraguay, Uruguay (and Valencia regional) to call/detain/ask attention or denote surprise.",
+        "sources": [
+          "DLE https://dle.rae.es/ches",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    },
+    {
+      "term": "boludo / boluda",
+      "meaning": "WARNINGS-ONLY: among close friends an affectionate vocative ('dude/mate'); to strangers or in anger, an insult (fool/idiot)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "close friends/peers only; tone and bond decide",
+      "example": "Che, boludo, ¡qué bueno verte! (only between close friends)",
+      "contrast": {
+        "term": "amigo (safe); tonto (insult sense)",
+        "note": "CULTURAL RISK: never generate in customer/brand copy, never suggest as a friendly equivalent for amigo. Conserve only when quoting/matching established in-group speech; flag any other use."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "BePorteño glosario porteño; Babbel expresiones argentinas",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "All sources agree: affectionate among friends, real insult to unknown people/formal contexts; pelotudo is stronger. ASALE ser bastante boludo (Ar., vulg.) corroborates vulgar marking.",
+        "sources": [
+          "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary",
+          "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
+          "ASALE https://www.asale.org/damer/ser"
+        ]
+      }
+    },
+    {
+      "term": "laburo / laburar",
+      "meaning": "work, job / to work (from Italian lavoro, via lunfardo)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, everyday speech",
+      "example": "Mañana laburo temprano; tengo mucho laburo.",
+      "contrast": {
+        "term": "trabajo / trabajar",
+        "note": "CONSERVED in informal AR voice. Formal copy (contracts, job posts) prefers trabajo/trabajar — laburo there = REGISTER, not LOCALE error."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina, citing AAL Diccionario del habla de los argentinos",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Lunfardo integrated into general colloquial Argentine Spanish; also heard in Uruguay.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
+        ]
+      }
+    },
+    {
+      "term": "guita / plata",
+      "meaning": "money, cash (plata is the neutral everyday word; guita is slangier)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general; guita informal, plata formal+informal",
+      "example": "Se me fue toda la guita en el alquiler. ¿Cuánta plata sale?",
+      "contrast": {
+        "term": "dinero; lana (México); pasta (España)",
+        "note": "CONSERVED when matched. Dinero is safe but flat; guita in formal/financial copy = REGISTER."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina (AAL DiHA cited); BePorteño glosario",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Guita/plata/mango listed as money terms; plata is the customer-safe local choice.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary"
+        ]
+      }
+    },
+    {
+      "term": "bondi",
+      "meaning": "city bus (slang)",
+      "place": {
+        "country": "AR",
+        "region": "Rioplatense / Buenos Aires",
+        "city": "Buenos Aires",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "especially Buenos Aires/Rioplatense; youth-rescued lunfardo, now widespread",
+      "example": "Me tomo el bondi en la esquina.",
+      "contrast": {
+        "term": "colectivo (standard AR); autobús/camión (elsewhere)",
+        "note": "CONSERVED in informal AR. In formal transit/customer copy use colectivo; bondi = REGISTER there. Note regional debate: some interior speakers say colectivo is the countrywide word and bondi porteño — reviewer to confirm spread."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "BePorteño glosario; El español coloquial en Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Bondi = autobús urbano in sources; regional spread disputed in comments/secondary sources, hence medium confidence on nationwide claim.",
+        "sources": [
+          "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    },
+    {
+      "term": "colectivo",
+      "meaning": "city bus — the standard Argentine word",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide; transit, directions, customer copy",
+      "example": "Tomá el colectivo 60 hasta la esquina.",
+      "contrast": {
+        "term": "autobús (España); camión (México — in AR camión = truck)",
+        "note": "CONSERVED when matched to AR. Autobús sounds foreign/formal; camión in AR means truck, a meaning error."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "DLE (RAE-ASALE), entrada colectivo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE sense 3: Argentina, Bolivia, Ecuador, Paraguay, Perú autobús. Verb is tomar el colectivo, never coger (see coger entry).",
+        "sources": [
+          "DLE http://dle.rae.es/colectivo",
+          "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico"
+        ]
+      }
+    },
+    {
+      "term": "subte",
+      "meaning": "Buenos Aires underground/metro (from subterráneo)",
+      "place": {
+        "country": "AR",
+        "region": "Buenos Aires",
+        "city": "Buenos Aires",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Buenos Aires commuters; neutral, not slang",
+      "example": "Tomate el subte D hasta Palermo.",
+      "contrast": {
+        "term": "metro (elsewhere)",
+        "note": "CONSERVED for Buenos Aires. Metro in BA directions = LOCALE; do not use subte for other Argentine cities without a metro network."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "España en Argentina glosario; Mansana slang guide",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Only Buenos Aires has the network; subte is the habitual/only local form there.",
+        "sources": [
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
+          "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
+        ]
+      }
+    },
+    {
+      "term": "pileta",
+      "meaning": "swimming pool (also sink/laundry tub in other contexts)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; homes, clubs, hotels",
+      "example": "En verano vamos a la pileta del club.",
+      "contrast": {
+        "term": "piscina (España); alberca (México)",
+        "note": "CONSERVED when matched to AR. Piscina/alberca in AR copy = LOCALE."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Conceptualia palabras argentinas (checked vs ASALE Diccionario de americanismos)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Pool sense is the customer-relevant one; reviewer to confirm sink sense distribution.",
+        "sources": [
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
+        ]
+      }
+    },
+    {
+      "term": "remera",
+      "meaning": "T-shirt, short-sleeved top",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; clothing retail",
+      "example": "Me compré una remera de la selección.",
+      "contrast": {
+        "term": "camiseta (España); playera (México)",
+        "note": "CONSERVED when matched to AR. Camiseta in AR leans football shirt/undershirt; playera = LOCALE."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Conceptualia palabras argentinas (ASALE-checked list)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Retail-critical: product listings for AR should say remera.",
+        "sources": [
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
+        ]
+      }
+    },
+    {
+      "term": "campera",
+      "meaning": "jacket",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; clothing retail",
+      "example": "Llevá la campera, que a la noche refresca.",
+      "contrast": {
+        "term": "chaqueta/cazadora (España); chamarra (México)",
+        "note": "CONSERVED when matched to AR. Chaqueta/chamarra in AR copy = LOCALE."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Conceptualia palabras argentinas (ASALE-checked list)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Campera is any jacket locally; cazadora sounds odd/military in AR per glossary.",
+        "sources": [
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
+        ]
+      }
+    },
+    {
+      "term": "frutilla",
+      "meaning": "strawberry",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; food, menus, retail",
+      "example": "De postre hay frutillas con crema.",
+      "contrast": {
+        "term": "fresa (España/México)",
+        "note": "CONSERVED when matched to AR (also Chile/Uruguay). Fresa in AR menu copy = LOCALE."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Conceptualia palabras argentinas (ASALE-checked list)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Crema, not nata, pairs with it in AR.",
+        "sources": [
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
+        ]
+      }
+    },
+    {
+      "term": "ananá",
+      "meaning": "pineapple",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; food, menus, retail",
+      "example": "Compré un ananá para la ensalada de frutas.",
+      "contrast": {
+        "term": "piña (España/México)",
+        "note": "CONSERVED when matched to AR (also Uruguay/Paraguay). Piña is understood from media but is not the local word = LOCALE in AR copy."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Conceptualia palabras argentinas (ASALE-checked list)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Guarani-derived name; reviewer to check any claimed ananá/piña fruit distinction — sources treat them as same fruit.",
+        "sources": [
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
+        ]
+      }
+    },
+    {
+      "term": "palta",
+      "meaning": "avocado",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; food, menus, retail",
+      "example": "Le pongo palta a la ensalada.",
+      "contrast": {
+        "term": "aguacate (España/México)",
+        "note": "CONSERVED when matched to AR (also Chile/Perú/Uruguay). Aguacate in AR copy = LOCALE."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Conceptualia palabras argentinas (ASALE-checked list)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Palta is the only everyday word locally per glossary.",
+        "sources": [
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
+        ]
+      }
+    },
+    {
+      "term": "choclo",
+      "meaning": "tender corn on the cob / corn kernels",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; food, menus, retail",
+      "example": "Sin choclo no hay humita.",
+      "contrast": {
+        "term": "maíz/mazorca (España); elote (México)",
+        "note": "CONSERVED when matched to AR. Elote in AR copy = LOCALE; maíz is generic grain, choclo is the cob/kernels you eat."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "DLE (RAE-ASALE), entrada choclo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE: Argentina, Bolivia, Chile, Colombia, Ecuador, Paraguay, Perú mazorca tierna de maíz; also AR prepared corn dish sense.",
+        "sources": [
+          "DLE https://dle.rae.es/choclo",
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
+        ]
+      }
+    },
+    {
+      "term": "mate",
+      "meaning": "yerba-mate infusion and the vessel it is drunk from; a social ritual, not just a drink",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide; home, work, gatherings",
+      "example": "¿Tomamos unos mates? Traé el mate y la yerba.",
+      "contrast": {
+        "term": "té / infusión (generic)",
+        "note": "CONSERVED — do not translate or replace with té. Offering/accepting mate is hospitality; in customer copy treat mate terms as proper local vocabulary."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Martín Fierro mate guide citing Secretaría de Cultura; Ley 26.871 infusión nacional (2013) via secondary source",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Same word for drink and vessel; shared round led by cebador. Also Uruguay/Paraguay/southern Brazil — not AR-exclusive.",
+        "sources": [
+          "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
+        ]
+      }
+    },
+    {
+      "term": "cebar mate / cebador",
+      "meaning": "to prepare and serve mate (pour hot, not boiling, water over yerba) / the person who serves the round",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; mate gatherings",
+      "example": "Yo cebo, vos traé las facturas.",
+      "contrast": {
+        "term": "preparar/servir té",
+        "note": "CONSERVED when matched. Cebar is the specific verb; preparar un mate is understandable but flatter (STYLE)."
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "reference",
+        "name": "Martín Fierro mate guide; mate ritual sources",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Cebador pours, passes, refills in order; water ~70-80°C, never boiling, per sources.",
+        "sources": [
+          "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/",
+          "https://www.hectorgonzalez.ar/2025/05/el-mate-argentino-un-ritual-con-acento.html"
+        ]
+      }
+    },
+    {
+      "term": "bombilla / yerba mate",
+      "meaning": "filtered metal straw for drinking mate / the dried leaves (Ilex paraguariensis) used to make it",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; retail, mate sets",
+      "example": "La bombilla se tapa si movés la yerba.",
+      "contrast": {
+        "term": "pajita/popote (drinking straw); té (leaves)",
+        "note": "CONSERVED — bombilla is not a generic straw (pajita) and yerba is not té. Retail copy must keep both terms."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Martín Fierro mate guide",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Bombilla filters leaves; yerba mate is the product, mate the drink/vessel, Ilex paraguariensis the plant.",
+        "sources": [
+          "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
+        ]
+      }
+    },
+    {
+      "term": "dale",
+      "meaning": "OK, go ahead, come on, agreed — assent/encouragement particle",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, Rioplatense-characteristic",
+      "example": "¿Nos vemos a las ocho? — Dale.",
+      "contrast": {
+        "term": "vale (España); órale (México); de acuerdo (formal)",
+        "note": "CONSERVED in informal AR voice. In formal copy dale = REGISTER; vale in AR = LOCALE (Spain)."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "academic",
+        "name": "Kornfeld, Dale, Filología XLVI (Universidad de Buenos Aires)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Academic study: one of the most characteristic Rioplatense interjections, values of assent, encouragement, urging, reproach by context — reviewer to bound customer-safe senses.",
+        "sources": [
+          "Kornfeld, Dale: misterios y revelaciones, Filología (UBA) https://revistascientificas.filo.uba.ar/index.php/filologia/article/download/2456/2107/",
+          "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
+        ]
+      }
+    },
+    {
+      "term": "bárbaro",
+      "meaning": "great, excellent, perfect (¡Bárbaro! = great!) — not 'barbarian' in this use",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, all contexts per glossary",
+      "example": "¿Nos vemos a las ocho? — ¡Bárbaro!",
+      "contrast": {
+        "term": "genial/estupendo; qué bárbaro can also = how awful/amazing by tone",
+        "note": "CONSERVED when matched. Tone decides praise vs shock (¡qué bárbaro!); reviewer to confirm intonation split before customer use."
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "reference",
+        "name": "España en Argentina glosario",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Glossary: bárbaro usable in any context for excellent/acceptable; secondary sources also show ¡qué bárbaro! = how incredible — ambiguity kept as medium.",
+        "sources": [
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
+          "https://www.barbieviajes.com/argentino"
+        ]
+      }
+    },
+    {
+      "term": "quilombo",
+      "meaning": "WARNINGS-ONLY in customer copy: mess, chaos, disorder, trouble (¡qué quilombo!)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general informal speech; vulgar-marked",
+      "example": "El tránsito es un quilombo. (informal only)",
+      "contrast": {
+        "term": "lío / desorden / caos (safe)",
+        "note": "CULTURAL RISK/REGISTER: conserve only in matched informal voice; never in brand/formal copy — use lío/desorden. Historical lunfardo sense 'brothel' is not the everyday sense but explains vulgar marking."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "Hostelworld frases argentinas (citing RAE lío/barullo/gresca/desorden, vulgar); Babbel",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "RAE marking reported as vulgar; everyday sense is chaos/mess. ASALE bolonqui (Ar/Ur youth) = quilombo corroborates.",
+        "sources": [
+          "Hostelworld, Frases argentinas https://www.hostelworld.com/blog/es/expresiones-argentinas/",
+          "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
+          "ASALE https://www.asale.org/damer/bolonqui"
+        ]
+      }
+    },
+    {
+      "term": "coger (evitar en Argentina)",
+      "meaning": "WARNING: vulgar verb for having sex in Argentina — never 'to take/grab'",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "— (avoid; use tomar/agarrar)",
+      "example": "Tomá el colectivo / agarrá un taxi. (never: cogé el colectivo)",
+      "contrast": {
+        "term": "tomar / agarrar (AR); coger = take (España, normal there)",
+        "note": "CULTURAL RISK: Spain-localized copy with coger el autobús/teléfono must be rewritten for AR (tomar el colectivo, atender el teléfono, agarrar). Mirror-image of Ecuador, where coger el bus is ordinary."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "Mansana Argentine Spanish guide; Hostelworld frases argentinas",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Multiple sources: coger vulgar for sex in AR (and Mexico/much of LatAm); tomar/agarrar cover transport and grabbing.",
+        "sources": [
+          "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico",
+          "Hostelworld, Frases argentinas https://www.hostelworld.com/blog/es/expresiones-argentinas/"
+        ]
+      }
+    },
+    {
+      "term": "tonada cordobesa",
+      "meaning": "Córdoba intonation: lengthened pre-tonic vowel (cooordobés), instantly recognizable; pronunciation, not vocabulary",
+      "place": {
+        "country": "AR",
+        "region": "Córdoba (Centro)",
+        "city": "Córdoba",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Córdoba and nearby San Luis; identity marker",
+      "example": "— (spoken feature; written copy stays standard voseo)",
+      "contrast": {
+        "term": "tonada porteña (Buenos Aires intonation)",
+        "note": "Do not imitate phonetically in writing (no stretched vowels in customer copy) and do not treat Córdoba speech as 'wrong' Rioplatense. Voice/audio casting note only."
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina, región central/cordobesa; paisaje lingüístico de Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Regional variation entry: voseo is shared, prosody differs; yeísmo less rehilado than Buenos Aires.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    },
+    {
+      "term": "porteño / rioplatense (sheísmo)",
+      "meaning": "Buenos Aires/Río de la Plata variety: ll/y pronounced sh (calle≈cashe, yo≈sho), Italian-influenced intonation, lunfardo lexicon",
+      "place": {
+        "country": "AR",
+        "region": "Rioplatense / Buenos Aires",
+        "city": "Buenos Aires",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Buenos Aires metro, litoral, pampeano; media-dominant variety",
+      "example": "— (spoken feature; spelling stays calle, yo, lluvia)",
+      "contrast": {
+        "term": "español del interior (Córdoba, Cuyo, NOA, NEA)",
+        "note": "Do not respell sh in writing and do not present porteño slang/pronunciation as all-Argentina. Customer copy: standard spelling + voseo travels nationwide; heavy lunfardo marks Buenos Aires."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Español rioplatense; El español coloquial en Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Rioplatense extends through Río de la Plata basin and Patagonia with sub-variants (porteño, bonaerense, cordobés, patagónico, etc.).",
+        "sources": [
+          "Español rioplatense https://es.wikipedia.org/wiki/Castellano_rioplatense",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    },
+    {
+      "term": "español de Cuyo (Mendoza)",
+      "meaning": "Cuyo variety (Mendoza, San Juan, San Luis): yeísmo without porteño sh, historical affinity with Chilean Spanish across the Andes",
+      "place": {
+        "country": "AR",
+        "region": "Cuyo",
+        "city": "Mendoza",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Mendoza/Cuyo speakers",
+      "example": "— (spoken regional variety; written voseo shared)",
+      "contrast": {
+        "term": "rioplatense porteño",
+        "note": "Regional-variation guardrail: absence of sh is not an error; do not force porteño pronunciation/slang on Mendoza-facing voice work. Vocabulary differences need native Cuyo reviewer — none asserted here."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina, región de Cuyo; paisaje lingüístico",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Phonetic description from secondary sources; no Cuyo-specific lexicon claimed without reviewer, hence medium.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    },
+    {
+      "term": "variante patagónica",
+      "meaning": "Patagonian variety of Rioplatense Spanish (incl. La Pampa; hubs Neuquén, Comodoro Rivadavia)",
+      "place": {
+        "country": "AR",
+        "region": "Patagonia",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Patagonia provinces",
+      "example": "— (regional variety; written voseo shared)",
+      "contrast": {
+        "term": "porteño metropolitano",
+        "note": "Regional-variation guardrail: Patagonia is Rioplatense-family but not Buenos Aires; do not assume porteño slang density. Specific Patagonian lexicon needs native reviewer — none invented here."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Español rioplatense, variante patagónica",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Source describes diversification into patagónica/sureña variant with audible phonological variation; lexical detail not asserted.",
+        "sources": [
+          "Español rioplatense https://es.wikipedia.org/wiki/Castellano_rioplatense",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    },
+    {
+      "term": "culiado (Córdoba)",
+      "meaning": "WARNINGS-ONLY: Córdoba vocative equivalent of boludo — affectionate among friends, insult otherwise",
+      "place": {
+        "country": "AR",
+        "region": "Córdoba (Centro)",
+        "city": "Córdoba",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Córdoba, close peers only",
+      "example": "— (do not generate in customer copy)",
+      "contrast": {
+        "term": "boludo (Rioplatense); amigo (safe)",
+        "note": "CULTURAL RISK + regional: shows boludo is not the only local form; never use in brand copy anywhere. Conserve only in matched quoted Córdoba in-group speech."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "AAL seven-regions reporting via secondary source (centro: culiado = boludo)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Single secondary chain (AAL regions summary) — native Córdoba reviewer must confirm current spread/register before any use beyond warning.",
+        "sources": [
+          "https://correctisimo.blogspot.com/2012/06/un-tape-con-moncholos-que-se-cubre-del.html",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    }
+  ]
+}

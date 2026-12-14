@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "cebar-mate",
+  "found": 1,
+  "entries": [
+    {
+      "term": "cebar mate / cebador",
+      "meaning": "to prepare and serve mate (pour hot, not boiling, water over yerba) / the person who serves the round",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; mate gatherings",
+      "example": "Yo cebo, vos traé las facturas.",
+      "contrast": {
+        "term": "preparar/servir té",
+        "note": "CONSERVED when matched. Cebar is the specific verb; preparar un mate is understandable but flatter (STYLE)."
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "reference",
+        "name": "Martín Fierro mate guide; mate ritual sources",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Cebador pours, passes, refills in order; water ~70-80°C, never boiling, per sources.",
+        "sources": [
+          "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/",
+          "https://www.hectorgonzalez.ar/2025/05/el-mate-argentino-un-ritual-con-acento.html"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

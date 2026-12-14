@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "cabrero",
+  "found": 1,
+  "entries": [
+    {
+      "term": "cabrero",
+      "meaning": "angry, fed up",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Esmeraldas",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Estoy cabrero porque no llegó el bus.",
+      "contrast": {
+        "term": "enojado",
+        "note": "Standard; cabrero is local informal intensity"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_social",
+        "name": "Prefectura de Esmeraldas, Jerga Esmeraldeña public video",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/PrefecturaEsmeraldas/videos/1328379015345821/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "medium",
+      "skew_note": "Public local social post: informal, identity-performance skew; aggregate term only, no personal data.",
+      "evidence_phrase": "estoy cabrero (I'm angry)",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Estoy cabrero angry Esmeraldas media only; cabrearse broader.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

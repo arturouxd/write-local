@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "vacilar",
+  "found": 1,
+  "entries": [
+    {
+      "term": "vacilar",
+      "meaning": "to date casually / be seeing someone; also to pay attention",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "youth/general",
+      "example": "Están vacilando desde el colegio.",
+      "contrast": {
+        "term": "salir con alguien",
+        "note": "Standard vacilar = to hesitate/joke elsewhere"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_media",
+        "name": "Matador Network, Guayaquil expressions guide",
+        "date": "2026-12-14",
+        "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "medium",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "tener una pareja que aún no se concreta",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE vacile fling/affair Guayaquil example; verb date casually secondary; polysemy pay attention/tease.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/vacile/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

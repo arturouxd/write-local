@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "culiado-cordoba",
+  "found": 1,
+  "entries": [
+    {
+      "term": "culiado (Córdoba)",
+      "meaning": "WARNINGS-ONLY: Córdoba vocative equivalent of boludo — affectionate among friends, insult otherwise",
+      "place": {
+        "country": "AR",
+        "region": "Córdoba (Centro)",
+        "city": "Córdoba",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Córdoba, close peers only",
+      "example": "— (do not generate in customer copy)",
+      "contrast": {
+        "term": "boludo (Rioplatense); amigo (safe)",
+        "note": "CULTURAL RISK + regional: shows boludo is not the only local form; never use in brand copy anywhere. Conserve only in matched quoted Córdoba in-group speech."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "AAL seven-regions reporting via secondary source (centro: culiado = boludo)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Single secondary chain (AAL regions summary) — native Córdoba reviewer must confirm current spread/register before any use beyond warning.",
+        "sources": [
+          "https://correctisimo.blogspot.com/2012/06/un-tape-con-moncholos-que-se-cubre-del.html",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

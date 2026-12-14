@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "chiro",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chiro",
+      "meaning": "broke, without money",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Este mes ando chiro, mejor el próximo.",
+      "contrast": {
+        "term": "sin dinero",
+        "note": "Neutral phrase is safe; chiro is the local self-deprecating word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Ecuador (HLRnet reference page)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary EC confirms broke; ASALE entry not opened. Homonyms: cool MX, rag CO; EC los chiros=clothes.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

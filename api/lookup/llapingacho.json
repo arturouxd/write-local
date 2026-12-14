@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "llapingacho",
+  "found": 1,
+  "entries": [
+    {
+      "term": "llapingacho",
+      "meaning": "cheese-filled potato cake, griddled, with peanut sauce",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": "Ambato",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general Sierra, menus",
+      "example": "Los llapingachos van con huevo y salsa de maní.",
+      "contrast": {
+        "term": "tortilla de patata (España)",
+        "note": "Spanish tortilla is a different dish entirely"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Ecuador (El Viajero Feliz)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE via yapingacho cross-ref; ASALE Ec.+Pe. flat corn/potato/cheese cake — adds corn, Ambato unmarked.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/llapingacho"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

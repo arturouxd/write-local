@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "tarrina",
+  "found": 1,
+  "entries": [
+    {
+      "term": "tarrina",
+      "meaning": "disposable takeaway food container",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Costa food stalls and delivery",
+      "example": "Póngamelo en una tarrina para llevar.",
+      "contrast": {
+        "term": "envase desechable / táper (España)",
+        "note": "Táper reads Spain; tarrina is the counter word on the Costa"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Ecuador (HLRnet reference page)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary only; also Sierra commerce, Costa-only may be too narrow.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -184,3 +184,17 @@ honest path Ecuador took).
 ## Every door
 
 Web for users; MCP, `/write-local`, Skill, manifest, and API spec for AIs. Full map with honest status per door: [DOORS.md](DOORS.md).
+
+## Static API + deploy-ready server (v9)
+
+Read-only JSON API on GitHub Pages — any AI/system can GET local forms
+with sources, no account: `https://arturouxd.github.io/write-local/api/index.json`
+(forms per country under `api/forms/`, per-term under `api/lookup/`).
+Regenerate with `python3 tools/build_api.py`.
+
+`POST /check` needs a running server: `server.py` is dependency-free,
+mirrors the MCP tools (`POST /check`, `GET /lookup`, `GET /forms`,
+CORS, nothing stored), and is ready to deploy anywhere Python runs.
+Hosting needs an owner-approved account; free paths and the full door
+map are in [DOORS.md](DOORS.md). Install pack:
+`dist/write-local-install.zip`.

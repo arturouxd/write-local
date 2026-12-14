@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "caleta",
+  "found": 1,
+  "entries": [
+    {
+      "term": "caleta",
+      "meaning": "home; one's house or place",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Vamos a mi caleta a ver el partido.",
+      "contrast": {
+        "term": "casa",
+        "note": "Standard word; caleta is in-group informal"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_radio_social",
+        "name": "Radio i99 Guayaquil slang reel",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "medium",
+      "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
+      "evidence_phrase": "vamos a mi casa becomes vamos a mi caleta",
+      "validation": {
+        "dae": "found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE colloquial home/dwelling; other sense hiding place for illegal goods.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/caleta/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

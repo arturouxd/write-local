@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "sabroso",
+  "found": 1,
+  "entries": [
+    {
+      "term": "sabroso",
+      "meaning": "pretentious, showing off, acting tough/cool",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, teasing",
+      "example": "No te hagas el sabroso, que todos te conocen.",
+      "contrast": {
+        "term": "pretencioso",
+        "note": "In most Spanish sabroso = tasty; local sense can confuse"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_media",
+        "name": "Matador Network, Guayaquil expressions guide",
+        "date": "2026-12-14",
+        "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "medium",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "Ser sabroso es parte de la cultura guayaca",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary Guayaquil pretentious/show-off only.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

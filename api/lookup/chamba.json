@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "chamba",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chamba",
+      "meaning": "work, job (colloquial); chambear = to work",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers",
+      "example": "Mañana tengo mucha chamba, platicamos en la tarde.",
+      "contrast": {
+        "term": "trabajo / empleo; curro (España)",
+        "note": "Warm everyday word; formal/customer copy should use trabajo"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE) / DEM via Puro Raza dictionary",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE/DEM-backed gloss: trabajo, ocupación con la que uno se gana la vida. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.puroraza.com/diccionario/c"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

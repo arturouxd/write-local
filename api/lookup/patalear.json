@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "patalear",
+  "found": 1,
+  "entries": [
+    {
+      "term": "patalear",
+      "meaning": "to protest/complain, often futile (general Spanish, same in Ecuador)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "popular press headlines",
+      "example": "El procesado todavía patalea en los tribunales.",
+      "contrast": {
+        "term": "resistir / apelar",
+        "note": "Neutral; patalear adds mocking popular-press tone"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "cronica_roja",
+        "name": "Diario Extra front page via Global Newspapers aggregator",
+        "date": "2026-12-14",
+        "url": "https://globalnewspapers.today/ecuador/diario-extra/"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "validated",
+      "confidence": "medium",
+      "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm. Aggregator copy, verify against extra.ec before publishing.",
+      "evidence_phrase": "ha ‘pataleado’; ¡TODAVÍA PATALEA!",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated — reviewer: same general sense; fight-back gloss corrected",
+        "validated_on": "2026-12-14",
+        "notes": "General Spanish protest/complain often futile DLE, not EC-specific; fight-back gloss overstates.",
+        "sources": [
+          "DLE https://dle.rae.es/patalear"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

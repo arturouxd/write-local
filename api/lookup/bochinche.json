@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "bochinche",
+  "found": 1,
+  "entries": [
+    {
+      "term": "bochinche",
+      "meaning": "relajo: lively mess/party chaos; se armó un bochinche = chaos broke out",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Esmeraldas",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Vamos al bochinche. / Se armó un bochinche.",
+      "contrast": {
+        "term": "relajo / caos",
+        "note": "Reviewer gloss; gossip sense not confirmed for EC"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_social",
+        "name": "Prefectura de Esmeraldas, Jerga Esmeraldeña public video",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/PrefecturaEsmeraldas/videos/1328379015345821/"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "validated",
+      "confidence": "high",
+      "skew_note": "Public local social post: informal, identity-performance skew; aggregate term only, no personal data.",
+      "evidence_phrase": "bochinche as gossip",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated — reviewer: bochinche is like relajo, chaos; ASALE EC noisy fight aligns",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Ec noisy fight; gossip Pa/RD/PR only. Esmeraldas secondary lists gossip+uproar.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/bochinche"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

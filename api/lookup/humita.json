@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "humita",
+  "found": 1,
+  "entries": [
+    {
+      "term": "humita",
+      "meaning": "fresh corn dough with cheese, steamed in its husk",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "breakfast, cafés",
+      "example": "Una humita con café pasado, por favor.",
+      "contrast": {
+        "term": "tamal de elote (México)",
+        "note": "Similar family, different name and recipe; do not rename it"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Quito (Diario El Llamado)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Ec:C tender corn/egg/butter/cheese steamed in husk; broader Andean.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/humita"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

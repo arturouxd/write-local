@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "campera",
+  "found": 1,
+  "entries": [
+    {
+      "term": "campera",
+      "meaning": "jacket",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; clothing retail",
+      "example": "Llevá la campera, que a la noche refresca.",
+      "contrast": {
+        "term": "chaqueta/cazadora (España); chamarra (México)",
+        "note": "CONSERVED when matched to AR. Chaqueta/chamarra in AR copy = LOCALE."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Conceptualia palabras argentinas (ASALE-checked list)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Campera is any jacket locally; cazadora sounds odd/military in AR per glossary.",
+        "sources": [
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

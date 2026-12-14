@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "choclo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "choclo",
+      "meaning": "tender corn on the cob / corn kernels",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; food, menus, retail",
+      "example": "Sin choclo no hay humita.",
+      "contrast": {
+        "term": "maíz/mazorca (España); elote (México)",
+        "note": "CONSERVED when matched to AR. Elote in AR copy = LOCALE; maíz is generic grain, choclo is the cob/kernels you eat."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "DLE (RAE-ASALE), entrada choclo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE: Argentina, Bolivia, Chile, Colombia, Ecuador, Paraguay, Perú mazorca tierna de maíz; also AR prepared corn dish sense.",
+        "sources": [
+          "DLE https://dle.rae.es/choclo",
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

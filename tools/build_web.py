@@ -13,7 +13,7 @@ for cc, names in FILES.items():
     for n in names:
         p = os.path.join(ROOT, "data", n)
         if os.path.exists(p):
-            entries += [{"term": e["term"], "meaning": e["meaning"],
+            entries += [{"term": e["term"], "meaning": e["meaning"], "classification": e.get("classification_if_mismatched",""),
                          "place": e["place"], "status": e["status"]}
                         for e in json.load(open(p, encoding="utf-8"))]
     data[cc] = entries
@@ -116,9 +116,20 @@ function check(text, country, register){
   if (country === "EC" && find(t,"recoger"))
     add("STYLE","low","recoger","Correct, but 'retirar' sounds more naturally Ecuadorian here.");
   const conserved = [];
+  const variants = term => term.split("/").flatMap(x => { const v=x.trim().toLowerCase().split("(")[0].trim(); return v ? [v, v+"s", v+"es"] : []; });
   for (const e of (DATA[country] || []))
-    for (const v of e.term.split("/").map(s => s.trim()))
-      if (v && find(t, v.toLowerCase())){ conserved.push({term:v, meaning:e.meaning}); break; }
+    for (const v of variants(e.term))
+      if (find(t, v)){ conserved.push({term:v, meaning:e.meaning}); break; }
+  for (const other of Object.keys(DATA)) {
+    if (other === country) continue;
+    for (const e of DATA[other]) {
+      if (e.classification === "STYLE") continue;
+      for (const v of variants(e.term)) {
+        if (["usted","vos","podés","tenés","querés","sos","tú"].includes(v)) continue;
+        if (find(t, v)) { add("LOCALE","medium",v,"Local form of "+other+" ("+e.meaning+"), not of "+country+". Conserved at home, foreign here."); break; }
+      }
+    }
+  }
   return {ok: flags.length === 0, flags, conserved};
 }
 function esc(s){return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}

@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "vacuna",
+  "found": 1,
+  "entries": [
+    {
+      "term": "vacuna / vacunar",
+      "meaning": "extortion payment demanded by criminal groups for 'protection'; to extort",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "crime reporting, victims, merchants",
+      "example": "La tienda cerró porque no pudo pagar la vacuna.",
+      "contrast": {
+        "term": "extorsión",
+        "note": "Formal/legal term; vacuna is the lived local word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "cronica_roja",
+        "name": "Revista Guaraguao, Guayaquil crónica essay; Diario Extra front-page aggregator headline",
+        "date": "2026-12-14",
+        "url": "https://www.revistaguaraguao.es/wp-content/uploads/2025/04/Guaraguao78_AvanceGratuito.pdf"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm.",
+      "evidence_phrase": "les solicitaban «vacunas» –esto es, extorsiones–",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "RAE DHLE vacuna money demanded under threat Co/Ve/Ec; ASALE 2010 only Co. Vacunar verb recent EC press. Crime-context care.",
+        "sources": [
+          "RAE DHLE https://www.rae.es/dhle/vacuna"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

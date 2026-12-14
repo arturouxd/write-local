@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "pana",
+  "found": 1,
+  "entries": [
+    {
+      "term": "pana",
+      "meaning": "friend, mate",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, especially youth",
+      "example": "Mi pana me acolitó con la mudanza.",
+      "contrast": {
+        "term": "amigo",
+        "note": "Neutral everywhere; pana is the local in-group word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE: colloquial intimate friend, form of address. Broader than EC (also VE/PR/Caribbean).",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/pana/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

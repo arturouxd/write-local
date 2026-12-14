@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "andale",
+  "found": 1,
+  "entries": [
+    {
+      "term": "ándale",
+      "meaning": "come on / hurry up / exactly, that's it / encouragement (tone decides); ándele = polite usted form",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Ándale, ya es hora de salir.",
+      "contrast": {
+        "term": "venga / vamos / exacto",
+        "note": "Ándale urges or confirms; ándele keeps usted politeness in service speech"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario breve de mexicanismos (Guido Gómez de Silva, Academia Mexicana de la Lengua / FCE, 2001), entry andar",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "AML breve: ¡ándale! anímate a hacerlo; sí. ¡ándele! anímese; sí. Register pair is the customer-communication point. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.scribd.com/doc/18649748/Diccionario-de-Mexicanismos"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

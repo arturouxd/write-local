@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "trole",
+  "found": 1,
+  "entries": [
+    {
+      "term": "trole",
+      "meaning": "Quito trolleybus system (Trolebús)",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": "Quito",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Quito commuters",
+      "example": "Cojo el trole hasta la parada del centro.",
+      "contrast": {
+        "term": "trolebús / autobús",
+        "note": "Proper system name; generic bus loses route meaning"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "No primary EC sense; official Quito Trole/Trolebús secondary. Proper/system name.",
+        "sources": [
+          "ASALE troli https://www.asale.org/damer/troli"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

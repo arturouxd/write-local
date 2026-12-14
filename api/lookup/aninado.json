@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "aninado",
+  "found": 1,
+  "entries": [
+    {
+      "term": "aniñado / aniñada",
+      "meaning": "posh, spoiled, upper-class (often mocking)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Costa slang, class commentary",
+      "example": "Ese man es aniñado, no come en el mercado.",
+      "contrast": {
+        "term": "pijo/a (España); fresa (México)",
+        "note": "Class-mocking tone must be preserved or flagged, not neutralized"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Ecuador (HLRnet reference page)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary Guayaquil posh/spoiled; DLE childlike, CL spirited — EC sense not primary.",
+        "sources": [
+          "DLE https://dle.rae.es/ani%C3%B1ado"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

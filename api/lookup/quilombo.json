@@ -1,0 +1,48 @@
+{
+  "tool": "write-local",
+  "term_slug": "quilombo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "quilombo",
+      "meaning": "WARNINGS-ONLY in customer copy: mess, chaos, disorder, trouble (¡qué quilombo!)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general informal speech; vulgar-marked",
+      "example": "El tránsito es un quilombo. (informal only)",
+      "contrast": {
+        "term": "lío / desorden / caos (safe)",
+        "note": "CULTURAL RISK/REGISTER: conserve only in matched informal voice; never in brand/formal copy — use lío/desorden. Historical lunfardo sense 'brothel' is not the everyday sense but explains vulgar marking."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "Hostelworld frases argentinas (citing RAE lío/barullo/gresca/desorden, vulgar); Babbel",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "RAE marking reported as vulgar; everyday sense is chaos/mess. ASALE bolonqui (Ar/Ur youth) = quilombo corroborates.",
+        "sources": [
+          "Hostelworld, Frases argentinas https://www.hostelworld.com/blog/es/expresiones-argentinas/",
+          "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
+          "ASALE https://www.asale.org/damer/bolonqui"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

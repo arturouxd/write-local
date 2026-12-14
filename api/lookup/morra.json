@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "morra",
+  "found": 1,
+  "entries": [
+    {
+      "term": "morro / morra",
+      "meaning": "kid, young person; morra also girlfriend (northwest)",
+      "place": {
+        "country": "MX",
+        "region": "Noroeste",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Sonora, Sinaloa, Baja California and wider north",
+      "example": "Los morros ya salieron de la escuela.",
+      "contrast": {
+        "term": "chamaco/a (centre); niño/a, joven",
+        "note": "Chamaco is the centre word; morro marks the northwest. Morra = girlfriend can surprise outsiders"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "DEM regional marks via TripleTrad regionalismos; Redalyc Sonora study (morro, bato, plebe)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM marks morro/plebe noroeste, huerco noreste (secondary report). Academic Sonora study treats morro/bato/plebe as emblematic regional words. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.tripletrad.com.mx/regionalismos-de-mexico/",
+          "https://www.redalyc.org/journal/442/44253203004/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

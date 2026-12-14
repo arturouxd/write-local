@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "arrarray",
+  "found": 1,
+  "entries": [
+    {
+      "term": "arrarray",
+      "meaning": "interjection: ouch, that's hot / burning",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general Sierra",
+      "example": "¡Arrarray! Esa taza está hirviendo.",
+      "contrast": {
+        "term": "¡qué caliente!",
+        "note": "Pair with achachay; generic forms lose the local reflex word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "conflict — reviewer: Cuenca form is astarai (hot), achachai (cold); arrarray unconfirmed by reviewer",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE EC cross-refs to achachay (cold); DAE rarrai example Quito sun/burned face supports hot; local usage hot. Primary sources disagree — resolve before publishing.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/¡arrarray!",
+          "DAE https://recursos.educacion.gob.ec/diccionario/arrarrary/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

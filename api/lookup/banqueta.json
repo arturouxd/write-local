@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "banqueta",
+  "found": 1,
+  "entries": [
+    {
+      "term": "banqueta",
+      "meaning": "sidewalk, pavement",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, directions and addresses",
+      "example": "La entrada está sobre la banqueta, junto a la farmacia.",
+      "contrast": {
+        "term": "acera (España); vereda (Ecuador/Cono Sur)",
+        "note": "Acera is understood; banqueta is the MX street word. Elsewhere banqueta can be a small bench"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Instituto Cervantes CVC, Catálogo de voces hispánicas: México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "CVC: banqueta 'acera, vereda', shared with Centroamérica; DLE marks Guatemala y México per secondary check. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

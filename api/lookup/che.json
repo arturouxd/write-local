@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "che",
+  "found": 1,
+  "entries": [
+    {
+      "term": "che",
+      "meaning": "hey — vocative/interjection to call attention, greet, or add emphasis/surprise",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, Rioplatense-wide; friends and acquaintances",
+      "example": "Che, ¿venís mañana al asado?",
+      "contrast": {
+        "term": "oye / hey",
+        "note": "CONSERVED in informal AR voice. In formal/customer copy che can read too familiar (REGISTER) — brand-dependent, not wrong."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "DLE (RAE-ASALE), entrada che",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE: interjection Argentina, Bolivia, Paraguay, Uruguay (and Valencia regional) to call/detain/ask attention or denote surprise.",
+        "sources": [
+          "DLE https://dle.rae.es/ches",
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

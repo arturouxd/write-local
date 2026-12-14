@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "ustedes-sin-vosotros",
+  "found": 1,
+  "entries": [
+    {
+      "term": "ustedes (sin vosotros)",
+      "meaning": "plural 'you' for every register; Argentina has no vosotros",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide",
+      "example": "¿Ustedes ya pidieron?",
+      "contrast": {
+        "term": "vosotros (España)",
+        "note": "Vosotros in AR copy = LOCALE (Spain). Ustedes + third-person plural verb is the only local plural."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Mansana, Vos vs Tú vs Usted in Argentina",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Pan-American plural; noted here because Spain-localized copy often leaks vosotros into AR.",
+        "sources": [
+          "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

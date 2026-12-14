@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "regaleme",
+  "found": 1,
+  "entries": [
+    {
+      "term": "regáleme",
+      "meaning": "'give me' = sell/serve me, please (paying customer formula)",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": "Cuenca",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "market and small-shop customers",
+      "example": "Regáleme un cafecito y un pan, por favor.",
+      "contrast": {
+        "term": "deme / véndame",
+        "note": "Outsiders hear 'gift me'; customer fully expects to pay"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "academic",
+        "name": "Expresiones del habla actual de Cuenca, Islas 67(211), 2025",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated — native reviewer confirms use in Ecuador; dictionary absence treated as dictionary lag",
+        "validated_on": "2026-12-14",
+        "notes": "Cuenca sell/serve-me unconfirmed; DLE regalar provide/sell marked CO/SV/GT/HN/NI/VE, EC absent; Colombian shop politeness. Needs Cuenca evidence.",
+        "sources": [
+          "DLE https://dle.rae.es/regalar"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

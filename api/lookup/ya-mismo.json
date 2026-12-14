@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "ya-mismo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "ya mismo",
+      "meaning": "soon, right away — with flexible, unreliable timing",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Ya mismo llego, espérame en la esquina.",
+      "contrast": {
+        "term": "enseguida",
+        "note": "Standard implies firmer timing than local use"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "local_media",
+        "name": "Matador Network, Guayaquil expressions guide",
+        "date": "2026-12-14",
+        "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "medium",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "ya mismo llego",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE under ya: in a little while + immediately — dual sense = flexible timing; not Guayaquil-only.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/wp-json/wp/v2/glossary/47821"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

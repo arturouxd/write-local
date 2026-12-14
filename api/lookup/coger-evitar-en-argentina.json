@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "coger-evitar-en-argentina",
+  "found": 1,
+  "entries": [
+    {
+      "term": "coger (evitar en Argentina)",
+      "meaning": "WARNING: vulgar verb for having sex in Argentina — never 'to take/grab'",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "— (avoid; use tomar/agarrar)",
+      "example": "Tomá el colectivo / agarrá un taxi. (never: cogé el colectivo)",
+      "contrast": {
+        "term": "tomar / agarrar (AR); coger = take (España, normal there)",
+        "note": "CULTURAL RISK: Spain-localized copy with coger el autobús/teléfono must be rewritten for AR (tomar el colectivo, atender el teléfono, agarrar). Mirror-image of Ecuador, where coger el bus is ordinary."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "Mansana Argentine Spanish guide; Hostelworld frases argentinas",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Multiple sources: coger vulgar for sex in AR (and Mexico/much of LatAm); tomar/agarrar cover transport and grabbing.",
+        "sources": [
+          "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico",
+          "Hostelworld, Frases argentinas https://www.hostelworld.com/blog/es/expresiones-argentinas/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

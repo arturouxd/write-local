@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "corviche",
+  "found": 1,
+  "entries": [
+    {
+      "term": "corviche",
+      "meaning": "fried green-plantain and peanut dough filled with fish",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Manabí and Esmeraldas especially",
+      "example": "Dos corviches con curtido, por favor.",
+      "contrast": {
+        "term": "croqueta de plátano",
+        "note": "Manabita identity food; keep the name, gloss if needed"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Ecuador: platos por regiones",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary Manabí/Costa only; no DAE-online/ASALE entry.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

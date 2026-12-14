@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "pinche",
+  "found": 1,
+  "entries": [
+    {
+      "term": "pinche",
+      "meaning": "WARNING ONLY — rude intensifier: damn/lousy (pinche + noun); also stingy in older sense",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "vulgar",
+      "who_uses_it": "warning only — never in customer copy",
+      "example": "(warning only) 'Se cayó la pinche taza' entre amigos; nunca a un cliente.",
+      "contrast": {
+        "term": "maldito / condenado (still rude); omit in customer copy",
+        "note": "CULTURAL RISK: among friends it can be mere emphasis; to a customer it is an insult"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "media",
+        "name": "El Universal on DLE profanities; CVC voces hispánicas (pinche 'maldito')",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE via El Universal: MX adjetivo despectivo, despreciable. CVC: pinche 'maldito; tratamiento de cercanía' — closeness does not make it customer-safe. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://eluniversal-eluniversal-prod.web.arc-cdn.net/cultura/letras/que-significa-pendejo-y-mierda-para-la-rae/",
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

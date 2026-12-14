@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "achachai",
+  "found": 1,
+  "entries": [
+    {
+      "term": "achachai",
+      "meaning": "interjection: cold (spelling as given by reviewer)",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "¡Achachai, qué frío!",
+      "contrast": {
+        "term": "qué calor / qué frío",
+        "note": "Generic forms lose local reflex word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "native_reviewer",
+        "name": "Arturo Gárate, native Ecuadorian speaker",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — native evidence, spelling as given",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "reviewed — native evidence only",
+        "validated_on": "2026-12-14",
+        "notes": "Added during conflict review; compare DAE rarrai / ASALE achachay spellings.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

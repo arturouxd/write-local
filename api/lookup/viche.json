@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "viche",
+  "found": 1,
+  "entries": [
+    {
+      "term": "viche",
+      "meaning": "Manabí fish broth/soup with choclo, yuca, plantain (DAE); peanut-based claim unconfirmed",
+      "place": {
+        "country": "EC",
+        "region": "Costa (Manabí)",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Manabí traditional cooking",
+      "example": "El viche de hoy es de pescado.",
+      "contrast": {
+        "term": "sopa de pescado con maní",
+        "note": "Manabí heritage dish; not interchangeable with encebollado"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Sabores de Ecuador (Cidade Turismo)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "conflict — reviewer does not know this term; narrowed to DAE claim",
+        "validated_on": "2026-12-14",
+        "notes": "DAE viche de pescado Manabí broth fish/choclo/yuca/plantain — peanut absent from DAE, place narrower than Costa.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/viche/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

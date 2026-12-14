@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "encocado",
+  "found": 1,
+  "entries": [
+    {
+      "term": "encocado",
+      "meaning": "fish/seafood cooked in coconut milk, Afro-Esmeraldean style",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Esmeraldas",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Esmeraldas, menus",
+      "example": "El encocado viene con arroz y patacones.",
+      "contrast": {
+        "term": "pescado en salsa de coco",
+        "note": "Name carries Afro-Ecuadorian coastal identity"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Sabores de Ecuador (Cidade Turismo)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Ec. fish/shrimp coconut stew. Esmeraldas unmarked.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/encocado"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "que-onda",
+  "found": 1,
+  "entries": [
+    {
+      "term": "¿qué onda?",
+      "meaning": "hi, what's up, how's it going (informal greeting)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "friends, peers, youth-leaning",
+      "example": "¿Qué onda? ¿Cómo te fue en la chamba?",
+      "contrast": {
+        "term": "¿cómo estás? / buenos días",
+        "note": "Warm peer greeting; in formal customer copy it reads too familiar"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM), entry onda",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM: ¡Qué onda! interj. saludo informal. Also buena/mala onda = good/bad vibe or person. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/ver/onda"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

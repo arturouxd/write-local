@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "feria",
+  "found": 1,
+  "entries": [
+    {
+      "term": "feria",
+      "meaning": "loose change, small money; by extension cash",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "shops, markets, transport",
+      "example": "¿Trae feria para el camión? No tengo cambio.",
+      "contrast": {
+        "term": "cambio / monedas; calderilla (España)",
+        "note": "¿Tiene feria? asks for change, not about a fair. Context decides"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE) via Puro Raza dictionary",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE-backed: dinero, sobre todo el suelto o el cambio. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.puroraza.com/diccionario/f"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

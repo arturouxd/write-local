@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "chapa",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chapa",
+      "meaning": "police officer (slang, sometimes dismissive)",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Ahí viene la chapa, guarda la moto.",
+      "contrast": {
+        "term": "policía",
+        "note": "Formal; chapa can read dismissive to officers"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "popular_media",
+        "name": "Psicología y Mente Ecuador expressions list",
+        "date": "2026-12-14",
+        "url": "https://psicologiaymente.com/reflexiones/palabras-expresiones-ecuatorianas"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — keep as warning only, never recommended",
+      "confidence": "medium",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "Chapa: forma de decirle a los policías",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "WARNINGS-ONLY. DAE colloquial police officer; DLE Ecuador same. No Sierra-only restriction.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/chapa/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

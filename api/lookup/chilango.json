@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "chilango",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chilango / chilanga",
+      "meaning": "person from Mexico City (capital identity; reclaimed by many, can sting from outsiders)",
+      "place": {
+        "country": "MX",
+        "region": "Centro",
+        "city": "Ciudad de México",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "capital identity, national banter",
+      "example": "Es chilanga, conoce el Metro de memoria.",
+      "contrast": {
+        "term": "capitalino/a",
+        "note": "Capitalino is neutral; chilango carries pride or mockery depending on who says it"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entries shilango / Chilangolandia",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE: chilango relativo al Distrito Federal; Chilangolandia = Ciudad de México, pop. fest. Pejorative history secondary — reviewer to confirm current charge. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/shilango",
+          "ASALE https://www.asale.org/damer/Chilangolandia"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

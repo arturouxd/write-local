@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "gil",
+  "found": 1,
+  "entries": [
+    {
+      "term": "gil",
+      "meaning": "foolish, naive, easily fooled (insulting)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, insulting",
+      "example": "No seas gil, eso era una estafa.",
+      "contrast": {
+        "term": "tonto / ingenuo",
+        "note": "Milder standard insult; gil can offend"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "local_radio_social",
+        "name": "Radio i99 reel; Prefectura de Esmeraldas jerga video",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — keep as warning only, never recommended",
+      "confidence": "medium",
+      "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule. Derogatory: needs Arturo framing, not recommended usage.",
+      "evidence_phrase": "el man es gil; eres gil",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "WARNINGS-ONLY. EC media foolish insult coast+Sierra; ASALE/DHLE gil foolish other countries, no Ec mark.",
+        "sources": [
+          "RAE DHLE https://www.rae.es/dhle/gil"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

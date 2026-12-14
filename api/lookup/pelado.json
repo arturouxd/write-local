@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "pelado",
+  "found": 1,
+  "entries": [
+    {
+      "term": "pelado / pelada",
+      "meaning": "young person; boyfriend/girlfriend",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Te presento a mi pelada.",
+      "contrast": {
+        "term": "novio/a; joven",
+        "note": "In Mexico pelado can read as broke/rude — context decides"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE young-person sense marked BO/CO, boyfriend/girlfriend unlisted; secondary EC sources confirm both. Likely dictionary lag.",
+        "sources": [
+          "DLE https://dle.rae.es/pelado"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

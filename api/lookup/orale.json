@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "orale",
+  "found": 1,
+  "entries": [
+    {
+      "term": "órale",
+      "meaning": "wow / OK, agreed / come on, hurry / encouragement — meaning set by tone",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, all ages",
+      "example": "Órale, nos vemos a las seis en la entrada.",
+      "contrast": {
+        "term": "vale / venga / de acuerdo",
+        "note": "One word, several jobs: surprise, agreement, urging. Neutral vale reads Spain"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "Mexicanismos references citing Diccionario breve de mexicanismos (Academia Mexicana de la Lengua)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Consistent secondary glosses: surprise, acceptance, enthusiasm, soft urging. No primary AML/ASALE entry opened — reviewer to confirm. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.culturagenial.com/es/palabras-mexicanas/",
+          "https://conceptualia.es/ejemplos/ejemplos-de-mexicanismos/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

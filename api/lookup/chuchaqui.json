@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "chuchaqui",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chuchaqui",
+      "meaning": "hangover",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Estoy con chuchaqui, necesito un encebollado.",
+      "contrast": {
+        "term": "resaca",
+        "note": "Standard in much of LatAm; chuchaqui is Andean identity word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "popular_media",
+        "name": "Psicología y Mente list; InHispania mentions estar chuchaqui",
+        "date": "2026-12-14",
+        "url": "https://psicologiaymente.com/reflexiones/palabras-expresiones-ecuatorianas"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "medium",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "Chuchaqui (listed)",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Ec. hangover cited secondarily, entry not directly surfaced — downgraded from validated. National EC, not Sierra-only.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

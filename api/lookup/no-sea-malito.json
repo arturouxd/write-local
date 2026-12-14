@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "no-sea-malito",
+  "found": 1,
+  "entries": [
+    {
+      "term": "no sea malito",
+      "meaning": "please (polite softener when asking a favor)",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general Sierra, service and neighbors",
+      "example": "No sea malito, ¿me guarda el puesto?",
+      "contrast": {
+        "term": "por favor",
+        "note": "Literal 'don't be bad' misleads outsiders; it is courtesy, not criticism"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "media",
+        "name": "11+ frases que solo entendemos los ecuatorianos (Matador Network)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE under malito: plea locution to persuade someone to do something. Sierra not marked.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/malito/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

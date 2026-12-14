@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "chido",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chido / chida",
+      "meaning": "cool, great, nice, good-looking",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, especially youth",
+      "example": "Qué chido quedó el diseño, gracias.",
+      "contrast": {
+        "term": "guay (España); chévere (Colombia/Ecuador)",
+        "note": "Guay marks Spain; chido is the Mexican approval word. Northwest variant: chilo"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entry chido; DEM",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Mx pop.: bonito, lindo; muy bueno. DEM: bueno, bonito o apreciable. Regional variant chilo (Sonora/Sinaloa/Baja California) secondary — reviewer to confirm spread. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/chido",
+          "DEM https://dem.colmex.mx/Ver/chido"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

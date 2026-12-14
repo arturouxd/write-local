@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "barbaro",
+  "found": 1,
+  "entries": [
+    {
+      "term": "bárbaro",
+      "meaning": "great, excellent, perfect (¡Bárbaro! = great!) — not 'barbarian' in this use",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, all contexts per glossary",
+      "example": "¿Nos vemos a las ocho? — ¡Bárbaro!",
+      "contrast": {
+        "term": "genial/estupendo; qué bárbaro can also = how awful/amazing by tone",
+        "note": "CONSERVED when matched. Tone decides praise vs shock (¡qué bárbaro!); reviewer to confirm intonation split before customer use."
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "reference",
+        "name": "España en Argentina glosario",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Glossary: bárbaro usable in any context for excellent/acceptable; secondary sources also show ¡qué bárbaro! = how incredible — ambiguity kept as medium.",
+        "sources": [
+          "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
+          "https://www.barbieviajes.com/argentino"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

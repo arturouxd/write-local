@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "focasa",
+  "found": 1,
+  "entries": [
+    {
+      "term": "foca / focasa",
+      "meaning": "shame, embarrassment; focasa = big foca",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "youth/general",
+      "example": "¡Qué foca, loco!",
+      "contrast": {
+        "term": "qué vergüenza",
+        "note": "Standard; foca is local slang"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_media",
+        "name": "Matador Network, Guayaquil expressions guide",
+        "date": "2026-12-14",
+        "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "validated",
+      "confidence": "high",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "Foco o foquear",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated — DAE foquearse shame/embarrassment; reviewer confirms foca, qué foca loco, focasa",
+        "validated_on": "2026-12-14",
+        "notes": "DAE foquearse feel shame/embarrassment, not awkward moment noun; gloss should be embarrassment.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/foquearse/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "camion",
+  "found": 1,
+  "entries": [
+    {
+      "term": "camión",
+      "meaning": "city bus / public bus (not only truck)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, transport",
+      "example": "Tome el camión en la esquina y bájese en el centro.",
+      "contrast": {
+        "term": "autobús; bus (Ecuador)",
+        "note": "Autobús is understood/formal; camión is what directions sound like. Never coger el camión in MX"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entry camión",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE: m. Mx. autobús, vehículo de transporte público. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/camión"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

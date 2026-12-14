@@ -1,0 +1,48 @@
+{
+  "tool": "write-local",
+  "term_slug": "boluda",
+  "found": 1,
+  "entries": [
+    {
+      "term": "boludo / boluda",
+      "meaning": "WARNINGS-ONLY: among close friends an affectionate vocative ('dude/mate'); to strangers or in anger, an insult (fool/idiot)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "close friends/peers only; tone and bond decide",
+      "example": "Che, boludo, ¡qué bueno verte! (only between close friends)",
+      "contrast": {
+        "term": "amigo (safe); tonto (insult sense)",
+        "note": "CULTURAL RISK: never generate in customer/brand copy, never suggest as a friendly equivalent for amigo. Conserve only when quoting/matching established in-group speech; flag any other use."
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "BePorteño glosario porteño; Babbel expresiones argentinas",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "All sources agree: affectionate among friends, real insult to unknown people/formal contexts; pelotudo is stronger. ASALE ser bastante boludo (Ar., vulg.) corroborates vulgar marking.",
+        "sources": [
+          "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary",
+          "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
+          "ASALE https://www.asale.org/damer/ser"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "lampara",
+  "found": 1,
+  "entries": [
+    {
+      "term": "lámpara",
+      "meaning": "show-off; someone acting pretentious or trying to look clever",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, teasing/insulting",
+      "example": "No te hagas el lámpara con ese carro nuevo.",
+      "contrast": {
+        "term": "pretencioso",
+        "note": "Standard word loses the teasing local bite"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_radio_social",
+        "name": "Radio i99 98.9FM Guayaquil slang reel (public Facebook video)",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "medium",
+      "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
+      "evidence_phrase": "pretencioso becomes lámpara",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Media show-off/liar; DAE related lamparoso boastful/liar, not lámpara.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/lamparoso-a/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

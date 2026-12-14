@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "guagua",
+  "found": 1,
+  "entries": [
+    {
+      "term": "guagua",
+      "meaning": "baby or small child; also child-shaped sweet bread for Día de Difuntos",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general",
+      "example": "La guagua ya se durmió, hablemos bajito.",
+      "contrast": {
+        "term": "bebé / niño",
+        "note": "In Cuba/Canaries guagua can mean bus — same spelling, different word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE baby/small child; ASALE EC child senses + guagua de pan with colada morada on Difuntos. False friend: bus in Caribbean.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/guagua/",
+          "ASALE https://www.asale.org/damer/guagua"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

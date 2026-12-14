@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "pelana",
+  "found": 1,
+  "entries": [
+    {
+      "term": "pelaná",
+      "meaning": "WARNING ONLY — Yucatán: strong Maya-derived insult (lit. your mother's vagina); among friends can be joking address",
+      "place": {
+        "country": "MX",
+        "region": "Sureste (Yucatán)",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "vulgar",
+      "who_uses_it": "Yucatán, warning only — never in customer copy",
+      "example": "(warning only) En Yucatán puede oírse entre amigos; no lo use con clientes.",
+      "contrast": {
+        "term": "cabrón (still vulgar); omit",
+        "note": "CULTURAL RISK: literal force is a mother insult; joking in-group use does not transfer to outsiders"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "media",
+        "name": "SIPSE, Miguel Güémez Pineda column on Yucatecan profanity",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Regional press etymology peel + na' (madre); meanings cabrón/vago/interjection. No ASALE/AML entry opened — medium, Yucatecan reviewer needed. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://sipse.com/opinion/voces-groseras-ofensivas-columna-miguel-guemez-pineda-129017.html"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

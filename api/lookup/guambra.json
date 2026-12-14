@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "guambra",
+  "found": 1,
+  "entries": [
+    {
+      "term": "guambra",
+      "meaning": "young person, kid, youth",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general Sierra",
+      "example": "Esa guambra ya maneja sola al colegio.",
+      "contrast": {
+        "term": "joven / muchacho/a",
+        "note": "Neutral joven is safe; guambra is the local generational word"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE from Quichua wambra: child/adolescent. Sierra narrowing secondary.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/guambra/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

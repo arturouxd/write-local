@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "funda",
+  "found": 1,
+  "entries": [
+    {
+      "term": "funda",
+      "meaning": "plastic shopping bag",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, shops",
+      "example": "¿Me da una fundita para llevar esto?",
+      "contrast": {
+        "term": "bolsa (de plástico)",
+        "note": "Bolsa is understood; funda is what the shopkeeper expects to hear"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "No primary funda=plastic bag entry opened; ASALE leche de funda EC implies bag; EC plastics law confirms usage.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/leche"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

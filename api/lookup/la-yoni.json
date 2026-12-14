@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "la-yoni",
+  "found": 1,
+  "entries": [
+    {
+      "term": "la Yoni",
+      "meaning": "the United States (Ecuadorian diaspora slang)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, diaspora, popular press",
+      "example": "Su hermano vive en la Yoni desde hace diez años.",
+      "contrast": {
+        "term": "Estados Unidos",
+        "note": "Formal name; la Yoni carries migration humor/identity"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "cronica_roja",
+        "name": "Diario Extra front page aggregator; La Posta public Facebook post",
+        "date": "2026-12-14",
+        "url": "https://globalnewspapers.today/ecuador/diario-extra/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm. Also a vulgar double meaning in some contexts: flag register.",
+      "evidence_phrase": "deportado de la ‘Yoni’",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary incl. Tourism Ministry: USA diaspora slang; etymology disputed.",
+        "sources": [
+          "Min Turismo https://vivecuador.com/html2/esp/diccionario.htm"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

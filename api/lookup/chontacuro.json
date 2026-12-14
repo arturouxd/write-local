@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "chontacuro",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chontacuro",
+      "meaning": "edible palm-weevil larva, grilled on skewers",
+      "place": {
+        "country": "EC",
+        "region": "Amazonía",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "fairs in Tena/Puyo and wider",
+      "example": "Un pincho de chontacuro, por favor.",
+      "contrast": {
+        "term": "gusano de chonta",
+        "note": "Literal gloss alone can disgust; name + respectful gloss is the customer form"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary Amazonian larva; mentioned in DAE maito example, no own entry.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

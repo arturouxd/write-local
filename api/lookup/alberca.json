@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "alberca",
+  "found": 1,
+  "entries": [
+    {
+      "term": "alberca",
+      "meaning": "swimming pool",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, hotels, housing, leisure",
+      "example": "La alberca abre a las siete de la mañana.",
+      "contrast": {
+        "term": "piscina; pileta (Argentina)",
+        "note": "Piscina is understood; alberca is the MX word guests expect. In Spain alberca is an irrigation tank"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Instituto Cervantes CVC, Catálogo de voces hispánicas: México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "CVC lists alberca 'piscina' as mexicanismo; DLE marks México per secondary check. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

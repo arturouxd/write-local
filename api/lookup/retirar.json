@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "retirar",
+  "found": 1,
+  "entries": [
+    {
+      "term": "retirar",
+      "meaning": "to pick up (a parcel, a repaired item)",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, customer service",
+      "example": "Su computadora ya está lista para retirar.",
+      "contrast": {
+        "term": "recoger",
+        "note": "Recoger is understood; retirar sounds more naturally Ecuadorian in pickup context"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "native_reviewer",
+        "name": "Arturo Gárate, native-speaker review 2026-12-12 (case 4, retirar vs recoger)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "EC courier usage exists but looks like general Spanish logistics, not distinct Ecuadorianism. Arturo: keep in collection?",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

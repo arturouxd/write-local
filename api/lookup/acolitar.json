@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "acolitar",
+  "found": 1,
+  "entries": [
+    {
+      "term": "acolitar",
+      "meaning": "to help out, accompany, do someone a favor",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "¿Me acolitas cuidando la mochila un ratito?",
+      "contrast": {
+        "term": "ayudar / acompañar",
+        "note": "Correct but flatter; acolitar is the everyday ask"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "media",
+        "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE colloquial support/back an activity; also cover for/accomplice shading — not always neutral help.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/acolitar/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

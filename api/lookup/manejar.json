@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "manejar",
+  "found": 1,
+  "entries": [
+    {
+      "term": "manejar",
+      "meaning": "to drive (a car)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, transport and services",
+      "example": "¿Usted maneja o prefiere que le mandemos un chofer?",
+      "contrast": {
+        "term": "conducir (España)",
+        "note": "Conducir is formal/understood; manejar is the everyday MX verb, formal included"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Instituto Cervantes CVC, lexical variation España/América",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "CVC contrast: conducir (peninsular) / manejar (América). Culto americanismo, not slang. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://cvc.cervantes.es/ENSENANZA/biblioteca_ele/asele/pdf/13/13_0740.pdf"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

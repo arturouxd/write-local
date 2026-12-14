@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "man",
+  "found": 1,
+  "entries": [
+    {
+      "term": "man",
+      "meaning": "guy/dude; also that person (ese man / esa man)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Guayaquil youth/street register",
+      "example": "Ese man es mi pana del barrio.",
+      "contrast": {
+        "term": "tipo / tío (España)",
+        "note": "Tío reads Spain; man is Guayaquil in-group speech"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — approved as written",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary Guayaquil guy + esa man gender-flexible — claimed gloss narrower; likely broader LatAm.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

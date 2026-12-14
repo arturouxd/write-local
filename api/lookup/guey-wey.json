@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "guey-wey",
+  "found": 1,
+  "entries": [
+    {
+      "term": "güey (wey)",
+      "meaning": "dude/mate between close friends; also fool, some guy, partner — tone and relationship decide",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "close friends, youth; risky with strangers, elders, customers",
+      "example": "¿Qué onda, güey? (solo entre cuates de confianza)",
+      "contrast": {
+        "term": "cuate / amigo; señor/señora in service",
+        "note": "REGISTER RISK: warm vocative inside the group, insult ('fool') outside it. Never open customer copy with güey"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "academic",
+        "name": "Academia Mexicana de la Lengua, 'Güey: ¿de dónde viene una de las palabras más mexicanas?' (UNAM linguist cited)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "AML article: from buey, originally pejorative (fool), resemanticized to friend/generic person/partner; ASALE registers MX/El Salvador/Nicaragua. DLE only 'persona tonta' per secondary — dictionary lag. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "AML https://academia.org.mx/poema-del-dia/item/gueey-de-donde-viene-una-de-las-palabras-mas-mexicanas"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

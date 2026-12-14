@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "sos",
+  "found": 1,
+  "entries": [
+    {
+      "term": "vos tenés / querés / podés / sos",
+      "meaning": "voseo present indicative: final stress, no diphthong (tenés not tienes, querés, podés, sos not eres)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide, spoken and written informal",
+      "example": "¿Tenés un momento? ¿Querés que te lo mande?",
+      "contrast": {
+        "term": "tú tienes / quieres / puedes / eres",
+        "note": "CONSERVED when matched to AR. Tú-forms in AR copy = LOCALE mismatch; mixing vos with tienes is the tell of non-local copy."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "RAE-ASALE Diccionario panhispánico de dudas, voseo; Nueva gramática",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Present endings -ás/-és/-ís, diphthong undone. Subjunctive in careful standard usually tú-like (que vengas); colloquial voseante subjunctive exists — do not generate it in customer copy without reviewer.",
+        "sources": [
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
+          "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

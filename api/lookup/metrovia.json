@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "metrovia",
+  "found": 1,
+  "entries": [
+    {
+      "term": "metrovía",
+      "meaning": "Guayaquil bus rapid transit system",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Guayaquil commuters",
+      "example": "La metrovía me deja cerca del malecón.",
+      "contrast": {
+        "term": "autobús / metro",
+        "note": "Proper system name, like Quito's trole; do not genericize"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Modismos urbanos de la comunicación ecuatoriana, Omnia 24(2), 2018 (Quito/Guayaquil survey)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — approved as written",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Official Guayaquil BRT proper name 2006; no dictionary primary.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

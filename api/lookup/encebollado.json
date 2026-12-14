@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "encebollado",
+  "found": 1,
+  "entries": [
+    {
+      "term": "encebollado",
+      "meaning": "fish soup with yuca and pickled red onion, served with chifles",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general Costa, breakfast/lunch",
+      "example": "Un encebollado con chifles y limón, por favor.",
+      "contrast": {
+        "term": "sopa de pescado",
+        "note": "National dish with a name; generic fish soup undersells it"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Ecuador: platos por regiones",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Ec. fish/tomato/onion-lime/yuca stew. Guayaquil/Costa unmarked.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/encebollado"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

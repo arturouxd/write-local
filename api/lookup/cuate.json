@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "cuate",
+  "found": 1,
+  "entries": [
+    {
+      "term": "cuate",
+      "meaning": "close friend, buddy",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers",
+      "example": "Voy a ver a mis cuates el sábado.",
+      "contrast": {
+        "term": "amigo; colega (España); pana (Ecuador)",
+        "note": "Cuate is the warm MX friend word; pana marks Ecuador/Caribbean"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Mexicanismos references; HLRnet español coloquial en México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "From náhuatl cóatl per DLE etymology (secondary). Also twin sense in general Spanish. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,26 @@
+{
+  "tool": "write-local",
+  "tagline": "AI writing that sounds like home, not like a translation.",
+  "generated": "2026-12-14",
+  "read_only_static_api": true,
+  "base": "https://arturouxd.github.io/write-local/api",
+  "endpoints": {
+    "index": "https://arturouxd.github.io/write-local/api/index.json",
+    "forms_by_country": {
+      "EC": "https://arturouxd.github.io/write-local/api/forms/ec.json",
+      "MX": "https://arturouxd.github.io/write-local/api/forms/mx.json",
+      "AR": "https://arturouxd.github.io/write-local/api/forms/ar.json"
+    },
+    "lookup_all": "https://arturouxd.github.io/write-local/api/lookup.json",
+    "lookup_one": "https://arturouxd.github.io/write-local/api/lookup/<term-slug>.json"
+  },
+  "counts": {
+    "EC": 76,
+    "MX": 36,
+    "AR": 32
+  },
+  "lookup_terms": 170,
+  "check": "POST /check is not static. Use the web app, MCP server, CLI, or deploy server.py (see DOORS.md and openapi.yaml).",
+  "web": "https://arturouxd.github.io/write-local/",
+  "repo": "https://github.com/arturouxd/write-local"
+}

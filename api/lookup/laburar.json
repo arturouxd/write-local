@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "laburar",
+  "found": 1,
+  "entries": [
+    {
+      "term": "laburo / laburar",
+      "meaning": "work, job / to work (from Italian lavoro, via lunfardo)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, everyday speech",
+      "example": "Mañana laburo temprano; tengo mucho laburo.",
+      "contrast": {
+        "term": "trabajo / trabajar",
+        "note": "CONSERVED in informal AR voice. Formal copy (contracts, job posts) prefers trabajo/trabajar — laburo there = REGISTER, not LOCALE error."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina, citing AAL Diccionario del habla de los argentinos",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Lunfardo integrated into general colloquial Argentine Spanish; also heard in Uruguay.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

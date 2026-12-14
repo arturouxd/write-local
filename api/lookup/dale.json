@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "dale",
+  "found": 1,
+  "entries": [
+    {
+      "term": "dale",
+      "meaning": "OK, go ahead, come on, agreed — assent/encouragement particle",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, Rioplatense-characteristic",
+      "example": "¿Nos vemos a las ocho? — Dale.",
+      "contrast": {
+        "term": "vale (España); órale (México); de acuerdo (formal)",
+        "note": "CONSERVED in informal AR voice. In formal copy dale = REGISTER; vale in AR = LOCALE (Spain)."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "academic",
+        "name": "Kornfeld, Dale, Filología XLVI (Universidad de Buenos Aires)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Academic study: one of the most characteristic Rioplatense interjections, values of assent, encouragement, urging, reproach by context — reviewer to bound customer-safe senses.",
+        "sources": [
+          "Kornfeld, Dale: misterios y revelaciones, Filología (UBA) https://revistascientificas.filo.uba.ar/index.php/filologia/article/download/2456/2107/",
+          "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "mijin",
+  "found": 1,
+  "entries": [
+    {
+      "term": "mijín",
+      "meaning": "my friend, buddy (warm vocative, Sierra radio/popular use)",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": "Cuenca",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, radio audiences",
+      "example": "Escúchame, mijín, mañana nos vemos en el mercado.",
+      "contrast": {
+        "term": "amigo",
+        "note": "Neutral; mijín is affectionate local address"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_radio_social",
+        "name": "Radio Canela Cuenca public reel, 'Canela es Canela mijin'",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/reel/1892667391264218/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "medium",
+      "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
+      "evidence_phrase": "CANELA ES CANELA MIJIN",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary affectionate friend Cuenca+Quito/Sierra; DAE mijo/a not mijín.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

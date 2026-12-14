@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "jama",
+  "found": 1,
+  "entries": [
+    {
+      "term": "jama",
+      "meaning": "food, grub (slang)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Guayaquil street register",
+      "example": "Vamos por una jama después del partido.",
+      "contrast": {
+        "term": "comida",
+        "note": "Formal/customer copy: comida. Jama signals casual coastal speech"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Ecuador (HLRnet reference page)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary Costa/Guayaquil food slang; DRAE jama=food mainly CU/NI, EC marking unconfirmed.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

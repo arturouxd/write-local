@@ -1,0 +1,44 @@
+{
+  "tool": "write-local",
+  "term_slug": "coger-el-bus",
+  "found": 1,
+  "entries": [
+    {
+      "term": "coger (el bus / un taxi)",
+      "meaning": "to take/catch a bus or taxi — normal, non-vulgar in Ecuador",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general",
+      "example": "Cojo el bus en la esquina de la avenida.",
+      "contrast": {
+        "term": "tomar (México)",
+        "note": "CULTURAL RISK outside Ecuador: vulgar in Mexico and much of LatAm; inside Ecuador it is ordinary"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Ecuador (HLRnet reference page)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — approved as written",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary: innocent transport sense EC; one curriculum source contrasts Costa coger el bus vs Sierra tomar el bus.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

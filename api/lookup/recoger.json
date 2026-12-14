@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "recoger",
+  "found": 1,
+  "entries": [
+    {
+      "term": "recoger",
+      "meaning": "to pick up (a parcel, order, repaired item) — preferred over retirar in MX customer copy",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, shops and couriers",
+      "example": "Su pedido ya está listo para recoger en sucursal.",
+      "contrast": {
+        "term": "retirar (Ecuador-leaning in pickup context)",
+        "note": "Both understood in MX; recoger / recoger en tienda is the everyday MX formula, retiro en sucursal also occurs in courier Spanish"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "media",
+        "name": "Mexican courier/retail pickup usage (Paquetexpress/FedEx MX, retail recoger en sucursal)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "MX sources mix recoger el paquete and retirar/retiro en sucursal; claim is preference, not exclusivity — medium, reviewer to confirm. Mirror of EC retirar entry. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://elcaminodelpaquete.com/mexico/entregas/fedex-o-paquetexpress-diferencias-para-recibir-un-paquete-en-mexico"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

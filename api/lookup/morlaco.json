@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "morlaco",
+  "found": 1,
+  "entries": [
+    {
+      "term": "morlaco / morlaquía",
+      "meaning": "person from Cuenca / Cuencan identity",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": "Cuenca",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Cuenca identity term",
+      "example": "Es morlaco, de Cuenca de toda la vida.",
+      "contrast": {
+        "term": "cuencano/a",
+        "note": "Cuencano is neutral; morlaco is the proud local name"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entry morlaquía",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE morlaquía Ec. condition of being morlaco, native of Cuenca — indirect confirmation.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/morlaquía"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

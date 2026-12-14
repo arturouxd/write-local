@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "guita",
+  "found": 1,
+  "entries": [
+    {
+      "term": "guita / plata",
+      "meaning": "money, cash (plata is the neutral everyday word; guita is slangier)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general; guita informal, plata formal+informal",
+      "example": "Se me fue toda la guita en el alquiler. ¿Cuánta plata sale?",
+      "contrast": {
+        "term": "dinero; lana (México); pasta (España)",
+        "note": "CONSERVED when matched. Dinero is safe but flat; guita in formal/financial copy = REGISTER."
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina (AAL DiHA cited); BePorteño glosario",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Guita/plata/mango listed as money terms; plata is the customer-safe local choice.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

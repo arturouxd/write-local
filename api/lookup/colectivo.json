@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "colectivo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "colectivo",
+      "meaning": "city bus — the standard Argentine word",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, nationwide; transit, directions, customer copy",
+      "example": "Tomá el colectivo 60 hasta la esquina.",
+      "contrast": {
+        "term": "autobús (España); camión (México — in AR camión = truck)",
+        "note": "CONSERVED when matched to AR. Autobús sounds foreign/formal; camión in AR means truck, a meaning error."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "DLE (RAE-ASALE), entrada colectivo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE sense 3: Argentina, Bolivia, Ecuador, Paraguay, Perú autobús. Verb is tomar el colectivo, never coger (see coger entry).",
+        "sources": [
+          "DLE http://dle.rae.es/colectivo",
+          "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

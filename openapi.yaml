@@ -3,8 +3,16 @@ info:
   title: Write Local API
   version: 0.1.0
   description: |
-    SPEC ONLY — not hosted yet. Mirrors the MCP tools in mcp_server.py.
+    Mirrors the MCP tools in mcp_server.py; server.py implements it.
+    Read-only forms/lookup are live as static JSON on GitHub Pages
+    (https://arturouxd.github.io/write-local/api/index.json);
+    POST /check goes live when server.py is deployed (see DOORS.md).
     AI writing that sounds like home, not like a translation.
+servers:
+  - url: https://arturouxd.github.io/write-local/api
+    description: Static read-only API (forms/lookup JSON files; no POST)
+  - url: http://127.0.0.1:8765
+    description: server.py locally; replace with hosted URL once deployed
 paths:
   /check:
     post:

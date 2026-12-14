@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "hueca",
+  "found": 1,
+  "entries": [
+    {
+      "term": "hueca",
+      "meaning": "small informal eatery, often a hidden local spot",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Vamos a una hueca cerca del mercado.",
+      "contrast": {
+        "term": "restaurante pequeño",
+        "note": "Neutral; hueca implies cheap, local, unpretentious"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "popular_media",
+        "name": "Psicología y Mente Ecuador expressions list",
+        "date": "2026-12-14",
+        "url": "https://psicologiaymente.com/reflexiones/palabras-expresiones-ecuatorianas"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "low",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation.",
+      "evidence_phrase": "Hueca (listed)",
+      "validation": {
+        "dae": "found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE colloquial small popular food/liquor place word-of-mouth; DAE example Guayaquil, not Sierra-only.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/hueca/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

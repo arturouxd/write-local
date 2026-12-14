@@ -1,0 +1,49 @@
+{
+  "tool": "write-local",
+  "term_slug": "choro",
+  "found": 1,
+  "entries": [
+    {
+      "term": "choro",
+      "meaning": "thief (street/crime slang)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, crime reporting",
+      "example": "Agarraron al choro en el mercado.",
+      "contrast": {
+        "term": "ladrón",
+        "note": "Neutral/legal; choro is street register, can insult"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "popular_media",
+        "name": "Psicología y Mente Ecuador expressions; InHispania list",
+        "date": "2026-12-14",
+        "url": "https://psicologiaymente.com/reflexiones/palabras-expresiones-ecuatorianas"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — keep as warning only, never recommended",
+      "confidence": "medium",
+      "skew_note": "Popular/media list: secondary source, needs dictionary/corpus validation. Derogatory in direct address: needs Arturo framing.",
+      "evidence_phrase": "Choro: palabra que quiere decir ladrón",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "WARNINGS-ONLY. ASALE thief Ve/Ec/Bo/Ch/Ar/Pe broader than Costa; DAE chorear not choro.",
+        "sources": [
+          "UDEP citing ASALE https://www.udep.edu.pe/castellanoactual/chapa-tu-choro-dos-peruanismos-al-paso/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

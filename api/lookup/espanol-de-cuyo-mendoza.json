@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "espanol-de-cuyo-mendoza",
+  "found": 1,
+  "entries": [
+    {
+      "term": "español de Cuyo (Mendoza)",
+      "meaning": "Cuyo variety (Mendoza, San Juan, San Luis): yeísmo without porteño sh, historical affinity with Chilean Spanish across the Andes",
+      "place": {
+        "country": "AR",
+        "region": "Cuyo",
+        "city": "Mendoza",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Mendoza/Cuyo speakers",
+      "example": "— (spoken regional variety; written voseo shared)",
+      "contrast": {
+        "term": "rioplatense porteño",
+        "note": "Regional-variation guardrail: absence of sh is not an error; do not force porteño pronunciation/slang on Mendoza-facing voice work. Vocabulary differences need native Cuyo reviewer — none asserted here."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Argentina, región de Cuyo; paisaje lingüístico",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Phonetic description from secondary sources; no Cuyo-specific lexicon claimed without reviewer, hence medium.",
+        "sources": [
+          "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
+          "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

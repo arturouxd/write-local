@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "chingar",
+  "found": 1,
+  "entries": [
+    {
+      "term": "chingar / chingón",
+      "meaning": "WARNING ONLY — vulgar family: chingar = to bother/harm/rape/ruin, chingarse = to sacrifice oneself or break down; chingón = excellent/top (praise, still vulgar)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "vulgar",
+      "who_uses_it": "warning only — never in customer copy",
+      "example": "(warning only) 'Eres un chingón' es elogio entre amigos y grosería en una junta.",
+      "contrast": {
+        "term": "molestar / dañar; excelente / fregón (milder)",
+        "note": "CULTURAL RISK: positive chingón does not make the family safe at work or with customers"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM), entry chingar; Diccionario de mexicanismos (AML, 2010) entry chingón via LEO forum citation",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM marks chingar grosero y ofensivo: molestar/causar grave daño, violar, sacrificarse, fracasar. AML: chingón pop/coloq/vulgar, competente; muy bonito o de excelente calidad. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/Ver/chingar"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

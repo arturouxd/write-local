@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "sale-sale-y-vale",
+  "found": 1,
+  "entries": [
+    {
+      "term": "sale (sale y vale)",
+      "meaning": "OK, deal, agreed, sounds good",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers, everyday arrangements",
+      "example": "—Te mando el archivo hoy. —Sale, gracias.",
+      "contrast": {
+        "term": "vale (España); de acuerdo; listo",
+        "note": "Sale closes an agreement warmly; vale alone reads Spain in MX chat"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Cultura Colectiva, 'Qué significa sale y vale'",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Documented in Mexican caló since at least 1994 (Morralla del caló mexicano, per secondary source); no AML dictionary entry found — medium confidence. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://culturacolectiva.com/arte/letras/que-significa-sale-y-vale/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

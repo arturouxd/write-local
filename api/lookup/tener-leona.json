@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "tener-leona",
+  "found": 1,
+  "entries": [
+    {
+      "term": "tener leona",
+      "meaning": "to be very hungry",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Tengo leona, vamos por un encebollado.",
+      "contrast": {
+        "term": "tener hambre",
+        "note": "Standard, no local color"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "local_radio_social",
+        "name": "Radio i99 Guayaquil slang reel; Omnia urban idioms table",
+        "date": "2026-12-14",
+        "url": "https://www.facebook.com/gilbertoecua/videos/752329737269257/"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "draft",
+      "confidence": "medium",
+      "skew_note": "Local radio social reel: playful identity performance, young/urban skew; validate register before any rule.",
+      "evidence_phrase": "tengo hambre becomes tengo leona",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Tener/estar con la leona very hungry media; one list narrows to cannabis munchies.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

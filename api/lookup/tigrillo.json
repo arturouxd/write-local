@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "tigrillo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "tigrillo",
+      "meaning": "mashed green plantain scrambled with egg, cheese, chicharrón",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Zaruma",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "El Oro origin, now wider",
+      "example": "Un tigrillo con café para desayunar.",
+      "contrast": {
+        "term": "verde majado con huevo",
+        "note": "Zaruma/El Oro origin; sources vary on wider spread, hence medium"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Ecuador (El Viajero Feliz)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — approved as written",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE only wild-cat senses, no food; INPC official Zaruma heritage secondary strong but not primary dictionary.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/tigrillo",
+          "INPC https://www.patrimoniocultural.gob.ec/el-tigrillo-de-zaruma-fue-incluido-en-el-patrimonio-cultural-inmaterial-del-ecuador/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

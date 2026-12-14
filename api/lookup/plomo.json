@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "plomo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "plomo",
+      "meaning": "bullets, gunfire (crime headline metonymy)",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": "Guayaquil",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "crónica roja headlines",
+      "example": "El titular resumía el ataque como puro plomo.",
+      "contrast": {
+        "term": "balas / disparos",
+        "note": "Neutral terms; plomo is sensational headline register"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "cronica_roja",
+        "name": "Diario Extra headline sample in UEES thesis",
+        "date": "2026-12-14",
+        "url": "http://repositorio.uees.edu.ec/bitstream/123456789/369/1/Incidencia%20de%20la%20Ley%20Org%C3%A1nica%20de%20Comunicaci%C3%B3n%20en%20los%20medios%20que%20difunden%20cr%C3%B3nica%20roja.%20Caso%20Diari.pdf"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — keep as warning only, never recommended",
+      "confidence": "medium",
+      "skew_note": "Crónica roja / popular press: crime and sensational register. Evidence people say it, not a customer-communication norm.",
+      "evidence_phrase": "¡Le partió el corazón a plomo!",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "WARNINGS-ONLY. Plata o plomo / correrle plomo secondary; broader LatAm crime slang.",
+        "sources": []
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

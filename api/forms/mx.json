@@ -1,0 +1,1388 @@
+{
+  "tool": "write-local",
+  "country": "MX",
+  "country_name": "Mexico",
+  "count": 36,
+  "generated": "2026-12-14",
+  "note": "Local forms are identity to conserve, not errors to fix. Entries carry source, status, and confidence; draft means draft.",
+  "entries": [
+    {
+      "term": "ahorita",
+      "meaning": "in a little while / right now / later — deliberately elastic; exact time depends on tone and context, can shade to 'not yet / maybe never'",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, customer service",
+      "example": "Ahorita le mando la cotización. (Confirm a clock time if it matters.)",
+      "contrast": {
+        "term": "ahora mismo / enseguida",
+        "note": "Ahorita softens commitment; for a deadline write the hour, do not translate it as 'right now' by default"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entry ahorita; UNAM Global on diminutives",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Mx sense: dentro de un momento, más tarde. UNAM: minutes to hours or indefinite; signals willingness, chronology dilutes. Ambiguity is the point — flag, do not resolve silently. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/ahorita",
+          "UNAM Global https://unamglobal.unam.mx/global_revista/por-que-mexicanos-decimos-ahorita-diminutivos/"
+        ]
+      }
+    },
+    {
+      "term": "mande",
+      "meaning": "polite 'pardon? / yes, tell me' when called or when not hearing",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, service encounters, family",
+      "example": "—Señora, disculpe. —Mande, dígame.",
+      "contrast": {
+        "term": "¿qué? / ¿cómo?",
+        "note": "¿Qué? alone can sound abrupt; mande is the polite local reply, also in Ecuador"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM, El Colegio de México), entry mande",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM: expresión de cortesía al contestar a quien llama o cuando no se ha escuchado. Conserve in MX service dialogue. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/Ver/mande"
+        ]
+      }
+    },
+    {
+      "term": "¿qué onda?",
+      "meaning": "hi, what's up, how's it going (informal greeting)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "friends, peers, youth-leaning",
+      "example": "¿Qué onda? ¿Cómo te fue en la chamba?",
+      "contrast": {
+        "term": "¿cómo estás? / buenos días",
+        "note": "Warm peer greeting; in formal customer copy it reads too familiar"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM), entry onda",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM: ¡Qué onda! interj. saludo informal. Also buena/mala onda = good/bad vibe or person. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/ver/onda"
+        ]
+      }
+    },
+    {
+      "term": "chido / chida",
+      "meaning": "cool, great, nice, good-looking",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, especially youth",
+      "example": "Qué chido quedó el diseño, gracias.",
+      "contrast": {
+        "term": "guay (España); chévere (Colombia/Ecuador)",
+        "note": "Guay marks Spain; chido is the Mexican approval word. Northwest variant: chilo"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entry chido; DEM",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Mx pop.: bonito, lindo; muy bueno. DEM: bueno, bonito o apreciable. Regional variant chilo (Sonora/Sinaloa/Baja California) secondary — reviewer to confirm spread. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/chido",
+          "DEM https://dem.colmex.mx/Ver/chido"
+        ]
+      }
+    },
+    {
+      "term": "padre (qué padre)",
+      "meaning": "great, lovely, very good (adjective, not 'father')",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, all ages",
+      "example": "¡Qué padre que ya llegó su pedido!",
+      "contrast": {
+        "term": "genial / estupendo",
+        "note": "Qué padre is everyday praise; padrísimo = even better. Do not read as 'father'"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de la lengua española (DLE, RAE-ASALE), entry padre; Instituto Cervantes CVC voces hispánicas",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE sense 8: adj. coloquial México, muy bueno. CVC lists padre 'bueno', padrísimo 'buenísimo' as mexicanismos. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DLE https://dle.rae.es/padre",
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    },
+    {
+      "term": "no manches",
+      "meaning": "no way! / you're kidding / wow (softened exclamation of surprise or disbelief)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers and family",
+      "example": "¡No manches! ¿Ya te entregaron el carro?",
+      "contrast": {
+        "term": "no me digas / no puede ser",
+        "note": "Euphemism for vulgar no mames; sayable in mixed company but still informal — not for formal customer copy"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "media",
+        "name": "Cultura Colectiva, 'Qué significa no manches' (citing Academia Mexicana de la Lengua consultas)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary source reports AML documents it as euphemism of no mames; formal Diccionario de mexicanismos entry unconfirmed — hence medium, still draft. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://culturacolectiva.com/arte/letras/que-significa-no-manches/"
+        ]
+      }
+    },
+    {
+      "term": "órale",
+      "meaning": "wow / OK, agreed / come on, hurry / encouragement — meaning set by tone",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, all ages",
+      "example": "Órale, nos vemos a las seis en la entrada.",
+      "contrast": {
+        "term": "vale / venga / de acuerdo",
+        "note": "One word, several jobs: surprise, agreement, urging. Neutral vale reads Spain"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "reference",
+        "name": "Mexicanismos references citing Diccionario breve de mexicanismos (Academia Mexicana de la Lengua)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Consistent secondary glosses: surprise, acceptance, enthusiasm, soft urging. No primary AML/ASALE entry opened — reviewer to confirm. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.culturagenial.com/es/palabras-mexicanas/",
+          "https://conceptualia.es/ejemplos/ejemplos-de-mexicanismos/"
+        ]
+      }
+    },
+    {
+      "term": "sale (sale y vale)",
+      "meaning": "OK, deal, agreed, sounds good",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers, everyday arrangements",
+      "example": "—Te mando el archivo hoy. —Sale, gracias.",
+      "contrast": {
+        "term": "vale (España); de acuerdo; listo",
+        "note": "Sale closes an agreement warmly; vale alone reads Spain in MX chat"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Cultura Colectiva, 'Qué significa sale y vale'",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Documented in Mexican caló since at least 1994 (Morralla del caló mexicano, per secondary source); no AML dictionary entry found — medium confidence. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://culturacolectiva.com/arte/letras/que-significa-sale-y-vale/"
+        ]
+      }
+    },
+    {
+      "term": "ándale",
+      "meaning": "come on / hurry up / exactly, that's it / encouragement (tone decides); ándele = polite usted form",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Ándale, ya es hora de salir.",
+      "contrast": {
+        "term": "venga / vamos / exacto",
+        "note": "Ándale urges or confirms; ándele keeps usted politeness in service speech"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario breve de mexicanismos (Guido Gómez de Silva, Academia Mexicana de la Lengua / FCE, 2001), entry andar",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "AML breve: ¡ándale! anímate a hacerlo; sí. ¡ándele! anímese; sí. Register pair is the customer-communication point. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.scribd.com/doc/18649748/Diccionario-de-Mexicanismos"
+        ]
+      }
+    },
+    {
+      "term": "híjole",
+      "meaning": "gee, yikes — surprise, worry, dismay (mild)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general",
+      "example": "Híjole, se me olvidaron las llaves.",
+      "contrast": {
+        "term": "¡vaya! / ¡caramba!",
+        "note": "Mild, family-safe exclamation; do not upgrade it to a vulgarity"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "academic",
+        "name": "Español práctico (University of Texas at Arlington, Pressbooks), variación en español",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Academic textbook lists híjole among typically Mexican expressions; secondary glosses: surprise/doubt/worry. Primary dictionary entry not opened. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://uta.pressbooks.pub/espanolpractico/chapter/capitulo-5-variacion-en-espanol/"
+        ]
+      }
+    },
+    {
+      "term": "tantito",
+      "meaning": "a little bit / a short moment (softening diminutive)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, service encounters",
+      "example": "Espéreme tantito, ahorita le confirmo.",
+      "contrast": {
+        "term": "un poco / un momento",
+        "note": "Tantito softens the ask; bare espere can sound brusque. Pair with ahorita = elastic wait"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "reference",
+        "name": "Mexicanismos references (Ejemplode; UTA Español práctico on diminutives)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Diminutive system (ahorita, tantito, cafecito) softens requests in MX. Amount/time stays vague — give clock times in customer copy. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.ejemplode.com/espanol/mexicanismos/",
+          "https://uta.pressbooks.pub/espanolpractico/chapter/capitulo-5-variacion-en-espanol/"
+        ]
+      }
+    },
+    {
+      "term": "platicar",
+      "meaning": "to chat, talk things over; (popular) to tell/relate something",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, customer service",
+      "example": "Platicamos mañana y le confirmo el precio.",
+      "contrast": {
+        "term": "charlar / conversar / hablar",
+        "note": "Platicar is the everyday MX verb for a conversation; charlar reads Spain-leaning"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM), entry platicar",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM: hablar o conversar intercambiando ideas; popular: contar o relatar. 'Le platico' = let me tell you, common service opener. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/Ver/platicar"
+        ]
+      }
+    },
+    {
+      "term": "computadora",
+      "meaning": "computer (not ordenador)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, work and customer copy",
+      "example": "Su computadora ya está lista para recoger.",
+      "contrast": {
+        "term": "ordenador (España)",
+        "note": "Ordenador is understood but marks Spain instantly; computadora is the MX norm, formal included"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Mexicanismos / lexical-variation references (DLE-ASALE based)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Standard MX form in official and customer writing; americanism, not slang. Contrast with Spain ordenador. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://conceptualia.es/ejemplos/ejemplos-de-mexicanismos/"
+        ]
+      }
+    },
+    {
+      "term": "celular",
+      "meaning": "mobile phone (not móvil)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, customer copy",
+      "example": "¿Me comparte su número de celular para el aviso?",
+      "contrast": {
+        "term": "móvil (España)",
+        "note": "Móvil as a noun reads Spain; celular is the MX norm at every register"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM), entry celular",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM sense 3: teléfono celular, with example 'Perdí mi celular en el camión'. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/ver/celular"
+        ]
+      }
+    },
+    {
+      "term": "¿le queda bien?",
+      "meaning": "does that time/day work for you? (scheduling formula; also 'does it suit/fit you')",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "customer service, appointments",
+      "example": "¿Le queda bien el jueves a las cinco o el viernes a las once?",
+      "contrast": {
+        "term": "¿le viene bien? (España); ¿le conviene?",
+        "note": "Quedar bien = works for your schedule; offer concrete options, do not ask open-ended '¿cuándo puede?'"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "media",
+        "name": "Mexican appointment-booking usage examples (BookedUp México)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Attested MX service formula in booking examples. General Spanish quedar, MX scheduling preference — reviewer to confirm strength of claim; medium. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://bookeduphq.com/mx/desarrollos-a-la-medida"
+        ]
+      }
+    },
+    {
+      "term": "recoger",
+      "meaning": "to pick up (a parcel, order, repaired item) — preferred over retirar in MX customer copy",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, shops and couriers",
+      "example": "Su pedido ya está listo para recoger en sucursal.",
+      "contrast": {
+        "term": "retirar (Ecuador-leaning in pickup context)",
+        "note": "Both understood in MX; recoger / recoger en tienda is the everyday MX formula, retiro en sucursal also occurs in courier Spanish"
+      },
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "media",
+        "name": "Mexican courier/retail pickup usage (Paquetexpress/FedEx MX, retail recoger en sucursal)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "MX sources mix recoger el paquete and retirar/retiro en sucursal; claim is preference, not exclusivity — medium, reviewer to confirm. Mirror of EC retirar entry. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://elcaminodelpaquete.com/mexico/entregas/fedex-o-paquetexpress-diferencias-para-recibir-un-paquete-en-mexico"
+        ]
+      }
+    },
+    {
+      "term": "camión",
+      "meaning": "city bus / public bus (not only truck)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, transport",
+      "example": "Tome el camión en la esquina y bájese en el centro.",
+      "contrast": {
+        "term": "autobús; bus (Ecuador)",
+        "note": "Autobús is understood/formal; camión is what directions sound like. Never coger el camión in MX"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entry camión",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE: m. Mx. autobús, vehículo de transporte público. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/camión"
+        ]
+      }
+    },
+    {
+      "term": "banqueta",
+      "meaning": "sidewalk, pavement",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, directions and addresses",
+      "example": "La entrada está sobre la banqueta, junto a la farmacia.",
+      "contrast": {
+        "term": "acera (España); vereda (Ecuador/Cono Sur)",
+        "note": "Acera is understood; banqueta is the MX street word. Elsewhere banqueta can be a small bench"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Instituto Cervantes CVC, Catálogo de voces hispánicas: México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "CVC: banqueta 'acera, vereda', shared with Centroamérica; DLE marks Guatemala y México per secondary check. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    },
+    {
+      "term": "alberca",
+      "meaning": "swimming pool",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, hotels, housing, leisure",
+      "example": "La alberca abre a las siete de la mañana.",
+      "contrast": {
+        "term": "piscina; pileta (Argentina)",
+        "note": "Piscina is understood; alberca is the MX word guests expect. In Spain alberca is an irrigation tank"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Instituto Cervantes CVC, Catálogo de voces hispánicas: México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "CVC lists alberca 'piscina' as mexicanismo; DLE marks México per secondary check. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    },
+    {
+      "term": "departamento",
+      "meaning": "apartment, flat (depa in casual speech)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, housing and addresses",
+      "example": "El departamento está en el tercer piso.",
+      "contrast": {
+        "term": "piso (España); apartamento",
+        "note": "Piso in MX = floor/storey, not the home; departamento avoids the ambiguity"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Lexical-variation references (España/América)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "MX/Argentina departamento vs Spain piso vs Colombia/Venezuela apartamento. Depa shortening secondary, reviewer to confirm register. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://conceptualia.es/ejemplos/ejemplos-de-lexico-regional-y-lexico-generacional/"
+        ]
+      }
+    },
+    {
+      "term": "manejar",
+      "meaning": "to drive (a car)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, transport and services",
+      "example": "¿Usted maneja o prefiere que le mandemos un chofer?",
+      "contrast": {
+        "term": "conducir (España)",
+        "note": "Conducir is formal/understood; manejar is the everyday MX verb, formal included"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Instituto Cervantes CVC, lexical variation España/América",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "CVC contrast: conducir (peninsular) / manejar (América). Culto americanismo, not slang. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://cvc.cervantes.es/ENSENANZA/biblioteca_ele/asele/pdf/13/13_0740.pdf"
+        ]
+      }
+    },
+    {
+      "term": "carro / coche",
+      "meaning": "car — carro dominant in the north and much of MX; coche common in the capital/centre",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general; carro north-leaning, coche centre-leaning",
+      "example": "Deje el carro en el estacionamiento de atrás.",
+      "contrast": {
+        "term": "auto (Cono Sur); coche (España)",
+        "note": "Both work nationally; matching the customer's word (carro vs coche) signals local ear. Auto reads Cono Sur"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Lexical-variation and regional references (Sonora carro usage; España/América tables)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "North/centre split is a tendency, not a rule; Sonora source says carro only there. Reviewer to confirm capital coche preference — medium. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://conceptualia.es/castellano/lengua/variedades-linguisticas/",
+          "http://www.elembrion.com/2016/08/"
+        ]
+      }
+    },
+    {
+      "term": "chamba",
+      "meaning": "work, job (colloquial); chambear = to work",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers",
+      "example": "Mañana tengo mucha chamba, platicamos en la tarde.",
+      "contrast": {
+        "term": "trabajo / empleo; curro (España)",
+        "note": "Warm everyday word; formal/customer copy should use trabajo"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE) / DEM via Puro Raza dictionary",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE/DEM-backed gloss: trabajo, ocupación con la que uno se gana la vida. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.puroraza.com/diccionario/c"
+        ]
+      }
+    },
+    {
+      "term": "feria",
+      "meaning": "loose change, small money; by extension cash",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "shops, markets, transport",
+      "example": "¿Trae feria para el camión? No tengo cambio.",
+      "contrast": {
+        "term": "cambio / monedas; calderilla (España)",
+        "note": "¿Tiene feria? asks for change, not about a fair. Context decides"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE) via Puro Raza dictionary",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE-backed: dinero, sobre todo el suelto o el cambio. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.puroraza.com/diccionario/f"
+        ]
+      }
+    },
+    {
+      "term": "torta",
+      "meaning": "sandwich on a bolillo/telera roll (not cake)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general, food and menus",
+      "example": "Una torta de jamón con aguacate, por favor.",
+      "contrast": {
+        "term": "pastel (cake in MX); bocadillo (España)",
+        "note": "In MX cake is pastel; torta on a menu is a filled roll. Renaming it loses the dish"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Lexical-variation references (torta MX vs Argentina/Chile cake)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Torta ahogada (Guadalajara) etc. are named variants; keep torta and gloss if needed. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://edujuega.com/preguntas-y-respuestas/palabras-de-latinoamerica/"
+        ]
+      }
+    },
+    {
+      "term": "cuate",
+      "meaning": "close friend, buddy",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, peers",
+      "example": "Voy a ver a mis cuates el sábado.",
+      "contrast": {
+        "term": "amigo; colega (España); pana (Ecuador)",
+        "note": "Cuate is the warm MX friend word; pana marks Ecuador/Caribbean"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Mexicanismos references; HLRnet español coloquial en México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "From náhuatl cóatl per DLE etymology (secondary). Also twin sense in general Spanish. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
+        ]
+      }
+    },
+    {
+      "term": "fresa",
+      "meaning": "posh, preppy, well-off and refined (class label, often mocking); also strawberry",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "youth and social commentary",
+      "example": "Habla bien fresa, con todo y diminutivos.",
+      "contrast": {
+        "term": "pijo/a (España); aniñado/a (Ecuador); cheto (Argentina)",
+        "note": "Class-mocking tone must be flagged, not neutralized; never label a customer fresa"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "Mexican slang references; HLRnet español coloquial en México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Fresa vs naco is a class axis; naco is more pejorative and excluded here pending reviewer. Medium: no primary dictionary entry opened. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
+        ]
+      }
+    },
+    {
+      "term": "chilango / chilanga",
+      "meaning": "person from Mexico City (capital identity; reclaimed by many, can sting from outsiders)",
+      "place": {
+        "country": "MX",
+        "region": "Centro",
+        "city": "Ciudad de México",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "capital identity, national banter",
+      "example": "Es chilanga, conoce el Metro de memoria.",
+      "contrast": {
+        "term": "capitalino/a",
+        "note": "Capitalino is neutral; chilango carries pride or mockery depending on who says it"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de americanismos (ASALE), entries shilango / Chilangolandia",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE: chilango relativo al Distrito Federal; Chilangolandia = Ciudad de México, pop. fest. Pejorative history secondary — reviewer to confirm current charge. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/shilango",
+          "ASALE https://www.asale.org/damer/Chilangolandia"
+        ]
+      }
+    },
+    {
+      "term": "regio / regia",
+      "meaning": "person from Monterrey, Nuevo León (short for regiomontano/a)",
+      "place": {
+        "country": "MX",
+        "region": "Noreste",
+        "city": "Monterrey",
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Monterrey identity, national media",
+      "example": "Los regios llegan mañana para la junta.",
+      "contrast": {
+        "term": "regiomontano/a; norteño/a",
+        "note": "Regio is Monterrey specifically, not all northerners; elsewhere regio can mean great/royal"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Cultura Colectiva, 'Qué significa regio en Monterrey'",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary source: AML documents regiomontano; abbreviated regio as demonym unconfirmed in AML dictionary — medium. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://culturacolectiva.com/arte/letras/que-significa-regio-monterrey/"
+        ]
+      }
+    },
+    {
+      "term": "morro / morra",
+      "meaning": "kid, young person; morra also girlfriend (northwest)",
+      "place": {
+        "country": "MX",
+        "region": "Noroeste",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Sonora, Sinaloa, Baja California and wider north",
+      "example": "Los morros ya salieron de la escuela.",
+      "contrast": {
+        "term": "chamaco/a (centre); niño/a, joven",
+        "note": "Chamaco is the centre word; morro marks the northwest. Morra = girlfriend can surprise outsiders"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "DEM regional marks via TripleTrad regionalismos; Redalyc Sonora study (morro, bato, plebe)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM marks morro/plebe noroeste, huerco noreste (secondary report). Academic Sonora study treats morro/bato/plebe as emblematic regional words. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://www.tripletrad.com.mx/regionalismos-de-mexico/",
+          "https://www.redalyc.org/journal/442/44253203004/"
+        ]
+      }
+    },
+    {
+      "term": "mare (máre)",
+      "meaning": "wow! / oh my — surprise, admiration or complaint (Yucatán)",
+      "place": {
+        "country": "MX",
+        "region": "Sureste (Yucatán)",
+        "city": "Mérida",
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Yucatán, Maya-influenced Spanish",
+      "example": "¡Mare, qué bien te quedó el corte!",
+      "contrast": {
+        "term": "¡órale! / ¡híjole! (general MX)",
+        "note": "Mare instantly places speech in Yucatán; general MX exclamations erase that"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "Yucatecan expressions references (Descubro; Yucatán Acontece)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Secondary regional glossaries only; spelling mare/máre/maare varies, current frequency debated — medium, native Yucatecan reviewer needed. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://descubro.mx/frases-de-yucatecos-palabras/",
+          "https://yucatanacontece.com/2024/08/influencia-de-la-cultura-maya-en-las-expresiones-yucatecas/"
+        ]
+      }
+    },
+    {
+      "term": "coger",
+      "meaning": "WARNING ONLY — vulgar in Mexico: to have sex. Never 'take/catch' as in Spain/Ecuador",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "vulgar",
+      "who_uses_it": "warning only — never in customer copy",
+      "example": "(warning only) No diga 'coger el camión' en México; diga 'tomar el camión'.",
+      "contrast": {
+        "term": "tomar / agarrar (el camión, un taxi)",
+        "note": "CULTURAL RISK: ordinary transport verb in Spain/Ecuador, vulgar sexual verb in MX"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de la lengua española (DLE, RAE-ASALE), entry coger",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE sense 14a: malsonante, México (among others), realizar el coito. Checker must flag, never suggest. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DLE https://dle.rae.es/coger"
+        ]
+      }
+    },
+    {
+      "term": "pinche",
+      "meaning": "WARNING ONLY — rude intensifier: damn/lousy (pinche + noun); also stingy in older sense",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "vulgar",
+      "who_uses_it": "warning only — never in customer copy",
+      "example": "(warning only) 'Se cayó la pinche taza' entre amigos; nunca a un cliente.",
+      "contrast": {
+        "term": "maldito / condenado (still rude); omit in customer copy",
+        "note": "CULTURAL RISK: among friends it can be mere emphasis; to a customer it is an insult"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "media",
+        "name": "El Universal on DLE profanities; CVC voces hispánicas (pinche 'maldito')",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE via El Universal: MX adjetivo despectivo, despreciable. CVC: pinche 'maldito; tratamiento de cercanía' — closeness does not make it customer-safe. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://eluniversal-eluniversal-prod.web.arc-cdn.net/cultura/letras/que-significa-pendejo-y-mierda-para-la-rae/",
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    },
+    {
+      "term": "güey (wey)",
+      "meaning": "dude/mate between close friends; also fool, some guy, partner — tone and relationship decide",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "close friends, youth; risky with strangers, elders, customers",
+      "example": "¿Qué onda, güey? (solo entre cuates de confianza)",
+      "contrast": {
+        "term": "cuate / amigo; señor/señora in service",
+        "note": "REGISTER RISK: warm vocative inside the group, insult ('fool') outside it. Never open customer copy with güey"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "academic",
+        "name": "Academia Mexicana de la Lengua, 'Güey: ¿de dónde viene una de las palabras más mexicanas?' (UNAM linguist cited)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "AML article: from buey, originally pejorative (fool), resemanticized to friend/generic person/partner; ASALE registers MX/El Salvador/Nicaragua. DLE only 'persona tonta' per secondary — dictionary lag. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "AML https://academia.org.mx/poema-del-dia/item/gueey-de-donde-viene-una-de-las-palabras-mas-mexicanas"
+        ]
+      }
+    },
+    {
+      "term": "chingar / chingón",
+      "meaning": "WARNING ONLY — vulgar family: chingar = to bother/harm/rape/ruin, chingarse = to sacrifice oneself or break down; chingón = excellent/top (praise, still vulgar)",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "vulgar",
+      "who_uses_it": "warning only — never in customer copy",
+      "example": "(warning only) 'Eres un chingón' es elogio entre amigos y grosería en una junta.",
+      "contrast": {
+        "term": "molestar / dañar; excelente / fregón (milder)",
+        "note": "CULTURAL RISK: positive chingón does not make the family safe at work or with customers"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario del español de México (DEM), entry chingar; Diccionario de mexicanismos (AML, 2010) entry chingón via LEO forum citation",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DEM marks chingar grosero y ofensivo: molestar/causar grave daño, violar, sacrificarse, fracasar. AML: chingón pop/coloq/vulgar, competente; muy bonito o de excelente calidad. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DEM https://dem.colmex.mx/Ver/chingar"
+        ]
+      }
+    },
+    {
+      "term": "pelaná",
+      "meaning": "WARNING ONLY — Yucatán: strong Maya-derived insult (lit. your mother's vagina); among friends can be joking address",
+      "place": {
+        "country": "MX",
+        "region": "Sureste (Yucatán)",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "vulgar",
+      "who_uses_it": "Yucatán, warning only — never in customer copy",
+      "example": "(warning only) En Yucatán puede oírse entre amigos; no lo use con clientes.",
+      "contrast": {
+        "term": "cabrón (still vulgar); omit",
+        "note": "CULTURAL RISK: literal force is a mother insult; joking in-group use does not transfer to outsiders"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "media",
+        "name": "SIPSE, Miguel Güémez Pineda column on Yucatecan profanity",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Regional press etymology peel + na' (madre); meanings cabrón/vago/interjection. No ASALE/AML entry opened — medium, Yucatecan reviewer needed. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://sipse.com/opinion/voces-groseras-ofensivas-columna-miguel-guemez-pineda-129017.html"
+        ]
+      }
+    }
+  ]
+}

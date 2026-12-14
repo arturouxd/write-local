@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "padre-que-padre",
+  "found": 1,
+  "entries": [
+    {
+      "term": "padre (qué padre)",
+      "meaning": "great, lovely, very good (adjective, not 'father')",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, all ages",
+      "example": "¡Qué padre que ya llegó su pedido!",
+      "contrast": {
+        "term": "genial / estupendo",
+        "note": "Qué padre is everyday praise; padrísimo = even better. Do not read as 'father'"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario de la lengua española (DLE, RAE-ASALE), entry padre; Instituto Cervantes CVC voces hispánicas",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DLE sense 8: adj. coloquial México, muy bueno. CVC lists padre 'bueno', padrísimo 'buenísimo' as mexicanismos. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "DLE https://dle.rae.es/padre",
+          "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

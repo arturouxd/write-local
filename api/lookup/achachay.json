@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "achachay",
+  "found": 1,
+  "entries": [
+    {
+      "term": "achachay",
+      "meaning": "interjection: brrr, how cold!",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general Sierra",
+      "example": "¡Achachay! Cierre la ventana, por favor.",
+      "contrast": {
+        "term": "¡qué frío!",
+        "note": "Kichwa-rooted; in Peru achachay can signal fear, not cold"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "reference",
+        "name": "El español coloquial en Ecuador (HLRnet reference page)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE SW-CO/EC/PE cold interjection; Academia DAE presentation cites it. Sierra narrowing secondary.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/achachay"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

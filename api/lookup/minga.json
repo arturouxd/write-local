@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "minga",
+  "found": 1,
+  "entries": [
+    {
+      "term": "minga",
+      "meaning": "communal collective work for a shared benefit",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "communities, especially Andean and rural",
+      "example": "El sábado hay minga para limpiar el parque.",
+      "contrast": {
+        "term": "trabajo comunitario",
+        "note": "No equivalent institution word in Spain Spanish; keep minga and gloss it"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE from Quichua minka: collective communal work for group benefit. Andean-wide.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/minga/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

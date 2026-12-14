@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "merienda",
+  "found": 1,
+  "entries": [
+    {
+      "term": "merienda",
+      "meaning": "evening meal, dinner (not an afternoon snack)",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general",
+      "example": "La merienda es a las siete en la casa.",
+      "contrast": {
+        "term": "cena",
+        "note": "Spain/Mexico merienda = afternoon snack; meal-time mismatch breaks schedules"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE MX+EC popular register dinner/evening meal. Register 'popular' worth reflecting.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/merienda"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

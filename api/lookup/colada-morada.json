@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "colada-morada",
+  "found": 1,
+  "entries": [
+    {
+      "term": "colada morada",
+      "meaning": "thick purple-corn and fruit drink for Día de Difuntos, with guaguas de pan",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "seasonal, Oct-Nov",
+      "example": "En noviembre tomamos colada morada con guagua de pan.",
+      "contrast": {
+        "term": "bebida de maíz morado",
+        "note": "Seasonal and ritual; a generic description erases the calendar meaning"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Quito (Diario El Llamado)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "not_found",
+        "corpes": "not_checked",
+        "academia": "found",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "Academia conference text: Sierra practice before 2 Nov Difuntos with guaguas de pan.",
+        "sources": [
+          "Academia https://www.academiaecuatorianadelalengua.org/estrategias-de-ocultamiento-colada-morada-y-pan-de-finados-por-don-julio-pazos-barrera/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

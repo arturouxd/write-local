@@ -14,9 +14,18 @@
     "skill": "skills/write-local/SKILL.md",
     "mcp_server": "mcp_server.py",
     "cli": "checker.py",
-    "web": "index.html",
+    "web": "https://arturouxd.github.io/write-local/",
     "openapi": "openapi.yaml",
-    "doors": "DOORS.md"
+    "doors": "DOORS.md",
+    "static_api": "https://arturouxd.github.io/write-local/api/index.json",
+    "static_api_forms": {
+      "EC": "https://arturouxd.github.io/write-local/api/forms/ec.json",
+      "MX": "https://arturouxd.github.io/write-local/api/forms/mx.json",
+      "AR": "https://arturouxd.github.io/write-local/api/forms/ar.json"
+    },
+    "static_api_lookup": "https://arturouxd.github.io/write-local/api/lookup/<term-slug>.json",
+    "server": "server.py",
+    "install_pack": "dist/write-local-install.zip"
   },
   "data": "data/",
   "eval": "evals/run_eval.py",

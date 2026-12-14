@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "veci",
+  "found": 1,
+  "entries": [
+    {
+      "term": "veci",
+      "meaning": "neighbor; warm address even to strangers in shops/markets",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "Sierra-origin, debated nationally",
+      "example": "Buenas tardes, veci, ¿a cómo están las papas?",
+      "contrast": {
+        "term": "vecino/a; amigo/a (Costa)",
+        "note": "Costa speakers often prefer pana/ñaño; do not present veci as universal Ecuadorian"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "academic",
+        "name": "Expresiones del habla actual de Cuenca, Islas 67(211), 2025",
+        "date": "2026-12-14"
+      },
+      "reviewer": "Arturo Gárate, 2026-12-14",
+      "status": "reviewed — approved as written",
+      "confidence": "medium",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE vecino/vecina with direct-address example; often shopkeepers/vendors, not literal neighbors.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/veci/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

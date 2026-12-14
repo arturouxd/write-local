@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "nano",
+  "found": 1,
+  "entries": [
+    {
+      "term": "ñaño / ñaña",
+      "meaning": "brother/sister; warm vocative for a close friend",
+      "place": {
+        "country": "EC",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general, affectionate",
+      "example": "Ya llegué, ñaña, estoy afuera.",
+      "contrast": {
+        "term": "hermano / amigo",
+        "note": "Correct but colder; ñaño carries affection a generic term loses"
+      },
+      "classification_if_mismatched": "REGISTER",
+      "source": {
+        "type": "dictionary",
+        "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE excerpt lists lemma ñaño,-a; DAE presentation glosses hermano. Warm vocative rests on secondary EC sources. Colombia ñaño=spoiled caution.",
+        "sources": [
+          "DAE index https://recursos.educacion.gob.ec/diccionario/",
+          "Academia DAE presentation https://www.academiaecuatorianadelalengua.org/la-ael-presenta-su-diccionario-academico-de-ecuatorianismos/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

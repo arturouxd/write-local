@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "ayampaco",
+  "found": 1,
+  "entries": [
+    {
+      "term": "ayampaco",
+      "meaning": "Shuar leaf-wrapped grilled chicken/fish with Amazonian vegetables",
+      "place": {
+        "country": "EC",
+        "region": "Amazonía",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Morona Santiago, Shuar cooking",
+      "example": "El ayampaco se sirve con yuca y guayusa.",
+      "contrast": {
+        "term": "envuelto a la brasa",
+        "note": "Related to maito but Shuar-named; do not collapse the two"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Turismo Región Amazónica Ecuador (ViajandoX)",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "ASALE Ec. yuca/palmito/pork/chicken in bijao over embers. Shuar/Amazonía unmarked.",
+        "sources": [
+          "ASALE https://www.asale.org/damer/ayampaco"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

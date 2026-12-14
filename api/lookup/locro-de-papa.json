@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "locro-de-papa",
+  "found": 1,
+  "entries": [
+    {
+      "term": "locro de papa",
+      "meaning": "thick potato-cheese soup served with avocado",
+      "place": {
+        "country": "EC",
+        "region": "Sierra",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "general Sierra, menus",
+      "example": "De entrada tenemos locro de papa con aguacate.",
+      "contrast": {
+        "term": "sopa de patata (España)",
+        "note": "Patata reads Spain; in Ecuador it is papa, and locro is a specific dish"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Ecuador: platos por regiones",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE locro thick papa chola stew cheese/milk avocado; ASALE locro de papas Ec. Sierra unmarked; locro broader Andean.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/locro/",
+          "ASALE https://www.asale.org/damer/locro"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

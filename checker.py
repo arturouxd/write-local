@@ -87,7 +87,8 @@ def check(text, country="MX", register="formal"):
              "register_tu_in_vos_country": ("LOCALE","medium"),  # tú/vos both informal: regional
              "register_usted_in_informal": ("REGISTER","medium"),
              "regional_peninsular": ("LOCALE","medium"), "regional_latam_in_spain": ("LOCALE","medium"),
-             "spanglish_formal": ("STYLE","low"), "style_naturalness": ("STYLE","low")}
+             "spanglish_formal": ("STYLE","low"), "style_naturalness": ("STYLE","low"),
+             "local_form_wrong_country": ("LOCALE","medium")}
     def add(cat, term, why, severity=None, secondary=None):
         cls, sev = CLASS.get(cat, ("STYLE","low"))
         if severity == "danger": cls, sev = "CULTURAL RISK", "critical"
@@ -142,12 +143,34 @@ def check(text, country="MX", register="formal"):
         add("register_mixed", "tú + usted", "Message mixes tú and usted. Pick one and stay with it.", "danger")
     # Local forms are identity to conserve: recognize them, never flag them.
     conserved=[]
+    def variants(term):
+        out=[]
+        for v in [x.strip().lower() for x in term.split("/")]:
+            v=v.split("(")[0].strip()
+            if v: out += [v, v+"s", v+"es"]
+        return out
     for e in load_local_entries(country):
-        for variant in [v.strip() for v in e["term"].split("/")]:
-            if variant and find(t, variant):
+        for variant in variants(e["term"]):
+            if find(t, variant):
                 conserved.append({"term": variant, "meaning": e["meaning"],
                                   "place": e["place"], "status": e["status"]})
                 break
+    # A local form from another country is a LOCALE flag for this audience:
+    # conserved at home, foreign away. (Arturo caught ñaños -> Spain formal PASS.)
+    for other in COUNTRY_FILES:
+        if other == country: continue
+        for e in load_local_entries(other):
+            if e.get("classification_if_mismatched") == "STYLE": continue
+            for variant in variants(e["term"]):
+                if variant in {"usted","vos","podés","tenés","querés","sos","tú"}: continue
+                if find(t, variant):
+                    why = f"'{variant}' is a local form of {other} ({e['meaning']}), not of {country}. Conserved at home, foreign here."
+                    if register == "formal" and "informal" in str(e.get("register","")):
+                        add("local_form_wrong_country", variant, why + " Also informal for a formal audience.", secondary="REGISTER")
+                        flags[-1]["severity"] = "high"
+                    else:
+                        add("local_form_wrong_country", variant, why)
+                    break
     return {"country": country, "register": register, "ok": len(flags) == 0,
             "flags": flags, "conserved_local_forms": conserved}
 

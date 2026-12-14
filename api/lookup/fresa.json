@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "fresa",
+  "found": 1,
+  "entries": [
+    {
+      "term": "fresa",
+      "meaning": "posh, preppy, well-off and refined (class label, often mocking); also strawberry",
+      "place": {
+        "country": "MX",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "youth and social commentary",
+      "example": "Habla bien fresa, con todo y diminutivos.",
+      "contrast": {
+        "term": "pijo/a (España); aniñado/a (Ecuador); cheto (Argentina)",
+        "note": "Class-mocking tone must be flagged, not neutralized; never label a customer fresa"
+      },
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "reference",
+        "name": "Mexican slang references; HLRnet español coloquial en México",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "medium",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "Fresa vs naco is a class axis; naco is more pejorative and excluded here pending reviewer. Medium: no primary dictionary entry opened. Local form conserved when place/register match; classification applies only if mismatched.",
+        "sources": [
+          "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

@@ -1,0 +1,47 @@
+{
+  "tool": "write-local",
+  "term_slug": "decime",
+  "found": 1,
+  "entries": [
+    {
+      "term": "mirá / vení / decime",
+      "meaning": "voseo affirmative imperative: mirá, vení, decí/decime, sentate (final stress; enclitic pronoun drops the written accent)",
+      "place": {
+        "country": "AR",
+        "region": null,
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "informal",
+      "who_uses_it": "general; friendly instructions, ads, service prompts",
+      "example": "Mirá, vení un segundo y decime qué necesitás.",
+      "contrast": {
+        "term": "mira / ven / dime",
+        "note": "CONSERVED when matched to AR informal. Mira/ven/dime with vos, or in AR-facing informal copy, = LOCALE. Formal copy switches the whole frame to usted (mire, venga), not to tú."
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "RAE-ASALE Diccionario panhispánico de dudas, voseo verbal en el imperativo",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — native reviewer",
+      "status": "draft",
+      "confidence": "high",
+      "validation": {
+        "dae": "not_checked",
+        "asale": "found",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "still_draft",
+        "validated_on": "2026-12-14",
+        "notes": "DPD lists decí, salí, vení, tené, hacé, poné vs tuteo di, sal, ven, ten, haz, pon.",
+        "sources": [
+          "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
+          "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

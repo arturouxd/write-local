@@ -1,0 +1,46 @@
+{
+  "tool": "write-local",
+  "term_slug": "bolon-de-verde",
+  "found": 1,
+  "entries": [
+    {
+      "term": "bolón de verde",
+      "meaning": "mashed green plantain ball with cheese and/or chicharrón",
+      "place": {
+        "country": "EC",
+        "region": "Costa",
+        "city": null,
+        "neighborhood": null
+      },
+      "register": "formal+informal",
+      "who_uses_it": "Costa breakfast",
+      "example": "El bolón va con huevo frito y café.",
+      "contrast": {
+        "term": "bola de plátano verde",
+        "note": "Verde = green plantain, not 'green' in general"
+      },
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "media",
+        "name": "Comida típica de Ecuador: platos por regiones",
+        "date": "2026-12-14"
+      },
+      "reviewer": "pending — Arturo Gárate",
+      "status": "validated",
+      "confidence": "high",
+      "validation": {
+        "dae": "found",
+        "asale": "not_checked",
+        "corpes": "not_checked",
+        "academia": "not_checked",
+        "result": "validated",
+        "validated_on": "2026-12-14",
+        "notes": "DAE bolón de verde green-plantain ball cheese/chicharrón. Costa unmarked.",
+        "sources": [
+          "DAE https://recursos.educacion.gob.ec/diccionario/bolon/"
+        ]
+      }
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}
