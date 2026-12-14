@@ -1,0 +1,252 @@
+[
+ {
+  "country": "MX",
+  "expect": [
+   "register_tu_in_formal"
+  ],
+  "id": 1,
+  "register": "formal",
+  "text": "Hola, ¿tienes un minuto para hablar de tu cuenta?"
+ },
+ {
+  "country": "MX",
+  "expect": [
+   "style_naturalness"
+  ],
+  "id": 2,
+  "register": "formal",
+  "text": "Estimada señora López: le escribo para confirmar su cita de mañana. ¿Le viene bien a las diez?"
+ },
+ {
+  "country": "CO",
+  "expect": [
+   "regional_peninsular"
+  ],
+  "id": 3,
+  "register": "informal",
+  "text": "Vale, te llamo luego cuando salga."
+ },
+ {
+  "country": "EC",
+  "expect": [
+   "regional_peninsular"
+  ],
+  "id": 4,
+  "register": "formal",
+  "text": "Su ordenador ya está listo para recoger."
+ },
+ {
+  "country": "MX",
+  "expect": [
+   "regional_peninsular"
+  ],
+  "id": 5,
+  "register": "informal",
+  "text": "Puedes coger el autobús en la esquina."
+ },
+ {
+  "country": "AR",
+  "expect": [
+   "register_tu_in_vos_country"
+  ],
+  "id": 6,
+  "register": "informal",
+  "text": "Hola, ¿tienes tiempo mañana? Quieres que hablemos?"
+ },
+ {
+  "country": "AR",
+  "expect": [],
+  "id": 7,
+  "register": "informal",
+  "text": "Che, ¿tenés tiempo mañana? ¿Querés que hablemos?"
+ },
+ {
+  "country": "AR",
+  "expect": [],
+  "id": 8,
+  "register": "formal",
+  "text": "Estimado señor: ¿tiene usted tiempo mañana para una llamada?"
+ },
+ {
+  "country": "ES",
+  "expect": [
+   "regional_latam_in_spain"
+  ],
+  "id": 9,
+  "register": "formal",
+  "text": "Su carro estará listo el viernes."
+ },
+ {
+  "country": "ES",
+  "expect": [],
+  "id": 10,
+  "register": "informal",
+  "text": "Vale, te llamo luego desde el móvil."
+ },
+ {
+  "country": "US",
+  "expect": [
+   "spanglish_formal"
+  ],
+  "id": 11,
+  "register": "formal",
+  "text": "Por favor checkear su correo y printear el formulario."
+ },
+ {
+  "country": "MX",
+  "expect": [
+   "spanglish_formal"
+  ],
+  "id": 12,
+  "register": "formal",
+  "text": "Gracias por aplicar para el programa."
+ },
+ {
+  "country": "CO",
+  "expect": [
+   "spanglish_formal"
+  ],
+  "id": 13,
+  "register": "formal",
+  "text": "Eso no hace sentido para nuestro equipo."
+ },
+ {
+  "country": "MX",
+  "expect": [
+   "register_mixed"
+  ],
+  "id": 14,
+  "register": "formal",
+  "text": "Dígame, ¿tienes el documento? Su cuenta está al día."
+ },
+ {
+  "country": "PE",
+  "expect": [
+   "tone_too_casual"
+  ],
+  "id": 15,
+  "register": "formal",
+  "text": "Hey, su pedido ya salió."
+ },
+ {
+  "country": "CL",
+  "expect": [],
+  "id": 16,
+  "register": "formal",
+  "text": "Estimado cliente: su pedido fue despachado hoy. Llegará el jueves."
+ },
+ {
+  "country": "MX",
+  "expect": [],
+  "id": 17,
+  "register": "informal",
+  "text": "¿Quieres que te ayude con eso mañana?"
+ },
+ {
+  "country": "UY",
+  "expect": [],
+  "id": 18,
+  "register": "informal",
+  "text": "¿Podés venir mañana a las tres?"
+ },
+ {
+  "country": "GT",
+  "expect": [],
+  "id": 19,
+  "register": "formal",
+  "text": "Perdone, ¿puede usted confirmar su asistencia?"
+ },
+ {
+  "country": "EC",
+  "expect": [
+   "regional_peninsular"
+  ],
+  "id": 20,
+  "register": "informal",
+  "text": "El zumo de naranja está en la mesa, y las patatas también."
+ },
+ {
+  "country": "ES",
+  "expect": [
+   "regional_latam_in_spain"
+  ],
+  "id": 21,
+  "register": "formal",
+  "text": "Le enviamos el jugo y la papa que pidió."
+ },
+ {
+  "country": "MX",
+  "expect": [
+   "regional_peninsular"
+  ],
+  "id": 22,
+  "register": "formal",
+  "text": "Vosotros podéis pasar mañana por la oficina."
+ },
+ {
+  "country": "CO",
+  "expect": [
+   "spanglish_formal"
+  ],
+  "id": 23,
+  "register": "formal",
+  "text": "Por favor, textear al número de soporte."
+ },
+ {
+  "country": "MX",
+  "expect": [
+   "spanglish_formal"
+  ],
+  "id": 24,
+  "register": "formal",
+  "text": "Le llamo para atrás en una hora."
+ },
+ {
+  "country": "AR",
+  "expect": [
+   "register_vos_in_formal"
+  ],
+  "id": 25,
+  "register": "formal",
+  "text": "Che, ¿tenés un minuto? Es sobre su cuenta."
+ },
+ {
+  "country": "MX",
+  "expect": [
+   "register_usted_in_informal"
+  ],
+  "id": 26,
+  "register": "informal",
+  "text": "Disculpe, ¿puede usted venir mañana?"
+ },
+ {
+  "country": "ES",
+  "expect": [],
+  "id": 27,
+  "register": "formal",
+  "text": "Estimada señora: su móvil estará reparado el lunes."
+ },
+ {
+  "country": "PE",
+  "expect": [
+   "regional_peninsular"
+  ],
+  "id": 28,
+  "register": "informal",
+  "text": "Qué guay, tío, eso mola mucho."
+ },
+ {
+  "country": "MX",
+  "expect": [],
+  "id": 29,
+  "register": "formal",
+  "text": "Agradecemos su confianza. Su equipo le contactará esta semana."
+ },
+ {
+  "country": "CO",
+  "expect": [],
+  "id": 30,
+  "register": "informal",
+  "text": "¿Me puedes pasar tu correo? Te envío la información hoy."
+ }
+]
