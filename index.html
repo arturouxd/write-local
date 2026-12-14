@@ -46,7 +46,7 @@ Local forms are identity to conserve, not errors to fix.</p>
 <footer>Three collections live: Ecuador, Mexico, Argentina. Ecuador entries are
 part-validated; Mexico and Argentina are sourced drafts pending native review
 and cross-reference quorum. Rules catch known failure types, not everything.
-A human decides the fix. Open source:
+You decide the fix — the tool flags, it does not rewrite. Open source:
 <a href="https://github.com/arturouxd/write-local">github.com/arturouxd/write-local</a></footer>
 </main>
 <script>
@@ -125,7 +125,7 @@ function run(){
   for (const f of r.flags)
     h += '<div class="flag ' + f.cls.split(" ")[0] + '"><span class="badge">' +
          esc(f.cls) + ' / ' + esc(f.sev) + '</span> <b>' + esc(f.term) + '</b> — ' + esc(f.why) + '</div>';
-  if (!r.ok) h += "<p>" + r.flags.length + " flag(s). A human decides the fix.</p>";
+  if (!r.ok) h += "<p>" + r.flags.length + " thing(s) to check. You decide the fix — the tool flags, it does not rewrite.</p>";
   document.getElementById("result").innerHTML = h;
 }
 function ex(c, r, m){

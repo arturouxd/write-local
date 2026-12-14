@@ -190,6 +190,6 @@ def main():
     for f in r["flags"]:
         sec = f" + {f['secondary']}" if f.get("secondary") else ""
         print(f"[{f['classification']}{sec} / {f['severity']}] '{f['term']}' — {f['why']}")
-    print(f"\n{len(r['flags'])} flag(s). A human decides the fix.")
+    print(f"\n{len(r['flags'])} thing(s) to check. You decide the fix — the tool flags, it does not rewrite.")
 
 if __name__ == "__main__": main()
