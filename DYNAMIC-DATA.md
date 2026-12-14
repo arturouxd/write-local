@@ -149,7 +149,9 @@ its own terms: CEREAL country slices as aggregate counts only (never
 republished raw text), public local-media/crónica-roja pages, public
 local radio transcripts, DAE/ASALE as the dictionary layer. No private
 users, no login scraping, no personal data; platform terms bind.
-Adapters are future work — v4 ships the counter, not the collectors.
+Adapters shipped in v7 (`tools/adapters/`, see `ADAPTERS.md`): text,
+RSS/Atom, CEREAL, and transcript adapters, plus a first bounded real
+headline run feeding ingestion and quorum.
 
 ### Honest limits (v4)
 - Counts known terms only; discovering new candidate forms from

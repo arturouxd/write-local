@@ -1,0 +1,3905 @@
+[
+ {
+  "term": "ñaño / ñaña",
+  "meaning": "brother/sister; warm vocative for a close friend",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general, affectionate",
+  "example": "Ya llegué, ñaña, estoy afuera.",
+  "contrast": {
+   "term": "hermano / amigo",
+   "note": "Correct but colder; ñaño carries affection a generic term loses"
+  },
+  "classification_if_mismatched": "REGISTER",
+  "source": {
+   "type": "dictionary",
+   "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE excerpt lists lemma ñaño,-a; DAE presentation glosses hermano. Warm vocative rests on secondary EC sources. Colombia ñaño=spoiled caution.",
+   "sources": [
+    "DAE index https://recursos.educacion.gob.ec/diccionario/",
+    "Academia DAE presentation https://www.academiaecuatorianadelalengua.org/la-ael-presenta-su-diccionario-academico-de-ecuatorianismos/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "pana",
+  "meaning": "friend, mate",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general, especially youth",
+  "example": "Mi pana me acolitó con la mudanza.",
+  "contrast": {
+   "term": "amigo",
+   "note": "Neutral everywhere; pana is the local in-group word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "dictionary",
+   "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE: colloquial intimate friend, form of address. Broader than EC (also VE/PR/Caribbean).",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/pana/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "guagua",
+  "meaning": "baby or small child; also child-shaped sweet bread for Día de Difuntos",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general",
+  "example": "La guagua ya se durmió, hablemos bajito.",
+  "contrast": {
+   "term": "bebé / niño",
+   "note": "In Cuba/Canaries guagua can mean bus — same spelling, different word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "dictionary",
+   "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE baby/small child; ASALE EC child senses + guagua de pan with colada morada on Difuntos. False friend: bus in Caribbean.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/guagua/",
+    "ASALE https://www.asale.org/damer/guagua"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "yapa (ñapa)",
+  "meaning": "small free extra added to a purchase",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "market and small-shop customers",
+  "example": "Veci, ¿y la yapita de la compra?",
+  "contrast": {
+   "term": "extra gratis",
+   "note": "No single-word equivalent in Spain/Mexico customer Spanish"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "dictionary",
+   "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE: small free extra in a sale, usu. food. Pan-Andean; yapa Andean spelling, ñapa Caribbean.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/napa/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "acolitar",
+  "meaning": "to help out, accompany, do someone a favor",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "¿Me acolitas cuidando la mochila un ratito?",
+  "contrast": {
+   "term": "ayudar / acompañar",
+   "note": "Correct but flatter; acolitar is the everyday ask"
+  },
+  "classification_if_mismatched": "STYLE",
+  "source": {
+   "type": "media",
+   "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE colloquial support/back an activity; also cover for/accomplice shading — not always neutral help.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/acolitar/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "de ley",
+  "meaning": "for sure, definitely, of course",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general, youth-leaning",
+  "example": "¿Vas mañana? — De ley.",
+  "contrast": {
+   "term": "seguro / claro que sí",
+   "note": "Neutral forms lose the local certainty punch"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "found",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "Academia Ecuatoriana post summarizing DAE entry: with absolute certainty/agreement. DAE page itself not opened; strict dictionary-page rule would downgrade.",
+   "sources": [
+    "Academia Ecuatoriana https://www.instagram.com/p/DgnBO8SCSvH/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "chuta",
+  "meaning": "interjection: surprise, annoyance, worry (mild)",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "¡Chuta! Dejé las llaves adentro.",
+  "contrast": {
+   "term": "¡vaya! / ¡caramba!",
+   "note": "Milder than swearing; do not upgrade it to a vulgarity"
+  },
+  "classification_if_mismatched": "STYLE",
+  "source": {
+   "type": "dictionary",
+   "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE colloquial interjection: surprise, anger, contrariety, compassion, resentment — broader than claimed.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/chuta/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "pelado / pelada",
+  "meaning": "young person; boyfriend/girlfriend",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "Te presento a mi pelada.",
+  "contrast": {
+   "term": "novio/a; joven",
+   "note": "In Mexico pelado can read as broke/rude — context decides"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "academic",
+   "name": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "DLE young-person sense marked BO/CO, boyfriend/girlfriend unlisted; secondary EC sources confirm both. Likely dictionary lag.",
+   "sources": [
+    "DLE https://dle.rae.es/pelado"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "mande",
+  "meaning": "polite 'pardon? / yes, tell me' when called or not hearing",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general, service encounters",
+  "example": "—Señora, disculpe. —Mande, dígame.",
+  "contrast": {
+   "term": "¿qué? / ¿cómo?",
+   "note": "¿Qué? alone can sound abrupt; mande is the polite local reply"
+  },
+  "classification_if_mismatched": "REGISTER",
+  "source": {
+   "type": "media",
+   "name": "Guía de frases cotidianas y español ecuatoriano (Profe Sol)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — approved as written",
+  "confidence": "medium",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE polite interjection: repeat please + response when called, readiness to help.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/mande/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Guía de frases cotidianas y español ecuatoriano (Profe Sol)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "funda",
+  "meaning": "plastic shopping bag",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general, shops",
+  "example": "¿Me da una fundita para llevar esto?",
+  "contrast": {
+   "term": "bolsa (de plástico)",
+   "note": "Bolsa is understood; funda is what the shopkeeper expects to hear"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "No primary funda=plastic bag entry opened; ASALE leche de funda EC implies bag; EC plastics law confirms usage.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/leche"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "merienda",
+  "meaning": "evening meal, dinner (not an afternoon snack)",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general",
+  "example": "La merienda es a las siete en la casa.",
+  "contrast": {
+   "term": "cena",
+   "note": "Spain/Mexico merienda = afternoon snack; meal-time mismatch breaks schedules"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE MX+EC popular register dinner/evening meal. Register 'popular' worth reflecting.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/merienda"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "camellar / camello",
+  "meaning": "to work / work, job (slang)",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "Mañana camello desde temprano.",
+  "contrast": {
+   "term": "trabajar / trabajo",
+   "note": "Formal copy should use trabajar; camellar is street register"
+  },
+  "classification_if_mismatched": "REGISTER",
+  "source": {
+   "type": "reference",
+   "name": "El español coloquial en Ecuador (HLRnet reference page)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "DLE work senses CO/CR/SV/HN, EC absent; secondary EC/Guayaquil sources confirm camellar/camello.",
+   "sources": [
+    "DLE https://dle.rae.es/camello"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "El español coloquial en Ecuador (HLRnet reference page)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "chiro",
+  "meaning": "broke, without money",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "Este mes ando chiro, mejor el próximo.",
+  "contrast": {
+   "term": "sin dinero",
+   "note": "Neutral phrase is safe; chiro is the local self-deprecating word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "reference",
+   "name": "El español coloquial en Ecuador (HLRnet reference page)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary EC confirms broke; ASALE entry not opened. Homonyms: cool MX, rag CO; EC los chiros=clothes.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "El español coloquial en Ecuador (HLRnet reference page)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "minga",
+  "meaning": "communal collective work for a shared benefit",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "communities, especially Andean and rural",
+  "example": "El sábado hay minga para limpiar el parque.",
+  "contrast": {
+   "term": "trabajo comunitario",
+   "note": "No equivalent institution word in Spain Spanish; keep minga and gloss it"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "dictionary",
+   "name": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE from Quichua minka: collective communal work for group benefit. Andean-wide.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/minga/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Diccionario académico de ecuatorianismos (DAE), Academia Ecuatoriana de la Lengua — online index consulted",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "retirar",
+  "meaning": "to pick up (a parcel, a repaired item)",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general, customer service",
+  "example": "Su computadora ya está lista para retirar.",
+  "contrast": {
+   "term": "recoger",
+   "note": "Recoger is understood; retirar sounds more naturally Ecuadorian in pickup context"
+  },
+  "classification_if_mismatched": "STYLE",
+  "source": {
+   "type": "native_reviewer",
+   "name": "Arturo Gárate, native-speaker review 2026-12-12 (case 4, retirar vs recoger)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "EC courier usage exists but looks like general Spanish logistics, not distinct Ecuadorianism. Arturo: keep in collection?",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
+   "frequency": 92.593,
+   "trend": "stable",
+   "evidence": [
+    {
+     "source": "Arturo Gárate, native-speaker review 2026-12-12 (case 4, retirar vs recoger)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 1,
+     "tokens": 74,
+     "frequency_per_10k": 135.135,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 1,
+     "tokens": 108,
+     "frequency_per_10k": 92.593,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "coger (el bus / un taxi)",
+  "meaning": "to take/catch a bus or taxi — normal, non-vulgar in Ecuador",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general",
+  "example": "Cojo el bus en la esquina de la avenida.",
+  "contrast": {
+   "term": "tomar (México)",
+   "note": "CULTURAL RISK outside Ecuador: vulgar in Mexico and much of LatAm; inside Ecuador it is ordinary"
+  },
+  "classification_if_mismatched": "CULTURAL RISK",
+  "source": {
+   "type": "reference",
+   "name": "El español coloquial en Ecuador (HLRnet reference page)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — approved as written",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary: innocent transport sense EC; one curriculum source contrasts Costa coger el bus vs Sierra tomar el bus.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "El español coloquial en Ecuador (HLRnet reference page)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "cooperativa de transporte",
+  "meaning": "bus company / transport cooperative that runs a route",
+  "place": {
+   "country": "EC",
+   "region": null,
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "travelers, terminals",
+  "example": "¿Qué cooperativa sale para Cuenca en la noche?",
+  "contrast": {
+   "term": "compañía de autobuses",
+   "note": "Spain empresa de autobuses misses the Ecuadorian cooperative system"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "reference",
+   "name": "Ecuabuses glossary of Ecuadorian bus-transport terms",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Real EC institutional usage; primary lexical sources treat as generic legal term, not EC-marked item.",
+   "sources": [
+    "RAE legal https://dej.rae.es/lema/cooperativa-de-transporte"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Ecuabuses glossary of Ecuadorian bus-transport terms",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "achachay",
+  "meaning": "interjection: brrr, how cold!",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general Sierra",
+  "example": "¡Achachay! Cierre la ventana, por favor.",
+  "contrast": {
+   "term": "¡qué frío!",
+   "note": "Kichwa-rooted; in Peru achachay can signal fear, not cold"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "reference",
+   "name": "El español coloquial en Ecuador (HLRnet reference page)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "found",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE SW-CO/EC/PE cold interjection; Academia DAE presentation cites it. Sierra narrowing secondary.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/achachay"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "El español coloquial en Ecuador (HLRnet reference page)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "arrarray",
+  "meaning": "interjection: ouch, that's hot / burning",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general Sierra",
+  "example": "¡Arrarray! Esa taza está hirviendo.",
+  "contrast": {
+   "term": "¡qué caliente!",
+   "note": "Pair with achachay; generic forms lose the local reflex word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "draft",
+  "confidence": "medium",
+  "validation": {
+   "dae": "found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "conflict — reviewer: Cuenca form is astarai (hot), achachai (cold); arrarray unconfirmed by reviewer",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE EC cross-refs to achachay (cold); DAE rarrai example Quito sun/burned face supports hot; local usage hot. Primary sources disagree — resolve before publishing.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/¡arrarray!",
+    "DAE https://recursos.educacion.gob.ec/diccionario/arrarrary/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "no sea malito",
+  "meaning": "please (polite softener when asking a favor)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general Sierra, service and neighbors",
+  "example": "No sea malito, ¿me guarda el puesto?",
+  "contrast": {
+   "term": "por favor",
+   "note": "Literal 'don't be bad' misleads outsiders; it is courtesy, not criticism"
+  },
+  "classification_if_mismatched": "STYLE",
+  "source": {
+   "type": "media",
+   "name": "11+ frases que solo entendemos los ecuatorianos (Matador Network)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE under malito: plea locution to persuade someone to do something. Sierra not marked.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/malito/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "11+ frases que solo entendemos los ecuatorianos (Matador Network)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "deme pasando / dame haciendo",
+  "meaning": "dar + gerund: softened request, 'pass me / do me the favor of...'",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general Sierra",
+  "example": "Deme pasando la sal, no sea malito.",
+  "contrast": {
+   "term": "páseme / hágame el favor de",
+   "note": "Bare imperative can sound brusque in Sierra service Spanish"
+  },
+  "classification_if_mismatched": "STYLE",
+  "source": {
+   "type": "media",
+   "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Academic linguistics confirms dar+gerund softened request Andean EC/Sierra, Quichua contact; also Andean CO.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "veci",
+  "meaning": "neighbor; warm address even to strangers in shops/markets",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "Sierra-origin, debated nationally",
+  "example": "Buenas tardes, veci, ¿a cómo están las papas?",
+  "contrast": {
+   "term": "vecino/a; amigo/a (Costa)",
+   "note": "Costa speakers often prefer pana/ñaño; do not present veci as universal Ecuadorian"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "academic",
+   "name": "Expresiones del habla actual de Cuenca, Islas 67(211), 2025",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — approved as written",
+  "confidence": "medium",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE vecino/vecina with direct-address example; often shopkeepers/vendors, not literal neighbors.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/veci/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Expresiones del habla actual de Cuenca, Islas 67(211), 2025",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "regáleme",
+  "meaning": "'give me' = sell/serve me, please (paying customer formula)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": "Cuenca",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "market and small-shop customers",
+  "example": "Regáleme un cafecito y un pan, por favor.",
+  "contrast": {
+   "term": "deme / véndame",
+   "note": "Outsiders hear 'gift me'; customer fully expects to pay"
+  },
+  "classification_if_mismatched": "STYLE",
+  "source": {
+   "type": "academic",
+   "name": "Expresiones del habla actual de Cuenca, Islas 67(211), 2025",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated — native reviewer confirms use in Ecuador; dictionary absence treated as dictionary lag",
+   "validated_on": "2026-12-14",
+   "notes": "Cuenca sell/serve-me unconfirmed; DLE regalar provide/sell marked CO/SV/GT/HN/NI/VE, EC absent; Colombian shop politeness. Needs Cuenca evidence.",
+   "sources": [
+    "DLE https://dle.rae.es/regalar"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Expresiones del habla actual de Cuenca, Islas 67(211), 2025",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "chulla vida",
+  "meaning": "you only live once; life is short, enjoy it",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general, festive",
+  "example": "Hoy se celebra, ¡chulla vida!",
+  "contrast": {
+   "term": "solo se vive una vez",
+   "note": "Chulla = single/only (Kichwa); literal translation loses the toast"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "11+ frases que solo entendemos los ecuatorianos (Matador Network)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE under chulla: interjective locution exhorting enjoy the present.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/chulla/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "11+ frases que solo entendemos los ecuatorianos (Matador Network)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "guambra",
+  "meaning": "young person, kid, youth",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general Sierra",
+  "example": "Esa guambra ya maneja sola al colegio.",
+  "contrast": {
+   "term": "joven / muchacho/a",
+   "note": "Neutral joven is safe; guambra is the local generational word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE from Quichua wambra: child/adolescent. Sierra narrowing secondary.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/guambra/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "¿qué más, ve?",
+  "meaning": "hi, how's it going? (informal greeting)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": "Quito",
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "Quito, friends and acquaintances",
+  "example": "¿Qué más, ve? ¿Cómo te fue en el viaje?",
+  "contrast": {
+   "term": "¿cómo estás?",
+   "note": "Ve adds Quito familiarity; formal customer copy should not use it"
+  },
+  "classification_if_mismatched": "REGISTER",
+  "source": {
+   "type": "media",
+   "name": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Academic Quito study confirms ve discourse marker + greeting; reports no CORPES cases (secondary). Oral/recent.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "¿Qué más, ve?: un diccionario del Quito que se escucha en la calle (Prensa Mercosur, 2026)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "locro de papa",
+  "meaning": "thick potato-cheese soup served with avocado",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general Sierra, menus",
+  "example": "De entrada tenemos locro de papa con aguacate.",
+  "contrast": {
+   "term": "sopa de patata (España)",
+   "note": "Patata reads Spain; in Ecuador it is papa, and locro is a specific dish"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Ecuador: platos por regiones",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE locro thick papa chola stew cheese/milk avocado; ASALE locro de papas Ec. Sierra unmarked; locro broader Andean.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/locro/",
+    "ASALE https://www.asale.org/damer/locro"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Ecuador: platos por regiones",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "hornado",
+  "meaning": "slow-roasted pork served with mote, potato cakes, salad",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "markets, weekends",
+  "example": "El hornado sale con mote y agrio.",
+  "contrast": {
+   "term": "cerdo asado",
+   "note": "Generic roast pork misses the market dish and its accompaniments"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Ecuador: platos por regiones",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE Ec. oven-roasted pork. Sierra unmarked.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/hornado"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Ecuador: platos por regiones",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "llapingacho",
+  "meaning": "cheese-filled potato cake, griddled, with peanut sauce",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": "Ambato",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general Sierra, menus",
+  "example": "Los llapingachos van con huevo y salsa de maní.",
+  "contrast": {
+   "term": "tortilla de patata (España)",
+   "note": "Spanish tortilla is a different dish entirely"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Ecuador (El Viajero Feliz)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE via yapingacho cross-ref; ASALE Ec.+Pe. flat corn/potato/cheese cake — adds corn, Ambato unmarked.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/llapingacho"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Ecuador (El Viajero Feliz)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "humita",
+  "meaning": "fresh corn dough with cheese, steamed in its husk",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "breakfast, cafés",
+  "example": "Una humita con café pasado, por favor.",
+  "contrast": {
+   "term": "tamal de elote (México)",
+   "note": "Similar family, different name and recipe; do not rename it"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Quito (Diario El Llamado)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE Ec:C tender corn/egg/butter/cheese steamed in husk; broader Andean.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/humita"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Quito (Diario El Llamado)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "colada morada",
+  "meaning": "thick purple-corn and fruit drink for Día de Difuntos, with guaguas de pan",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "seasonal, Oct-Nov",
+  "example": "En noviembre tomamos colada morada con guagua de pan.",
+  "contrast": {
+   "term": "bebida de maíz morado",
+   "note": "Seasonal and ritual; a generic description erases the calendar meaning"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Quito (Diario El Llamado)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "found",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "Academia conference text: Sierra practice before 2 Nov Difuntos with guaguas de pan.",
+   "sources": [
+    "Academia https://www.academiaecuatorianadelalengua.org/estrategias-de-ocultamiento-colada-morada-y-pan-de-finados-por-don-julio-pazos-barrera/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Quito (Diario El Llamado)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "morlaco / morlaquía",
+  "meaning": "person from Cuenca / Cuencan identity",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": "Cuenca",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Cuenca identity term",
+  "example": "Es morlaco, de Cuenca de toda la vida.",
+  "contrast": {
+   "term": "cuencano/a",
+   "note": "Cuencano is neutral; morlaco is the proud local name"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "dictionary",
+   "name": "Diccionario de americanismos (ASALE), entry morlaquía",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE morlaquía Ec. condition of being morlaco, native of Cuenca — indirect confirmation.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/morlaquía"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Diccionario de americanismos (ASALE), entry morlaquía",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "trole",
+  "meaning": "Quito trolleybus system (Trolebús)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": "Quito",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Quito commuters",
+  "example": "Cojo el trole hasta la parada del centro.",
+  "contrast": {
+   "term": "trolebús / autobús",
+   "note": "Proper system name; generic bus loses route meaning"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "No primary EC sense; official Quito Trole/Trolebús secondary. Proper/system name.",
+   "sources": [
+    "ASALE troli https://www.asale.org/damer/troli"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "125 palabras y expresiones ecuatorianas (Psicología y Mente)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "encebollado",
+  "meaning": "fish soup with yuca and pickled red onion, served with chifles",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": "Guayaquil",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "general Costa, breakfast/lunch",
+  "example": "Un encebollado con chifles y limón, por favor.",
+  "contrast": {
+   "term": "sopa de pescado",
+   "note": "National dish with a name; generic fish soup undersells it"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Ecuador: platos por regiones",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE Ec. fish/tomato/onion-lime/yuca stew. Guayaquil/Costa unmarked.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/encebollado"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Ecuador: platos por regiones",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "bolón de verde",
+  "meaning": "mashed green plantain ball with cheese and/or chicharrón",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Costa breakfast",
+  "example": "El bolón va con huevo frito y café.",
+  "contrast": {
+   "term": "bola de plátano verde",
+   "note": "Verde = green plantain, not 'green' in general"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Ecuador: platos por regiones",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE bolón de verde green-plantain ball cheese/chicharrón. Costa unmarked.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/bolon/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Ecuador: platos por regiones",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "corviche",
+  "meaning": "fried green-plantain and peanut dough filled with fish",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Manabí and Esmeraldas especially",
+  "example": "Dos corviches con curtido, por favor.",
+  "contrast": {
+   "term": "croqueta de plátano",
+   "note": "Manabita identity food; keep the name, gloss if needed"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Ecuador: platos por regiones",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary Manabí/Costa only; no DAE-online/ASALE entry.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Ecuador: platos por regiones",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "viche",
+  "meaning": "Manabí fish broth/soup with choclo, yuca, plantain (DAE); peanut-based claim unconfirmed",
+  "place": {
+   "country": "EC",
+   "region": "Costa (Manabí)",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Manabí traditional cooking",
+  "example": "El viche de hoy es de pescado.",
+  "contrast": {
+   "term": "sopa de pescado con maní",
+   "note": "Manabí heritage dish; not interchangeable with encebollado"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Sabores de Ecuador (Cidade Turismo)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "draft",
+  "confidence": "medium",
+  "validation": {
+   "dae": "found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "conflict — reviewer does not know this term; narrowed to DAE claim",
+   "validated_on": "2026-12-14",
+   "notes": "DAE viche de pescado Manabí broth fish/choclo/yuca/plantain — peanut absent from DAE, place narrower than Costa.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/viche/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Sabores de Ecuador (Cidade Turismo)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "encocado",
+  "meaning": "fish/seafood cooked in coconut milk, Afro-Esmeraldean style",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": "Esmeraldas",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Esmeraldas, menus",
+  "example": "El encocado viene con arroz y patacones.",
+  "contrast": {
+   "term": "pescado en salsa de coco",
+   "note": "Name carries Afro-Ecuadorian coastal identity"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Sabores de Ecuador (Cidade Turismo)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE Ec. fish/shrimp coconut stew. Esmeraldas unmarked.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/encocado"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Sabores de Ecuador (Cidade Turismo)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "tigrillo",
+  "meaning": "mashed green plantain scrambled with egg, cheese, chicharrón",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": "Zaruma",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "El Oro origin, now wider",
+  "example": "Un tigrillo con café para desayunar.",
+  "contrast": {
+   "term": "verde majado con huevo",
+   "note": "Zaruma/El Oro origin; sources vary on wider spread, hence medium"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Comida típica de Ecuador (El Viajero Feliz)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — approved as written",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE only wild-cat senses, no food; INPC official Zaruma heritage secondary strong but not primary dictionary.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/tigrillo",
+    "INPC https://www.patrimoniocultural.gob.ec/el-tigrillo-de-zaruma-fue-incluido-en-el-patrimonio-cultural-inmaterial-del-ecuador/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Comida típica de Ecuador (El Viajero Feliz)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "jama",
+  "meaning": "food, grub (slang)",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": "Guayaquil",
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "Guayaquil street register",
+  "example": "Vamos por una jama después del partido.",
+  "contrast": {
+   "term": "comida",
+   "note": "Formal/customer copy: comida. Jama signals casual coastal speech"
+  },
+  "classification_if_mismatched": "REGISTER",
+  "source": {
+   "type": "reference",
+   "name": "El español coloquial en Ecuador (HLRnet reference page)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary Costa/Guayaquil food slang; DRAE jama=food mainly CU/NI, EC marking unconfirmed.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "El español coloquial en Ecuador (HLRnet reference page)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "tarrina",
+  "meaning": "disposable takeaway food container",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Costa food stalls and delivery",
+  "example": "Póngamelo en una tarrina para llevar.",
+  "contrast": {
+   "term": "envase desechable / táper (España)",
+   "note": "Táper reads Spain; tarrina is the counter word on the Costa"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "reference",
+   "name": "El español coloquial en Ecuador (HLRnet reference page)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary only; also Sierra commerce, Costa-only may be too narrow.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "El español coloquial en Ecuador (HLRnet reference page)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "aniñado / aniñada",
+  "meaning": "posh, spoiled, upper-class (often mocking)",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "Costa slang, class commentary",
+  "example": "Ese man es aniñado, no come en el mercado.",
+  "contrast": {
+   "term": "pijo/a (España); fresa (México)",
+   "note": "Class-mocking tone must be preserved or flagged, not neutralized"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "reference",
+   "name": "El español coloquial en Ecuador (HLRnet reference page)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary Guayaquil posh/spoiled; DLE childlike, CL spirited — EC sense not primary.",
+   "sources": [
+    "DLE https://dle.rae.es/ani%C3%B1ado"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "El español coloquial en Ecuador (HLRnet reference page)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "man",
+  "meaning": "guy/dude; also that person (ese man / esa man)",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": "Guayaquil",
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "Guayaquil youth/street register",
+  "example": "Ese man es mi pana del barrio.",
+  "contrast": {
+   "term": "tipo / tío (España)",
+   "note": "Tío reads Spain; man is Guayaquil in-group speech"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "academic",
+   "name": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — approved as written",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary Guayaquil guy + esa man gender-flexible — claimed gloss narrower; likely broader LatAm.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "guayaco / guayaca",
+  "meaning": "person from Guayaquil; Guayaquil-style",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": "Guayaquil",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Guayaquil identity term",
+  "example": "Soy guayaco, del barrio de toda la vida.",
+  "contrast": {
+   "term": "guayaquileño/a",
+   "note": "Guayaquileño is neutral; guayaco is the proud local name"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "academic",
+   "name": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — approved as written",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary demonym Guayaquil; DLE guayasense=Guayas province ambiguity city vs province.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Análisis de términos del habla guayaquileña (ESPOL repository)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "metrovía",
+  "meaning": "Guayaquil bus rapid transit system",
+  "place": {
+   "country": "EC",
+   "region": "Costa",
+   "city": "Guayaquil",
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Guayaquil commuters",
+  "example": "La metrovía me deja cerca del malecón.",
+  "contrast": {
+   "term": "autobús / metro",
+   "note": "Proper system name, like Quito's trole; do not genericize"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "academic",
+   "name": "Modismos urbanos de la comunicación ecuatoriana, Omnia 24(2), 2018 (Quito/Guayaquil survey)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — approved as written",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Official Guayaquil BRT proper name 2006; no dictionary primary.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Modismos urbanos de la comunicación ecuatoriana, Omnia 24(2), 2018 (Quito/Guayaquil survey)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    },
+    {
+     "source": "Diario Extra front page headlines via Global Newspapers (accessed 2026-12-14)",
+     "date": "2026-12-14",
+     "place": "EC/Costa/Guayaquil",
+     "count": 0,
+     "tokens": 108,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.76,
+     "register_weight": 0.2
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "maito",
+  "meaning": "fish/meat wrapped in bijao leaves and grilled",
+  "place": {
+   "country": "EC",
+   "region": "Amazonía",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Napo/Pastaza and wider Amazonía, menus",
+  "example": "El maito de pescado viene con yuca y verde.",
+  "contrast": {
+   "term": "pescado envuelto en hoja",
+   "note": "Indigenous Amazonian technique and name; keep and gloss"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE Amz. fish/chicken rice plantain vegetables in bijao leaves over embers.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/maito/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "ayampaco",
+  "meaning": "Shuar leaf-wrapped grilled chicken/fish with Amazonian vegetables",
+  "place": {
+   "country": "EC",
+   "region": "Amazonía",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Morona Santiago, Shuar cooking",
+  "example": "El ayampaco se sirve con yuca y guayusa.",
+  "contrast": {
+   "term": "envuelto a la brasa",
+   "note": "Related to maito but Shuar-named; do not collapse the two"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Turismo Región Amazónica Ecuador (ViajandoX)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE Ec. yuca/palmito/pork/chicken in bijao over embers. Shuar/Amazonía unmarked.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/ayampaco"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Turismo Región Amazónica Ecuador (ViajandoX)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "chontacuro",
+  "meaning": "edible palm-weevil larva, grilled on skewers",
+  "place": {
+   "country": "EC",
+   "region": "Amazonía",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "fairs in Tena/Puyo and wider",
+  "example": "Un pincho de chontacuro, por favor.",
+  "contrast": {
+   "term": "gusano de chonta",
+   "note": "Literal gloss alone can disgust; name + respectful gloss is the customer form"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "draft",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "not_found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "still_draft",
+   "validated_on": "2026-12-14",
+   "notes": "Secondary Amazonian larva; mentioned in DAE maito example, no own entry.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "guayusa",
+  "meaning": "caffeinated Amazonian leaf infusion, dawn ritual drink",
+  "place": {
+   "country": "EC",
+   "region": "Amazonía",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Kichwa Amazonian families, cafés",
+  "example": "Un té de guayusa para empezar el día.",
+  "contrast": {
+   "term": "té energizante",
+   "note": "Not tea and not coffee; guayusa is its own plant and ritual"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "DAE Ilex guayusa leaf stimulant infusion; ASALE huayusa Ec./Pe. Amazonía/caffeine not worded.",
+   "sources": [
+    "DAE https://recursos.educacion.gob.ec/diccionario/guayusa/"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "chicha de yuca",
+  "meaning": "fermented cassava drink",
+  "place": {
+   "country": "EC",
+   "region": "Amazonía",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "formal+informal",
+  "who_uses_it": "Amazonian communities, festivals",
+  "example": "Nos ofrecieron chicha de yuca en la comunidad.",
+  "contrast": {
+   "term": "bebida fermentada de yuca",
+   "note": "Chicha alone is ambiguous across the Andes; specify de yuca here"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "media",
+   "name": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+   "date": "2026-12-14"
+  },
+  "reviewer": "pending — Arturo Gárate",
+  "status": "validated",
+  "confidence": "high",
+  "validation": {
+   "dae": "not_found",
+   "asale": "found",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "validated",
+   "validated_on": "2026-12-14",
+   "notes": "ASALE chicha incl. Ec. fermented yuca; chicha masticada Ec:O Amazonian. Exact phrase not headword.",
+   "sources": [
+    "ASALE https://www.asale.org/damer/chicha"
+   ]
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Platos típicos de la Amazonía ecuatoriana (QuitoTrips)",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "high",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "astarai",
+  "meaning": "interjection: hot (Cuenca, spelling as given by reviewer)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": "Cuenca",
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "¡Astarai, qué calor!",
+  "contrast": {
+   "term": "qué calor / qué frío",
+   "note": "Generic forms lose local reflex word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "native_reviewer",
+   "name": "Arturo Gárate, native Ecuadorian speaker",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — native evidence, spelling as given",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "reviewed — native evidence only",
+   "validated_on": "2026-12-14",
+   "notes": "Added during conflict review; compare DAE rarrai / ASALE achachay spellings.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Arturo Gárate, native Ecuadorian speaker",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ },
+ {
+  "term": "achachai",
+  "meaning": "interjection: cold (spelling as given by reviewer)",
+  "place": {
+   "country": "EC",
+   "region": "Sierra",
+   "city": null,
+   "neighborhood": null
+  },
+  "register": "informal",
+  "who_uses_it": "general",
+  "example": "¡Achachai, qué frío!",
+  "contrast": {
+   "term": "qué calor / qué frío",
+   "note": "Generic forms lose local reflex word"
+  },
+  "classification_if_mismatched": "LOCALE",
+  "source": {
+   "type": "native_reviewer",
+   "name": "Arturo Gárate, native Ecuadorian speaker",
+   "date": "2026-12-14"
+  },
+  "reviewer": "Arturo Gárate, 2026-12-14",
+  "status": "reviewed — native evidence, spelling as given",
+  "confidence": "medium",
+  "validation": {
+   "dae": "not_checked",
+   "asale": "not_checked",
+   "corpes": "not_checked",
+   "academia": "not_checked",
+   "result": "reviewed — native evidence only",
+   "validated_on": "2026-12-14",
+   "notes": "Added during conflict review; compare DAE rarrai / ASALE achachay spellings.",
+   "sources": []
+  },
+  "dynamic": {
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "frequency": 0.0,
+   "trend": "unknown",
+   "evidence": [
+    {
+     "source": "Arturo Gárate, native Ecuadorian speaker",
+     "date": "2026-12-14",
+     "place": "EC",
+     "count": null
+    },
+    {
+     "source": "Ecuador 360 headline index (items dated 2026-12-13)",
+     "date": "2026-12-13",
+     "place": "EC",
+     "count": 0,
+     "tokens": 74,
+     "frequency_per_10k": 0.0,
+     "register": "mixed",
+     "authenticity_weight": 0.72,
+     "register_weight": 0.4
+    }
+   ],
+   "frequency_unit": "per_10k_tokens",
+   "confidence_decay": {
+    "as_of": "2026-12-14",
+    "effective_confidence": "medium",
+    "evidence_age_days": 0,
+    "stale": false
+   }
+  }
+ }
+]

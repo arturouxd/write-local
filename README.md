@@ -109,9 +109,24 @@ python3 tools/ingest.py --text "Ya llegué, ñaña, ¿me das una yapa veci?" \
 
 Demo evidence is marked `synthetic_demo: true` with zero weight and
 can be stripped with `--reset-demo`; it never masquerades as real
-frequency. Real collectors (CEREAL aggregates, public local media,
-radio transcripts) plug in as JSONL adapters under their own terms —
-designed in `DYNAMIC-DATA.md`, not built yet.
+frequency.
+
+## Source adapters — real evidence flows in (v7)
+
+`tools/adapters/` converts public sources to ingest JSONL:
+`from_text.py` (text/markdown), `from_rss.py` (public RSS/Atom,
+robots.txt checked, one request per feed), `from_cereal.py` (CEREAL
+country slices, aggregate counts only), `from_transcript.py` (radio/
+podcast transcripts). Shared cleaning strips HTML and personal data;
+metadata is validated and duplicates dropped. Full rules, TOS/privacy
+limits, and the quorum connection are in `ADAPTERS.md`; tests:
+`python3 tools/adapters/test_adapters.py`.
+
+First real run, 2026-12-14: 14 public Ecuador headlines (Diario Extra
+front page, Ecuador 360 index), 182 tokens, aggregate evidence only in
+`data/samples/real-output/`. `retirar` and `la Yoni` moved from
+unmeasured to candidate under cross-reference quorum; nothing approved
+on a sample that small — candidate evidence, not approval.
 
 **Honest limits.** v1 rules catch known failure types, not everything.
 The eval measures the checker against its own case set; the rubric
