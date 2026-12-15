@@ -70,6 +70,81 @@
    "url": "https://www.tiktok.com/@joviacosta/video/7120355022528892166",
    "trust": "candidate",
    "status": "shared by Arturo via reviewer SEND 2026-12-15, weekly pipeline"
+  },
+  {
+   "name": "El Mexiconario (Algarabía, estado por estado)",
+   "type": "reference",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.penguinlibros.com/us/tematicas/188671-libro-el-mexiconario-9786073184168/fragmento",
+   "trust": "high",
+   "status": "found 2026-12-15 source hunt, state-level mexicanismos, fragment public"
+  },
+  {
+   "name": "Diccionario Popular Mexicano",
+   "type": "reference",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://es.scribd.com/doc/52598755/DICCIONARIO-POPULAR-MEXICANO",
+   "trust": "candidate",
+   "status": "found 2026-12-15, popular register, filter dated/vulgar"
+  },
+  {
+   "name": "Diccionario lunfardo argentino 114 voces",
+   "type": "reference",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://gofluentacademy.com/argentinismos/lunfardo/",
+   "trust": "candidate",
+   "status": "found 2026-12-15, meaning+example+origin, vesre marked"
+  },
+  {
+   "name": "Diccionario de Lunfardo (La Gazeta Federal)",
+   "type": "reference",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.lagazeta.com.ar/lunfardo.htm",
+   "trust": "candidate",
+   "status": "found 2026-12-15, large historical, filter dated"
+  },
+  {
+   "name": "Diccionario quiteño ¿Qué más, ve? (Prensa Mercosur)",
+   "type": "reference",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://prensamercosur.org/2026/11/29/que-mas-ve-un-diccionario-del-quito-que-se-escucha-en-la-calle/",
+   "trust": "candidate",
+   "status": "found 2026-12-15, recent Nov 2026, Quito expressions"
+  },
+  {
+   "name": "Diccionario de palabras guayaquileñas",
+   "type": "reference",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://es.scribd.com/document/629596748/100829",
+   "trust": "candidate",
+   "status": "found 2026-12-15, Guayaquil layer, filter derogatory"
+  },
+  {
+   "name": "Vocabulario guayaco ESPOL blog",
+   "type": "living",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://blog.espol.edu.ec/econde/page/2/",
+   "trust": "candidate",
+   "status": "found 2026-12-15, natural register, vulgar filter"
   }
  ],
  "weekly_search_queries": [
