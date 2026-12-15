@@ -158,6 +158,8 @@ const LOCALIZE = {
  AR:{neighbor:["vecino","neighbor"],friend:["che","warm vocative in Argentina; informal only"],today:["hoy mismo","today"],"come try":["vení a probar","come and try, voseo form for Argentina"],"fresh bread":["pan recién horneado","fresh-baked bread"]}};
 async function localize(){
   const country=document.getElementById("country").value;
+  const res=document.getElementById("result");
+  res.innerHTML='<div class="pass"><b>Localizing…</b> First request after a quiet period wakes the AI server — can take up to a minute. Your text is safe, please wait.</div>';
   try{
     const resp=await fetch("https://write-local.onrender.com/localize",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({text:document.getElementById("msg").value,country,city:document.getElementById("city").value,register:document.getElementById("audience").value})});
