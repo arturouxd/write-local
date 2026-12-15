@@ -4,6 +4,8 @@ import json, os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load(name):
     return json.load(open(os.path.join(ROOT,"data",name),encoding="utf-8"))
+import json as _j
+exam=_j.load(open(os.path.join(ROOT,"data","grade-exam.json"),encoding="utf-8"))["items"]
 cand={"Ecuador":[e for e in load("cuenca-morlaco-candidates.json")["entries"] if e["status"]=="candidate"],
       "Mexico":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("mexico-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"],
       "Argentina":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("argentina-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"]}
@@ -29,7 +31,7 @@ button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 <p class="sub">You know how people really speak where you live. Help Write Local learn it.
 Reviewers judge only their own place, and get credit by name if they want it.</p>
 <div class="row">
-<div><label>Country</label><select id="country" onchange="save();showBatch()"><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Other</option></select></div>
+<div><label>Country</label><select id="country" onchange="save();showBatch();showGrade()"><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Other</option></select></div>
 <div><label>City</label><input id="city" placeholder="Cuenca"></div>
 <div><label>Neighborhood</label><input id="hood" placeholder="Centro"></div>
 </div>
@@ -37,6 +39,9 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <div><label>Age group</label><select id="age"><option value="">Prefer not to say</option><option>Under 18</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
 <div><label>Your name for credit (optional)</label>
 <input id="name" placeholder="How should we credit you?"></div></div>
+<h2>Grade this text</h2>
+<p>Our tool localized this for your place. Does it sound like home? Would you publish it?</p>
+<div id="gradeBox"></div>
 <h2>Confirm words from your place</h2>
 <p>Words for <b id="placeLabel">Ecuador</b>. Do people still say these? <span class="progress" id="progress"></span></p>
 <div id="batch"></div>
@@ -53,7 +58,7 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <p class="sub">No account needed. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
 <div id="note" style="display:none;margin-top:20px;padding:22px;border-radius:12px;background:#e3f2ec;border:2px solid var(--accent);font-size:22px;font-weight:bold;text-align:center"></div>
 </main><script>
-const PLACES=__CAND__;
+const PLACES=__CAND__;const EXAM=__EXAM__;
 const KEY="write-local-reviewer";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sent||{};
@@ -63,6 +68,13 @@ for(const k of Object.keys(state.sent)) if(!k.includes(":")) state.sent["Ecuador
 for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||"";
 function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function showGrade(){const c=document.getElementById("country").value;
+ const items=EXAM.filter(e=>e.country===c);
+ document.getElementById("gradeBox").innerHTML=items.length?items.map(e=>
+  '<div class="word"><i>'+esc(e.source)+'</i><br><b>'+esc(e.localized)+'</b><br><span class="sub">'+esc(e.city)+' · '+esc(e.register)+'</span><div class="opts">'+
+  ["Sounds local, publish it","Sounds local, small fix","Does not sound local","Offensive / risky"].map(a=>
+   '<label><input type="radio" name="g-'+e.id+'" value="'+a+'" onchange="answer(\'grade:'+e.id+'\',this.value)"> '+a+'</label>').join("")+'</div></div>').join("")
+  :"<p class=\"sub\">No grading text for your place yet.</p>";}
 function cand(){return PLACES[document.getElementById("country").value]||[];}
 function remaining(){return cand().filter(e=>!state.done[document.getElementById("country").value+":"+e.term]);}
 function showBatch(){
@@ -120,8 +132,8 @@ async function send(){
     window.open("https://github.com/arturouxd/write-local/issues/new?title="+encodeURIComponent("Word review: "+place)+"&body="+encodeURIComponent(body),"_blank");
   }
 }
-showBatch();
+showBatch();showGrade();
 </script></body></html>"""
-out=html.replace("__CAND__",json.dumps(cand,ensure_ascii=False))
+out=html.replace("__CAND__",json.dumps(cand,ensure_ascii=False)).replace("__EXAM__",json.dumps(exam,ensure_ascii=False))
 open(os.path.join(ROOT,"reviewer.html"),"w",encoding="utf-8").write(out)
 print("reviewer.html",{k:len(v) for k,v in cand.items()},len(out),"bytes")

@@ -69,7 +69,9 @@ def localize(args):
     return result
 
 
-REVIEW_ANSWERS = {"Yes, we say it", "No", "Old people", "Young people", "Offensive"}
+REVIEW_ANSWERS = {"Yes, we say it", "No", "Old people", "Young people", "Offensive",
+                  "Sounds local, publish it", "Sounds local, small fix",
+                  "Does not sound local", "Offensive / risky"}
 _review_hits = defaultdict(deque)  # ip -> submission times (spam guard)
 
 
