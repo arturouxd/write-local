@@ -45,6 +45,9 @@ const PLACES={"Ecuador": [{"term": "abombe", "meaning": "Persona que molesta o f
 const KEY="write-local-reviewer";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sent||{};
+// migrate old unprefixed keys (pre per-country) to Ecuador
+for(const k of Object.keys(state.done)) if(!k.includes(":")) state.done["Ecuador:"+k]=state.done[k];
+for(const k of Object.keys(state.sent)) if(!k.includes(":")) state.sent["Ecuador:"+k]=true;
 for(const id of ["country","city","hood","name"]) document.getElementById(id).value=state[id]||"";
 function save(){for(const id of ["country","city","hood","name"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}

@@ -11,3 +11,4 @@
 - no keys/personal notes in repo grep
 - v25 clean zip ready unpushed; SEND option 3 (server creates GitHub issue) awaiting Arturo go
 - v26 built 2026-12-15 (private prep, unpushed): includes v25 clean data + POST /reviewer server-creates-issue, answers marked sent only after server confirms storage, GitHub fallback loses nothing. To activate after push: Arturo creates fine-grained GitHub token (only arturouxd/write-local, Issues read/write) and adds it in Render as GITHUB_ISSUES_TOKEN — never in chat/code/screenshot. Until then SEND falls back to GitHub page. Eval 30/30, self-audit 545/545, mock GitHub test 201.
+- Batch localize API: WAIT (Arturo 2026-12-15). Database power first.
