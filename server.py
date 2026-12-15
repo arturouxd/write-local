@@ -107,6 +107,7 @@ def submit_review(args, ip="unknown"):
         "place": {"country": country, "city": city,
                   "neighborhood": _clean(args.get("neighborhood"), 60)},
         "credit_name": _clean(args.get("name"), 80) or None,
+        "age_group": _clean(args.get("age"), 20) or None,
         "answers": clean_answers,
         "new_words": _clean(args.get("extra"), 4000),
         "sources": _clean(args.get("sources"), 2000),
@@ -121,7 +122,7 @@ def submit_review(args, ip="unknown"):
     place = ", ".join(p for p in (country, city, record["place"]["neighborhood"]) if p)
     lines = "\n".join(f"- {t}: {a}" for t, a in clean_answers.items())
     body = (f"Place: {place}\n"
-            f"Reviewer credit name: {record['credit_name'] or '(anonymous)'}\n\n"
+            f"Reviewer credit name: {record['credit_name'] or '(anonymous)'}\nAge group: {record.get('age_group') or '(not given)'}\n\n"
             f"Word answers:\n{lines or '(none yet)'}\n\n"
             f"New words/phrases:\n{record['new_words']}\n\n"
             f"Sources/videos:\n{record['sources']}\n\n"

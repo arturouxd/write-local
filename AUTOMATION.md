@@ -47,3 +47,9 @@ Every entry keeps evidence trail: source, date, place, count. Confidence rises/f
 3. Cross-reference vs database: confirm / enrich / flag / new candidate.
 4. Quorum decisions; exception queue for humans.
 5. Report: new words, confirmed, fading, conflicts. Arturo reviews exceptions only.
+
+## Source of truth criteria (Arturo asked 2026-12-15)
+No single reviewer is truth; agreement is. Independent reviewers from same place,
+place match (Cuenca counts for Cuenca), cross-reference dictionary+videos+reviewers,
+disagreement kept as register data (old/young/offensive), cultural-risk/ties human queue,
+every answer credited/auditable/reversible.

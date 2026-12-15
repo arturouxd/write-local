@@ -24,8 +24,10 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <div><label>City</label><input id="city" placeholder="Cuenca"></div>
 <div><label>Neighborhood</label><input id="hood" placeholder="Centro"></div>
 </div>
-<label>Your name for credit (optional)</label>
-<input id="name" placeholder="How should we credit you?">
+<div class="row" style="grid-template-columns:1fr 1fr">
+<div><label>Age group</label><select id="age"><option value="">Prefer not to say</option><option>Under 18</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
+<div><label>Your name for credit (optional)</label>
+<input id="name" placeholder="How should we credit you?"></div></div>
 <h2>Confirm words from your place</h2>
 <p>Words for <b id="placeLabel">Ecuador</b>. Do people still say these? <span class="progress" id="progress"></span></p>
 <div id="batch"></div>
@@ -35,7 +37,8 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <textarea id="extra" rows="3" placeholder="word — what it means, example if you can"></textarea>
 <label>Do you know any sources or videos we would benefit from?</label>
 <p class="sub">Reels, TikTok, Facebook, radio, dictionaries — paste links here.</p>
-<textarea id="sources" rows="2" placeholder="https://..."></textarea>
+<div id="sourceList"><input class="sourceLink" placeholder="https://..." style="margin-bottom:8px"></div>
+<button class="ghost" type="button" onclick="addSource()" style="width:auto;padding:8px 18px;font-size:20px;margin-top:4px">+ Add another link</button>
 <input id="website" style="display:none" tabindex="-1" autocomplete="off">
 <button id="sendBtn" onclick="send()">SEND MY ANSWERS</button>
 <p class="sub">No account needed. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
@@ -48,8 +51,8 @@ state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sen
 // migrate old unprefixed keys (pre per-country) to Ecuador
 for(const k of Object.keys(state.done)) if(!k.includes(":")) state.done["Ecuador:"+k]=state.done[k];
 for(const k of Object.keys(state.sent)) if(!k.includes(":")) state.sent["Ecuador:"+k]=true;
-for(const id of ["country","city","hood","name"]) document.getElementById(id).value=state[id]||"";
-function save(){for(const id of ["country","city","hood","name"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
+for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||"";
+function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function cand(){return PLACES[document.getElementById("country").value]||[];}
 function remaining(){return cand().filter(e=>!state.done[document.getElementById("country").value+":"+e.term]);}
@@ -64,6 +67,8 @@ function showBatch(){
     '<label><input type="radio" name="r-'+esc(e.term)+'" value="'+a+'" onchange="answer(\''+esc(e.term)+'\',this.value)"> '+a+'</label>').join("")+'</div>').join("")
    :"<p>All words reviewed. Thank you — you built this place.</p>";
 }
+function addSource(){const i=document.createElement("input");i.className="sourceLink";i.placeholder="https://...";i.style.marginBottom="8px";document.getElementById("sourceList").appendChild(i);i.focus();}
+function sourceText(){return [...document.querySelectorAll(".sourceLink")].map(i=>i.value.trim()).filter(Boolean).join("\n");}
 function answer(term,val){state.answers[document.getElementById("country").value+":"+term]=val;save();}
 function nextBatch(){
   for(const t in state.answers) state.done[t]=state.answers[t];
@@ -76,20 +81,20 @@ async function send(){
   if(!state.country||!state.city){note.textContent="Add your country and city first — your answers are saved here.";return;}
   nextBatch();
   const fresh=Object.entries(state.done).filter(([t])=>!state.sent[t]);
-  const extra=document.getElementById("extra").value, sources=document.getElementById("sources").value;
+  const extra=document.getElementById("extra").value, sources=sourceText();
   if(!fresh.length&&!extra.trim()&&!sources.trim()){note.textContent="Answer at least one word first — then SEND.";return;}
   btn.disabled=true;btn.textContent="Sending… (first send can take up to a minute while the server wakes)";
   try{
     const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({country:state.country,city:state.city,neighborhood:state.hood,
-        name:state.name,answers:Object.fromEntries(fresh.map(([t,a])=>[t.split(":").slice(1).join(":"),a])),extra:extra,sources:sources,
+        name:state.name,age:state.age,answers:Object.fromEntries(fresh.map(([t,a])=>[t.split(":").slice(1).join(":"),a])),extra:extra,sources:sources,
         website:document.getElementById("website").value})});
     const data=await r.json().catch(()=>({}));
     if(r.ok){
       // Mark sent ONLY after the server confirms storage — never before.
       fresh.forEach(([t])=>state.sent[t]=true);save();
-      document.getElementById("extra").value="";document.getElementById("sources").value="";
+      document.getElementById("extra").value="";document.querySelectorAll(".sourceLink").forEach(i=>i.value="");
       note.style.display="block";note.textContent="✓ Thank you! "+fresh.length+" answer(s) stored for "+place+". You built this place.";note.scrollIntoView({behavior:"smooth"});
       btn.textContent="SEND MY ANSWERS";btn.disabled=false;return;
     }
