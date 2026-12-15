@@ -102,6 +102,8 @@ def submit_review(args, ip="unknown"):
         return 400, {"error": "answers must be an object of at most 200 words"}
     clean_answers = {}
     for term, answer in answers.items():
+        if term.startswith("grade-comment:"):
+            clean_answers[_clean(term, 80)] = _clean(answer, 1000); continue
         if answer not in REVIEW_ANSWERS:
             return 400, {"error": f"unknown answer for {_clean(term, 60)}"}
         clean_answers[_clean(term, 80)] = answer

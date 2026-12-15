@@ -54,16 +54,19 @@ state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sen
 // migrate old unprefixed keys (pre per-country) to Ecuador
 for(const k of Object.keys(state.done)) if(!k.includes(":")) state.done["Ecuador:"+k]=state.done[k];
 for(const k of Object.keys(state.sent)) if(!k.includes(":")) state.sent["Ecuador:"+k]=true;
-for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||"";
+for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||(id==="country"?"Ecuador":"");
+if(!document.getElementById("country").value) document.getElementById("country").value="Ecuador";
 function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function showGrade(){const c=document.getElementById("country").value;
- const items=EXAM.filter(e=>e.country===c);
+ const all=EXAM.filter(e=>e.country===c);
+ const items=all.filter(e=>!state.done[c+":grade:"+e.id]);
  document.getElementById("gradeBox").innerHTML=items.length?items.map(e=>
   '<div class="word"><i>'+esc(e.source)+'</i><br><b>'+esc(e.localized)+'</b><br><span class="sub">'+esc(e.city)+' · '+esc(e.register)+'</span><div class="opts">'+
   ["Sounds local, publish it","Sounds local, small fix","Does not sound local","Offensive / risky"].map(a=>
-   '<label><input type="radio" name="g-'+e.id+'" value="'+a+'" onchange="answer(\'grade:'+e.id+'\',this.value)"> '+a+'</label>').join("")+'</div></div>').join("")
-  :"<p class=\"sub\">No grading text for your place yet.</p>";}
+   '<label><input type="radio" name="g-'+e.id+'" value="'+a+'" onchange="answer(\'grade:'+e.id+'\',this.value);document.getElementById(\'gc-'+e.id+'\').style.display=\'block\'"> '+a+'</label>').join("")+
+  '</div><div id="gc-'+e.id+'" style="display:none;margin-top:10px"><textarea rows="2" placeholder="Your fix or comment (optional) — e.g. what would you change, or why is it risky?" onchange="answer(\'grade-comment:'+e.id+'\',this.value)"></textarea></div></div>').join("")
+  :(all.length?"<p class=\"sub\">All texts graded for your place. Thank you — we never show you the same text twice.</p>":"<p class=\"sub\">No grading text for your place yet.</p>");}
 function cand(){return PLACES[document.getElementById("country").value]||[];}
 function remaining(){return cand().filter(e=>!state.done[document.getElementById("country").value+":"+e.term]);}
 function showBatch(){
@@ -82,17 +85,18 @@ function sourceText(){return [...document.querySelectorAll(".sourceLink")].map(i
 function answer(term,val){state.answers[document.getElementById("country").value+":"+term]=val;save();}
 function nextBatch(){
   for(const t in state.answers) state.done[t]=state.answers[t];
-  save();showBatch();
+  save();showBatch();showGrade();
 }
+function showNote(msg){const note=document.getElementById("note");note.style.display="block";note.textContent=msg;}
 async function send(){
   save();
   const note=document.getElementById("note"), btn=document.getElementById("sendBtn");
   const place=[state.country,state.city,state.hood].filter(Boolean).join(", ");
-  if(!state.country||!state.city){note.textContent="Add your country and city first — your answers are saved here.";return;}
+  if(!state.country||!state.city){showNote("Add your country and city first — your answers are saved here.");return;}
   nextBatch();
   const fresh=Object.entries(state.done).filter(([t])=>!state.sent[t]);
   const extra=document.getElementById("extra").value, sources=sourceText();
-  if(!fresh.length&&!extra.trim()&&!sources.trim()){note.textContent="Answer at least one word first — then SEND.";return;}
+  if(!fresh.length&&!extra.trim()&&!sources.trim()){showNote("Answer at least one word or grade one text first — then SEND.");return;}
   btn.disabled=true;btn.textContent="Sending… (first send can take up to a minute while the server wakes)";
   try{
     const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
@@ -105,7 +109,7 @@ async function send(){
       // Mark sent ONLY after the server confirms storage — never before.
       fresh.forEach(([t])=>state.sent[t]=true);save();
       document.getElementById("extra").value="";document.querySelectorAll(".sourceLink").forEach(i=>i.value="");
-      note.style.display="block";note.textContent="✓ Thank you! "+fresh.length+" answer(s) stored for "+place+". You built this place.";note.scrollIntoView({behavior:"smooth"});
+      showNote("✓ Thank you! "+fresh.length+" answer(s) stored for "+place+". You built this place.");showBatch();showGrade();note.scrollIntoView({behavior:"smooth"});
       btn.textContent="SEND MY ANSWERS";btn.disabled=false;return;
     }
     throw new Error(data.error||("server "+r.status));
@@ -116,7 +120,7 @@ async function send(){
     const body="Place: "+place+"\nReviewer credit name: "+(state.name||"(anonymous)")+
      "\n\nWord answers:\n"+(lines||"(none yet)")+
      "\n\nNew words/phrases:\n"+extra+"\n\nSources/videos:\n"+sources;
-    note.textContent="Direct send is not ready yet, so GitHub opened with your answers filled in — press the green Submit button there to finish. Your answers stay saved here until then.";
+    showNote("Direct send is not ready yet, so GitHub opened with your answers filled in — press the green Submit button there to finish. Your answers stay saved here until then.");
     btn.textContent="SEND MY ANSWERS";btn.disabled=false;
     window.open("https://github.com/arturouxd/write-local/issues/new?title="+encodeURIComponent("Word review: "+place)+"&body="+encodeURIComponent(body),"_blank");
   }
