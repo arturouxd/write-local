@@ -17,7 +17,7 @@ Deploy anywhere that runs Python (Fly, Render, Railway, a VPS) with
 start command `python3 server.py`. Nothing is stored; text is checked
 and discarded.
 """
-import json, os, urllib.request
+import json, os, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -52,9 +52,12 @@ def localize(args):
         data=json.dumps({"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
             "messages": [{"role": "user", "content": prompt}],
             "response_format": {"type": "json_object"}}).encode(),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        out = json.loads(r.read())["choices"][0]["message"]["content"]
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}", "User-Agent": "WriteLocal/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.loads(r.read())["choices"][0]["message"]["content"]
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Groq {e.code}: {e.read().decode()[:250]}")
     result = json.loads(out)
     result["check"] = check(result.get("localized", ""), country, register)
     result["place"] = {"country": country, "city": city}
