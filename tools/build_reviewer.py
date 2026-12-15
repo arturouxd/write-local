@@ -8,7 +8,8 @@ import json as _j
 exam=_j.load(open(os.path.join(ROOT,"data","grade-exam.json"),encoding="utf-8"))["items"]
 cand={"Ecuador":[e for e in load("cuenca-morlaco-candidates.json")["entries"] if e["status"]=="candidate"],
       "Mexico":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("mexico-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"],
-      "Argentina":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("argentina-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"]}
+      "Argentina":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("argentina-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"],
+      "Australia":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("australia-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"]}
 html=r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Become a Reviewer — Write Local</title>
@@ -31,7 +32,7 @@ button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 <p class="sub">You know how people really speak where you live. Help Write Local learn it.
 Reviewers judge only their own place, and get credit by name if they want it.</p>
 <div class="row">
-<div><label>Country</label><select id="country" onchange="save();showBatch();showGrade()"><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Other</option></select></div>
+<div><label>Country</label><select id="country" onchange="save();showBatch();showGrade()"><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Australia</option><option>Other</option></select></div>
 <div><label>City</label><input id="city" placeholder="Cuenca"></div>
 <div><label>Neighborhood</label><input id="hood" placeholder="Centro"></div>
 </div>
