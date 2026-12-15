@@ -45,7 +45,7 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <input id="website" style="display:none" tabindex="-1" autocomplete="off">
 <button id="sendBtn" onclick="send()">SEND MY ANSWERS</button>
 <p class="sub">No account needed. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
-<p id="note"></p>
+<div id="note" style="display:none;margin-top:20px;padding:22px;border-radius:12px;background:#e3f2ec;border:2px solid var(--accent);font-size:22px;font-weight:bold;text-align:center"></div>
 </main><script>
 const CAND=__CAND__;
 const KEY="write-local-reviewer";
@@ -90,7 +90,7 @@ async function send(){
       // Mark sent ONLY after the server confirms storage — never before.
       fresh.forEach(([t])=>state.sent[t]=true);save();
       document.getElementById("extra").value="";document.getElementById("sources").value="";
-      note.textContent="Thank you — "+fresh.length+" answer(s) stored for "+place+". You built this place.";
+      note.style.display="block";note.textContent="✓ Thank you! "+fresh.length+" answer(s) stored for "+place+". You built this place.";note.scrollIntoView({behavior:"smooth"});
       btn.textContent="SEND MY ANSWERS";btn.disabled=false;return;
     }
     throw new Error(data.error||("server "+r.status));

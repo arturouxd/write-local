@@ -32,3 +32,11 @@ that worse. This tool must do the opposite: protect the local form.
 ## Principle, extended
 Correct Spanish ≠ locally natural Spanish ≠ socially appropriate Spanish.
 And: local Spanish is not an error to fix. It is identity to conserve.
+
+## Real tool standard (Arturo, 2026-12-15)
+Write Local is becoming a real tool; think that way, always consider what is next and what it will need.
+Goal: best localize translation tool AI and humans can use for real localized text.
+Confidence bar: advertisers confident to use it in bulk.
+Bulk confidence needs: batch localize API, per-place quality evals with native scores,
+risk report per text, brand glossary/voice, consistent terminology, audit trail of local choices,
+rate limits/SLA honesty, pricing only after value proven. Free as long as possible.
