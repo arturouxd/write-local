@@ -60,7 +60,12 @@ Out:
 | Named access | `/write-local [country] [formal\|informal] [message]` |
 | Skill / manifest / CLI | `skills/write-local/SKILL.md`, `tool.json`, `checker.py` |
 
-Nothing submitted to a door is stored. Text is checked and discarded.
+Check/localize text is never stored; it is checked and discarded.
+One added door stores by design (2026-12-15): `POST /reviewer` on the
+hosted server takes reviewer answers `{country, city, neighborhood?,
+name?, answers, extra?, sources?}` and stores them as a GitHub issue —
+the evidence trail for quorum. Reviewers need no account. Answers are
+never auto-approved; quorum and human exceptions still gate every word.
 
 ## What may change behind the contract
 

@@ -5,6 +5,8 @@ Mirrors the MCP tools over HTTP (see openapi.yaml and CONTRACT.md):
   POST /check    {text, country, register} -> flags + conserved forms
   POST /mcp      remote MCP (stateless JSON-RPC: initialize, ping,
                  tools/list, tools/call — same three tools as stdio)
+  POST /reviewer reviewer answers -> GitHub issue (source of truth);
+                 token from GITHUB_ISSUES_TOKEN env only, never in code
   GET  /lookup?term=veci&country=EC        -> sourced entries
   GET  /forms?country=MX&region=&limit=50  -> local forms
   GET  /health                             -> {"ok": true, ...}
@@ -14,10 +16,12 @@ CORS open (read/check only, no state, no accounts). Run locally:
   python3 server.py            # http://127.0.0.1:8765
   PORT=8080 python3 server.py  # hosts inject PORT
 Deploy anywhere that runs Python (Fly, Render, Railway, a VPS) with
-start command `python3 server.py`. Nothing is stored; text is checked
-and discarded.
+start command `python3 server.py`. Check/localize text is discarded.
+Reviewer answers are the one exception: pressing SEND stores them as a
+GitHub issue, by design, as evidence for the database.
 """
-import json, os, urllib.request, urllib.error
+import json, os, time, urllib.request, urllib.error
+from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -28,7 +32,8 @@ from mcp_server import tool_lookup_local_form, tool_list_local_forms
 DOORS = {"tool": "write-local",
          "tagline": "AI writing that sounds like home, not like a translation.",
          "contract": "v1 (CONTRACT.md) — add-only, never rename or remove",
-         "endpoints": ["POST /check", "POST /localize", "POST /mcp (remote MCP)",
+         "endpoints": ["POST /check", "POST /localize", "POST /reviewer",
+                       "POST /mcp (remote MCP)",
                        "GET /lookup?term=&country=",
                        "GET /forms?country=&region=&limit=", "GET /health"],
          "static_api": "https://arturouxd.github.io/write-local/api/index.json",
@@ -62,6 +67,85 @@ def localize(args):
     result["check"] = check(result.get("localized", ""), country, register)
     result["place"] = {"country": country, "city": city}
     return result
+
+
+REVIEW_ANSWERS = {"Yes, we say it", "No", "Old people", "Young people", "Offensive"}
+_review_hits = defaultdict(deque)  # ip -> submission times (spam guard)
+
+
+def _clean(value, limit):
+    text = str(value or "").replace("WRITE-LOCAL-REVIEWER-JSON", "")
+    return text.strip()[:limit]
+
+
+def submit_review(args, ip="unknown"):
+    """Store reviewer answers as a GitHub issue — the durable source of
+    truth. Reviewer needs no account; the server's token (env only,
+    issues-write on this repo only) creates the issue. Nothing is
+    auto-approved: answers feed quorum + human exceptions later.
+    Returns (http_status, payload)."""
+    if args.get("website"):  # honeypot: humans never fill this
+        return 400, {"error": "invalid submission"}
+    now = time.time()
+    hits = _review_hits[ip]
+    while hits and hits[0] < now - 3600:
+        hits.popleft()
+    if len(hits) >= 10:
+        return 429, {"error": "too many submissions this hour — try later"}
+    country, city = _clean(args.get("country"), 60), _clean(args.get("city"), 60)
+    if not country or not city:
+        return 400, {"error": "country and city are required"}
+    answers = args.get("answers") or {}
+    if not isinstance(answers, dict) or len(answers) > 200:
+        return 400, {"error": "answers must be an object of at most 200 words"}
+    clean_answers = {}
+    for term, answer in answers.items():
+        if answer not in REVIEW_ANSWERS:
+            return 400, {"error": f"unknown answer for {_clean(term, 60)}"}
+        clean_answers[_clean(term, 80)] = answer
+    record = {
+        "place": {"country": country, "city": city,
+                  "neighborhood": _clean(args.get("neighborhood"), 60)},
+        "credit_name": _clean(args.get("name"), 80) or None,
+        "answers": clean_answers,
+        "new_words": _clean(args.get("extra"), 4000),
+        "sources": _clean(args.get("sources"), 2000),
+        "submitted_via": "reviewer page (server)",
+    }
+    if not clean_answers and not record["new_words"] and not record["sources"]:
+        return 400, {"error": "nothing to send yet — answer a word first"}
+    token = os.environ.get("GITHUB_ISSUES_TOKEN")
+    if not token:
+        return 503, {"error": "reviewer inbox not configured yet",
+                     "fallback": "github"}
+    place = ", ".join(p for p in (country, city, record["place"]["neighborhood"]) if p)
+    lines = "\n".join(f"- {t}: {a}" for t, a in clean_answers.items())
+    body = (f"Place: {place}\n"
+            f"Reviewer credit name: {record['credit_name'] or '(anonymous)'}\n\n"
+            f"Word answers:\n{lines or '(none yet)'}\n\n"
+            f"New words/phrases:\n{record['new_words']}\n\n"
+            f"Sources/videos:\n{record['sources']}\n\n"
+            "<!-- WRITE-LOCAL-REVIEWER-JSON-BEGIN -->\n"
+            + json.dumps(record, ensure_ascii=False, indent=1)
+            + "\n<!-- WRITE-LOCAL-REVIEWER-JSON-END -->")
+    req = urllib.request.Request(
+        "https://api.github.com/repos/arturouxd/write-local/issues",
+        data=json.dumps({"title": f"Word review: {place}"[:120],
+                         "body": body}).encode(),
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"Bearer {token}",
+                 "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28",
+                 "User-Agent": "WriteLocal/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            issue = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return 502, {"error": "could not store answers", "github_status": e.code,
+                     "fallback": "github"}
+    hits.append(now)
+    return 201, {"ok": True, "stored": len(clean_answers),
+                 "issue": issue.get("number"), "issue_url": issue.get("html_url")}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -102,12 +186,19 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        if u.path not in ("/check", "/mcp", "/localize"):
+        if u.path not in ("/check", "/mcp", "/localize", "/reviewer"):
             self._send(404, {"error": "not found", "doors": DOORS["endpoints"]})
             return
         try:
             n = int(self.headers.get("Content-Length") or 0)
+            if n > 65536:
+                self._send(413, {"error": "submission too large"}); return
             args = json.loads(self.rfile.read(n) or b"{}")
+            if u.path == "/reviewer":
+                ip = (self.headers.get("X-Forwarded-For") or
+                      self.client_address[0]).split(",")[0].strip()
+                code, payload = submit_review(args, ip)
+                self._send(code, payload); return
             if u.path == "/mcp":
                 # Remote MCP, stateless: one JSON-RPC message in, one out.
                 # Notifications (no id) get 202 and no body, per MCP HTTP.

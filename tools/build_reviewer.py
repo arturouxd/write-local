@@ -17,7 +17,9 @@ input,textarea{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b4;b
 button{margin-top:18px;width:100%;padding:15px;font-size:18px;font-weight:bold;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
 button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 .word{background:var(--card);border-left:6px solid #2e9e6b;border-radius:10px;padding:14px 16px;margin:12px 0}
-.word label{display:inline;font-weight:normal;margin-right:12px}
+.word label{display:inline-flex;align-items:center;gap:6px;font-weight:normal;margin:10px 14px 0 0;white-space:nowrap}
+.word input[type=radio]{width:auto;padding:0;margin:0}
+.opts{display:flex;flex-wrap:wrap}
 .progress{color:var(--accent);font-weight:bold}
 </style></head><body><main>
 <h1>Become a Reviewer</h1>
@@ -31,7 +33,7 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <label>Your name for credit (optional)</label>
 <input id="name" placeholder="How should we credit you?">
 <h2>Confirm words from your place</h2>
-<p>Do people still say these? <span class="progress" id="progress"></span></p>
+<p>First collection: Cuenca, Ecuador. Do people still say these? <span class="progress" id="progress"></span></p>
 <div id="batch"></div>
 <button class="ghost" onclick="nextBatch()">Next five</button>
 <label>Words or phrases people use there, and what they mean</label>
@@ -40,13 +42,15 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <label>Do you know any sources or videos we would benefit from?</label>
 <p class="sub">Reels, TikTok, Facebook, radio, dictionaries — paste links here.</p>
 <textarea id="sources" rows="2" placeholder="https://..."></textarea>
-<button onclick="send()">SEND MY ANSWERS</button>
+<input id="website" style="display:none" tabindex="-1" autocomplete="off">
+<button id="sendBtn" onclick="send()">SEND MY ANSWERS</button>
+<p class="sub">No account needed. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
 <p id="note"></p>
 </main><script>
 const CAND=__CAND__;
 const KEY="write-local-reviewer";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
-state.done=state.done||{}; state.answers=state.answers||{};
+state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sent||{};
 for(const id of ["country","city","hood","name"]) document.getElementById(id).value=state[id]||"";
 function save(){for(const id of ["country","city","hood","name"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
@@ -56,7 +60,7 @@ function showBatch(){
   document.getElementById("progress").textContent=Object.keys(state.done).length+" of "+CAND.length+" reviewed — we never show you the same word twice.";
   document.getElementById("batch").innerHTML=b.length?b.map(e=>
    '<div class="word"><b>'+esc(e.term)+'</b> — '+esc(e.meaning)+'<br><i>'+esc(e.example)+'</i><br>'+
-   ["Yes, we say it","No","Old people","Young people","Offensive"].map(a=>
+   '<div class="opts">'+["Yes, we say it","No","Old people","Young people","Offensive"].map(a=>
     '<label><input type="radio" name="r-'+esc(e.term)+'" value="'+a+'" onchange="answer(\''+esc(e.term)+'\',this.value)"> '+a+'</label>').join("")+'</div>').join("")
    :"<p>All words reviewed. Thank you — you built this place.</p>";
 }
@@ -65,16 +69,42 @@ function nextBatch(){
   for(const t in state.answers) state.done[t]=state.answers[t];
   save();showBatch();
 }
-function send(){
-  save();nextBatch();
+async function send(){
+  save();
+  const note=document.getElementById("note"), btn=document.getElementById("sendBtn");
   const place=[state.country,state.city,state.hood].filter(Boolean).join(", ");
-  if(!state.country||!state.city){document.getElementById("note").textContent="Add your country and city first.";return;}
-  const lines=Object.entries(state.done).map(([t,a])=>t+": "+a).join("\n");
-  const body="Place: "+place+"\nReviewer credit name: "+(state.name||"(anonymous)")+
-   "\n\nWord answers:\n"+(lines||"(none yet)")+
-   "\n\nNew words/phrases:\n"+document.getElementById("extra").value+
-   "\n\nSources/videos:\n"+document.getElementById("sources").value;
-  window.open("https://github.com/arturouxd/write-local/issues/new?title="+encodeURIComponent("Word review: "+place)+"&body="+encodeURIComponent(body),"_blank");
+  if(!state.country||!state.city){note.textContent="Add your country and city first — your answers are saved here.";return;}
+  nextBatch();
+  const fresh=Object.entries(state.done).filter(([t])=>!state.sent[t]);
+  const extra=document.getElementById("extra").value, sources=document.getElementById("sources").value;
+  if(!fresh.length&&!extra.trim()&&!sources.trim()){note.textContent="Answer at least one word first — then SEND.";return;}
+  btn.disabled=true;btn.textContent="Sending… (first send can take up to a minute while the server wakes)";
+  try{
+    const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({country:state.country,city:state.city,neighborhood:state.hood,
+        name:state.name,answers:Object.fromEntries(fresh),extra:extra,sources:sources,
+        website:document.getElementById("website").value})});
+    const data=await r.json().catch(()=>({}));
+    if(r.ok){
+      // Mark sent ONLY after the server confirms storage — never before.
+      fresh.forEach(([t])=>state.sent[t]=true);save();
+      document.getElementById("extra").value="";document.getElementById("sources").value="";
+      note.textContent="Thank you — "+fresh.length+" answer(s) stored for "+place+". You built this place.";
+      btn.textContent="SEND MY ANSWERS";btn.disabled=false;return;
+    }
+    throw new Error(data.error||("server "+r.status));
+  }catch(e){
+    // Fallback: GitHub page, answers NOT marked sent, so nothing is lost
+    // if that tab is closed. Worst case a duplicate, never a loss.
+    const lines=fresh.map(([t,a])=>t+": "+a).join("\n");
+    const body="Place: "+place+"\nReviewer credit name: "+(state.name||"(anonymous)")+
+     "\n\nWord answers:\n"+(lines||"(none yet)")+
+     "\n\nNew words/phrases:\n"+extra+"\n\nSources/videos:\n"+sources;
+    note.textContent="Direct send is not ready yet, so GitHub opened with your answers filled in — press the green Submit button there to finish. Your answers stay saved here until then.";
+    btn.textContent="SEND MY ANSWERS";btn.disabled=false;
+    window.open("https://github.com/arturouxd/write-local/issues/new?title="+encodeURIComponent("Word review: "+place)+"&body="+encodeURIComponent(body),"_blank");
+  }
 }
 showBatch();
 </script></body></html>"""
