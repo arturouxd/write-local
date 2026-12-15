@@ -12,3 +12,13 @@
 - v25 clean zip ready unpushed; SEND option 3 (server creates GitHub issue) awaiting Arturo go
 - v26 built 2026-12-15 (private prep, unpushed): includes v25 clean data + POST /reviewer server-creates-issue, answers marked sent only after server confirms storage, GitHub fallback loses nothing. To activate after push: Arturo creates fine-grained GitHub token (only arturouxd/write-local, Issues read/write) and adds it in Render as GITHUB_ISSUES_TOKEN — never in chat/code/screenshot. Until then SEND falls back to GitHub page. Eval 30/30, self-audit 545/545, mock GitHub test 201.
 - Batch localize API: WAIT (Arturo 2026-12-15). Database power first.
+
+## Audit 2026-12-15 break (Arturo away)
+Healthy: eval 30/30, self-audit 545/545, web/reviewer 200, Australia live on reviewer, hosted health ok all doors, Pip sent AU feedback request (sent, delivery unconfirmed).
+Missing / next thinking:
+- AU not in checker/localize doors yet (reviewer+exam only); add AU to checker, web country, static API, self-audit pairs.
+- Grade exam only 6 items; grow to 10/place.
+- Score summary not yet on web; needs reviewer grades first.
+- City batches Quito/Guayaquil/Buenos Aires candidates not in reviewer yet.
+- Signs/discovery after stronger; Agensi decision; batch API deferred.
+- Anthropic wait, five confirmations his.
