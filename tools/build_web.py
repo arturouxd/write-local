@@ -86,7 +86,11 @@ Reviewers judge only their own place.</p>
 <label>Words or phrases people use there, and what they mean</label>
 <textarea id="rev-words" rows="3" placeholder="veci — neighbor, warm way to address someone nearby"></textarea>
 <button onclick="reviewer()">Send for review</button>
-<p id="rev-note"></p></details>
+<p id="rev-note"></p>
+<hr><p><b>Confirm words from your place</b> — five at a time. Do people still say these?</p>
+<div id="batch"></div>
+<button onclick="nextBatch()">Next five</button>
+<button onclick="sendBatch()">Send my answers</button></details>
 <footer>Three collections live: Ecuador, Mexico, Argentina. Ecuador entries are
 part-validated; Mexico and Argentina are sourced drafts pending native review
 and cross-reference quorum. Rules catch known failure types, not everything.
@@ -223,9 +227,28 @@ function reviewer(){
   const body=encodeURIComponent("Place: "+place+"\n\nWords/phrases and meanings:\n"+words+"\n\nI confirm these are used where I live.");
   window.open("https://github.com/arturouxd/write-local/issues/new?title="+title+"&body="+body,"_blank");
 }
+const CAND=__CAND__;let batchAt=0;const answers={};
+function showBatch(){
+  const b=CAND.slice(batchAt,batchAt+5);
+  document.getElementById("batch").innerHTML=b.map(e=>
+   '<div class="cons"><b>'+esc(e.term)+'</b> — '+esc(e.meaning)+'<br><i>'+esc(e.example)+'</i><br>'+
+   ["Yes, we say it","No","Old people","Young people","Offensive"].map(a=>
+    '<label style="display:inline;font-weight:normal;margin-right:10px"><input type="radio" name="r-'+esc(e.term)+'" value="'+a+'" onchange="answers[\''+esc(e.term)+'\']=this.value"> '+a+'</label>').join("")+'</div>').join("");
+}
+function nextBatch(){batchAt=(batchAt+5)%CAND.length;showBatch();}
+function sendBatch(){
+  const place=document.getElementById("rev-place").value.trim();
+  if(!place){document.getElementById("rev-note").textContent="First: where are you from?";return;}
+  const lines=Object.entries(answers).map(([t,a])=>t+": "+a).join("\n");
+  if(!lines){document.getElementById("rev-note").textContent="Answer at least one word.";return;}
+  window.open("https://github.com/arturouxd/write-local/issues/new?title="+encodeURIComponent("Word review: "+place)+"&body="+encodeURIComponent("Place: "+place+"\n\n"+lines),"_blank");
+}
+showBatch();
 localize();
 </script></body></html>
 """
-out = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+cand = json.load(open(os.path.join(ROOT,"data","cuenca-morlaco-candidates.json"),encoding="utf-8"))["entries"]
+cand = [e for e in cand if e["status"]=="candidate"]
+out = html.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__CAND__", json.dumps(cand, ensure_ascii=False))
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
 print({k: len(v) for k, v in data.items()}, "index.html", len(out), "bytes")

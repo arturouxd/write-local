@@ -1,0 +1,49 @@
+# Write Local — Automated Collection (Arturo, 2026-12-15)
+
+Goal: very strong source of truth, improving and evolving as it grows.
+All three layers at the same time. Minimum human interaction.
+Humans confirm; system collects, cross-references, counts.
+
+## Limits, plain
+We analyze which words are used. We do not copy or republish creators' videos/scripts.
+Public videos only. Aggregate words only. No private users, no personal data.
+Credit source (creator/platform/date/place). Platform rules bind access method:
+official APIs / public pages / manual links a human shares — no bypassing logins or blocks.
+Words and facts are data; a creator's script is theirs.
+
+## Layer 1 — Reference (dictionaries)
+Sources: Morlaco (Cuenca gov), DAE, ASALE, Academia, city/region glossaries.
+Weekly AI search for NEW sources like these: queries per place
+("diccionario + city", "vocabulario típico + region", "glosario + place", university/municipal PDFs).
+New source -> registry (data/sources-registry.json) with trust level.
+Extract entries -> candidates -> cross-reference existing data:
+confirm (matches), enrich (new meaning/example), flag (conflict -> human queue).
+
+## Layer 2 — Living (reels, TikTok, Facebook, radio, crónica roja)
+Always looking: weekly search per place for "vocabulario típico", "cómo hablamos en X",
+local creators, local radio transcripts, crónica roja headlines.
+Pipeline: public video -> transcribe -> extract candidate words -> count per place/date/creator.
+Raw transcript discarded after counting; aggregate evidence kept.
+QUORUM VIDEO RULE (Arturo): word used in 3+ independent videos from same region/location
+= confirmed living use. 1-2 videos = candidate, waits. Performance caveat:
+videos teaching slang prove recognition; natural-use videos weigh more.
+
+## Layer 3 — Human (contributors)
+Website Become a Reviewer: start where are you from (country/city/neighborhood),
+then friendly form in batches of five, like Arturo's first review:
+word, meaning, example -> Yes we say it / No / Old people / Young people / Offensive.
+Only own place. Exceptions + cultural risk always human.
+Reviewer answers are evidence in quorum, credited.
+
+## Quorum connects all
+Approved when independent evidence crosses threshold across layers:
+reference + living, or 3+ living videos, or living + contributor confirm.
+Below: candidate. Conflict/derogatory: human exception queue, never auto-approved.
+Every entry keeps evidence trail: source, date, place, count. Confidence rises/fades with time.
+
+## Weekly automation loop
+1. Search new reference sources + new living videos per place.
+2. Ingest, transcribe, extract, count.
+3. Cross-reference vs database: confirm / enrich / flag / new candidate.
+4. Quorum decisions; exception queue for humans.
+5. Report: new words, confirmed, fading, conflicts. Arturo reviews exceptions only.
