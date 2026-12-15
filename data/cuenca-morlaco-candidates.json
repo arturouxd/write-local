@@ -1,12 +1,53 @@
 {
- "place": "Cuenca, EC",
- "source": "Diccionario Morlaco",
- "count": 113,
+ "place": {
+  "country": "EC",
+  "city": "Cuenca"
+ },
+ "source": "Diccionario Morlaco (Cuenca city government PDF), meanings/examples rewritten in our words, source credited",
+ "count": 173,
+ "counts_by_status": {
+  "candidate": 133,
+  "already-have": 21,
+  "general-spanish": 9,
+  "held-derogatory": 10
+ },
  "entries": [
   {
+   "term": "abombe",
+   "meaning": "Persona que molesta o fastidia.",
+   "example": "No seas abombe, déjame trabajar.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "acho / caracho / caramba",
+   "meaning": "Exclamación de enojo o de regaño.",
+   "example": "¡Caracho, otra vez llegas tarde!",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
    "term": "acholarse",
-   "meaning": "Avergonzarse.",
-   "example": "Me sentí acholado en la fiesta.",
+   "meaning": "Sentir vergüenza, ponerse tímido.",
+   "example": "Se acholó cuando le tocó hablar en público.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -21,8 +62,8 @@
   },
   {
    "term": "acolite",
-   "meaning": "Ayudar, acompañar, apoyar.",
-   "example": "En los reclamos, le acolitaban a Pedro.",
+   "meaning": "Ayuda, apoyo, acompañamiento.",
+   "example": "Necesito un acolite para mover este mueble.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -32,13 +73,13 @@
     "name": "Diccionario Morlaco, Cuenca gov",
     "date": "2011-2014 sources"
    },
-   "status": "candidate",
+   "status": "already-have",
    "reviewer": "pending"
   },
   {
    "term": "adefesio",
-   "meaning": "Persona, animal o cosa muy fea, ridícula o extravagante.",
-   "example": "Vino hecho un adefesio.",
+   "meaning": "Algo o alguien muy feo o ridículo.",
+   "example": "Ese carro viejo es un adefesio.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -53,8 +94,8 @@
   },
   {
    "term": "aguado / aguada",
-   "meaning": "Persona aburrida.",
-   "example": "Mi hermana es aguada, ¡no quiere ir a la fiesta!",
+   "meaning": "Persona aburrida, sin ánimo.",
+   "example": "No seas aguada, ven a la reunión.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -69,8 +110,24 @@
   },
   {
    "term": "ahuevarse",
-   "meaning": "Amilanarse, atemorizarse. alaja Bonito, bonita, simpático, simpática.",
-   "example": "Carlos se ahueva en el trabajo.",
+   "meaning": "Acobardarse, echarse para atrás.",
+   "example": "Se ahuevó y no entró a la entrevista.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "alaja",
+   "meaning": "Bonito, agradable, simpático.",
+   "example": "Qué alaja tu casa nueva.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -85,8 +142,8 @@
   },
   {
    "term": "amagar",
-   "meaning": "Disimular, fingir.",
-   "example": "Voy a amagar que me gusta.",
+   "meaning": "Fingir, hacer como que sí.",
+   "example": "Amagó que venía, pero nunca llegó.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -100,9 +157,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "aniñada /aniñado",
-   "meaning": "Elegante, bien vestida o vestido, delicado, delicada.",
-   "example": "Marcela es una compañera aniñada.",
+   "term": "aniñada / aniñado",
+   "meaning": "Elegante, delicado, bien vestido.",
+   "example": "Llegó aniñada a la fiesta.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -112,13 +169,13 @@
     "name": "Diccionario Morlaco, Cuenca gov",
     "date": "2011-2014 sources"
    },
-   "status": "candidate",
+   "status": "already-have",
    "reviewer": "pending"
   },
   {
    "term": "astarau",
-   "meaning": "Expresión que denota la sensación causada al quemarse.",
-   "example": "¡Astarau, me quemé cocinando!",
+   "meaning": "Exclamación al quemarse. Ojo: Arturo dice astarai = calor; confirmar forma y sentido.",
+   "example": "¡Astarau! Toqué la olla caliente.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -133,8 +190,8 @@
   },
   {
    "term": "aquicito",
-   "meaning": "Diminutivo de cerca (cerquita)",
-   "example": "Me voy aquicito.",
+   "meaning": "Aquí nomás, muy cerca.",
+   "example": "La tienda queda aquicito.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -149,8 +206,8 @@
   },
   {
    "term": "auca",
-   "meaning": "Enemigo; rebelde; guerrero.",
-   "example": "¡Qué auca que eres!",
+   "meaning": "Rebelde, peleón, que no hace caso.",
+   "example": "Ese guambra es un auca.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -165,8 +222,8 @@
   },
   {
    "term": "avisparse",
-   "meaning": "Ponerse listo, astuto, atento.",
-   "example": "Si no te avispas en el trabajo, ¡seguro lo pierdes!",
+   "meaning": "Ponerse atento, listo, despierto.",
+   "example": "Avíspate o te quedas sin puesto.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -181,8 +238,8 @@
   },
   {
    "term": "ayau",
-   "meaning": "Expresión que denota dolor, o una situación complicada. bacán / bacanaso / bacansote Excelente, magnífico.",
-   "example": "Ayau, la caída fue fuerte.",
+   "meaning": "Exclamación de dolor o de problema.",
+   "example": "¡Ayau! Me golpeé el dedo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -196,9 +253,25 @@
    "reviewer": "pending"
   },
   {
+   "term": "bacán / bacansote",
+   "meaning": "Excelente, muy bueno.",
+   "example": "La película estuvo bacán.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
    "term": "bala",
-   "meaning": "Persona hábil y rápida.",
-   "example": "Gladys es la bala para escribir.",
+   "meaning": "Persona rápida y hábil.",
+   "example": "Ella es bala para las cuentas.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -213,8 +286,8 @@
   },
   {
    "term": "bestial",
-   "meaning": "Buenísimo, algo bien hecho.",
-   "example": "El resultado fue bestial.",
+   "meaning": "Buenísimo, muy bien hecho.",
+   "example": "El examen le salió bestial.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -229,8 +302,8 @@
   },
   {
    "term": "biela",
-   "meaning": "Cerveza",
-   "example": "A Javier le encanta la biela.",
+   "meaning": "Cerveza.",
+   "example": "¿Nos tomamos una biela?",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -245,8 +318,8 @@
   },
   {
    "term": "bólido",
-   "meaning": "Carro, automóvil de carrera.",
-   "example": "Bacán tu bólido.",
+   "meaning": "Carro, auto.",
+   "example": "Qué buen bólido te compraste.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -261,8 +334,8 @@
   },
   {
    "term": "bolsón",
-   "meaning": "Gordo",
-   "example": "Ya te estás poniendo bolsón.",
+   "meaning": "Persona gorda (puede sonar feo).",
+   "example": "Ya estás bolsón, cuídate.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -277,8 +350,24 @@
   },
   {
    "term": "bronca",
-   "meaning": "Riña, tener un problema. cacho Chiste, broma.",
-   "example": "Se armó una bronca en la farra.",
+   "meaning": "Pelea, problema, enojo.",
+   "example": "Se armó una bronca en la cancha.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "cacho",
+   "meaning": "Chiste, broma.",
+   "example": "Cuenta un cacho, pues.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -293,8 +382,8 @@
   },
   {
    "term": "cachos",
-   "meaning": "Pausa normalmente usada en juegos para niños.",
-   "example": "-¡cachos! que voy al baño.",
+   "meaning": "Pausa que piden los niños en un juego.",
+   "example": "¡Cachos! Voy por agua.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -309,8 +398,8 @@
   },
   {
    "term": "cachudo / cachuda",
-   "meaning": "Persona engañada por su pareja, quien le es o fue infiel.",
-   "example": "Te quedaste de cachudo.",
+   "meaning": "Persona engañada por su pareja.",
+   "example": "Le pusieron los cachos.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -324,9 +413,57 @@
    "reviewer": "pending"
   },
   {
-   "term": "calas / calar",
-   "meaning": "Entiendes /entender",
-   "example": "¿Me calas?",
+   "term": "caldo / caldoso",
+   "meaning": "Chiste malo, o quien cuenta chistes malos.",
+   "example": "Ese cacho estuvo caldo.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "calar / ¿me calas?",
+   "meaning": "Entender; ¿me entiendes?",
+   "example": "Te explico despacio, ¿me calas?",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "camarón",
+   "meaning": "Principiante, novato, sobre todo manejando.",
+   "example": "Soy camarón con la bicicleta.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "cambalache",
+   "meaning": "Intercambio, trueque.",
+   "example": "Hicimos cambalache de libros.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -342,7 +479,7 @@
   {
    "term": "camello",
    "meaning": "Trabajo.",
-   "example": "Es hora de ir al camello.",
+   "example": "Mañana vuelvo al camello.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -352,13 +489,13 @@
     "name": "Diccionario Morlaco, Cuenca gov",
     "date": "2011-2014 sources"
    },
-   "status": "candidate",
+   "status": "already-have",
    "reviewer": "pending"
   },
   {
    "term": "camote",
-   "meaning": "Persona que está muy enamorada o interesada en alguien.",
-   "example": "Carlos está camote de Daniela.",
+   "meaning": "Muy enamorado de alguien.",
+   "example": "Está camote de su vecina.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -374,7 +511,7 @@
   {
    "term": "cana",
    "meaning": "Cárcel.",
-   "example": "Fabián terminó en la cana.",
+   "example": "Terminó en la cana.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -389,8 +526,8 @@
   },
   {
    "term": "cantaleta",
-   "meaning": "Repetir lo mismo siempre.",
-   "example": "Otra vez mi papá con la misma cantaleta.",
+   "meaning": "Repetir lo mismo una y otra vez.",
+   "example": "Otra vez con la misma cantaleta.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -405,8 +542,8 @@
   },
   {
    "term": "cargoso / cargosa",
-   "meaning": "Persona que abusa de los demás, mala gente.",
-   "example": "Eres muy cargoso con tus empleados.",
+   "meaning": "Persona pesada que abusa de los demás.",
+   "example": "No seas cargoso con tu equipo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -420,9 +557,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "cepillo / cepilla:",
-   "meaning": "Persona interesada en obtener algo a cambio. cojudo / cojuda Tonto, bobo. Tonta, boba.",
-   "example": "Sebastián es cepillo con el profe.",
+   "term": "cepillo / cepilla",
+   "meaning": "Persona que busca quedar bien para ganar algo.",
+   "example": "Es cepillo con el jefe.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -433,12 +570,28 @@
     "date": "2011-2014 sources"
    },
    "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "cojudo / cojuda",
+   "meaning": "Tonto, bobo (insulto).",
+   "example": "No seas cojudo.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "held-derogatory",
    "reviewer": "pending"
   },
   {
    "term": "cranear",
-   "meaning": "Planear con detalle una situación.",
-   "example": "Hay que cranear bien la estrategia.",
+   "meaning": "Pensar y planear algo con detalle.",
+   "example": "Hay que cranear bien el viaje.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -449,12 +602,44 @@
     "date": "2011-2014 sources"
    },
    "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "creído / creída",
+   "meaning": "Persona que se cree superior.",
+   "example": "Es muy creída con todos.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "general-spanish",
+   "reviewer": "pending"
+  },
+  {
+   "term": "cuero / cuera",
+   "meaning": "Persona muy atractiva, sensual.",
+   "example": "Qué cuera se ve hoy.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "held-derogatory",
    "reviewer": "pending"
   },
   {
    "term": "curuchupa",
    "meaning": "Persona muy religiosa o conservadora.",
-   "example": "Sus papás son muy curuchupas.",
+   "example": "Sus abuelos son curuchupas.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -469,8 +654,8 @@
   },
   {
    "term": "cushqui",
-   "meaning": "Dinero chachai / achachai Expresión que denota sentir mucho frío.",
-   "example": "Necesito cushqui para invertir en el negocio.",
+   "meaning": "Dinero.",
+   "example": "No tengo cushqui esta semana.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -484,9 +669,25 @@
    "reviewer": "pending"
   },
   {
+   "term": "chachai / achachai",
+   "meaning": "Exclamación por sentir mucho frío.",
+   "example": "¡Chachai! Qué frío hace.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
    "term": "chafa",
    "meaning": "De mala calidad.",
-   "example": "Estos zapatos son chafas.",
+   "example": "Estos zapatos salieron chafas.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -502,7 +703,7 @@
   {
    "term": "chance",
    "meaning": "Oportunidad, ocasión.",
-   "example": "Dame el chance de acompañarte.",
+   "example": "Dame un chance y te ayudo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -517,8 +718,8 @@
   },
   {
    "term": "chaucha",
-   "meaning": "Fácil.",
-   "example": "El examen estuvo chaucha.",
+   "meaning": "Fácil, sencillo.",
+   "example": "La prueba estuvo chaucha.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -533,8 +734,40 @@
   },
   {
    "term": "chaucha / chauchita / cachuelo",
-   "meaning": "Ingreso económico extra. Pago por un trabajo pequeño.",
-   "example": "Con este trabajo, tengo mi chauchita.",
+   "meaning": "Ingreso extra, trabajito pequeño.",
+   "example": "Hago chauchitas los fines de semana.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "chazo",
+   "meaning": "Término despectivo y racista para gente del campo.",
+   "example": "—",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "held-derogatory",
+   "reviewer": "pending"
+  },
+  {
+   "term": "chendo",
+   "meaning": "Mentira, cuento inventado.",
+   "example": "Eso que dices es chendo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -549,8 +782,8 @@
   },
   {
    "term": "chévere",
-   "meaning": "Simpático, agradable.",
-   "example": "Qué chévere ese carro.",
+   "meaning": "Agradable, simpático, bueno.",
+   "example": "Qué chévere tu idea.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -564,9 +797,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "chico / chica:",
-   "meaning": "Joven",
-   "example": "El chico es universitario.",
+   "term": "chico / chica",
+   "meaning": "Joven, muchacho o muchacha.",
+   "example": "El chico estudia en la universidad.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -581,8 +814,8 @@
   },
   {
    "term": "chichis",
-   "meaning": "Senos.",
-   "example": "Mi novia se puso chichis.",
+   "meaning": "Senos (vulgar).",
+   "example": "—",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -597,8 +830,8 @@
   },
   {
    "term": "chiro",
-   "meaning": "Persona sin dinero.",
-   "example": "Andrés está chiro.",
+   "meaning": "Sin dinero.",
+   "example": "Estoy chiro hasta fin de mes.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -613,8 +846,8 @@
   },
   {
    "term": "chiripa / chiripaso",
-   "meaning": "Casualidad favorable.",
-   "example": "Ese gol fue de chiripa.",
+   "meaning": "Suerte, casualidad favorable.",
+   "example": "Ganó de chiripa.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -629,8 +862,8 @@
   },
   {
    "term": "chispo",
-   "meaning": "Borracho.",
-   "example": "Parece que ya estás chispo.",
+   "meaning": "Un poco borracho.",
+   "example": "Ya estás chispo, para de tomar.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -645,8 +878,24 @@
   },
   {
    "term": "chócala",
-   "meaning": "Estar de acuerdo en algo, expresión reforzada con las manos. chompa Suéter, abrigo.",
-   "example": "Como ya concretamos el plan, ¡chócala!",
+   "meaning": "Acuerdo, trato hecho, chocando la mano.",
+   "example": "¡Chócala! Quedamos así.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "chompa",
+   "meaning": "Suéter, abrigo ligero.",
+   "example": "Ponte la chompa, hace frío.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -661,8 +910,8 @@
   },
   {
    "term": "chúa / chuita",
-   "meaning": "Limpio.",
-   "example": "Tu alfombra quedó chúa.",
+   "meaning": "Limpio, impecable.",
+   "example": "La cocina quedó chúa.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -677,8 +926,8 @@
   },
   {
    "term": "chubico",
-   "meaning": "Bizco.",
-   "example": "Te vas a quedar chubico si ves la televisión tan cerca.",
+   "meaning": "Bizco, que mira torcido.",
+   "example": "No veas tan cerca, te quedas chubico.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -693,8 +942,8 @@
   },
   {
    "term": "chuchaqui",
-   "meaning": "Malestar que se siente luego de una borrachera.",
-   "example": "Estoy chuchaqui, me muero!",
+   "meaning": "Malestar después de tomar alcohol.",
+   "example": "Amanecí chuchaqui.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -709,8 +958,8 @@
   },
   {
    "term": "chulla",
-   "meaning": "Impar.",
-   "example": "Solo tengo chulla media.",
+   "meaning": "Solo uno, sin par.",
+   "example": "Me queda chulla media.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -726,7 +975,7 @@
   {
    "term": "chumado",
    "meaning": "Borracho.",
-   "example": "Esteban está chumado.",
+   "example": "Llegó chumado a la casa.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -741,8 +990,8 @@
   },
   {
    "term": "chupar",
-   "meaning": "Ingerir licor.",
-   "example": "¡Vamos a chupar!",
+   "meaning": "Tomar alcohol.",
+   "example": "Vamos a chupar una biela.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -756,9 +1005,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "churreta / Churrete",
-   "meaning": "Diarrea chuta / chuzos Expresión que denota preocupación. Significa: ¡qué mal!",
-   "example": "Esa comida me causó churreta.",
+   "term": "churreta",
+   "meaning": "Diarrea.",
+   "example": "La comida me dio churreta.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -769,12 +1018,28 @@
     "date": "2011-2014 sources"
    },
    "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "chuta",
+   "meaning": "Exclamación de preocupación: ¡qué mal!",
+   "example": "¡Chuta! Perdí las llaves.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
    "reviewer": "pending"
   },
   {
    "term": "dizque",
-   "meaning": "Supuestamente, según dice, según parece.",
-   "example": "Dizque nos van a pagar el viernes que viene.",
+   "meaning": "Supuestamente, según dicen.",
+   "example": "Dizque mañana pagan.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -789,8 +1054,8 @@
   },
   {
    "term": "doña",
-   "meaning": "Señora.",
-   "example": "¡Buenos días Doña Martha!",
+   "meaning": "Señora, tratamiento de respeto.",
+   "example": "Buenos días, doña María.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -801,12 +1066,28 @@
     "date": "2011-2014 sources"
    },
    "status": "general-spanish",
+   "reviewer": "pending"
+  },
+  {
+   "term": "draque",
+   "meaning": "Bebida caliente cuencana con trago, especias y azúcar.",
+   "example": "En la noche fría cae bien un draque.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
    "reviewer": "pending"
   },
   {
    "term": "enclenque",
-   "meaning": "Débil, enfermizo. Pedro es un chico muy enclenque. entumido / entumida Paralizado, paralizada, torpe.",
-   "example": "Te quedaste intumido con la noticia.",
+   "meaning": "Débil, enfermizo.",
+   "example": "Ese niño se ve enclenque.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -820,9 +1101,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "foca",
-   "meaning": "Expresión que denota vergüenza. Sentir vergüenza.",
-   "example": "Me caí en la fiesta, ¡qué foca!",
+   "term": "entumido / entumida",
+   "meaning": "Paralizado, torpe, dormido (un miembro).",
+   "example": "Se me entumió la pierna.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -833,12 +1114,44 @@
     "date": "2011-2014 sources"
    },
    "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "farra / farrón",
+   "meaning": "Fiesta, diversión; gran fiesta.",
+   "example": "Ayer hubo farra hasta tarde.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "foca",
+   "meaning": "Vergüenza, bochorno.",
+   "example": "¡Qué foca, me caí en público!",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
    "reviewer": "pending"
   },
   {
    "term": "fósforo / fosforito",
-   "meaning": "Persona que se irrita con facilidad.",
-   "example": "Gabriel, eres fosforito, de todo te enojas.",
+   "meaning": "Persona que se enoja fácil.",
+   "example": "Eres fosforito, todo te molesta.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -852,9 +1165,57 @@
    "reviewer": "pending"
   },
   {
-   "term": "gara / garísima / garota",
-   "meaning": "Lindo, bueno, agradable, que deja impactado.",
-   "example": ": Tu ropa está garísima.",
+   "term": "fresco / fresca",
+   "meaning": "Persona tranquila y amable.",
+   "example": "Tu mamá es muy fresca.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "general-spanish",
+   "reviewer": "pending"
+  },
+  {
+   "term": "fregar",
+   "meaning": "Complicarse algo, salir mal.",
+   "example": "Se fregó el plan, llovió todo el día.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "gallada",
+   "meaning": "Grupo de amigos.",
+   "example": "Salió con su gallada.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "gara / garísima",
+   "meaning": "Lindo, bueno, que impresiona.",
+   "example": "Tu ropa está garísima.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -869,8 +1230,8 @@
   },
   {
    "term": "gargüero",
-   "meaning": "Cuello o garganta.",
-   "example": "Me ha salido un grano en el gargüero.",
+   "meaning": "Cuello, garganta.",
+   "example": "Me duele el gargüero.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -885,8 +1246,8 @@
   },
   {
    "term": "garifar",
-   "meaning": "Expulsar o sacar a alguien de un lugar.",
-   "example": "Le quiero garifar del equipo.",
+   "meaning": "Echar o sacar a alguien de un lugar.",
+   "example": "Lo garifaron del equipo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -901,8 +1262,8 @@
   },
   {
    "term": "gil",
-   "meaning": "Tonto, tonta.",
-   "example": "¡Qué gil que eres!",
+   "meaning": "Tonto, ingenuo (insulto).",
+   "example": "No seas gil.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -917,8 +1278,8 @@
   },
   {
    "term": "guácala / huácala",
-   "meaning": "Que denota asco.",
-   "example": "¡Guácala, esa carne está dañada!",
+   "meaning": "Exclamación de asco.",
+   "example": "¡Guácala! Eso huele feo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -933,8 +1294,24 @@
   },
   {
    "term": "guagua",
-   "meaning": "Niño, niña. guambra Muchacho, muchacha, joven.",
-   "example": "Mi guagua ya está en la escuela.",
+   "meaning": "Niño o niña pequeña.",
+   "example": "La guagua ya camina.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
+   "term": "guambra",
+   "meaning": "Muchacho o muchacha joven.",
+   "example": "Ese guambra no llega.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -950,7 +1327,7 @@
   {
    "term": "guashpete",
    "meaning": "Trago, alcohol.",
-   "example": "Consigamos un guashpete para celebrar.",
+   "example": "Trae un guashpete para celebrar.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -966,7 +1343,7 @@
   {
    "term": "hueso",
    "meaning": "Persona que pierde una oportunidad.",
-   "example": "¿No te animaste a ir a la entrevista de trabajo? ¡Qué",
+   "example": "No fuiste a la entrevista, ¡qué hueso!",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -981,8 +1358,24 @@
   },
   {
    "term": "iriso / irisa",
-   "meaning": "Persona pequeña, raquítica, flacuchenta. jalado / jalada Ebrio, borracho.",
-   "example": "Mi compañero de departamento es muy iriso.",
+   "meaning": "Persona pequeña y flaquita.",
+   "example": "Mi primo es iriso.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "jalado / jalada",
+   "meaning": "Borracho, tomado.",
+   "example": "Ya estás jalado, vámonos.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -998,7 +1391,7 @@
   {
    "term": "jama",
    "meaning": "Comida.",
-   "example": "¡Que buena ésta jama!",
+   "example": "Qué buena esta jama.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1013,7 +1406,7 @@
   },
   {
    "term": "jetón / jetona",
-   "meaning": "Persona enfadada o molesta.",
+   "meaning": "Enojado, con mala cara.",
    "example": "No me gusta verte jetón.",
    "place": {
     "country": "EC",
@@ -1029,8 +1422,8 @@
   },
   {
    "term": "joda",
-   "meaning": "Diversión.",
-   "example": "Los viernes me voy de joda.",
+   "meaning": "Diversión, fiesta.",
+   "example": "El viernes salgo de joda.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1045,8 +1438,24 @@
   },
   {
    "term": "joder",
-   "meaning": "Molestar.",
-   "example": "Ya déja de joder.",
+   "meaning": "Molestar, fastidiar.",
+   "example": "Deja de joder.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "general-spanish",
+   "reviewer": "pending"
+  },
+  {
+   "term": "jorobar",
+   "meaning": "Molestar, importunar.",
+   "example": "No jorobes a tu hermana.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1060,9 +1469,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "jorobar",
-   "meaning": "Molestar, importunar. labia Ingenio o defecto de hablar bastante. Poder de convencimiento",
-   "example": "Te encanta jorobar a la gente.",
+   "term": "labia",
+   "meaning": "Facilidad para hablar y convencer.",
+   "example": "Con esa labia vende todo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1077,8 +1486,8 @@
   },
   {
    "term": "lanzado / lanzada",
-   "meaning": "Persona decidida, atrevida.",
-   "example": "Pedro me robó un beso por ser lanzado.",
+   "meaning": "Atrevido, decidido, sin vergüenza.",
+   "example": "Es lanzado, pide todo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1093,8 +1502,8 @@
   },
   {
    "term": "lata",
-   "meaning": "Hablar mucho sin concretar nada.",
-   "example": "Escribí mucha lata en el examen.",
+   "meaning": "Hablar o escribir mucho sin decir nada.",
+   "example": "Escribió pura lata en el examen.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1109,8 +1518,8 @@
   },
   {
    "term": "leonera",
-   "meaning": "Lugar, sitio peligroso.",
-   "example": "No vayas por esa calle porque es una leonera.",
+   "meaning": "Lugar peligroso.",
+   "example": "Esa calle es una leonera de noche.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1125,8 +1534,8 @@
   },
   {
    "term": "levante",
-   "meaning": "Conquista amorosa.",
-   "example": "En la fiesta me hice un levante.",
+   "meaning": "Conquista amorosa pasajera.",
+   "example": "En la fiesta tuvo un levante.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1141,8 +1550,24 @@
   },
   {
    "term": "líchigo / líchiga",
-   "meaning": "De mala calidad. limpia Ritual indígena para eliminar energías negativas.",
-   "example": "¡Qué líchiga esta ropa!",
+   "meaning": "De mala calidad.",
+   "example": "Qué líchiga esta camisa.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "limpia",
+   "meaning": "Ritual para quitar malas energías.",
+   "example": "Dice que necesita una limpia.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1158,7 +1583,7 @@
   {
    "term": "longo",
    "meaning": "Insulto despectivo.",
-   "example": "Dile a ese longo que aquí le espero.",
+   "example": "—",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1173,8 +1598,8 @@
   },
   {
    "term": "llacta",
-   "meaning": "Palabra quichua que significa tierra o lugar donde se vive.",
-   "example": "Bienvenidos a mi llacta.",
+   "meaning": "Tierra, lugar donde uno vive (del quichua).",
+   "example": "Bienvenido a mi llacta.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1189,8 +1614,40 @@
   },
   {
    "term": "malcriado / malcriada",
-   "meaning": "Persona mimada, sobreprotegida que se comporta mal.",
-   "example": "Natalia es malcriada en la escuela.",
+   "meaning": "Mal educado, mimado que se porta mal.",
+   "example": "Ese niño es malcriado.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "general-spanish",
+   "reviewer": "pending"
+  },
+  {
+   "term": "man / manes",
+   "meaning": "Hombre o mujer, persona (ese man, esa man).",
+   "example": "Ese man es mi pana.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
+   "term": "mandarina",
+   "meaning": "Persona dominada por su pareja.",
+   "example": "Es mandarina, su esposa decide todo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1205,8 +1662,8 @@
   },
   {
    "term": "miércoles / miércolas",
-   "meaning": "Expresión que denota disgusto.",
-   "example": "¡Miércoles, esto no puede estar pasando!",
+   "meaning": "Exclamación de disgusto.",
+   "example": "¡Miércoles! Se me olvidó todo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1220,9 +1677,25 @@
    "reviewer": "pending"
   },
   {
+   "term": "mitayo",
+   "meaning": "Término despectivo para indígena o peón.",
+   "example": "—",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "held-derogatory",
+   "reviewer": "pending"
+  },
+  {
    "term": "mija / mijo",
-   "meaning": "Manera afectuosa o cariñosa de dirigirse a otra persona.",
-   "example": "¡Hola mija, qué gusto verte!",
+   "meaning": "Forma cariñosa de llamar a alguien.",
+   "example": "Hola, mija, ¿cómo estás?",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1237,7 +1710,7 @@
   },
   {
    "term": "mono / mona",
-   "meaning": "Costeño, costeña.",
+   "meaning": "Costeño o costeña (puede sonar despectivo).",
    "example": "Mi cuñado es mono.",
    "place": {
     "country": "EC",
@@ -1248,13 +1721,29 @@
     "name": "Diccionario Morlaco, Cuenca gov",
     "date": "2011-2014 sources"
    },
-   "status": "candidate",
+   "status": "held-derogatory",
    "reviewer": "pending"
   },
   {
    "term": "morlacos",
-   "meaning": "Originarios de Cuenca, modo de hablar peculiar de este lugar.",
-   "example": "El cantado de los morlacos es inconfundible.",
+   "meaning": "Gente de Cuenca, su modo de hablar.",
+   "example": "El cantado de los morlacos se reconoce.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
+   "term": "morocho / hablar en términos morochos",
+   "meaning": "Hablar en confianza, sin formalidad.",
+   "example": "Te hablo en términos morochos.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1268,9 +1757,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "morocho, morochos, morochamente",
-   "meaning": "Hablar en términos coloquiales y no formales.",
-   "example": "Disculpa mi informalidad, pero te voy a hablar en",
+   "term": "moza / mozo",
+   "meaning": "Amante.",
+   "example": "Dicen que tiene mozo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1286,7 +1775,7 @@
   {
    "term": "mucha",
    "meaning": "Beso.",
-   "example": "Sueño con darte una mucha.",
+   "example": "Dame una mucha.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1301,8 +1790,8 @@
   },
   {
    "term": "muco / muca",
-   "meaning": "Tacaño.",
-   "example": "¡Qué muca que es mi tía!",
+   "meaning": "Tacaño, que no gasta.",
+   "example": "Mi tía es muca.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1317,8 +1806,8 @@
   },
   {
    "term": "norio",
-   "meaning": "Ingenuo o tonto. ñaño / ñaña Hermano, hermana.",
-   "example": "Luis es norio con las mujeres.",
+   "meaning": "Ingenuo, tonto.",
+   "example": "No seas norio, te están engañando.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1332,9 +1821,25 @@
    "reviewer": "pending"
   },
   {
+   "term": "ñaño / ñaña",
+   "meaning": "Hermano, hermana; amigo cercano.",
+   "example": "Ven, te presento a mi ñaño.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
    "term": "ñato / ñata",
-   "meaning": "Que tiene la nariz pequeña.",
-   "example": "Mercedes es ñata, como toda su familia.",
+   "meaning": "De nariz pequeña.",
+   "example": "Es ñata como su mamá.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1349,8 +1854,8 @@
   },
   {
    "term": "ñuto / ñuta",
-   "meaning": "Pequeño de tamaño o corto de edad.",
-   "example": "Mi hijo aún es ñuto.",
+   "meaning": "Pequeño de tamaño o de edad.",
+   "example": "Mi hijo todavía es ñuto.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1361,12 +1866,28 @@
     "date": "2011-2014 sources"
    },
    "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "ojete",
+   "meaning": "Insulto grosero, tonto.",
+   "example": "—",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "held-derogatory",
    "reviewer": "pending"
   },
   {
    "term": "ojón",
-   "meaning": "Persona de ojos grandes. pana Amigo, entre los mejores.",
-   "example": "Es ojón igual al padre.",
+   "meaning": "De ojos grandes.",
+   "example": "El guagua es ojón.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1377,12 +1898,28 @@
     "date": "2011-2014 sources"
    },
    "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "pana",
+   "meaning": "Amigo cercano.",
+   "example": "Vos eres mi pana.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
    "reviewer": "pending"
   },
   {
    "term": "patán",
-   "meaning": "Hombre que se comporta de forma ignorante, tosca y grosera.",
-   "example": "Ayer, tu hermano fue un patán conmigo.",
+   "meaning": "Hombre grosero y tosco.",
+   "example": "Su hermano fue un patán.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1392,13 +1929,13 @@
     "name": "Diccionario Morlaco, Cuenca gov",
     "date": "2011-2014 sources"
    },
-   "status": "candidate",
+   "status": "general-spanish",
    "reviewer": "pending"
   },
   {
    "term": "patatús",
-   "meaning": "Acto o efecto de desmayarse.",
-   "example": "Cuando le vi de improvisto a tu hermano, casi me da un",
+   "meaning": "Desmayo, susto fuerte.",
+   "example": "Casi me da un patatús.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1413,8 +1950,8 @@
   },
   {
    "term": "pendejo",
-   "meaning": "Tonto, tonta, bobo, boba. Término grosero.",
-   "example": "Reaccionaste como un pendejo.",
+   "meaning": "Tonto (término grosero).",
+   "example": "No seas pendejo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1424,13 +1961,13 @@
     "name": "Diccionario Morlaco, Cuenca gov",
     "date": "2011-2014 sources"
    },
-   "status": "candidate",
+   "status": "held-derogatory",
    "reviewer": "pending"
   },
   {
-   "term": "pilas",
-   "meaning": "Persona inteligente, con energía. Acción de estar atento.",
-   "example": "Mañana en la reunión tenemos que estar pilas.",
+   "term": "pilas / estar pilas",
+   "meaning": "Atento, despierto, con energía.",
+   "example": "Mañana hay que estar pilas.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1440,13 +1977,45 @@
     "name": "Diccionario Morlaco, Cuenca gov",
     "date": "2011-2014 sources"
    },
-   "status": "candidate",
+   "status": "already-have",
    "reviewer": "pending"
   },
   {
    "term": "pisho",
-   "meaning": "Arrugado. pituca Mujer creída, adinerada.",
-   "example": "Ahora sí te ves pisho.",
+   "meaning": "Arrugado.",
+   "example": "Tu camisa está pisha.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "pituca",
+   "meaning": "Mujer creída y adinerada.",
+   "example": "Es bien pituca.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "plantilla",
+   "meaning": "Persona que deja esperando, que no llega.",
+   "example": "Mi amigo es plantilla, nunca llega a tiempo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1461,8 +2030,8 @@
   },
   {
    "term": "pluto / pluta",
-   "meaning": "Ebrio, ebria, borracho, borracha.",
-   "example": "No puedes llegar pluto a la reunión.",
+   "meaning": "Borracho.",
+   "example": "Llegó pluto a la reunión.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1477,8 +2046,8 @@
   },
   {
    "term": "pucha / púchica",
-   "meaning": "Expresión que denota preocupación. Significa: ¡qué mal!",
-   "example": "Pucha, no cumpliste con el pago.",
+   "meaning": "Exclamación de preocupación: ¡qué mal!",
+   "example": "¡Pucha! No pagaron.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1494,7 +2063,7 @@
   {
    "term": "pupo",
    "meaning": "Ombligo.",
-   "example": "Hay que curarle el pupo al guagua.",
+   "example": "Cuida el pupo del guagua.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1509,8 +2078,24 @@
   },
   {
    "term": "quiño",
-   "meaning": "Puñete. Persona que puede pelear muy bien. rabo / traste / nachas / pompis Nalgas.",
-   "example": "Estoy a punto de darle un quiño.",
+   "meaning": "Puñete; también quien pelea bien.",
+   "example": "Le dio un quiño.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "rabo / traste / pompis",
+   "meaning": "Nalgas, trasero.",
+   "example": "Hace ejercicio para el rabo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1526,7 +2111,7 @@
   {
    "term": "rosca",
    "meaning": "Persona que se hace la difícil.",
-   "example": "Humberto está hecho el rosca, no quiere participar en",
+   "example": "No seas rosca, ven con nosotros.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1541,8 +2126,8 @@
   },
   {
    "term": "ruco / ruca",
-   "meaning": "Personas de la tercera edad.",
-   "example": "Mi abuela es bastante ruca.",
+   "meaning": "Persona mayor, de edad avanzada.",
+   "example": "Mi abuela ya está ruca.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1556,9 +2141,9 @@
    "reviewer": "pending"
   },
   {
-   "term": "ruca",
-   "meaning": "Descanso, siesta.",
-   "example": "Después de la comida tuve una buena ruca.",
+   "term": "ruca (siesta)",
+   "meaning": "Descanso, siesta corta.",
+   "example": "Después de almorzar, una ruca.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1573,8 +2158,8 @@
   },
   {
    "term": "sabido / sapo",
-   "meaning": "Persona que se aprovecha de la situación para su beneficio.",
-   "example": "Juan nos cobró 50 dólares por la lámpara cuando en",
+   "meaning": "Persona que se aprovecha de los demás.",
+   "example": "Cobró de más, qué sapo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1588,8 +2173,8 @@
    "reviewer": "pending"
   },
   {
-   "term": "realidad costaba 20 dólares… ¡qué sapo!",
-   "meaning": "safa Expresión para imponerle a alguien que se vaya, que se largue.",
+   "term": "safa",
+   "meaning": "¡Vete!, lárgate de aquí.",
    "example": "Safa de mi casa.",
    "place": {
     "country": "EC",
@@ -1604,8 +2189,8 @@
    "reviewer": "pending"
   },
   {
-   "term": "salado / salada:",
-   "meaning": "Persona que tiene mala suerte.",
+   "term": "salado / salada",
+   "meaning": "Con mala suerte.",
    "example": "Soy salado en el amor.",
    "place": {
     "country": "EC",
@@ -1621,8 +2206,8 @@
   },
   {
    "term": "seño / señito",
-   "meaning": "Señora.",
-   "example": "Seño venda una papita.",
+   "meaning": "Señora, forma cariñosa de llamar a una vendedora.",
+   "example": "Seño, ¿a cómo las papas?",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1638,7 +2223,7 @@
   {
    "term": "shoro / shora",
    "meaning": "Ladrón, delincuente.",
-   "example": "No le pudieron atrapar al shoro.",
+   "example": "Atraparon al shoro en el mercado.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1653,8 +2238,8 @@
   },
   {
    "term": "shunsho / shunsha",
-   "meaning": "Tonto, tonta.",
-   "example": "Fuiste shunsho al no aceptar el trabajo.",
+   "meaning": "Tonto, lento para entender.",
+   "example": "Fuiste shunsho al no aceptar.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1670,7 +2255,7 @@
   {
    "term": "simón",
    "meaning": "Sí, afirmación.",
-   "example": "¿Te gusta esta música? – Simón",
+   "example": "¿Vienes mañana? —Simón.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1685,8 +2270,8 @@
   },
   {
    "term": "soplado",
-   "meaning": "Persona que se encuentra apurada, corre, o va con prisa.",
-   "example": "Pedro se fue soplado a comprar el pan.",
+   "meaning": "Apurado, que va corriendo.",
+   "example": "Salió soplado a comprar pan.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1701,8 +2286,24 @@
   },
   {
    "term": "soquete",
-   "meaning": "Ignorante o lento/lenta. suco / suca Persona con cabello claro, rubio o rojizo.",
-   "example": "¡Me desespera este soquete!",
+   "meaning": "Ignorante, lento.",
+   "example": "No seas soquete.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "suco / suca",
+   "meaning": "De cabello claro, rubio.",
+   "example": "Mi sobrino nació suco.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1718,7 +2319,7 @@
   {
    "term": "sueltos",
    "meaning": "Dinero en monedas.",
-   "example": "Necesito sueltos para ir a la tienda.",
+   "example": "Necesito sueltos para el bus.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1733,8 +2334,8 @@
   },
   {
    "term": "sulfurarse",
-   "meaning": "Molestarse.",
-   "example": "No te sulfures con la noticia.",
+   "meaning": "Enojarse, molestarse.",
+   "example": "No te sulfures por eso.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1749,8 +2350,8 @@
   },
   {
    "term": "taita",
-   "meaning": "Papá.",
-   "example": "Mi taita es único.",
+   "meaning": "Papá, padre.",
+   "example": "Mi taita cumple años hoy.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1765,8 +2366,24 @@
   },
   {
    "term": "tatai / atatai",
-   "meaning": "Expresión que denota asco. tocho / tocha Persona de baja estatura.",
-   "example": "¡Tatai, esta sopa!",
+   "meaning": "Exclamación de asco.",
+   "example": "¡Tatai! Esta sopa está fea.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "tocho / tocha",
+   "meaning": "De baja estatura.",
+   "example": "Soy tocho, no alcanzo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1781,8 +2398,8 @@
   },
   {
    "term": "topar / toparse",
-   "meaning": "Encontrarse.",
-   "example": "Tenemos que toparnos a las nueve en el parque.",
+   "meaning": "Encontrarse con alguien.",
+   "example": "Nos topamos a las nueve en el parque.",
    "place": {
     "country": "EC",
     "city": "Cuenca"
@@ -1796,9 +2413,361 @@
    "reviewer": "pending"
   },
   {
-   "term": "tránfugo, tránfuga",
-   "meaning": "Raro, rara, malo, mala, turbio, turbia. Tuco Musculoso. Turro Feo, desagradable. Vacile Conquistar a una mujer. Verás Manera de decir mira, pon atención. Yapa Añadidura, regalo del vendedor al comprador. Gratuito. Por",
-   "example": "No quisiera ir por esas calles, son algo tránfugas.",
+   "term": "tránfugo / tránfuga",
+   "meaning": "Raro, malo, turbio.",
+   "example": "Esa calle es tránfuga de noche.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "tuco",
+   "meaning": "Musculoso, fuerte.",
+   "example": "El gimnasio te dejó tuco.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "turro",
+   "meaning": "Feo, desagradable.",
+   "example": "Qué turro estuvo el paseo.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "vacile",
+   "meaning": "Conquista, plan de salir a conquistar.",
+   "example": "Voy de vacile esta noche.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
+   "term": "verás",
+   "meaning": "Mira, pon atención (para empezar a contar algo).",
+   "example": "Verás, te cuento lo que pasó.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "yapa",
+   "meaning": "Extra gratis que da el vendedor.",
+   "example": "Seño, deme la yapa.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
+   "term": "zamarrear",
+   "meaning": "Golpear, sacudir a alguien.",
+   "example": "Mejor me voy, no me vayan a zamarrear.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "¡a estas alturas!",
+   "meaning": "¡A esta hora!, tan tarde ya.",
+   "example": "¿A estas alturas quieres salir?",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "aguantar un cinco",
+   "meaning": "Esperar un momento.",
+   "example": "Aguanta un cinco, ya salgo.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "comerse cemento",
+   "meaning": "Sentir mucha rabia.",
+   "example": "Me hace comer cemento con eso.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "¿cómo te baila?",
+   "meaning": "¿Cómo te va?",
+   "example": "¿Cómo te baila el día?",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "con la vena abierta",
+   "meaning": "Con ganas de tomar alcohol.",
+   "example": "Hoy estoy con la vena abierta.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "de buenas a primeras",
+   "meaning": "De repente, sin aviso.",
+   "example": "Lo despidieron de buenas a primeras.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "ver la cara / dejarse ver la cara",
+   "meaning": "Engañar a alguien; dejarse engañar.",
+   "example": "El vendedor me vio la cara con el precio.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "el cague de risa",
+   "meaning": "Muy chistoso, que da mucha risa.",
+   "example": "Ese man es el cague de risa.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "estar frito",
+   "meaning": "Estar en problemas.",
+   "example": "Estás frito con tu mujer.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "hecho leña",
+   "meaning": "En mala situación, hecho desgracia.",
+   "example": "Me siento hecho leña hoy.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "hecho bolas",
+   "meaning": "Confundido.",
+   "example": "Con esa explicación quedé hecho bolas.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "la plena / la naple",
+   "meaning": "La verdad.",
+   "example": "Te digo la plena.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "already-have",
+   "reviewer": "pending"
+  },
+  {
+   "term": "me importa un bledo",
+   "meaning": "No me importa nada.",
+   "example": "Me importa un bledo si no vienes.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "pata caliente",
+   "meaning": "Persona que le gusta estar fuera de casa.",
+   "example": "Por pata caliente te pasan esas cosas.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "sacarse el aire",
+   "meaning": "Esforzarse mucho, cansarse trabajando.",
+   "example": "Me saqué el aire en el trabajo.",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "source": {
+    "type": "reference",
+    "name": "Diccionario Morlaco, Cuenca gov",
+    "date": "2011-2014 sources"
+   },
+   "status": "candidate",
+   "reviewer": "pending"
+  },
+  {
+   "term": "tomar el pelo",
+   "meaning": "Burlarse de alguien, engañarlo en broma.",
+   "example": "No me tomes el pelo.",
    "place": {
     "country": "EC",
     "city": "Cuenca"

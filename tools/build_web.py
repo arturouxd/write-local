@@ -77,20 +77,8 @@ foreign there. Rules are built from dictionaries, local media, and real local
 use — cross-checked across sources before the system approves them. The system
 is designed to run 90–98% on its own; people review only new words, conflicts,
 and cultural risk — not your message every time.</p></details>
-<details><summary><b>Become a reviewer</b></summary>
-<p>From Ecuador, Mexico, or Argentina? Help us learn how people really speak
-where you live. Tell us your place and words or phrases you hear there.
-Reviewers judge only their own place.</p>
-<label>Your country / city / neighborhood</label>
-<input id="rev-place" placeholder="Ecuador, Cuenca, Centro" style="width:100%;padding:10px">
-<label>Words or phrases people use there, and what they mean</label>
-<textarea id="rev-words" rows="3" placeholder="veci — neighbor, warm way to address someone nearby"></textarea>
-<button onclick="reviewer()">Send for review</button>
-<p id="rev-note"></p>
-<hr><p><b>Confirm words from your place</b> — five at a time. Do people still say these?</p>
-<div id="batch"></div>
-<button onclick="nextBatch()">Next five</button>
-<button onclick="sendBatch()">Send my answers</button></details>
+<a href="reviewer.html" target="_blank" rel="noopener" style="display:block;margin-top:24px;padding:18px;font-size:20px;font-weight:bold;text-align:center;color:#fff;background:var(--accent);border-radius:10px;text-decoration:none">Become a Reviewer</a>
+<p style="color:var(--muted)">Know how people really speak where you live? Confirm words from your place, five at a time. Reviewers get credit.</p>
 <footer>Three collections live: Ecuador, Mexico, Argentina. Ecuador entries are
 part-validated; Mexico and Argentina are sourced drafts pending native review
 and cross-reference quorum. Rules catch known failure types, not everything.
