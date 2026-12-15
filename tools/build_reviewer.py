@@ -2,8 +2,11 @@
 """Generate reviewer.html — Become a Reviewer, own page/tab."""
 import json, os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-cand=json.load(open(os.path.join(ROOT,"data","cuenca-morlaco-candidates.json"),encoding="utf-8"))["entries"]
-cand=[e for e in cand if e["status"]=="candidate"]
+def load(name):
+    return json.load(open(os.path.join(ROOT,"data",name),encoding="utf-8"))
+cand={"Ecuador":[e for e in load("cuenca-morlaco-candidates.json")["entries"] if e["status"]=="candidate"],
+      "Mexico":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("mexico-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"],
+      "Argentina":[{"term":e["term"],"meaning":e["meaning"],"example":e["example"]} for e in load("argentina-seed.json") if e["classification_if_mismatched"]!="CULTURAL RISK"]}
 html=r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Become a Reviewer — Write Local</title>
@@ -12,7 +15,7 @@ html=r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--paper);color:var(--ink)}
 main{max-width:720px;margin:0 auto;padding:32px 20px 48px}h1{font-size:36px;margin:0}
 .sub{color:var(--muted)}label{display:block;font-weight:bold;margin:16px 0 6px}
-input,textarea{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b4;border-radius:10px;background:var(--card);font-family:inherit}
+input,textarea,select{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b4;border-radius:10px;background:var(--card);font-family:inherit}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:540px){.row{grid-template-columns:1fr}}
 button{margin-top:18px;width:100%;padding:15px;font-size:18px;font-weight:bold;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
 button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
@@ -26,14 +29,14 @@ button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 <p class="sub">You know how people really speak where you live. Help Write Local learn it.
 Reviewers judge only their own place, and get credit by name if they want it.</p>
 <div class="row">
-<div><label>Country</label><input id="country" placeholder="Ecuador"></div>
+<div><label>Country</label><select id="country" onchange="save();showBatch()"><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Other</option></select></div>
 <div><label>City</label><input id="city" placeholder="Cuenca"></div>
 <div><label>Neighborhood</label><input id="hood" placeholder="Centro"></div>
 </div>
 <label>Your name for credit (optional)</label>
 <input id="name" placeholder="How should we credit you?">
 <h2>Confirm words from your place</h2>
-<p>First collection: Cuenca, Ecuador. Do people still say these? <span class="progress" id="progress"></span></p>
+<p>Words for <b id="placeLabel">Ecuador</b>. Do people still say these? <span class="progress" id="progress"></span></p>
 <div id="batch"></div>
 <button class="ghost" onclick="nextBatch()">Next five</button>
 <label>Words or phrases people use there, and what they mean</label>
@@ -47,24 +50,27 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <p class="sub">No account needed. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
 <div id="note" style="display:none;margin-top:20px;padding:22px;border-radius:12px;background:#e3f2ec;border:2px solid var(--accent);font-size:22px;font-weight:bold;text-align:center"></div>
 </main><script>
-const CAND=__CAND__;
+const PLACES=__CAND__;
 const KEY="write-local-reviewer";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sent||{};
 for(const id of ["country","city","hood","name"]) document.getElementById(id).value=state[id]||"";
 function save(){for(const id of ["country","city","hood","name"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function remaining(){return CAND.filter(e=>!state.done[e.term]);}
+function cand(){return PLACES[document.getElementById("country").value]||[];}
+function remaining(){return cand().filter(e=>!state.done[document.getElementById("country").value+":"+e.term]);}
 function showBatch(){
   const left=remaining(), b=left.slice(0,5);
-  document.getElementById("progress").textContent=Object.keys(state.done).length+" of "+CAND.length+" reviewed — we never show you the same word twice.";
+  const c=document.getElementById("country").value;document.getElementById("placeLabel").textContent=c;
+  const doneN=cand().filter(e=>state.done[c+":"+e.term]).length;
+  document.getElementById("progress").textContent=cand().length?doneN+" of "+cand().length+" reviewed — we never show you the same word twice.":"No batch for your place yet — add your words and sources below, you start this place.";
   document.getElementById("batch").innerHTML=b.length?b.map(e=>
    '<div class="word"><b>'+esc(e.term)+'</b> — '+esc(e.meaning)+'<br><i>'+esc(e.example)+'</i><br>'+
    '<div class="opts">'+["Yes, we say it","No","Old people","Young people","Offensive"].map(a=>
     '<label><input type="radio" name="r-'+esc(e.term)+'" value="'+a+'" onchange="answer(\''+esc(e.term)+'\',this.value)"> '+a+'</label>').join("")+'</div>').join("")
    :"<p>All words reviewed. Thank you — you built this place.</p>";
 }
-function answer(term,val){state.answers[term]=val;save();}
+function answer(term,val){state.answers[document.getElementById("country").value+":"+term]=val;save();}
 function nextBatch(){
   for(const t in state.answers) state.done[t]=state.answers[t];
   save();showBatch();
@@ -83,7 +89,7 @@ async function send(){
     const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({country:state.country,city:state.city,neighborhood:state.hood,
-        name:state.name,answers:Object.fromEntries(fresh),extra:extra,sources:sources,
+        name:state.name,answers:Object.fromEntries(fresh.map(([t,a])=>[t.split(":").slice(1).join(":"),a])),extra:extra,sources:sources,
         website:document.getElementById("website").value})});
     const data=await r.json().catch(()=>({}));
     if(r.ok){
@@ -110,4 +116,4 @@ showBatch();
 </script></body></html>"""
 out=html.replace("__CAND__",json.dumps(cand,ensure_ascii=False))
 open(os.path.join(ROOT,"reviewer.html"),"w",encoding="utf-8").write(out)
-print("reviewer.html",len(cand),"candidates",len(out),"bytes")
+print("reviewer.html",{k:len(v) for k,v in cand.items()},len(out),"bytes")
