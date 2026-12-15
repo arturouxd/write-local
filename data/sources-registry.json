@@ -1,9 +1,83 @@
-{"sources":[
- {"name":"Diccionario Morlaco","type":"reference","place":{"country":"EC","city":"Cuenca"},"url":"https://www.cuenca.gob.ec/system/files/diccionario%20morlaco-%20cuencanizate.pdf","trust":"high","status":"checked 2026-12-15, ~150 entries, filter before ingest"},
- {"name":"DAE Diccionario academico de ecuatorianismos","type":"reference","place":{"country":"EC"},"trust":"high","status":"partial online"},
- {"name":"ASALE Diccionario de americanismos","type":"reference","place":{"country":"EC/MX/AR"},"trust":"high","status":"spotty"},
- {"name":"Instagram reel DfZwikOvzYs","type":"living-video","place":{"country":"EC","city":"Cuenca"},"url":"https://www.instagram.com/reel/DfZwikOvzYs/","trust":"candidate","status":"shared by Arturo 2026-12-15, vocabulario tipico"},
- {"name":"Facebook watch 1690466009345929","type":"living-video","place":{"country":"EC"},"url":"https://www.facebook.com/watch/?v=1690466009345929","trust":"candidate","status":"shared by Arturo 2026-12-15"},
- {"name":"TikTok @sebasshotss 7341638042035178757","type":"living-video","place":{"country":"EC"},"url":"https://www.tiktok.com/@sebasshotss/video/7341638042035178757","trust":"candidate","status":"shared by Arturo 2026-12-15"}
-],
-"weekly_search_queries":["diccionario {city} pdf","vocabulario tipico {city}","glosario {region} palabras","como hablamos en {city}","reels vocabulario {place}","radio local {city} transcripcion"]}
+{
+ "sources": [
+  {
+   "name": "Diccionario Morlaco",
+   "type": "reference",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.cuenca.gob.ec/system/files/diccionario%20morlaco-%20cuencanizate.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-15, ~150 entries, filter before ingest"
+  },
+  {
+   "name": "DAE Diccionario academico de ecuatorianismos",
+   "type": "reference",
+   "place": {
+    "country": "EC"
+   },
+   "trust": "high",
+   "status": "partial online"
+  },
+  {
+   "name": "ASALE Diccionario de americanismos",
+   "type": "reference",
+   "place": {
+    "country": "EC/MX/AR"
+   },
+   "trust": "high",
+   "status": "spotty"
+  },
+  {
+   "name": "Instagram reel DfZwikOvzYs",
+   "type": "living-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.instagram.com/reel/DfZwikOvzYs/",
+   "trust": "candidate",
+   "status": "shared by Arturo 2026-12-15, vocabulario tipico"
+  },
+  {
+   "name": "Facebook watch 1690466009345929",
+   "type": "living-video",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://www.facebook.com/watch/?v=1690466009345929",
+   "trust": "candidate",
+   "status": "shared by Arturo 2026-12-15"
+  },
+  {
+   "name": "TikTok @sebasshotss 7341638042035178757",
+   "type": "living-video",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://www.tiktok.com/@sebasshotss/video/7341638042035178757",
+   "trust": "candidate",
+   "status": "shared by Arturo 2026-12-15"
+  },
+  {
+   "name": "TikTok @joviacosta 7120355022528892166",
+   "type": "living-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.tiktok.com/@joviacosta/video/7120355022528892166",
+   "trust": "candidate",
+   "status": "shared by Arturo via reviewer SEND 2026-12-15, weekly pipeline"
+  }
+ ],
+ "weekly_search_queries": [
+  "diccionario {city} pdf",
+  "vocabulario tipico {city}",
+  "glosario {region} palabras",
+  "como hablamos en {city}",
+  "reels vocabulario {place}",
+  "radio local {city} transcripcion"
+ ]
+}
