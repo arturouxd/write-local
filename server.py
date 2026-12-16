@@ -48,11 +48,12 @@ def localize(args):
         return {"error": "AI not configured", "fallback": "phrase engine"}
     text, country = args["text"], args["country"]
     city, register = args.get("city") or "", args.get("register") or "formal"
+    hood, purpose = args.get("neighborhood") or "", args.get("purpose") or ""
     forms = tool_list_local_forms({"country": country, "limit": 30})
-    prompt = (f"Localize this text for {country} {city}, audience register {register}. "
+    prompt = (f"Localize this text for {country} {city} {hood}, audience register {register}, writing type {purpose}. "
               f"Sound from the place, not translated. Use local forms naturally, never force slang. "
               f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
-              "Return JSON only with keys localized and choices, choices explain local words used. Text: " + text)
+              "Return JSON only with keys localized, choices, meaning_preview. choices explain local words used. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps({"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
             "messages": [{"role": "user", "content": prompt}],
@@ -65,7 +66,8 @@ def localize(args):
         raise RuntimeError(f"Groq {e.code}: {e.read().decode()[:250]}")
     result = json.loads(out)
     result["check"] = check(result.get("localized", ""), country, register)
-    result["place"] = {"country": country, "city": city}
+    result["place"] = {"country": country, "city": city, "neighborhood": hood, "purpose": purpose}
+    result["evidence"] = {"local_forms_considered": len(forms.get("forms", forms) if isinstance(forms, dict) else forms), "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
     return result
 
 
