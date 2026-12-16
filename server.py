@@ -67,7 +67,7 @@ def localize(args):
     result = json.loads(out)
     result["check"] = check(result.get("localized", ""), country, register)
     result["place"] = {"country": country, "city": city, "neighborhood": hood, "purpose": purpose}
-    result["evidence"] = {"local_forms_considered": len(forms.get("forms", forms) if isinstance(forms, dict) else forms), "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
+    result["evidence"] = {"local_forms_considered": forms.get("returned", 0) if isinstance(forms, dict) else 0, "local_forms_total": forms.get("total", 0) if isinstance(forms, dict) else 0, "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
     return result
 
 
