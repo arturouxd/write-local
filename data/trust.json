@@ -7,12 +7,19 @@
  "submissions_by_place": {
   "Ecuador/Cuenca": 6
  },
+ "test_submissions_excluded": 1,
  "words": {
   "Ecuador/Cuenca:abombe": {
    "counts": {
-    "Yes, we say it": 2
+    "Yes, we say it": 1
    },
-   "total": 2,
+   "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:acho / caracho / caramba": {
@@ -20,6 +27,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:acholarse": {
@@ -27,6 +40,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:adefesio": {
@@ -34,6 +53,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:aguado / aguada": {
@@ -41,6 +66,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:ahuevarse": {
@@ -48,6 +79,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:alaja": {
@@ -55,6 +92,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:aquicito": {
@@ -62,6 +105,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:astarau": {
@@ -69,6 +118,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:auca": {
@@ -76,6 +131,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:avisparse": {
@@ -83,6 +144,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:ayau": {
@@ -90,6 +157,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:bala": {
@@ -97,6 +170,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:bestial": {
@@ -104,6 +183,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   },
   "Ecuador/Cuenca:biela": {
@@ -111,6 +196,12 @@
     "Yes, we say it": 1
    },
    "total": 1,
+   "distinct_named_yes": 1,
+   "by_age_group": {
+    "not given": {
+     "Yes, we say it": 1
+    }
+   },
    "agreement": "candidate"
   }
  },
@@ -135,5 +226,5 @@
   "https://www.tiktok.com/@museodelagastronomia/video/7354165195599629573",
   "https://www.youtube.com/shorts/stxZ7fWkmUc"
  ],
- "rule": "3+ independent yes from same place confirms; disagreement kept as register/age data; grades publish honest counts, never invented."
+ "rule": "One vote per named reviewer per word/place; test votes excluded; anonymous votes shown but cannot confirm alone; confirmed needs 3+ distinct named yes and yes ahead of no; disagreement kept as register/age data; grades publish honest counts, never invented."
 }

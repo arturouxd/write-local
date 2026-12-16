@@ -26,6 +26,14 @@ def judge(entry):
         return "candidate — more local evidence needed", weighted, len(sources), len(periods)
     return "unmeasured — no local evidence yet", weighted, len(sources), len(periods)
 
+def video_verdict(videos, creators, places):
+    """Living use confirmed only when 3+ videos, 2+ creators, ONE place.
+    Evidence split across places cannot confirm any single place."""
+    distinct_places={x for x in (places or []) if x and not x.endswith("/")}
+    if videos>=3 and len(creators or [])>=2 and len(distinct_places)==1:
+        return "confirmed"
+    return "candidate"
+
 def main(files):
     counts = {}
     for f in files:

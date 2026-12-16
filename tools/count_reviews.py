@@ -1,38 +1,146 @@
 #!/usr/bin/env python3
 """Counting loop: reads reviewer GitHub issues, counts agreement per word/grade.
-Agreement is truth, not one reviewer. Writes data/trust.json. Read-only on GitHub."""
-import json, urllib.request, collections, os, re
-URL="https://api.github.com/repos/arturouxd/write-local/issues?state=all&per_page=100"
-req=urllib.request.Request(URL,headers={"User-Agent":"WriteLocal-count","Accept":"application/vnd.github+json"})
-issues=json.load(urllib.request.urlopen(req,timeout=30))
-words=collections.defaultdict(collections.Counter); grades=collections.defaultdict(collections.Counter)
-places=collections.Counter(); reviewers=set(); sources=[]
-for i in issues:
-    body=i.get("body") or ""
-    m=re.search(r"WRITE-LOCAL-REVIEWER-JSON-BEGIN -->\s*(\{.*?\})\s*<!--",body,re.S)
-    if not m: continue
-    try: d=json.loads(m.group(1))
-    except Exception: continue
-    place=d.get("place",{}); key=f"{place.get('country','?')}/{place.get('city','')}".strip("/")
-    places[key]+=1
-    if d.get("credit_name"): reviewers.add(d["credit_name"])
-    for term,ans in (d.get("answers") or {}).items():
-        if term.startswith("grade-comment:"): continue
-        if term.startswith("grade:"): grades[term[6:]][ans]+=1
-        else: words[f"{key}:{term}"][ans]+=1
-    for line in (d.get("sources") or "").splitlines():
-        if line.strip().startswith("http"): sources.append(line.strip())
-def verdict(c):
-    yes=c.get("Yes, we say it",0); total=sum(c.values())
-    return {"counts":dict(c),"total":total,"agreement":"confirmed" if yes>=3 else "candidate" if total else "unmeasured"}
-trust={"generated_from_issues":len(issues),"reviewers_credited":sorted(reviewers),
- "submissions_by_place":dict(places),
- "words":{k:verdict(v) for k,v in sorted(words.items())},
- "grades":{k:{"counts":dict(v),"total":sum(v.values()),
-   "publish_ready":v.get("Sounds local, publish it",0),
-   "small_fix":v.get("Sounds local, small fix",0)} for k,v in sorted(grades.items())},
- "source_links_submitted":sorted(set(sources)),
- "rule":"3+ independent yes from same place confirms; disagreement kept as register/age data; grades publish honest counts, never invented."}
-out=os.path.join(os.path.dirname(__file__),"..","data","trust.json")
-json.dump(trust,open(out,"w"),ensure_ascii=False,indent=1)
-print(json.dumps(trust,ensure_ascii=False,indent=1)[:1500])
+
+Agreement is truth, not one reviewer. Rules enforced here:
+- One vote per named reviewer per word/grade per place (latest submission wins).
+- Test submissions (name marked "(test)") never count toward confirmation.
+- Anonymous votes are counted and shown, but cannot confirm alone: we cannot
+  prove three anonymous submissions are three different people.
+- Confirmation needs 3+ distinct named yes votes AND yes ahead of no.
+  3 yes against 10 no is contested, not confirmed.
+- Age group is kept per word, so disagreement stays as register/age data.
+Writes data/trust.json. Read-only on GitHub.
+"""
+import json, urllib.request, collections, os, re, unicodedata
+
+URL = "https://api.github.com/repos/arturouxd/write-local/issues?state=all&per_page=100"
+YES = "Yes, we say it"
+
+
+def norm_name(name):
+    if not name:
+        return None
+    s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode()
+    s = re.sub(r"\s+", " ", s).strip().lower()
+    return s or None
+
+
+def is_test(name):
+    return bool(name) and "(test)" in str(name).lower()
+
+
+def count_submissions(submissions):
+    """submissions: reviewer dicts oldest first. Pure function, testable offline."""
+    # votes[(place, term)][identity] = (answer, age_group, named)
+    word_votes = collections.defaultdict(dict)
+    grade_votes = collections.defaultdict(dict)
+    places = collections.Counter()
+    reviewers = set()
+    sources = []
+    test_submissions = 0
+    anon_seq = 0
+    for d in submissions:
+        place = d.get("place", {}) or {}
+        key = f"{place.get('country', '?')}/{place.get('city', '')}".strip("/")
+        places[key] += 1
+        name = d.get("credit_name")
+        if name:
+            reviewers.add(name)
+        if is_test(name):
+            test_submissions += 1
+            continue
+        identity = norm_name(name)
+        named = identity is not None
+        if not named:
+            anon_seq += 1
+            identity = f"anonymous-{anon_seq}"
+        age = d.get("age_group") or "not given"
+        for term, ans in (d.get("answers") or {}).items():
+            if term.startswith("grade-comment:"):
+                continue
+            if term.startswith("grade:"):
+                grade_votes[term[6:]][identity] = (ans, age, named)
+            else:
+                word_votes[f"{key}:{term}"][identity] = (ans, age, named)
+        for line in (d.get("sources") or "").splitlines():
+            if line.strip().startswith("http"):
+                sources.append(line.strip())
+
+    def word_verdict(votes):
+        counts = collections.Counter(a for a, _, _ in votes.values())
+        named_yes = sum(1 for a, _, named in votes.values() if named and a == YES)
+        yes = counts.get(YES, 0)
+        no = sum(n for a, n in counts.items() if a != YES and a.lower().startswith("no"))
+        by_age = {}
+        for ans, age, _ in votes.values():
+            by_age.setdefault(age, collections.Counter())[ans] += 1
+        if named_yes >= 3 and yes > no:
+            agreement = "confirmed"
+        elif yes >= 3 and no >= yes:
+            agreement = "contested"
+        elif votes:
+            agreement = "candidate"
+        else:
+            agreement = "unmeasured"
+        return {
+            "counts": dict(counts),
+            "total": sum(counts.values()),
+            "distinct_named_yes": named_yes,
+            "by_age_group": {k: dict(v) for k, v in sorted(by_age.items())},
+            "agreement": agreement,
+        }
+
+    def grade_verdict(votes):
+        counts = collections.Counter(a for a, _, _ in votes.values())
+        return {
+            "counts": dict(counts),
+            "total": sum(counts.values()),
+            "publish_ready": counts.get("Sounds local, publish it", 0),
+            "small_fix": counts.get("Sounds local, small fix", 0),
+        }
+
+    return {
+        "reviewers_credited": sorted(reviewers),
+        "submissions_by_place": dict(places),
+        "test_submissions_excluded": test_submissions,
+        "words": {k: word_verdict(v) for k, v in sorted(word_votes.items())},
+        "grades": {k: grade_verdict(v) for k, v in sorted(grade_votes.items())},
+        "source_links_submitted": sorted(set(sources)),
+        "rule": (
+            "One vote per named reviewer per word/place; test votes excluded; "
+            "anonymous votes shown but cannot confirm alone; confirmed needs "
+            "3+ distinct named yes and yes ahead of no; disagreement kept "
+            "as register/age data; grades publish honest counts, never invented."
+        ),
+    }
+
+
+def fetch_submissions():
+    req = urllib.request.Request(
+        URL, headers={"User-Agent": "WriteLocal-count", "Accept": "application/vnd.github+json"}
+    )
+    issues = json.load(urllib.request.urlopen(req, timeout=30))
+    submissions = []
+    # GitHub returns newest first; reverse so latest vote wins per reviewer.
+    for i in reversed(issues):
+        body = i.get("body") or ""
+        m = re.search(r"WRITE-LOCAL-REVIEWER-JSON-BEGIN -->\s*(\{.*?\})\s*<!--", body, re.S)
+        if not m:
+            continue
+        try:
+            submissions.append(json.loads(m.group(1)))
+        except Exception:
+            continue
+    return len(issues), submissions
+
+
+def main():
+    n_issues, submissions = fetch_submissions()
+    trust = {"generated_from_issues": n_issues, **count_submissions(submissions)}
+    out = os.path.join(os.path.dirname(__file__), "..", "data", "trust.json")
+    json.dump(trust, open(out, "w"), ensure_ascii=False, indent=1)
+    print(json.dumps(trust, ensure_ascii=False, indent=1)[:1500])
+
+
+if __name__ == "__main__":
+    main()

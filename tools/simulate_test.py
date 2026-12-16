@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Simulation test: fake reviewers, in memory only. Never touches real data.
+
+This is how we test the backbone before real reviewers arrive: feed the
+counting loop invented submissions and check the verdicts. Synthetic data
+lives only in this file and is never written to data/ or GitHub.
+Run: python3 tools/simulate_test.py
+"""
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from count_reviews import count_submissions
+from quorum import video_verdict
+
+YES = "Yes, we say it"
+NO = "No, we don't say it"
+
+
+def sub(name, answers, age="35-44", country="Ecuador", city="Cuenca"):
+    return {
+        "credit_name": name,
+        "age_group": age,
+        "place": {"country": country, "city": city},
+        "answers": answers,
+        "sources": "",
+    }
+
+
+def word(result, term="abombe"):
+    return result["words"][f"Ecuador/Cuenca:{term}"]
+
+
+checks = []
+
+# 1. Same person three times must NOT confirm.
+r = count_submissions([sub("Ana", {"abombe": YES})] * 3)
+checks.append(("same person x3 not confirmed", word(r)["agreement"] == "candidate" and word(r)["total"] == 1))
+
+# 2. Three distinct named yes, no no -> confirmed.
+r = count_submissions([sub(n, {"abombe": YES}) for n in ("Ana", "Luis", "Maria")])
+checks.append(("3 distinct yes confirmed", word(r)["agreement"] == "confirmed"))
+
+# 3. Three yes against four no -> contested, never confirmed.
+r = count_submissions(
+    [sub(n, {"abombe": YES}) for n in ("Ana", "Luis", "Maria")]
+    + [sub(n, {"abombe": NO}) for n in ("Juan", "Rosa", "Pedro", "Lucia")]
+)
+checks.append(("3 yes vs 4 no contested", word(r)["agreement"] == "contested"))
+
+# 4. Test submissions never count.
+r = count_submissions(
+    [sub("Arturo (test)", {"abombe": YES}), sub("Ana", {"abombe": YES}), sub("Luis", {"abombe": YES})]
+)
+checks.append(("test vote excluded", word(r)["agreement"] == "candidate" and r["test_submissions_excluded"] == 1))
+
+# 5. Anonymous votes shown, cannot confirm alone.
+r = count_submissions([sub(None, {"abombe": YES}) for _ in range(3)])
+checks.append(("anonymous x3 not confirmed", word(r)["agreement"] == "candidate" and word(r)["total"] == 3))
+
+# 6. Age disagreement is kept, not flattened.
+r = count_submissions(
+    [sub("Ana", {"abombe": YES}, age="18-24"), sub("Don Jose", {"abombe": NO}, age="65+")]
+)
+checks.append(
+    (
+        "age split kept",
+        word(r)["by_age_group"]["18-24"][YES] == 1 and word(r)["by_age_group"]["65+"][NO] == 1,
+    )
+)
+
+# 7. Same reviewer re-grading a text counts once, latest wins.
+r = count_submissions(
+    [
+        sub("Ana", {"grade:ec-1": "Sounds local, publish it"}),
+        sub("Ana", {"grade:ec-1": "Sounds local, small fix"}),
+    ]
+)
+checks.append(("re-grade counts once, latest wins", r["grades"]["ec-1"]["total"] == 1 and r["grades"]["ec-1"]["small_fix"] == 1))
+
+# 8. Video evidence: same place confirms, split places do not.
+checks.append(("videos same place confirmed", video_verdict(3, ["a", "b"], ["EC/Cuenca"]) == "confirmed"))
+checks.append(("videos split places candidate", video_verdict(3, ["a", "b"], ["EC/Cuenca", "EC/Quito"]) == "candidate"))
+checks.append(("videos one creator candidate", video_verdict(5, ["a"], ["EC/Cuenca"]) == "candidate"))
+
+failed = [name for name, ok in checks if not ok]
+for name, ok in checks:
+    print(("PASS " if ok else "FAIL ") + name)
+print(f"\n{len(checks) - len(failed)}/{len(checks)} simulation checks passed. Real data untouched.")
+sys.exit(1 if failed else 0)

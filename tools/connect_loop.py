@@ -1,7 +1,9 @@
 """Connect core loop: candidate queue -> reviewer batches data,
 video evidence -> quorum cross-reference. Run after queue/evidence updates.
 Writes data/reviewer-queue.json and data/quorum-evidence.json. Nothing auto-approved."""
-import json, pathlib, collections
+import json, pathlib, collections, sys
+sys.path.insert(0,str(pathlib.Path(__file__).parent))
+from quorum import video_verdict
 root=pathlib.Path(__file__).resolve().parent.parent
 q=json.load(open(root/"data/candidate-queue.json"))["candidates"]
 by=collections.defaultdict(list)
@@ -14,7 +16,7 @@ json.dump({"generated":"connect_loop","batches":dict(by)},open(root/"data/review
 ev=json.load(open(root/"data/reels-evidence-2026-12-15.json"))
 out=[]
 for c in ev.get("candidates",[]):
-    confirmed=c["videos"]>=3 and len(c["creators"])>=2
+    confirmed=video_verdict(c["videos"],c["creators"],c.get("places"))=="confirmed"
     out.append({"word":c["word"],"videos":c["videos"],"creators":c["creators"],"places":c["places"],
                 "living_use":"confirmed" if confirmed else "candidate",
                 "rule":"3+ independent videos, 2+ creators, same place"})
