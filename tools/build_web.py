@@ -18,6 +18,13 @@ for cc, names in FILES.items():
                         for e in json.load(open(p, encoding="utf-8"))]
     data[cc] = entries
 
+# APPROVED DESIGN: design-prototype.html is visual source of truth (Arturo 2026-12-16).
+# index.html is generated from preview.html (prototype + real engine). Do not
+# reintroduce simplified markup here; edit preview.html/design, keep engine wiring.
+import shutil as _sh
+_sh.copy(os.path.join(ROOT,"preview.html"), os.path.join(ROOT,"index.html"))
+print("index.html from approved prototype preview.html")
+raise SystemExit(0)
 html = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
