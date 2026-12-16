@@ -3,27 +3,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write Local — AI writing that sounds like home</title>
 <style>
-:root{--ink:#1c2321;--paper:#faf7f2;--accent:#0e6e5c;--card:#fff;--muted:#5c6660}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink)}
-main{max-width:720px;margin:0 auto;padding:32px 20px 48px}
-h1{font-size:44px;margin:0} .tag{font-size:20px;color:var(--accent);margin:6px 0 4px}
-.sub{color:var(--muted);margin:0 0 24px}
-label{display:block;font-weight:bold;margin:16px 0 6px}
-textarea,select{width:100%;padding:12px;font-size:17px;border:1px solid #c9c2b4;border-radius:10px;background:var(--card);font-family:inherit}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:540px){.row{grid-template-columns:1fr}}
-button{margin-top:20px;width:100%;padding:15px;font-size:18px;font-weight:bold;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
-.examples{margin-top:14px;font-size:15px}.examples a{color:var(--accent);cursor:pointer;text-decoration:underline}
-#result{margin-top:24px}.pass{background:#e3f2ec;border:1px solid var(--accent);padding:16px;border-radius:10px;font-size:18px}
-.flag,.cons{padding:13px 15px;border-radius:10px;margin:10px 0;background:var(--card);border-left:6px solid #999}
-.cons{border-color:#2e9e6b}.STYLE{border-color:#d9a441}.LOCALE{border-color:#e07b39}
-.REGISTER{border-color:#c94f4f}.CULTURAL{border-color:#8e1f1f;background:#fbeeee}
-.badge{font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase}
-footer{margin-top:36px;color:var(--muted);font-size:14px;line-height:1.5}
-</style></head><body><main>
-<h1>Write Local</h1>
-<p class="tag">AI writing that sounds like home, not like a translation.</p>
-<p class="sub">Correct Spanish &ne; locally natural Spanish &ne; socially appropriate Spanish.
-Local forms are identity to conserve, not errors to fix.</p>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#172b25;font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1150px;margin:auto;padding:0 28px 48px}
+header{border-bottom:1px solid #dcddd5;padding:20px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.logo{font-weight:800;font-size:28px;letter-spacing:-1.8px}nav a{color:#172b25;text-decoration:none;font-size:13px;margin-left:18px}
+.hero{padding:54px 0 32px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase}
+h1{font-size:clamp(42px,6.2vw,78px);line-height:.99;letter-spacing:-.065em;margin:14px 0 18px}h1 em{font-style:normal;color:#176b58}
+.tag{font-size:18px;color:#5c6b62;max-width:560px}.sub{color:#5c6b62}
+.workspace{background:#fff;border:1px solid #dcddd5;border-radius:16px;padding:26px;box-shadow:0 16px 55px #172b2509}
+label{display:block;font-size:12px;font-weight:650;margin:16px 0 5px}
+textarea,select{width:100%;padding:13px;border:1px solid #dcddd5;border-radius:9px;background:#faf9f6;font:inherit;color:#172b25}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}@media(max-width:750px){.row{grid-template-columns:1fr}main{padding:0 16px 32px}}
+button{margin-top:18px;width:100%;padding:14px 20px;font-weight:650;color:#fff;background:#176b58;border:0;border-radius:8px;cursor:pointer;font:inherit}
+button:hover{background:#172b25}.examples{font-size:13px;color:#5c6b62}.examples a{color:#176b58;cursor:pointer;text-decoration:underline}
+#result{margin-top:24px}.pass{background:#edf4ef;border:1px solid #176b58;padding:16px;border-radius:10px}
+.flag,.cons{padding:13px 15px;border-radius:10px;margin:10px 0;background:#fff;border-left:6px solid #999}
+.cons{border-color:#176b58}.STYLE{border-color:#d9a441}.LOCALE{border-color:#b65c3a}
+.REGISTER{border-color:#c94f4f}.CULTURAL{border-color:#8e1f1f;background:#f7eee8}
+.badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-bottom:1px solid #dcddd5;padding:24px 0;font-size:13px}
+@media(max-width:750px){.trust{grid-template-columns:1fr}}
+details{border-top:1px solid #dcddd5;padding:14px 0}summary{cursor:pointer;font-weight:650}
+footer{border-top:1px solid #dcddd5;padding:18px 5vw;color:#5c6b62;font-size:12px}
+</style></head><body><header><span class="logo">write local.</span><nav><a href="#workspace">Write</a><a href="reviewer.html" target="_blank" rel="noopener">Contribute</a><a href="https://github.com/arturouxd/write-local" target="_blank" rel="noopener">Developers</a></nav></header>
+<main><section class="hero"><div class="eyebrow">Language is global. Meaning is local.</div>
+<h1>The right words.<br><em>For the right place.</em></h1>
+<p class="tag">AI writing that sounds like home, not like a translation. Correct &ne; locally natural &ne; socially appropriate — we judge all three. Local forms are identity to conserve, not errors to fix.</p></section>
+<div class="workspace" id="workspace">
 <label for="msg">Write or paste any text — we will localize it</label>
 <textarea id="msg" rows="4" placeholder="Write in English or Spanish...">Neighbor, come try our fresh bread today, friend!</textarea>
 <div class="row">
@@ -43,7 +49,8 @@ Local forms are identity to conserve, not errors to fix.</p>
 <option value="informal">Community / social</option>
 <option value="informal">Friends / family</option></select></div>
 </div>
-<button onclick="localize()">Localize</button>
+<button onclick="localize()">Make it local &nbsp; →</button></div>
+<div class="trust"><div>◎ Sourced language</div><div>◇ Local contributors</div><div>✓ Transparent evidence</div></div>
 <p class="examples">Try:
 <a onclick="ex('MX','formal','Hola, ¿tienes un minuto? Vale, te llamo luego.')">Mexico, formal</a> ·
 <a onclick="ex('EC','informal','Ya llegué, ñaña, ¿me das una yapa veci?')">Ecuador, informal</a> ·
@@ -57,7 +64,7 @@ foreign there. Rules are built from dictionaries, local media, and real local
 use — cross-checked across sources before the system approves them. The system
 is designed to run 90–98% on its own; people review only new words, conflicts,
 and cultural risk — not your message every time.</p></details>
-<a href="reviewer.html" target="_blank" rel="noopener" style="display:block;margin-top:24px;padding:18px;font-size:20px;font-weight:bold;text-align:center;color:#fff;background:var(--accent);border-radius:10px;text-decoration:none">Become a Reviewer</a>
+<a href="reviewer.html" target="_blank" rel="noopener" style="display:block;margin-top:24px;padding:18px;font-size:20px;font-weight:bold;text-align:center;color:#fff;background:#172b25;border-radius:10px;text-decoration:none">Nobody knows your home like you do — Become a Reviewer</a>
 <p style="color:var(--muted)">Know how people really speak where you live? Confirm words from your place, five at a time. Reviewers get credit.</p>
 <footer>Three collections live: Ecuador, Mexico, Argentina. Ecuador entries are
 part-validated; Mexico and Argentina are sourced drafts pending native review
