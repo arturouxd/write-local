@@ -30,3 +30,7 @@ Missing / next thinking:
 - Own Write Local domain/hosting: later with bulk proof; never El Nomad domain/hosting.
 - Paid AI API: free Groq as long as possible.
 - Later discuss: offensive/cultural-risk final adjudication (Arturo 2026-12-16).
+
+## Credit / future watch (Arturo, 2026-12-16)
+- v58: Apache-2.0 code + NOTICE, CC BY 4.0 data/docs, CITATION.cff, README credit, tool.json attribution.
+- Watch (see CREDIT-AND-FUTURE-WATCH.md): trademark search/registration when traction, own domain (never El Nomad), AI discovery signs carry credit line, copies without credit, contributor inbound terms before scaling reviewers, third-party source rights, annual review.

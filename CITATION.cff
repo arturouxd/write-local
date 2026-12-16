@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use Write Local, please cite it as below and keep the NOTICE attribution."
+title: "Write Local — AI writing that sounds like home, not like a translation"
+type: software
+authors:
+  - family-names: "Gárate"
+    given-names: "Arturo"
+abstract: >-
+  Write Local localizes writing for a specific place — country, city,
+  neighborhood — judging correct vs locally natural vs socially appropriate
+  independently, conserving local forms instead of correcting them away.
+  Sourced local-language database, reviewer confirmation, video/dictionary
+  cross-reference quorum, checker, MCP/API/Skill doors for AIs.
+repository-code: "https://github.com/arturouxd/write-local"
+url: "https://arturouxd.github.io/write-local/"
+license: "Apache-2.0"
+keywords:
+  - localization
+  - Spanish
+  - Ecuador
+  - MCP
+  - AI writing
+  - dialect
+  - register

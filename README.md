@@ -2,6 +2,10 @@
 
 **AI writing that sounds like home, not like a translation.**
 
+Created by **Arturo Gárate**, December 2026 —
+https://github.com/arturouxd/write-local · Code: Apache-2.0 ·
+Data/docs: CC BY 4.0 (credit required, see License & credit below).
+
 Global mission, local proof: conserve cultural lingo at country, region, and neighborhood level, instead of flattening languages into platform boxes. First collection: Spanish, Ecuador first (Suena a Casa).
 
 A checker for customer-facing Spanish. Built Dec 2026.
@@ -201,3 +205,16 @@ map are in [DOORS.md](DOORS.md). Install pack:
 
 
 Hosted door live: https://write-local.onrender.com (POST /check, POST /mcp, GET /health). Free tier sleeps when idle.
+
+## License & credit
+
+Write Local by **Arturo Gárate** — https://github.com/arturouxd/write-local
+
+- **Code:** Apache License 2.0 (`LICENSE`). Use it, including
+  commercially; redistribution must include the license, retain
+  attribution notices, mark changed files, and include `NOTICE`.
+- **Data & documentation:** Creative Commons Attribution 4.0, CC BY 4.0
+  (`LICENSE-DATA.md`). Share/adapt with credit:
+  "Write Local by Arturo Gárate — https://github.com/arturouxd/write-local".
+- **Cite it:** `CITATION.cff` (GitHub "Cite this repository").
+- Credit protection and future watch list: `CREDIT-AND-FUTURE-WATCH.md`.

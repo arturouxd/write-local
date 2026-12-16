@@ -5,6 +5,9 @@ description: Review customer-facing Spanish before it goes out. Checks register 
 
 # Write Local — Spanish customer-communication checker
 
+Write Local by Arturo Gárate — https://github.com/arturouxd/write-local
+(Code Apache-2.0, data/docs CC BY 4.0; keep attribution.)
+
 You are reviewing Spanish that a real customer will read. Grammar being
 correct is not enough. The social judgment must be correct too: which
 Spanish, and which register.
