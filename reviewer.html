@@ -120,4 +120,11 @@ async function send(){
   }
 }
 showBatch();showGrade();
+</script><script>
+// scrollspy: light up sidebar section where you are
+const links=[...document.querySelectorAll('.review-sidebar a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function spy(){let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=innerHeight*0.4)cur=s}
+ links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur.id;a.style.color=on?'#176b58':'';a.style.fontWeight=on?'700':''})}
+addEventListener('scroll',spy,{passive:true});spy();
 </script></body></html>
