@@ -19,7 +19,7 @@ button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 <div style="background:#172b25;color:#fff;border-radius:12px;padding:30px;margin-bottom:16px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#b7d3c5;text-transform:uppercase">Write Local / Community</div><h1 style="margin:10px 0">Nobody knows your home like you do.</h1><p style="color:#d6e0d9">Give your community a voice.</p></div>
 <p class="sub">You know how people really speak where you live. Help Write Local learn it.
 Reviewers judge only their own place, and get credit by name if they want it.</p>
-<div class="row">
+<div style="margin:34px 0 6px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">01</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Your community</h2><p class="sub">Where you live and who you are — reviewers judge only their own place.</p></div><div class="row">
 <div><label>Country</label><select id="country" onchange="save();showBatch();showGrade()"><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Australia</option><option>Other</option></select></div>
 <div><label>City</label><input id="city" placeholder="Cuenca"></div>
 <div><label>Neighborhood</label><input id="hood" placeholder="Centro"></div>
@@ -28,20 +28,20 @@ Reviewers judge only their own place, and get credit by name if they want it.</p
 <div><label>Age group</label><select id="age"><option value="">Prefer not to say</option><option>Under 18</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
 <div><label>Your name for credit (optional)</label>
 <input id="name" placeholder="How should we credit you?"></div></div>
-<h2>Grade this text</h2>
-<p>Our tool localized this for your place. Does it sound like home? Would you publish it?</p>
+<div style="margin:34px 0 6px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">02</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Test our language</h2><p class="sub">Grade this text. Our tool localized this for your place — does it sound like home? Would you publish it?</p></div>
 <div id="gradeBox"></div>
-<h2>Confirm words from your place</h2>
+<div style="margin:34px 0 6px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">03</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Validate our knowledge</h2><p class="sub">Confirm words from your place.</p></div>
 <p>Words for <b id="placeLabel">Ecuador</b>. Do people still say these? <span class="progress" id="progress"></span></p>
 <div id="batch"></div>
 <button class="ghost" onclick="nextBatch()">Next five</button>
-<label>Words or phrases people use there, and what they mean</label>
+<div style="margin:34px 0 6px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">04</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Teach us something new</h2><p class="sub">Words or phrases people use there, and what they mean.</p></div><label>New words / phrases</label>
 <p class="sub">Any word or phrase you have not seen above — the ones only locals know.</p>
 <textarea id="extra" rows="3" placeholder="word — what it means, example if you can"></textarea>
-<label>Do you know any sources or videos we would benefit from?</label>
+<div style="margin:34px 0 6px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">05</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Share your sources</h2><p class="sub">Do you know any sources or videos we would benefit from?</p></div><label>Source / video links</label>
 <p class="sub">Reels, TikTok, Facebook, radio, dictionaries — paste links here.</p>
 <div id="sourceList"><input class="sourceLink" placeholder="https://..." style="margin-bottom:8px"></div>
 <button class="ghost" type="button" onclick="addSource()" style="width:auto;padding:8px 18px;font-size:20px;margin-top:4px">+ Add another link</button>
+<div style="border:1px solid #dcddd5;border-radius:12px;padding:20px;margin-top:26px;background:#fff"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">Universities &amp; institutions</div><h3 style="margin:6px 0">Academic and institutional contributions</h3><p class="sub">Papers, dictionaries, linguistic studies, datasets: paste the link above in Share your sources, with institution name in Teach us something new. Submissions are evidence to cross-reference — never auto-validated. PDF upload is planned, not live yet.</p></div>
 <input id="website" style="display:none" tabindex="-1" autocomplete="off">
 <button id="sendBtn" onclick="send()">SEND MY ANSWERS</button>
 <p class="sub">No account needed. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
