@@ -36,6 +36,7 @@ def count_submissions(submissions):
     """submissions: reviewer dicts oldest first. Pure function, testable offline."""
     # votes[(place, term)][identity] = (answer, age_group, named)
     word_votes = collections.defaultdict(dict)
+    who_votes = collections.defaultdict(dict)  # Pip 2026-12-16 follow-up
     grade_votes = collections.defaultdict(dict)
     places = collections.Counter()
     reviewers = set()
@@ -59,7 +60,10 @@ def count_submissions(submissions):
             identity = f"anonymous-{anon_seq}"
         age = d.get("age_group") or "not given"
         for term, ans in (d.get("answers") or {}).items():
-            if term.startswith("grade-comment:"):
+            if term.startswith("grade-comment:") or term.endswith("::note"):
+                continue  # free-text notes are evidence, never votes
+            if term.endswith("::who"):
+                who_votes[f"{key}:{term[:-5]}"][identity] = ans
                 continue
             if term.startswith("grade:"):
                 grade_votes[term[6:]][identity] = (ans, age, named)
@@ -69,7 +73,7 @@ def count_submissions(submissions):
             if line.strip().startswith("http"):
                 sources.append(line.strip())
 
-    def word_verdict(votes):
+    def word_verdict(votes, who=None):
         counts = collections.Counter(a for a, _, _ in votes.values())
         named_yes = sum(1 for a, _, named in votes.values() if named and a == YES)
         yes = counts.get(YES, 0)
@@ -92,6 +96,7 @@ def count_submissions(submissions):
             "total": sum(counts.values()),
             "distinct_named_yes": named_yes,
             "by_age_group": {k: dict(v) for k, v in sorted(by_age.items())},
+            "who_counts": dict(collections.Counter((who or {}).values())),
             "agreement": agreement,
         }
 
@@ -109,7 +114,7 @@ def count_submissions(submissions):
         "attribution": "private by default; names never published in trust.json",
         "submissions_by_place": dict(places),
         "test_submissions_excluded": test_submissions,
-        "words": {k: word_verdict(v) for k, v in sorted(word_votes.items())},
+        "words": {k: word_verdict(v, who_votes.get(k)) for k, v in sorted(word_votes.items())},
         "grades": {k: grade_verdict(v) for k, v in sorted(grade_votes.items())},
         "source_links_submitted": sorted(set(sources)),
         "rule": (

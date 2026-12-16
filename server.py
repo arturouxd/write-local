@@ -49,8 +49,10 @@ def localize(args):
     text, country = args["text"], args["country"]
     city, register = args.get("city") or "", args.get("register") or "formal"
     hood, purpose = args.get("neighborhood") or "", args.get("purpose") or ""
+    tone = args.get("tone") if args.get("tone") in ("casual", "formal") else "casual"
     forms = tool_list_local_forms({"country": country, "limit": 30})
-    prompt = (f"Localize this text for {country} {city} {hood}, audience register {register}, writing type {purpose}. "
+    prompt = (f"Localize this text for {country} {city} {hood}, audience register {register}, tone {tone} "
+              f"({'like chatting with a friend' if tone == 'casual' else 'formal content standards'}), writing type {purpose}. "
               f"Sound from the place, not translated. Use local forms naturally, never force slang. "
               f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
               "Return JSON only with keys localized, choices, meaning_preview. choices explain local words used. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
@@ -73,12 +75,12 @@ def localize(args):
         "numbers_preserved": _nums(text) == _nums(result.get("localized", "")),
         "negation_source": _neg(text), "negation_localized": _neg(result.get("localized", "")),
         "note": "deterministic guard only; meaning preview is same-AI back-translation, not independent verification"}
-    result["place"] = {"country": country, "city": city, "neighborhood": hood, "purpose": purpose}
+    result["place"] = {"country": country, "city": city, "neighborhood": hood, "purpose": purpose, "tone": tone, "register": register}
     result["evidence"] = {"local_forms_considered": forms.get("returned", 0) if isinstance(forms, dict) else 0, "local_forms_total": forms.get("total", 0) if isinstance(forms, dict) else 0, "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
     return result
 
 
-REVIEW_ANSWERS = {"Yes, we say it", "No", "Old people", "Young people", "Offensive",
+REVIEW_ANSWERS = {"Yes, we say it", "Sometimes", "No", "Old people", "Young people", "Offensive", "Other",
                   "Sounds local, publish it", "Sounds local, small fix",
                   "Does not sound local", "Offensive / risky"}
 _review_hits = defaultdict(deque)  # ip -> submission times (spam guard)
@@ -116,8 +118,12 @@ def submit_review(args, ip="unknown"):
         return 400, {"error": "answers must be an object of at most 200 words"}
     clean_answers = {}
     for term, answer in answers.items():
-        if term.startswith("grade-comment:"):
+        if term.startswith("grade-comment:") or term.endswith("::note"):
             clean_answers[_clean(term, 80)] = _clean(answer, 1000); continue
+        if term.endswith("::who"):
+            if answer not in ("Old people", "Young people", "Both", "Only in some contexts"):
+                return 400, {"error": f"unknown who answer for {_clean(term, 60)}"}
+            clean_answers[_clean(term, 80)] = answer; continue
         if not isinstance(answer, str) or answer not in REVIEW_ANSWERS:
             return 400, {"error": f"unknown answer for {_clean(term, 60)}"}
         clean_answers[_clean(term, 80)] = answer
@@ -135,10 +141,11 @@ def submit_review(args, ip="unknown"):
         "age_group": age,
         "answers": clean_answers,
         "new_words": _clean(args.get("extra"), 4000),
+        "notes": _clean(args.get("notes"), 2000),
         "sources": _clean(sources, 2000),
         "submitted_via": "reviewer page (server)", "idempotency_key": idem or None,
     }
-    if not clean_answers and not record["new_words"] and not record["sources"]:
+    if not clean_answers and not record["new_words"] and not record["sources"] and not record["notes"]:
         return 400, {"error": "nothing to send yet — answer a word first"}
     token = os.environ.get("GITHUB_ISSUES_TOKEN")
     if not token:
@@ -150,9 +157,10 @@ def submit_review(args, ip="unknown"):
         # sources and grade comments never enter the public issue without
         # explicit public consent. Word answers/grades stay, anonymously.
         record = {**record, "credit_name": None, "age_group": None,
-                  "new_words": "", "sources": "",
+                  "new_words": "", "sources": "", "notes": "",
                   "answers": {t: a for t, a in clean_answers.items()
-                              if not t.startswith("grade-comment:")},
+                              if not t.startswith("grade-comment:")
+                              and not t.endswith("::note")},
                   "place": {**record["place"], "neighborhood": None},
                   "attribution": "private by default"}
         clean_answers = record["answers"]
@@ -164,6 +172,7 @@ def submit_review(args, ip="unknown"):
             f"Reviewer credit name: {record['credit_name'] or '(anonymous)'}\nAge group: {record.get('age_group') or '(not given)'}\n\n"
             f"Word answers:\n{lines or '(none yet)'}\n\n"
             f"New words/phrases:\n{record['new_words']}\n\n"
+            f"Notes/comments:\n{record.get('notes','')}\n\n"
             f"Sources/videos:\n{record['sources']}\n\n"
             "<!-- WRITE-LOCAL-REVIEWER-JSON-BEGIN -->\n"
             + json.dumps(record, ensure_ascii=False, indent=1)

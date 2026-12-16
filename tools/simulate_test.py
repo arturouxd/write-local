@@ -94,6 +94,20 @@ checks.append(("videos same place corroborated", video_verdict(3, ["a", "b"], ["
 checks.append(("videos split places candidate", video_verdict(3, ["a", "b"], ["EC/Cuenca", "EC/Quito"]) == "candidate"))
 checks.append(("videos one creator candidate", video_verdict(5, ["a"], ["EC/Cuenca"]) == "candidate"))
 
+# 9. Pip 2026-12-16: Sometimes/Other counted, ::who kept, ::note never a
+# vote, latest primary + who win per named reviewer.
+r = count_submissions([
+    sub("Ana", {"abombe": "Sometimes", "abombe::who": "Old people", "abombe::note": "only grandma"}),
+    sub("Ana", {"abombe": YES, "abombe::who": "Both"}),
+    sub("Luis", {"abombe": "Other", "abombe::note": "it depends"}),
+])
+checks.append(("pip sometimes/other/who/note counting",
+               word(r)["counts"] == {YES: 1, "Other": 1}
+               and word(r)["who_counts"] == {"Both": 1}
+               and word(r)["total"] == 2))
+r = count_submissions([sub(n, {"abombe": "Sometimes"}) for n in ("Ana", "Luis", "Maria")])
+checks.append(("sometimes x3 not corroborated as yes", word(r)["agreement"] == "candidate"))
+
 failed = [name for name, ok in checks if not ok]
 for name, ok in checks:
     print(("PASS " if ok else "FAIL ") + name)

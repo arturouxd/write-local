@@ -35,3 +35,7 @@ Missing / next thinking:
 - v58: Apache-2.0 code + NOTICE, CC BY 4.0 data/docs, CITATION.cff, README credit, tool.json attribution.
 - Watch (see CREDIT-AND-FUTURE-WATCH.md): trademark search/registration when traction, own domain (never El Nomad), AI discovery signs carry credit line, copies without credit, contributor inbound terms before scaling reviewers, third-party source rights, annual review.
 - v60 Dot blockers fixed locally (preview first, unpushed): place-keyed drafts, no GitHub fallback, idempotency keys (server in-memory dedupe; counting should also dedupe by idempotency_key in issue record after restart), empty-city block+orphan repair, g'day delegation, city-specific done, free text public only with consent. Later: private storage route for free text without public consent; real iPhone/Android test vs isolated storage before wide sharing.
+
+## Pip feedback 2026-12-16 (Arturo approved)
+- v61: tone casual/formal dimension (homepage localize + reviewer grade context), notes/comments + Other, progressive word disclosure Yes/Sometimes/No/It's offensive/Other then Older/Younger/Both/contexts, contributor incentive copy (credit/proud, private default).
+- Later (business): let businesses add their own content standards/guidelines so their communication style is reflected in localization (Pip point 5). Needs business accounts/profiles design first; do not build into reviewer.

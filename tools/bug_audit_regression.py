@@ -276,3 +276,81 @@ code3, _ = srv_mod.submit_review({
 assert code3 == 400 and len(calls) == 1
 print("PASS Dot 8 free-text-only without consent rejected, nothing published")
 print("v60 Dot blockers regression passed")
+
+
+# v61 Pip feedback: tone dimension, notes/Other, progressive disclosure,
+# incentive copy private default, business guidelines later in TODO.
+home = (root / "index.html").read_text(); todo = (root / "TODO.md").read_text()
+for needle in ['id="tone"', "Casual (like chatting with a friend)",
+               "tone:get('tone').value"]:
+    assert needle in home, needle; print("PASS v61 home tone", needle)
+for needle in ["What is in it for you", "Private by default",
+               "Do you say this word?", "Who says it?", "Older people",
+               "Only in some contexts", "It's offensive", 'id="notes"',
+               "Notes / comments (Other)", "Tone:"]:
+    assert needle in rev, needle; print("PASS v61 reviewer", needle)
+assert "content standards/guidelines" in todo
+print("PASS v61 business guidelines recorded later")
+if shutil.which("node"):
+    main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},addEventListener(){}});}
+let requests=[],fetchPlan=[],stored=null;
+const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
+const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
+async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+  const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  return {ok:r.status<300,status:r.status,json:async()=>r.body};}
+"""
+    tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS Pip",m)};
+ mk("country").value="Ecuador";mk("city").value="Cuenca";mk("hood").value="";save();showBatch();showGrade();
+ assert(mk("batch").innerHTML.includes("Do you say this word?"),"progressive primary shown");
+ assert(mk("batch").innerHTML.includes('id="who-0" style="display:none"'),"who hidden before yes");
+ assert(mk("gradeBox").innerHTML.includes("Tone: Casual"),"grade tone context casual");
+ const term=remaining()[0].term;
+ handleAnswerChange({target:{dataset:{term:term,idx:"0"},value:"Sometimes"}});
+ assert(mk("who-0").style.display==="block","who appears after Sometimes");
+ assert(mk("wnote-0").style.display==="block","note appears after answer");
+ handleAnswerChange({target:{dataset:{who:term},value:"Old people"}});
+ handleCommentInput({target:{dataset:{wnote:term},value:"secret word note"}});
+ mk("notes").value="secret general note";mk("extra").value="";saveDraft();
+ assert(state.drafts["Ecuador|Cuenca|"].notes==="secret general note","notes draft place-keyed");
+ // consent off: primary+who sent, notes held private
+ fetchPlan=[{status:201,body:{ok:true,stored:2,issue:5}}];
+ await send();
+ const r1=requests.at(-1);
+ assert(r1.answers[term]==="Sometimes"&&r1.answers[term+"::who"]==="Old people","sometimes+who sent");
+ assert(!(term+"::note" in r1.answers)&&r1.notes==="","notes held private without consent");
+ assert(state.drafts["Ecuador|Cuenca|"].notes==="secret general note","notes draft kept");
+ // consent on: notes sent with own place
+ mk("publicConsent").checked=true;save();
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:6}}];
+ await send();
+ assert(requests.at(-1).notes==="secret general note","consent sends notes");
+ console.log("node Pip v61 journey passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+# Server v61: Sometimes/Other/who accepted, bad who 400, notes stripped private
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": False,
+    "answers": {"abombe": "Sometimes", "abombe::who": "Both",
+                "alaja": "Other", "abombe::note": "secret note"},
+    "notes": "secret general", "idempotency_key": "pip-key-1"}, ip="pip-ip-1")
+assert code == 201, (code, payload)
+assert "secret note" not in calls[-1]["body"] and "secret general" not in calls[-1]["body"]
+assert "Sometimes" in calls[-1]["body"] and "abombe::who" in calls[-1]["body"]
+print("PASS Pip server sometimes/other/who, notes stripped private")
+code, _ = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": True,
+    "answers": {"abombe::who": "Martians"}, "idempotency_key": "pip-key-2"}, ip="pip-ip-2")
+assert code == 400
+print("PASS Pip server bad who rejected")
+assert '"tone"' in srv and "like chatting with a friend" in srv
+print("PASS Pip server tone dimension")
+print("v61 Pip feedback regression passed")
