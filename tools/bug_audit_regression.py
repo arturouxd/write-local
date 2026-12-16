@@ -43,3 +43,43 @@ if shutil.which("node"):
       "for(const [[c,t],w] of cases){if(isDone(c,t)!==w){console.error('FAIL',c,t);process.exit(1)}}console.log('node comeback simulation passed')"
     subprocess.run(["node","-e",script],check=True)
 print("comeback regression passed")
+
+# Grade more (Arturo Dec 16): all-graded state stays quiet by default, with a
+# small optional link that reveals texts for re-grade; a changed grade must
+# clear its sent marker so SEND submits the latest vote (counting: latest wins).
+for needle in ["Grade more (optional)", "Optional re-grade", "showGrade(true)",
+               "showGrade(false)", "delete state.sent[k]"]:
+    assert needle in rev, needle
+    print("PASS grade-more contains", needle)
+if shutil.which("node"):
+    esc_js = re.search(r"function esc\(s\)\{.*?\n", rev).group(0)
+    grade_js = re.search(r"let gradeMore=false;.*?\nfunction cand", rev, re.S).group(0).rsplit("\nfunction cand", 1)[0]
+    answer_js = re.search(r"function placeKey\(term\).*?save\(\);\}", rev, re.S).group(0)
+    exam = [{"id": "ec-1", "country": "Ecuador", "city": "Cuenca", "register": "informal",
+             "source": "Source one", "localized": "Localized one"},
+            {"id": "ec-2", "country": "Ecuador", "city": "Cuenca", "register": "formal",
+             "source": "Source two", "localized": "Localized two"}]
+    gstate = {"done": {"Ecuador|Cuenca||grade:ec-1": "Sounds local, publish it",
+                       "Ecuador:grade:ec-2": "Sounds local, publish it"},
+              "answers": {},
+              "sent": {"Ecuador|Cuenca||grade:ec-1": True, "Ecuador:grade:ec-2": True}}
+    script = (
+        f"let state={json.dumps(gstate)};const EXAM={json.dumps(exam)};"
+        "const fields={country:{value:'Ecuador'},city:{value:'Cuenca'},hood:{value:''}};"
+        "const gradeBox={innerHTML:''};"
+        "const document={getElementById:id=>id==='gradeBox'?gradeBox:fields[id]};"
+        "function save(){}\n" + esc_js + js + "\n" + grade_js + "\n" + answer_js + "\n"
+        "showGrade();"
+        "if(!gradeBox.innerHTML.includes('Grade more (optional)')){console.error('FAIL grade-more link missing');process.exit(1)}"
+        "if(gradeBox.innerHTML.includes('Localized one')){console.error('FAIL graded text reshown by default');process.exit(1)}"
+        "showGrade(true);"
+        "if(!gradeBox.innerHTML.includes('Optional re-grade')||!gradeBox.innerHTML.includes('Localized one')||!gradeBox.innerHTML.includes('Localized two')){console.error('FAIL re-grade reveal');process.exit(1)}"
+        "answer('grade:ec-1','Sounds local, small fix');"
+        "if(state.sent['Ecuador|Cuenca||grade:ec-1']){console.error('FAIL re-grade still marked sent');process.exit(1)}"
+        "if(state.answers['Ecuador|Cuenca||grade:ec-1']!=='Sounds local, small fix'){console.error('FAIL re-grade answer not stored');process.exit(1)}"
+        "showGrade(false);"
+        "if(gradeBox.innerHTML.includes('Localized one')){console.error('FAIL hide re-grade');process.exit(1)}"
+        "console.log('node grade-more simulation passed')"
+    )
+    subprocess.run(["node", "-e", script], check=True)
+print("grade-more regression passed")

@@ -82,15 +82,18 @@ for(const id of ["country","city","hood","name","age"]) document.getElementById(
 if(!document.getElementById("country").value) document.getElementById("country").value="Ecuador";
 function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showGrade(){const c=document.getElementById("country").value;
+let gradeMore=false;
+function showGrade(more){gradeMore=!!more;const c=document.getElementById("country").value;
  const all=EXAM.filter(e=>e.country===c);
- const items=all.filter(e=>!isDone(c,"grade:"+e.id));
- document.getElementById("gradeBox").innerHTML=items.length?items.map(e=>
+ const remaining=all.filter(e=>!isDone(c,"grade:"+e.id));
+ const items=gradeMore?all:remaining;
+ const intro=gradeMore&&all.length?'<p class="sub"><strong>Optional re-grade.</strong> Your latest grade replaces your earlier one. <button type="button" style="background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px" onclick="showGrade(false)" aria-expanded="true">Hide</button></p>':'';
+ document.getElementById("gradeBox").innerHTML=items.length?intro+items.map(e=>
   '<div class="word"><i>'+esc(e.source)+'</i><br><b>'+esc(e.localized)+'</b><br><span class="sub">'+esc(e.city)+' · '+esc(e.register)+'</span><div class="opts">'+
   ["Sounds local, publish it","Sounds local, small fix","Does not sound local","Offensive / risky"].map(a=>
    '<label><input type="radio" name="g-'+e.id+'" value="'+a+'" onchange="answer(\'grade:'+e.id+'\',this.value);document.getElementById(\'gc-'+e.id+'\').style.display=\'block\'"> '+a+'</label>').join("")+
   '</div><div id="gc-'+e.id+'" style="display:none;margin-top:10px"><textarea rows="2" placeholder="Your fix or comment (optional) — e.g. what would you change, or why is it risky?" onchange="answer(\'grade-comment:'+e.id+'\',this.value)"></textarea></div></div>').join("")
-  :(all.length?"<p class=\"sub\">All texts graded for your place. Thank you — we never show you the same text twice.</p>":"<p class=\"sub\">No grading text for your place yet.</p>");}
+  :(all.length?"<p class=\"sub\">All texts graded for your place. Thank you.</p><button type=\"button\" style=\"background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px\" onclick=\"showGrade(true)\" aria-expanded=\"false\">Grade more (optional)</button>":"<p class=\"sub\">No grading text for your place yet.</p>");}
 function cand(){return PLACES[document.getElementById("country").value]||[];}
 function remaining(){const c=document.getElementById("country").value;return cand().filter(e=>!isDone(c,e.term));}
 function showBatch(){
@@ -106,7 +109,7 @@ function showBatch(){
 }
 function addSource(){const i=document.createElement("input");i.className="sourceLink";i.placeholder="https://...";i.style.marginBottom="8px";document.getElementById("sourceList").appendChild(i);i.focus();}
 function sourceText(){return [...document.querySelectorAll(".sourceLink")].map(i=>i.value.trim()).filter(Boolean).join("\n");}
-function placeKey(term){return [document.getElementById("country").value,document.getElementById("city").value.trim(),document.getElementById("hood").value.trim(),term].join("|");} function answer(term,val){state.answers[placeKey(term)]=val;save();}
+function placeKey(term){return [document.getElementById("country").value,document.getElementById("city").value.trim(),document.getElementById("hood").value.trim(),term].join("|");} function answer(term,val){const c=document.getElementById("country").value;if(term.startsWith("grade:")||term.startsWith("grade-comment:")){for(const k of Object.keys(state.sent)){const p=keyParts(k);if(p.country===c&&p.term===term)delete state.sent[k];}}state.answers[placeKey(term)]=val;save();}
 function nextBatch(){
   for(const t in state.answers) state.done[t]=state.answers[t];
   save();showBatch();showGrade();
