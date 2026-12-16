@@ -29,3 +29,4 @@ Missing / next thinking:
 - Batch localize API: deferred, database power first.
 - Own Write Local domain/hosting: later with bulk proof; never El Nomad domain/hosting.
 - Paid AI API: free Groq as long as possible.
+- Later discuss: offensive/cultural-risk final adjudication (Arturo 2026-12-16).
