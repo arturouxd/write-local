@@ -38,7 +38,7 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 </section>
 <div class="submit-area"><input id="website" style="display:none" tabindex="-1" autocomplete="off">
 <button id="sendBtn" onclick="send()">SEND MY ANSWERS</button>
-<p class="sub">No account needed. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
+<p class="sub">No account needed. Answers stored as evidence; name/age/neighborhood are private by default and not published. Your answers are stored as evidence for your place — nothing is approved automatically, and you get credit by name if you gave one.</p>
 <div id="note" style="display:none;margin-top:20px;padding:22px;border-radius:12px;background:#e3f2ec;border:2px solid var(--accent);font-size:22px;font-weight:bold;text-align:center"></div><section class="academic-section" id="academic" style="margin-top:32px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">Universities &amp; institutions</div><h3 style="margin:6px 0">Academic and institutional contributions</h3><p class="sub">Papers, dictionaries, linguistic studies, datasets: share the link below. Submissions are evidence to cross-reference — never auto-validated. PDF upload is planned, not live yet.</p></section><div id="academicForm" style="margin-top:24px;padding:28px;background:#fff;border:1px solid #dcddd5;border-radius:16px;display:grid;gap:12px">
 <label>Institution<input id="acInst" placeholder="University / institution name"></label>
 <label>Your name<input id="acName" placeholder="Name for credit"></label>
@@ -75,7 +75,7 @@ for(const k of Object.keys(state.sent)) if(!k.includes(":")) state.sent["Ecuador
 for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||(id==="country"?"Ecuador":"");
 if(!document.getElementById("country").value) document.getElementById("country").value="Ecuador";
 function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showGrade(){const c=document.getElementById("country").value;
  const all=EXAM.filter(e=>e.country===c);
  const items=all.filter(e=>!state.done[c+":grade:"+e.id]);
@@ -100,7 +100,7 @@ function showBatch(){
 }
 function addSource(){const i=document.createElement("input");i.className="sourceLink";i.placeholder="https://...";i.style.marginBottom="8px";document.getElementById("sourceList").appendChild(i);i.focus();}
 function sourceText(){return [...document.querySelectorAll(".sourceLink")].map(i=>i.value.trim()).filter(Boolean).join("\n");}
-function answer(term,val){state.answers[document.getElementById("country").value+":"+term]=val;save();}
+function placeKey(term){return [document.getElementById("country").value,document.getElementById("city").value.trim(),document.getElementById("hood").value.trim(),term].join("|");} function answer(term,val){state.answers[placeKey(term)]=val;save();}
 function nextBatch(){
   for(const t in state.answers) state.done[t]=state.answers[t];
   save();showBatch();showGrade();
@@ -117,13 +117,22 @@ async function send(){
   if(!fresh.length&&!extra.trim()&&!sources.trim()){showNote("Answer at least one word or grade one text first — then SEND.");return;}
   btn.disabled=true;btn.textContent="Sending… (first send can take up to a minute while the server wakes)";
   try{
-    const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({country:state.country,city:state.city,neighborhood:state.hood,
-        name:state.name,age:state.age,answers:Object.fromEntries(fresh.map(([t,a])=>[t.split(":").slice(1).join(":"),a])),extra:extra,sources:sources,
-        website:document.getElementById("website").value})});
-    const data=await r.json().catch(()=>({}));
-    if(r.ok){
+    // BUG-001: group by place captured at answer time; one submission per place.
+    const groups={};
+    for(const [t,a] of fresh){const parts=t.split("|");const term=parts.length>=4?parts.slice(3).join("|"):t.split(":").slice(1).join(":");
+      const ctry=parts.length>=4?parts[0]:state.country, cty=parts.length>=4?parts[1]:state.city, hd=parts.length>=4?parts[2]:"";
+      const k=[ctry,cty,hd].join("|");groups[k]=groups[k]||{country:ctry,city:cty,neighborhood:hd,answers:{}};groups[k].answers[term]=a;}
+    if(!Object.keys(groups).length)groups[[state.country,state.city,state.hood].join("|")]={country:state.country,city:state.city,neighborhood:state.hood,answers:{}};
+    let allOk=true,data={};
+    for(const g of Object.values(groups)){
+      const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({country:g.country,city:g.city,neighborhood:g.neighborhood,
+          name:state.name,age:state.age,answers:g.answers,extra:extra,sources:sources,
+          website:document.getElementById("website").value})});
+      data=await r.json().catch(()=>({})); if(!r.ok){allOk=false;break;}
+    }
+    if(allOk){
       // Mark sent ONLY after the server confirms storage — never before.
       fresh.forEach(([t])=>state.sent[t]=true);save();
       document.getElementById("extra").value="";document.querySelectorAll(".sourceLink").forEach(i=>i.value="");

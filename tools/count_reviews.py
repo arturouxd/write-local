@@ -4,10 +4,13 @@
 Agreement is truth, not one reviewer. Rules enforced here:
 - One vote per named reviewer per word/grade per place (latest submission wins).
 - Test submissions (name marked "(test)") never count toward confirmation.
-- Anonymous votes are counted and shown, but cannot confirm alone: we cannot
-  prove three anonymous submissions are three different people.
-- Confirmation needs 3+ distinct named yes votes AND yes ahead of no.
-  3 yes against 10 no is contested, not confirmed.
+- Anonymous votes are counted and shown, but cannot corroborate alone: we
+  cannot prove three anonymous submissions are three different people.
+- Arturo tiers (2026-12-16): 3+ distinct named yes AND yes ahead of no =
+  corroborated; 10+ distinct named yes AND yes ahead of no = validated.
+  3 is too small to call validated at scale. Yes not ahead of no = contested.
+- Attribution is private by default: trust.json publishes counts, never
+  reviewer names. Names are used only internally to count one vote each.
 - Age group is kept per word, so disagreement stays as register/age data.
 Writes data/trust.json. Read-only on GitHub.
 """
@@ -74,8 +77,10 @@ def count_submissions(submissions):
         by_age = {}
         for ans, age, _ in votes.values():
             by_age.setdefault(age, collections.Counter())[ans] += 1
-        if named_yes >= 3 and yes > no:
-            agreement = "confirmed"
+        if named_yes >= 10 and yes > no:
+            agreement = "validated"
+        elif named_yes >= 3 and yes > no:
+            agreement = "corroborated"
         elif yes >= 3 and no >= yes:
             agreement = "contested"
         elif votes:
@@ -100,7 +105,8 @@ def count_submissions(submissions):
         }
 
     return {
-        "reviewers_credited": sorted(reviewers),
+        "distinct_named_reviewers": len({norm_name(r) for r in reviewers if norm_name(r) and not is_test(r)}),
+        "attribution": "private by default; names never published in trust.json",
         "submissions_by_place": dict(places),
         "test_submissions_excluded": test_submissions,
         "words": {k: word_verdict(v) for k, v in sorted(word_votes.items())},
@@ -108,8 +114,10 @@ def count_submissions(submissions):
         "source_links_submitted": sorted(set(sources)),
         "rule": (
             "One vote per named reviewer per word/place; test votes excluded; "
-            "anonymous votes shown but cannot confirm alone; confirmed needs "
-            "3+ distinct named yes and yes ahead of no; disagreement kept "
+            "anonymous votes shown but cannot corroborate alone; corroborated "
+            "needs 3+ distinct named yes and yes ahead of no; validated needs "
+            "10+ distinct named yes and yes ahead of no; names private by "
+            "default; disagreement kept "
             "as register/age data; grades publish honest counts, never invented."
         ),
     }

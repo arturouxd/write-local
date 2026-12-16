@@ -16,9 +16,9 @@ json.dump({"generated":"connect_loop","batches":dict(by)},open(root/"data/review
 ev=json.load(open(root/"data/reels-evidence-2026-12-15.json"))
 out=[]
 for c in ev.get("candidates",[]):
-    confirmed=video_verdict(c["videos"],c["creators"],c.get("places"))=="confirmed"
+    corroborated=video_verdict(c["videos"],c["creators"],c.get("places"))=="corroborated"
     out.append({"word":c["word"],"videos":c["videos"],"creators":c["creators"],"places":c["places"],
-                "living_use":"confirmed" if confirmed else "candidate",
+                "living_use":"corroborated" if corroborated else "candidate",
                 "rule":"3+ independent videos, 2+ creators, same place"})
 json.dump({"generated":"connect_loop","evidence":out},open(root/"data/quorum-evidence.json","w"),ensure_ascii=False,indent=1)
 print({k:len(v) for k,v in by.items()}, "video words", len(out))

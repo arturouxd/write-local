@@ -10,8 +10,8 @@ Raw transcript is counted and discarded; only aggregate evidence is kept.
 Words are data; creators' scripts are never republished. Public videos only,
 credit creator/platform/date/place. Platform rules bind access method.
 
-Quorum (Arturo): word in 3+ independent videos from same place = confirmed
-living use. 1-2 = candidate. Natural-use weighs more than teaching slang.
+Quorum (Arturo): word in 3+ independent videos, 2+ creators, ONE place =
+corroborated living use (not validated). Split places stay candidate. Natural-use weighs more than teaching slang.
 Known database words get living evidence; unknown frequent words become
 new candidates for reviewer confirmation. Nothing auto-publishes derogatory.
 """
@@ -55,13 +55,14 @@ def run(path):
             if w not in seen:
                 e["videos"].add(v["url"]); e["creators"].add(v.get("creator","?"))
                 e["places"].add(pk); e["kinds"][v.get("kind","natural-use")]+=1; seen.add(w)
-    out={"videos":videos,"confirmed_living":[],"candidates":[],"new_candidates":[]}
+    out={"videos":videos,"corroborated_living":[],"candidates":[],"new_candidates":[]}
     for w,e in sorted(evidence.items(),key=lambda kv:-len(kv[1]["videos"])):
         rec={"word":known.get(w,w),"known":w in known,"videos":len(e["videos"]),
              "creators":sorted(e["creators"]),"count":e["count"],
              "places":sorted(e["places"]),"kinds":dict(e["kinds"])}
-        if len(e["videos"])>=3 and len(e["creators"])>=2:
-            out["confirmed_living"].append(rec)
+        places={x for x in e["places"] if x and not x.endswith("/")}
+        if len(e["videos"])>=3 and len(e["creators"])>=2 and len(places)==1:
+            out["corroborated_living"].append(rec)
         elif w in known and len(e["videos"])>=1:
             out["candidates"].append(rec)
         elif e["count"]>=3:

@@ -45,7 +45,7 @@ def localize(args):
     """AI localize via Groq free tier. Key from env only, never in code."""
     key = os.environ.get("GROQ_API_KEY")
     if not key:
-        return {"error": "AI not configured", "fallback": "phrase engine"}
+        raise RuntimeError("AI_NOT_CONFIGURED: AI not configured")
     text, country = args["text"], args["country"]
     city, register = args.get("city") or "", args.get("register") or "formal"
     hood, purpose = args.get("neighborhood") or "", args.get("purpose") or ""
@@ -66,6 +66,13 @@ def localize(args):
         raise RuntimeError(f"Groq {e.code}: {e.read().decode()[:250]}")
     result = json.loads(out)
     result["check"] = check(result.get("localized", ""), country, register)
+    import re as _re
+    _nums = lambda t: sorted(_re.findall(r"\d+(?:[.,]\d+)?", t or ""))
+    _neg = lambda t: bool(_re.search(r"\b(no|not|never|cancel\w*|sin|nunca|jamás)\b", (t or "").lower()))
+    result["meaning_guard"] = {
+        "numbers_preserved": _nums(text) == _nums(result.get("localized", "")),
+        "negation_source": _neg(text), "negation_localized": _neg(result.get("localized", "")),
+        "note": "deterministic guard only; meaning preview is same-AI back-translation, not independent verification"}
     result["place"] = {"country": country, "city": city, "neighborhood": hood, "purpose": purpose}
     result["evidence"] = {"local_forms_considered": forms.get("returned", 0) if isinstance(forms, dict) else 0, "local_forms_total": forms.get("total", 0) if isinstance(forms, dict) else 0, "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
     return result
@@ -125,6 +132,11 @@ def submit_review(args, ip="unknown"):
     if not token:
         return 503, {"error": "reviewer inbox not configured yet",
                      "fallback": "github"}
+    public = bool(args.get("public_consent"))
+    if not public:
+        record = {**record, "credit_name": None, "age_group": None,
+                  "place": {**record["place"], "neighborhood": None},
+                  "attribution": "private by default"}
     place = ", ".join(p for p in (country, city, record["place"]["neighborhood"]) if p)
     lines = "\n".join(f"- {t}: {a}" for t, a in clean_answers.items())
     body = (f"Place: {place}\n"
@@ -219,7 +231,12 @@ class Handler(BaseHTTPRequestHandler):
                     self._send(200, resp)
                 return
             if u.path == "/localize":
-                self._send(200, localize(args)); return
+                try:
+                    self._send(200, localize(args))
+                except RuntimeError as exc:
+                    code = 503 if str(exc).startswith("AI_NOT_CONFIGURED") else 502
+                    self._send(code, {"error": str(exc)})
+                return
             if args.get("register") not in ("formal", "informal"):
                 raise ValueError("register must be formal or informal")
             self._send(200, check(args["text"], args["country"], args["register"]))

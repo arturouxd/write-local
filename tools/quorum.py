@@ -27,11 +27,12 @@ def judge(entry):
     return "unmeasured — no local evidence yet", weighted, len(sources), len(periods)
 
 def video_verdict(videos, creators, places):
-    """Living use confirmed only when 3+ videos, 2+ creators, ONE place.
-    Evidence split across places cannot confirm any single place."""
+    """Living use corroborated only when 3+ videos, 2+ creators, ONE place.
+    Evidence split across places cannot corroborate any single place.
+    Corroborated is not validated (Truth Standard, Arturo 2026-12-16)."""
     distinct_places={x for x in (places or []) if x and not x.endswith("/")}
     if videos>=3 and len(creators or [])>=2 and len(distinct_places)==1:
-        return "confirmed"
+        return "corroborated"
     return "candidate"
 
 def main(files):

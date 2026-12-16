@@ -31,15 +31,28 @@ def word(result, term="abombe"):
 
 checks = []
 
-# 1. Same person three times must NOT confirm.
+# 1. Same person three times must NOT corroborate.
 r = count_submissions([sub("Ana", {"abombe": YES})] * 3)
-checks.append(("same person x3 not confirmed", word(r)["agreement"] == "candidate" and word(r)["total"] == 1))
+checks.append(("same person x3 not corroborated", word(r)["agreement"] == "candidate" and word(r)["total"] == 1))
 
-# 2. Three distinct named yes, no no -> confirmed.
+# 2. Three distinct named yes, no no -> corroborated, NOT validated.
 r = count_submissions([sub(n, {"abombe": YES}) for n in ("Ana", "Luis", "Maria")])
-checks.append(("3 distinct yes confirmed", word(r)["agreement"] == "confirmed"))
+checks.append(("3 distinct yes corroborated not validated", word(r)["agreement"] == "corroborated"))
 
-# 3. Three yes against four no -> contested, never confirmed.
+# 2b. Ten distinct named yes, yes ahead -> validated. Nine is not enough.
+r = count_submissions([sub(f"Reviewer{i}", {"abombe": YES}) for i in range(10)])
+checks.append(("10 distinct yes validated", word(r)["agreement"] == "validated"))
+r = count_submissions([sub(f"Reviewer{i}", {"abombe": YES}) for i in range(9)])
+checks.append(("9 distinct yes only corroborated", word(r)["agreement"] == "corroborated"))
+r = count_submissions([sub(f"Reviewer{i}", {"abombe": YES}) for i in range(10)]
+                      + [sub(f"No{i}", {"abombe": NO}) for i in range(10)])
+checks.append(("10 yes vs 10 no contested not validated", word(r)["agreement"] == "contested"))
+
+# 2c. Private by default: no reviewer names published.
+r = count_submissions([sub("Ana Private", {"abombe": YES})])
+checks.append(("names private by default", "reviewers_credited" not in r and "Ana Private" not in str(r) and r["distinct_named_reviewers"] == 1))
+
+# 3. Three yes against four no -> contested, never corroborated.
 r = count_submissions(
     [sub(n, {"abombe": YES}) for n in ("Ana", "Luis", "Maria")]
     + [sub(n, {"abombe": NO}) for n in ("Juan", "Rosa", "Pedro", "Lucia")]
@@ -52,9 +65,9 @@ r = count_submissions(
 )
 checks.append(("test vote excluded", word(r)["agreement"] == "candidate" and r["test_submissions_excluded"] == 1))
 
-# 5. Anonymous votes shown, cannot confirm alone.
+# 5. Anonymous votes shown, cannot corroborate alone.
 r = count_submissions([sub(None, {"abombe": YES}) for _ in range(3)])
-checks.append(("anonymous x3 not confirmed", word(r)["agreement"] == "candidate" and word(r)["total"] == 3))
+checks.append(("anonymous x3 not corroborated", word(r)["agreement"] == "candidate" and word(r)["total"] == 3))
 
 # 6. Age disagreement is kept, not flattened.
 r = count_submissions(
@@ -76,8 +89,8 @@ r = count_submissions(
 )
 checks.append(("re-grade counts once, latest wins", r["grades"]["ec-1"]["total"] == 1 and r["grades"]["ec-1"]["small_fix"] == 1))
 
-# 8. Video evidence: same place confirms, split places do not.
-checks.append(("videos same place confirmed", video_verdict(3, ["a", "b"], ["EC/Cuenca"]) == "confirmed"))
+# 8. Video evidence: same place corroborates, split places do not.
+checks.append(("videos same place corroborated", video_verdict(3, ["a", "b"], ["EC/Cuenca"]) == "corroborated"))
 checks.append(("videos split places candidate", video_verdict(3, ["a", "b"], ["EC/Cuenca", "EC/Quito"]) == "candidate"))
 checks.append(("videos one creator candidate", video_verdict(5, ["a"], ["EC/Cuenca"]) == "candidate"))
 
