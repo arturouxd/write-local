@@ -82,6 +82,7 @@ REVIEW_ANSWERS = {"Yes, we say it", "No", "Old people", "Young people", "Offensi
                   "Sounds local, publish it", "Sounds local, small fix",
                   "Does not sound local", "Offensive / risky"}
 _review_hits = defaultdict(deque)  # ip -> submission times (spam guard)
+_idem_receipts = {}  # idempotency_key -> (status, payload); retry returns same receipt, never a second issue
 
 
 def _clean(value, limit):
@@ -97,6 +98,10 @@ def submit_review(args, ip="unknown"):
     Returns (http_status, payload)."""
     if args.get("website"):  # honeypot: humans never fill this
         return 400, {"error": "invalid submission"}
+    idem = _clean(args.get("idempotency_key"), 120)
+    if idem and idem in _idem_receipts:
+        status, payload = _idem_receipts[idem]
+        return status, {**payload, "duplicate": True}
     now = time.time()
     hits = _review_hits[ip]
     while hits and hits[0] < now - 3600:
@@ -113,18 +118,25 @@ def submit_review(args, ip="unknown"):
     for term, answer in answers.items():
         if term.startswith("grade-comment:"):
             clean_answers[_clean(term, 80)] = _clean(answer, 1000); continue
-        if answer not in REVIEW_ANSWERS:
+        if not isinstance(answer, str) or answer not in REVIEW_ANSWERS:
             return 400, {"error": f"unknown answer for {_clean(term, 60)}"}
         clean_answers[_clean(term, 80)] = answer
+    sources = args.get("sources")
+    if isinstance(sources, list):  # academic form / API clients may send a list
+        sources = "\n".join(str(x) for x in sources)
+    age = _clean(args.get("age"), 20)
+    if age not in ("Under 18", "18-24", "25-34", "35-44", "45-54",
+                   "55-64", "65+"):
+        age = None  # unknown age labels are dropped, never stored as data
     record = {
         "place": {"country": country, "city": city,
                   "neighborhood": _clean(args.get("neighborhood"), 60)},
         "credit_name": _clean(args.get("name"), 80) or None,
-        "age_group": _clean(args.get("age"), 20) or None,
+        "age_group": age,
         "answers": clean_answers,
         "new_words": _clean(args.get("extra"), 4000),
-        "sources": _clean(args.get("sources"), 2000),
-        "submitted_via": "reviewer page (server)",
+        "sources": _clean(sources, 2000),
+        "submitted_via": "reviewer page (server)", "idempotency_key": idem or None,
     }
     if not clean_answers and not record["new_words"] and not record["sources"]:
         return 400, {"error": "nothing to send yet — answer a word first"}
@@ -134,9 +146,18 @@ def submit_review(args, ip="unknown"):
                      "fallback": "github"}
     public = bool(args.get("public_consent"))
     if not public:
+        # Private by default covers free text too (Dot V59 #8): new words,
+        # sources and grade comments never enter the public issue without
+        # explicit public consent. Word answers/grades stay, anonymously.
         record = {**record, "credit_name": None, "age_group": None,
+                  "new_words": "", "sources": "",
+                  "answers": {t: a for t, a in clean_answers.items()
+                              if not t.startswith("grade-comment:")},
                   "place": {**record["place"], "neighborhood": None},
                   "attribution": "private by default"}
+        clean_answers = record["answers"]
+        if not clean_answers:
+            return 400, {"error": "nothing public to send — tick the public box to share new words/sources, or answer a word"}
     place = ", ".join(p for p in (country, city, record["place"]["neighborhood"]) if p)
     lines = "\n".join(f"- {t}: {a}" for t, a in clean_answers.items())
     body = (f"Place: {place}\n"
@@ -163,8 +184,11 @@ def submit_review(args, ip="unknown"):
         return 502, {"error": "could not store answers", "github_status": e.code,
                      "fallback": "github"}
     hits.append(now)
-    return 201, {"ok": True, "stored": len(clean_answers),
-                 "issue": issue.get("number"), "issue_url": issue.get("html_url")}
+    payload = {"ok": True, "stored": len(clean_answers),
+               "issue": issue.get("number"), "issue_url": issue.get("html_url")}
+    if idem:
+        _idem_receipts[idem] = (201, payload)
+    return 201, payload
 
 
 class Handler(BaseHTTPRequestHandler):

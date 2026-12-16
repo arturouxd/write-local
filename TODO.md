@@ -34,3 +34,4 @@ Missing / next thinking:
 ## Credit / future watch (Arturo, 2026-12-16)
 - v58: Apache-2.0 code + NOTICE, CC BY 4.0 data/docs, CITATION.cff, README credit, tool.json attribution.
 - Watch (see CREDIT-AND-FUTURE-WATCH.md): trademark search/registration when traction, own domain (never El Nomad), AI discovery signs carry credit line, copies without credit, contributor inbound terms before scaling reviewers, third-party source rights, annual review.
+- v60 Dot blockers fixed locally (preview first, unpushed): place-keyed drafts, no GitHub fallback, idempotency keys (server in-memory dedupe; counting should also dedupe by idempotency_key in issue record after restart), empty-city block+orphan repair, g'day delegation, city-specific done, free text public only with consent. Later: private storage route for free text without public consent; real iPhone/Android test vs isolated storage before wide sharing.
