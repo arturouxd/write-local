@@ -70,15 +70,21 @@ const KEY="write-local-reviewer";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sent||{};
 // migrate old unprefixed keys (pre per-country) to Ecuador
-for(const k of Object.keys(state.done)) if(!k.includes(":")) state.done["Ecuador:"+k]=state.done[k];
-for(const k of Object.keys(state.sent)) if(!k.includes(":")) state.sent["Ecuador:"+k]=true;
+for(const k of Object.keys(state.done)) if(!k.includes(":")&&!k.includes("|")) state.done["Ecuador:"+k]=state.done[k];
+for(const k of Object.keys(state.sent)) if(!k.includes(":")&&!k.includes("|")) state.sent["Ecuador:"+k]=true;
+// clean migration garbage from place-key era (Ecuador:Ecuador|Cuenca||term)
+for(const bag of [state.done,state.sent]) for(const k of Object.keys(bag)) if(/^[^:|]+:[^:|]+\|/.test(k)) delete bag[k];
+// comeback: a word/grade is done if answered, done, or sent under ANY key era
+// (old country:term or new country|city|hood|term) for that country.
+function keyParts(k){const p=k.split("|");return p.length>=4?{country:p[0],term:p.slice(3).join("|")}:{country:k.split(":")[0],term:k.split(":").slice(1).join(":")};}
+function isDone(c,term){for(const bag of [state.done,state.answers,state.sent])for(const k in bag){const p=keyParts(k);if(p.country===c&&p.term===term)return true;}return false;}
 for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||(id==="country"?"Ecuador":"");
 if(!document.getElementById("country").value) document.getElementById("country").value="Ecuador";
 function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showGrade(){const c=document.getElementById("country").value;
  const all=EXAM.filter(e=>e.country===c);
- const items=all.filter(e=>!state.done[c+":grade:"+e.id]);
+ const items=all.filter(e=>!isDone(c,"grade:"+e.id));
  document.getElementById("gradeBox").innerHTML=items.length?items.map(e=>
   '<div class="word"><i>'+esc(e.source)+'</i><br><b>'+esc(e.localized)+'</b><br><span class="sub">'+esc(e.city)+' · '+esc(e.register)+'</span><div class="opts">'+
   ["Sounds local, publish it","Sounds local, small fix","Does not sound local","Offensive / risky"].map(a=>
@@ -86,11 +92,11 @@ function showGrade(){const c=document.getElementById("country").value;
   '</div><div id="gc-'+e.id+'" style="display:none;margin-top:10px"><textarea rows="2" placeholder="Your fix or comment (optional) — e.g. what would you change, or why is it risky?" onchange="answer(\'grade-comment:'+e.id+'\',this.value)"></textarea></div></div>').join("")
   :(all.length?"<p class=\"sub\">All texts graded for your place. Thank you — we never show you the same text twice.</p>":"<p class=\"sub\">No grading text for your place yet.</p>");}
 function cand(){return PLACES[document.getElementById("country").value]||[];}
-function remaining(){return cand().filter(e=>!state.done[document.getElementById("country").value+":"+e.term]);}
+function remaining(){const c=document.getElementById("country").value;return cand().filter(e=>!isDone(c,e.term));}
 function showBatch(){
   const left=remaining(), b=left.slice(0,5);
   const c=document.getElementById("country").value;document.getElementById("placeLabel").textContent=c;
-  const doneN=cand().filter(e=>state.done[c+":"+e.term]).length;
+  const doneN=cand().filter(e=>isDone(c,e.term)).length;
   document.getElementById("progress").textContent=cand().length?doneN+" of "+cand().length+" reviewed — we never show you the same word twice.":"No batch for your place yet — add your words and sources below, you start this place.";
   document.getElementById("batch").innerHTML=b.length?b.map(e=>
    '<div class="word"><b>'+esc(e.term)+'</b> — '+esc(e.meaning)+'<br><i>'+esc(e.example)+'</i><br>'+
