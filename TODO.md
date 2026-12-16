@@ -22,3 +22,10 @@ Missing / next thinking:
 - City batches Quito/Guayaquil/Buenos Aires candidates not in reviewer yet.
 - Signs/discovery after stronger; Agensi decision; batch API deferred.
 - Anthropic wait, five confirmations his.
+
+
+## Later — cost blockers (Arturo, 2026-12-16)
+- Academic direct PDF upload: file storage, virus/size checks, rights workflow. Cost/complexity blocker. Link+metadata form live first; build upload when institutions actually come.
+- Batch localize API: deferred, database power first.
+- Own Write Local domain/hosting: later with bulk proof; never El Nomad domain/hosting.
+- Paid AI API: free Groq as long as possible.
