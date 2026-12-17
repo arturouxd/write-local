@@ -113,8 +113,13 @@ let opened=[],requests=[],fetchPlan=[];
 const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
 const localStorage={getItem:()=>null,setItem:()=>{throw new Error("blocked")}};
 const window={open:u=>opened.push(u)};
-async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
   const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  // mock the v64 server exact receipt unless a test asks for a raw body
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
   return {ok:r.status<300,status:r.status,json:async()=>r.body};}
 """
     tests = r"""
@@ -179,8 +184,13 @@ let opened=[],requests=[],fetchPlan=[],stored=null;
 const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
 const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
 const window={open:u=>opened.push(u),crypto:{randomUUID:()=>"idem-"+Math.random()}};
-async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
   const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  // mock the v64 server exact receipt unless a test asks for a raw body
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
   return {ok:r.status<300,status:r.status,json:async()=>r.body};}
 """
     tests = r"""
@@ -262,7 +272,8 @@ srv_mod.urllib.request.urlopen = fake_urlopen
 code, payload = srv_mod.submit_review({
     "country": "Ecuador", "city": "Cuenca", "neighborhood": "Centro",
     "name": "Secret", "age": "25-34", "public_consent": False,
-    "answers": {"abombe": "Yes, we say it", "grade-comment:ec-1": "secret comment"},
+    "answers": {"abombe": "Yes, we say it", "grade:ec-1": "Sounds local, small fix",
+                "grade-comment:ec-1": "secret comment"},
     "extra": "secret new word", "sources": "https://secret.example",
     "idempotency_key": "test-key-1"}, ip="test-ip-1")
 assert code == 201 and payload["ok"], (code, payload)
@@ -273,7 +284,8 @@ print("PASS Dot 8 server strips free text/name/hood without consent")
 code2, payload2 = srv_mod.submit_review({
     "country": "Ecuador", "city": "Cuenca", "neighborhood": "Centro",
     "name": "Secret", "age": "25-34", "public_consent": False,
-    "answers": {"abombe": "Yes, we say it", "grade-comment:ec-1": "secret comment"},
+    "answers": {"abombe": "Yes, we say it", "grade:ec-1": "Sounds local, small fix",
+                "grade-comment:ec-1": "secret comment"},
     "extra": "secret new word", "sources": "https://secret.example",
     "idempotency_key": "test-key-1"}, ip="test-ip-1")  # identical retry
 assert payload2.get("duplicate") and len(calls) == 1, (payload2, len(calls))
@@ -309,8 +321,13 @@ let requests=[],fetchPlan=[],stored=null;
 const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
 const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
 const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
-async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
   const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  // mock the v64 server exact receipt unless a test asks for a raw body
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
   return {ok:r.status<300,status:r.status,json:async()=>r.body};}
 """
     tests = r"""
@@ -381,8 +398,13 @@ let requests=[],fetchPlan=[],stored=null;
 const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
 const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
 const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
-async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
   const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  // mock the v64 server exact receipt unless a test asks for a raw body
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
   return {ok:r.status<300,status:r.status,json:async()=>r.body};}
 """
     tests = r"""
@@ -431,7 +453,7 @@ print("v62 live bug hunt regression passed")
 # v63 Dot Bug Hunt 03 BUG-018..024 + >200 keys + changed payload
 for needle in ["repairDraftOrphans", "Number.isInteger(data.issue)",
                "Partly sent", "acAttribution", "publish_material:true",
-               "window._acIdem=null", "state.idemFp"]:
+               "write-local-academic-last", "state.idemFp"]:
     assert needle in rev, needle; print("PASS v63 reviewer", needle)
 assert 'args.get("public_consent") is True' in srv
 print("PASS v63 BUG-018 strict consent in server")
@@ -479,7 +501,9 @@ code, _ = srv_mod.submit_review({
 assert code == 400
 print("PASS v63 BUG-022 invalid values/domains rejected")
 # >200 keys accepted server-side (client chunks at 120)
-_big = {f"word{i}": "Yes, we say it" for i in range(250)}
+_terms = sorted(srv_mod.REVIEW_TERMS["Ecuador"])
+_big = {t: "Yes, we say it" for t in _terms}
+_big.update({t + "::who": "Both" for t in _terms[:250 - len(_terms)]})
 code, payload = srv_mod.submit_review({
     "country": "Ecuador", "city": "Cuenca", "public_consent": False,
     "answers": _big, "idempotency_key": "v63-big-1"}, ip="v63-big-ip")
@@ -511,8 +535,13 @@ let requests=[],fetchPlan=[],stored=null;
 const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
 const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
 const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
-async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
   const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  // mock the v64 server exact receipt unless a test asks for a raw body
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
   return {ok:r.status<300,status:r.status,json:async()=>r.body};}
 """
     tests = r"""
@@ -528,7 +557,7 @@ async function fetch(url,opts){requests.push(JSON.parse(opts.body));
  fetchPlan=[{status:200,body:{ok:true,stored:"1",issue:"9"}}];
  await send();
  assert(!state.sent["Ecuador|Cuenca||abombe"],"023 malformed receipt not sent");
- assert(mk("note").textContent.includes("Nothing was published"),"024 zero-stored message honest");
+ assert(mk("note").textContent.includes("not confirmed yet"),"024 ambiguous failure honest, no false nothing-published");
  // changed payload after ambiguous failure -> fresh idempotency key
  const key1=requests.at(-1).idempotency_key;
  answer("alaja","Yes, we say it");
@@ -546,12 +575,515 @@ async function fetch(url,opts){requests.push(JSON.parse(opts.body));
  // >200 keys chunked at 120 per request
  for(let i=0;i<250;i++)state.done["Ecuador|Cuenca||word"+i]="Yes, we say it";
  const before=requests.length;
- fetchPlan=[{status:201,body:{ok:true,stored:120,issue:9}},{status:201,body:{ok:true,stored:120,issue:10}},{status:201,body:{ok:true,stored:11,issue:11}}];
+ // v65 BUG-033: the unconfirmed chunk reconciles exactly first,
+ // then the 250 edited/new answers chunk at 120/request behind it.
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:9}},{status:201,body:{ok:true,stored:120,issue:10}},{status:201,body:{ok:true,stored:120,issue:11}},{status:201,body:{ok:true,stored:11,issue:12}}];
  await send();
  const sent=requests.slice(before);
- assert(sent.length===3&&sent.every(r=>Object.keys(r.answers).length<=120),">200 keys chunked 120/request");
+ assert(sent.length===4&&Object.keys(sent[0].answers).length===1&&sent.slice(1).every(r=>Object.keys(r.answers).length<=120),">200 keys chunked 120/request after reconcile");
  console.log("node v63 Dot Bug Hunt 03 passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
     subprocess.run(["node", "-e", harness + main_js + tests], check=True)
 print("v63 Dot Bug Hunt 03 regression passed")
+
+# v64 Dot Bug Hunt 04 BUG-025..032 + academic schema boundary
+# Server BUG-030: unknown word/grade/comment ids rejected, known accepted
+for i, bad in enumerate([{"nosuchword": "Yes, we say it"},
+                         {"grade:ec-999999": "Sounds local, publish it"},
+                         {"grade-comment:mx-9999": "x"},
+                         {"grade-comment:mx-1": "x"},  # Mexico comment, Ecuador record
+                         {"nosuchword::who": "Both"},
+                         {"abombe::who": "Both"}]):  # standalone who, no parent
+    code, _ = srv_mod.submit_review({
+        "country": "Ecuador", "city": "Cuenca", "public_consent": True,
+        "answers": bad, "idempotency_key": f"v64-bad-{i}"}, ip=f"v64-bad-ip-{i}")
+    assert code == 400, (bad, code)
+print("PASS v64 BUG-030 unknown ids / standalone who rejected")
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": True,
+    "answers": {"abombe": "Yes, we say it", "grade:ec-1": "Sounds local, publish it",
+                "grade-comment:ec-1": "fine"}, "extra": "new word",
+    "idempotency_key": "v64-ok-1"}, ip="v64-ok-ip")
+assert code == 201 and payload["stored"] == 3, (code, payload)
+assert payload["accepted_ids"] == ["abombe", "grade-comment:ec-1", "grade:ec-1"]
+assert payload["free_text_stored"] is True
+print("PASS v64 BUG-027 exact receipt accepted_ids + free_text_stored")
+# Academic schema boundary: reviewer answers/notes cannot ride publish consent
+for i, bad in enumerate([
+        {"answers": {"abombe": "Yes, we say it"}, "extra": "ACADEMIC: Dict | EC",
+         "sources": "https://example.edu/d.pdf"},
+        {"answers": {}, "notes": "reviewer note", "extra": "ACADEMIC: Dict | EC",
+         "sources": "https://example.edu/d.pdf"},
+        {"answers": {}, "extra": "ordinary new words",
+         "sources": "https://example.edu/d.pdf"}]):
+    code, _ = srv_mod.submit_review({
+        "country": "Ecuador", "city": "Cuenca", "academic": True,
+        "publish_material": True, "public_consent": False,
+        "idempotency_key": f"v64-ac-{i}", **bad}, ip=f"v64-ac-ip-{i}")
+    assert code == 400, (bad, code)
+print("PASS v64 academic schema boundary enforced")
+# BUG-031: no idempotency key rejected; lookup failure fails safely, no create
+code, _ = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": False,
+    "answers": {"abombe": "Yes, we say it"}}, ip="v64-nokey-ip")
+assert code == 400
+print("PASS v64 BUG-031 missing idempotency key rejected")
+_orig_fake2 = srv_mod.urllib.request.urlopen
+def lookup_down(req, timeout=0):
+    if "state=all" in req.full_url:
+        raise OSError("lookup down")
+    return _orig_fake2(req, timeout)
+srv_mod.urllib.request.urlopen = lookup_down
+_before = len(calls)
+code, _ = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": False,
+    "answers": {"alaja": "Yes, we say it"}, "idempotency_key": "v64-lookup-1"},
+    ip="v64-lookup-ip")
+srv_mod.urllib.request.urlopen = _orig_fake2
+assert code == 503 and len(calls) == _before, (code, len(calls))
+print("PASS v64 BUG-031 dedupe lookup failure = 503, nothing created")
+if shutil.which("node"):
+    main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},addEventListener(){}});}
+let requests=[],fetchPlan=[],stored=null;
+const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
+const window={open:()=>{},crypto:{randomUUID:()=> "idem-"+Math.random()}};
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
+  const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  if(r.onFetch)r.onFetch(req);
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
+  return {ok:r.status<300,status:r.status,json:async()=>r.body};}
+"""
+    tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v64",m)};
+ const setPlace=(c,city,hood="")=>{mk("country").value=c;mk("city").value=city;mk("hood").value=hood;save();};
+ // BUG-025 Ecuador no-city draft never moves to Mexico
+ state.drafts["Ecuador||"]={extra:"TEST ecuador draft",notes:"",sources:[]};
+ setPlace("Mexico","Mexico City");restoreDrafts();
+ assert(state.drafts["Ecuador||"]&&state.drafts["Ecuador||"].extra==="TEST ecuador draft","025 Ecuador draft stays Ecuador");
+ assert(!state.drafts["Mexico|Mexico City|"],"025 no Mexico draft created");
+ assert(mk("extra").value==="","025 Mexico form does not show Ecuador draft");
+ // same-country repair merges by concatenation, never overwrites
+ state.drafts["Ecuador|Cuenca|"]={extra:"cuenca draft",notes:"",sources:["https://a.example"]};
+ setPlace("Ecuador","Cuenca");restoreDrafts();
+ assert(state.drafts["Ecuador|Cuenca|"].extra.includes("cuenca draft")
+   &&state.drafts["Ecuador|Cuenca|"].extra.includes("TEST ecuador draft"),"025 merge keeps both drafts");
+ delete state.drafts["Ecuador|Cuenca|"];
+ // BUG-027 stored:0 receipt for one word is NOT success
+ setPlace("Ecuador","Cuenca");answer("abombe","Yes, we say it");
+ fetchPlan=[{status:201,body:{ok:true,stored:0,issue:123,accepted_ids:[],free_text_stored:false,_raw:true}}];
+ await send();
+ assert(!state.sent["Ecuador|Cuenca||abombe"],"027 stored:0 not marked sent");
+ // BUG-026 edits during SEND survive (extra + answer)
+ mk("publicConsent").checked=true;save();
+ mk("extra").value="version one";saveDraft();
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:124},onFetch:()=>{
+   mk("extra").value="version two typed during send";saveDraft();
+   answer("abombe","No");}}];
+ const before026=requests.length;
+ await send();
+ // v65 BUG-033: exact outstanding payload reconciles first; edits made
+ // during that confirmation then send behind it in the same SEND press.
+ assert(requests[before026].answers.abombe==="Yes, we say it","026/033 exact snapshot reconciled first");
+ assert(requests.at(-1).answers.abombe==="No"&&requests.at(-1).extra==="version two typed during send","026 in-flight edits sent after reconcile, latest wins");
+ assert(state.sent["Ecuador|Cuenca||abombe"],"026 edited answer marked sent once acked");
+ assert(!state.drafts["Ecuador|Cuenca|"],"026 draft cleared once exact text acked");
+ // BUG-028 chunk boundary: word 120 + ::who stay in one request
+ for(let i=0;i<120;i++)state.done["Ecuador|Cuenca||word"+i]="Yes, we say it";
+ state.done["Ecuador|Cuenca||word119::who"]="Both";
+ let before=requests.length;
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:126}},{status:201,body:{ok:true,stored:1,issue:127}}];
+ await send();
+ let sentReqs=requests.slice(before);
+ assert(sentReqs.length===2,"028 two chunks");
+ assert(sentReqs.every(r=>!("word119::who" in r.answers)||("word119" in r.answers)),"028 who never split from word");
+ assert(sentReqs.every(r=>Object.keys(r.answers).length<=120),"028 chunk size cap kept");
+ // BUG-029 partial chunk success: acked free text not replayed on retry
+ for(let i=0;i<121;i++)state.done["Ecuador|Cuenca||again"+i]="Yes, we say it";
+ mk("extra").value="free text once";saveDraft();
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:128}},{status:503,body:{error:"down"}}];
+ await send();
+ assert(mk("note").textContent.includes("Partly sent"),"029 partial chunk failure disclosed");
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:129}}];
+ await send();
+ assert(requests.at(-1).extra==="","029 acked free text not replayed on retry");
+ // BUG-032 source-only partial failure is partly sent, not nothing published
+ mk("extra").value="";mk("notes").value="";
+ state.drafts["Ecuador|Quito|"]={extra:"",notes:"",sources:["https://ec.example"]};
+ state.drafts["Mexico|Mexico City|"]={extra:"",notes:"",sources:["https://mx.example"]};
+ fetchPlan=[{status:201,body:{ok:true,stored:0,issue:130}},{status:503,body:{error:"down"}}];
+ await send();
+ assert(mk("note").textContent.includes("Partly sent"),"032 source-only partial = partly sent");
+ assert(!mk("note").textContent.includes("Nothing was published"),"032 never claims nothing published");
+ console.log("node v64 Dot Bug Hunt 04 passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+print("v64 Dot Bug Hunt 04 regression passed")
+
+# v65 Dot Bug Hunt 05 BUG-033..038
+# Server: oversized rejected field-specifically, nothing stored (BUG-034)
+_before = len(calls)
+for i, bad in enumerate([
+        {"extra": "x" * 4001}, {"notes": "x" * 2001},
+        {"sources": "https://example.com/" + "x" * 2000},
+        {"answers": {"abombe": "Yes, we say it", "abombe::note": "x" * 1001}}]):
+    payload = {"country": "Ecuador", "city": "Cuenca", "public_consent": True,
+               "answers": {"abombe": "Yes, we say it"},
+               "idempotency_key": f"v65-big-{i}", **bad}
+    if "answers" in bad:
+        payload["answers"] = bad["answers"]
+    code, resp = srv_mod.submit_review(payload, ip=f"v65-big-ip-{i}")
+    assert code == 400 and "too long" in resp["error"], (i, code, resp)
+assert len(calls) == _before
+print("PASS v65 BUG-034 oversized fields rejected, never truncated")
+# Server: source must be a link (BUG-038); legacy primary + detached (BUG-037)
+for i, bad in enumerate([
+        {"sources": "not a URL"},
+        {"sources": "https://ok.example\njust some notes"},
+        {"answers": {"abombe": "Old people"}},
+        {"answers": {"abombe::note": "detached"}},
+        {"answers": {"grade-comment:ec-1": "detached"}}]):
+    payload = {"country": "Ecuador", "city": "Cuenca", "public_consent": True,
+               "answers": {"abombe": "Yes, we say it"},
+               "idempotency_key": f"v65-bad-{i}", **bad}
+    code, resp = srv_mod.submit_review(payload, ip=f"v65-bad-ip-{i}")
+    assert code == 400, (bad, code, resp)
+assert len(calls) == _before
+print("PASS v65 BUG-038/037 invalid source, legacy primary, detached note rejected")
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": True,
+    "answers": {"abombe": "Yes, we say it", "abombe::note": "with parent"},
+    "sources": "https://example.com/video", "idempotency_key": "v65-ok-1"},
+    ip="v65-ok-ip")
+assert code == 201 and payload["stored"] == 2, (code, payload)
+print("PASS v65 note with parent + valid source accepted")
+# Server: academic worldwide place (BUG-036); reviewer country still bounded
+code, payload = srv_mod.submit_review({
+    "country": "France", "city": "Paris", "academic": True,
+    "publish_material": True, "public_consent": False, "answers": {},
+    "extra": "ACADEMIC: Dictionary / glossary | France, Paris",
+    "sources": "https://example.edu/paris.pdf",
+    "idempotency_key": "v65-ac-fr"}, ip="v65-ac-ip")
+assert code == 201, (code, payload)
+code, _ = srv_mod.submit_review({
+    "country": "France", "city": "Paris", "public_consent": True,
+    "answers": {"abombe": "Yes, we say it"}, "idempotency_key": "v65-fr-rev"},
+    ip="v65-fr-ip")
+assert code == 400
+print("PASS v65 BUG-036 academic worldwide, reviewer countries bounded")
+if shutil.which("node"):
+    main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    acad_js = re.findall(r"<script[^>]*>(.*?)</script>", rev, re.S)[0]
+    harness = r"""
+const fields={},listeners={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},
+  addEventListener(ev,fn){listeners[id+":"+ev]=fn;}});}
+let requests=[],fetchPlan=[],stored=JSON.stringify({done:{"Ecuador|Cuenca||alaja":"Old people"},answers:{},sent:{}});
+const document={getElementById:mk,querySelectorAll:sel=>sel===".sourceLink"?[mk("firstSource")]:[],createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:k=>k==="write-local-reviewer"?stored:(localStorage._ac||null),
+  setItem:(k,v)=>{if(k==="write-local-reviewer")stored=v;else localStorage._ac=v;},
+  removeItem:()=>{localStorage._ac=null;}};
+const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
+  const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  if(r.throw)throw new Error("network lost");
+  if(r.onFetch)r.onFetch(req);
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
+  return {ok:r.status<300,status:r.status,json:async()=>r.body};}
+"""
+    tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v65",m)};
+ const setPlace=(c,city)=>{mk("country").value=c;mk("city").value=city;mk("hood").value="";save();};
+ // BUG-037 legacy primary migrated on load
+ assert(state.done["Ecuador|Cuenca||alaja"]==="Yes, we say it"
+   &&state.done["Ecuador|Cuenca||alaja::who"]==="Old people","037 legacy primary migrated to yes+who");
+ delete state.done["Ecuador|Cuenca||alaja"];delete state.done["Ecuador|Cuenca||alaja::who"];
+ // BUG-033 lost response + edit: exact snapshot first, edit behind it
+ setPlace("Ecuador","Cuenca");answer("abombe","Yes, we say it");
+ fetchPlan=[{throw:true}];await send();
+ assert(Object.keys(state.outstanding).length===1,"033 outstanding snapshot kept after lost response");
+ assert(mk("note").textContent.includes("not confirmed yet"),"033 ambiguous failure disclosed");
+ const key1=requests.at(-1).idempotency_key;
+ answer("abombe","No");
+ fetchPlan=[{status:503,body:{error:"down"}}];
+ let before=requests.length;await send();
+ assert(requests.length===before+1&&requests.at(-1).idempotency_key===key1
+   &&requests.at(-1).answers.abombe==="Yes, we say it","033 blocked reconcile sends only exact snapshot, edit queued");
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:201}},{status:201,body:{ok:true,stored:1,issue:202}}];
+ before=requests.length;await send();
+ assert(requests[before].idempotency_key===key1&&requests[before].answers.abombe==="Yes, we say it","033 reconcile exact payload+key first");
+ assert(requests.at(-1).idempotency_key!==key1&&requests.at(-1).answers.abombe==="No","033 edited vote sends after confirm, fresh key");
+ assert(!Object.keys(state.outstanding).length&&state.sent["Ecuador|Cuenca||abombe"],"033 outstanding cleared, latest acked");
+ // BUG-034/038 client validation: no request, draft kept
+ mk("publicConsent").checked=true;save();
+ mk("extra").value="x".repeat(4001);saveDraft();
+ before=requests.length;await send();
+ assert(requests.length===before&&mk("note").textContent.includes("too long"),"034 oversized extra blocked client-side");
+ mk("extra").value="";mk("notes").value="";
+ mk("firstSource").value="not a URL";saveDraft();
+ before=requests.length;await send();
+ assert(requests.length===before&&mk("note").textContent.includes("not a link"),"038 invalid source blocked client-side");
+ // BUG-035 held note visible + consent scope + removable + parent travels
+ delete state.drafts["Ecuador|Cuenca|"];mk("extra").value="";mk("notes").value="";mk("firstSource").value="";
+ mk("publicConsent").checked=false;save();
+ answer("aguado","Yes, we say it");answer("aguado::note","held note text");
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:203}}];await send();
+ assert(state.sent["Ecuador|Cuenca||aguado"]&&!state.sent["Ecuador|Cuenca||aguado::note"],"035 word sent, note held private");
+ renderHeld();
+ assert(mk("heldBox").innerHTML.includes("held note text")
+   &&mk("heldBox").innerHTML.includes("data-held-remove"),"035 held note visible and removable");
+ assert(mk("consentScope").textContent.includes("unticked")
+   &&mk("consentScope").textContent.includes("Ecuador, Cuenca"),"035 consent scope preview unticked");
+ mk("publicConsent").checked=true;save();renderHeld();
+ assert(mk("consentScope").textContent.includes("ticked")
+   &&mk("consentScope").textContent.includes("Ecuador, Cuenca"),"035 consent scope preview ticked lists places");
+ fetchPlan=[{status:201,body:{ok:true,stored:2,issue:204}}];await send();
+ assert(requests.at(-1).answers.aguado==="Yes, we say it"
+   &&requests.at(-1).answers["aguado::note"]==="held note text","035 held note sends with parent, never detached");
+ // removable held draft via click handler
+ state.drafts["Mexico|Mexico City|"]={extra:"remove me",notes:"",sources:[]};
+ renderHeld();
+ const idx=window._held.findIndex(i=>i.key==="Mexico|Mexico City|");
+ listeners["heldBox:click"]({target:{dataset:{heldRemove:String(idx)}}});
+ assert(!state.drafts["Mexico|Mexico City|"],"035 held draft removable");
+ console.log("node v65 reviewer passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    acad_tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v65 academic",m)};
+ mk("acInst").value="Sorbonne";mk("acName").value="";mk("acType").value="Dictionary / glossary";
+ mk("acLink").value="https://example.edu/paris.pdf";mk("acRights").checked=true;
+ mk("acAttribution").checked=false;
+ // BUG-036 place must be Country, city; any country allowed
+ mk("acPlace").value="Paris";
+ let before=requests.length;await sendAcademic();
+ assert(requests.length===before&&mk("acNote").textContent.includes("Country, city"),"036 academic place format required");
+ mk("acPlace").value="France, Paris";
+ fetchPlan=[{throw:true}];await sendAcademic();
+ assert(localStorage._ac,"033 academic outstanding snapshot kept");
+ const key1=requests.at(-1).idempotency_key;
+ mk("acLink").value="https://example.edu/paris-v2.pdf";
+ fetchPlan=[{status:503,body:{error:"down"}}];
+ before=requests.length;await sendAcademic();
+ assert(requests.length===before+1&&requests.at(-1).idempotency_key===key1
+   &&requests.at(-1).sources.includes("paris.pdf"),"033 academic edit queued behind exact snapshot");
+ fetchPlan=[{status:201,body:{ok:true,stored:0,issue:301,accepted_ids:[],free_text_stored:true,_raw:true}},
+            {status:201,body:{ok:true,stored:0,issue:302,accepted_ids:[],free_text_stored:true,_raw:true}}];
+ before=requests.length;await sendAcademic();
+ assert(requests[before].country==="France"&&requests[before].city==="Paris","036 academic worldwide place sent");
+ assert(requests.at(-1).sources.includes("paris-v2.pdf")&&localStorage._ac&&localStorage._ac.includes("fp"),"033 academic edit sends after confirm, last-send fingerprint kept (042)");
+ console.log("node v65 academic passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + acad_js + acad_tests], check=True)
+print("v65 Dot Bug Hunt 05 regression passed")
+
+
+# v66 Dot Bug Hunt 06 BUG-039..042
+for needle in ["consent_withdrawn:true", "state.anonIds", "reviewer_id:state.anonIds[g.key]",
+               "write-local-academic-last", "BUG-039", "BUG-040", "BUG-042"]:
+    assert needle in rev, needle; print("PASS v66 reviewer", needle)
+assert "_consent_withdrawn_ok" in srv and "reviewer_id" in srv
+print("PASS v66 server consent-withdrawn + reviewer_id")
+# BUG-039 server: original stored with consent; redacted retry same key
+# returns filtered receipt, creates nothing new, publishes nothing more.
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "name": "Ana Public",
+    "public_consent": True,
+    "answers": {"abombe": "Yes, we say it", "abombe::note": "public note"},
+    "extra": "public extra", "idempotency_key": "v66-039-a"}, ip="v66-ip-a")
+assert code == 201 and payload["stored"] == 2
+_before = len(calls)
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "name": "", "age": "",
+    "neighborhood": "", "public_consent": False, "consent_withdrawn": True,
+    "answers": {"abombe": "Yes, we say it"}, "extra": "", "sources": "",
+    "notes": "", "idempotency_key": "v66-039-a"}, ip="v66-ip-a")
+assert code == 201 and payload.get("duplicate") and len(calls) == _before, (code, payload)
+assert payload["accepted_ids"] == ["abombe"] and payload["stored"] == 1
+assert payload["free_text_stored"] is False
+print("PASS v66 BUG-039 redacted retry after stored original: filtered receipt, nothing new")
+# BUG-039 server: redacted retry when original never stored stores only
+# the redacted version — withdrawn extra/name never published.
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "name": "", "public_consent": False,
+    "consent_withdrawn": True, "answers": {"alaja": "Yes, we say it"},
+    "extra": "", "sources": "", "notes": "",
+    "idempotency_key": "v66-039-b"}, ip="v66-ip-b")
+assert code == 201 and "public extra" not in calls[-1]["body"]
+print("PASS v66 BUG-039 redacted-first stores answers only")
+# BUG-039 abuse guard: consent_withdrawn with free text still present is
+# a changed payload, not a redaction -> 409.
+code, _ = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "name": "", "public_consent": False,
+    "consent_withdrawn": True, "answers": {"abombe": "Yes, we say it"},
+    "extra": "sneaky extra", "idempotency_key": "v66-039-a"}, ip="v66-ip-a")
+assert code == 409 and len(calls) == _before + 1
+print("PASS v66 BUG-039 non-redacted changed payload still 409")
+# BUG-040 server: reviewer_id stored; malformed id dropped.
+code, _ = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": False,
+    "answers": {"alaja": "Yes, we say it"}, "reviewer_id": "wl-anon-abc123xyz",
+    "idempotency_key": "v66-040-a"}, ip="v66-ip-c")
+assert code == 201 and "wl-anon-abc123xyz" in calls[-1]["body"]
+code, _ = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": False,
+    "answers": {"alaja": "No"}, "reviewer_id": "Ana Real Name",
+    "idempotency_key": "v66-040-b"}, ip="v66-ip-d")
+assert code == 201 and "Ana Real Name" not in calls[-1]["body"]
+print("PASS v66 BUG-040 reviewer_id stored, malformed identity dropped")
+# BUG-040 counting: held-note resend from same anonymous reviewer_id is
+# one vote (latest wins), never two anonymous votes.
+sys.path.insert(0, str(root / "tools"))
+import count_reviews as _cr
+def _sub(answers, rid=None, name=None):
+    d = {"place": {"country": "Ecuador", "city": "Cuenca"},
+         "credit_name": name, "answers": answers}
+    if rid: d["reviewer_id"] = rid
+    return d
+_r = _cr.count_submissions([
+    _sub({"abombe": "Yes, we say it"}, rid="wl-anon-abc123xyz"),
+    _sub({"abombe": "Yes, we say it", "abombe::note": "held note"},
+         rid="wl-anon-abc123xyz")])
+_w = _r["words"]["Ecuador/Cuenca:abombe"]
+assert _w["total"] == 1 and _w["counts"] == {"Yes, we say it": 1}, _w
+_r = _cr.count_submissions([
+    _sub({"abombe": "Yes, we say it"}, rid="wl-anon-abc123xyz"),
+    _sub({"abombe": "Yes, we say it"}, rid="wl-anon-other999")])
+assert _r["words"]["Ecuador/Cuenca:abombe"]["total"] == 2
+print("PASS v66 BUG-040 held-note resend counts once per anonymous reviewer")
+# BUG-041 counting paginates past the first 100 issues.
+_pages = {1: 100, 2: 100, 3: 5}
+def _page_urlopen(req, timeout=0):
+    import urllib.parse as _up
+    page = int(_up.parse_qs(_up.urlparse(req.full_url).query)["page"][0])
+    n = _pages.get(page, 0)
+    issues = [{"body": "<!-- WRITE-LOCAL-REVIEWER-JSON-BEGIN -->\n"
+               + _json.dumps({"place": {"country": "Ecuador", "city": "Cuenca"},
+                              "credit_name": None,
+                              "answers": {"abombe": "Yes, we say it"},
+                              "reviewer_id": f"wl-anon-p{page}i{i}"})
+               + "\n<!-- WRITE-LOCAL-REVIEWER-JSON-END -->"} for i in range(n)]
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    return R(_json.dumps(issues).encode())
+_orig_cr_open = _cr.urllib.request.urlopen
+_cr.urllib.request.urlopen = _page_urlopen
+try:
+    _n_issues, _subs = _cr.fetch_submissions()
+finally:
+    _cr.urllib.request.urlopen = _orig_cr_open
+assert _n_issues == 205 and len(_subs) == 205, (_n_issues, len(_subs))
+assert _cr.count_submissions(_subs)["words"]["Ecuador/Cuenca:abombe"]["total"] == 205
+print("PASS v66 BUG-041 counting paginates all issues (205, not first 100)")
+if shutil.which("node"):
+    main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    acad_js = re.findall(r"<script[^>]*>(.*?)</script>", rev, re.S)[0]
+    harness = r"""
+const fields={},listeners={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},
+  addEventListener(ev,fn){listeners[id+":"+ev]=fn;}});}
+let requests=[],fetchPlan=[];
+const _store={};
+const document={getElementById:mk,querySelectorAll:sel=>sel===".sourceLink"?[mk("firstSource")]:[],createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:k=>k in _store?_store[k]:null,
+  setItem:(k,v)=>{_store[k]=v;},removeItem:k=>{delete _store[k];}};
+const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
+  const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  if(r.throw)throw new Error("network lost");
+  if(r.body&&r.body.ok===true&&Number.isInteger(r.body.stored)&&!r.body._raw){
+    r.body={...r.body,stored:Object.keys(req.answers||{}).length,
+      accepted_ids:Object.keys(req.answers||{}).sort(),
+      free_text_stored:!!(req.extra||req.sources||req.notes)};}
+  return {ok:r.status<300,status:r.status,json:async()=>r.body};}
+"""
+    tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v66",m)};
+ const setPlace=(c,city)=>{mk("country").value=c;mk("city").value=city;mk("hood").value="";save();};
+ setPlace("Ecuador","Cuenca");
+ // BUG-039: consent on, extra+note, lost response; untick; retry redacted
+ mk("name").value="Ana Public";mk("publicConsent").checked=true;save();
+ answer("abombe","Yes, we say it");answer("abombe::note","private now");
+ mk("extra").value="withdrawn extra";saveDraft();
+ fetchPlan=[{throw:true}];await send();
+ assert(Object.keys(state.outstanding).length===1,"039 outstanding kept after lost response");
+ const key1=requests.at(-1).idempotency_key;
+ assert(requests.at(-1).extra==="withdrawn extra","039 first send had consent extra");
+ mk("publicConsent").checked=false;save();
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:401}}];
+ let before=requests.length;await send();
+ assert(requests.length===before+1,"039 retry sends only the redacted reconcile");
+ const retry=requests.at(-1);
+ assert(retry.idempotency_key===key1&&retry.consent_withdrawn===true
+   &&retry.public_consent===false&&retry.extra===""&&retry.name===""
+   &&!("abombe::note" in retry.answers)&&retry.answers.abombe==="Yes, we say it",
+   "039 withdrawn consent: retry publishes no extra/name/note");
+ assert(state.sent["Ecuador|Cuenca||abombe"]&&!state.sent["Ecuador|Cuenca||abombe::note"],
+   "039 word acked, note stays held private");
+ assert(state.drafts["Ecuador|Cuenca|"]&&state.drafts["Ecuador|Cuenca|"].extra==="withdrawn extra",
+   "039 withdrawn extra stays private draft on device");
+ // BUG-040: stable anonymous reviewer_id across held-note resend
+ const rid1=retry.reviewer_id;
+ assert(rid1&&rid1.startsWith("wl-anon-"),"040 payload carries anonymous reviewer_id");
+ mk("publicConsent").checked=true;save();
+ fetchPlan=[{status:201,body:{ok:true,stored:2,issue:402}}];await send();
+ assert(requests.at(-1).reviewer_id===rid1
+   &&requests.at(-1).answers["abombe::note"]==="private now",
+   "040 held-note resend same reviewer_id, counting latest-wins");
+ console.log("node v66 reviewer passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    acad_tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v66 academic",m)};
+ mk("acInst").value="Sorbonne";mk("acName").value="";mk("acType").value="Dictionary / glossary";
+ mk("acPlace").value="France, Paris";mk("acLink").value="https://example.edu/paris.pdf";
+ mk("acRights").checked=true;mk("acAttribution").checked=false;
+ // BUG-042: lost response, reload (state only in localStorage), same
+ // form sent again: reconcile confirms first, no duplicate second send.
+ fetchPlan=[{throw:true}];await sendAcademic();
+ assert(_store["write-local-academic-outstanding"],"042 academic outstanding persisted");
+ const key1=requests.at(-1).idempotency_key;
+ fetchPlan=[{status:201,body:{ok:true,stored:0,issue:501,accepted_ids:[],free_text_stored:true,_raw:true}}];
+ let before=requests.length;await sendAcademic();
+ assert(requests.length===before+1&&requests.at(-1).idempotency_key===key1,
+   "042 reload same material: reconcile only, no duplicate send");
+ assert(mk("acNote").textContent.includes("Thank you"),"042 confirmed thank-you after reload");
+ assert(!_store["write-local-academic-outstanding"]&&_store["write-local-academic-last"],
+   "042 outstanding cleared, last fingerprint kept");
+ // Resubmit identical material later: same idempotency key reused.
+ fetchPlan=[{status:201,body:{ok:true,stored:0,issue:501,accepted_ids:[],free_text_stored:true,_raw:true}}];
+ await sendAcademic();
+ assert(requests.at(-1).idempotency_key===key1,"042 identical resubmit reuses key, server dedupes");
+ // Changed material gets a fresh key.
+ mk("acLink").value="https://example.edu/paris-v2.pdf";
+ fetchPlan=[{status:201,body:{ok:true,stored:0,issue:502,accepted_ids:[],free_text_stored:true,_raw:true}}];
+ await sendAcademic();
+ assert(requests.at(-1).idempotency_key!==key1,"042 changed material fresh key");
+ console.log("node v66 academic passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + acad_js + acad_tests], check=True)
+print("v66 Dot Bug Hunt 06 regression passed")

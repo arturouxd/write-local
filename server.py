@@ -88,9 +88,47 @@ _idem_receipts = {}  # key -> (status, payload, payload_hash)
 _idem_pending = {}  # key -> Event; simultaneous identical submissions wait
 _idem_lock = threading.Lock()
 REVIEW_COUNTRIES = {"Ecuador", "Mexico", "Argentina", "Australia", "Other", "Academic"}
-WORD_ANSWERS = {"Yes, we say it", "Sometimes", "No", "Old people", "Young people", "Offensive", "Other"}
+# BUG-037: legacy "Old/Young people" are ::who values, never a primary
+# word answer. New votes must use the current five primary options.
+WORD_ANSWERS = {"Yes, we say it", "Sometimes", "No", "Offensive", "Other"}
+FIELD_LIMITS = {"extra": 4000, "notes": 2000, "sources": 2000,
+                "country": 60, "city": 60, "neighborhood": 60, "name": 80}
+
+def _valid_source_url(line):
+    """BUG-038: a source is a link, not free text. http(s) + real host."""
+    from urllib.parse import urlparse as _up
+    try:
+        u = _up(line.strip())
+    except Exception:
+        return False
+    return u.scheme in ("http", "https") and bool(u.netloc) and "." in u.netloc \
+        and not any(c.isspace() for c in line.strip())
 GRADE_ANSWERS = {"Sounds local, publish it", "Sounds local, small fix",
                  "Does not sound local", "Offensive / risky"}
+
+def _load_inventory():
+    """Canonical reviewer inventory (BUG-030): the exact terms/grade ids
+    the reviewer page offers, from the same data files build_reviewer
+    uses. Unknown ids are rejected, never stored as votes."""
+    import pathlib as _pl
+    base = _pl.Path(__file__).resolve().parent / "data"
+    terms, grades = {}, {}
+    try:
+        morlaco = json.loads((base / "cuenca-morlaco-candidates.json").read_text(encoding="utf-8"))
+        terms["Ecuador"] = {e["term"] for e in morlaco["entries"] if e.get("status") == "candidate"}
+        for country, fname in (("Mexico", "mexico-seed.json"),
+                               ("Argentina", "argentina-seed.json"),
+                               ("Australia", "australia-seed.json")):
+            seed = json.loads((base / fname).read_text(encoding="utf-8"))
+            terms[country] = {e["term"] for e in seed
+                              if e.get("classification_if_mismatched") != "CULTURAL RISK"}
+        exam = json.loads((base / "grade-exam.json").read_text(encoding="utf-8"))
+        grades = {e["id"]: e["country"] for e in exam["items"]}
+    except Exception:
+        terms, grades = {}, {}
+    return terms, grades
+
+REVIEW_TERMS, REVIEW_GRADES = _load_inventory()
 
 
 def _clean(value, limit):
@@ -100,9 +138,35 @@ def _clean(value, limit):
 
 def _payload_hash(args):
     canon = {k: args.get(k) for k in ("country","city","neighborhood","name","age",
-             "public_consent","academic","publish_material","answers","extra","notes","sources")}
+             "public_consent","consent_withdrawn","reviewer_id","academic",
+             "publish_material","answers","extra","notes","sources")}
     return hashlib.sha256(json.dumps(canon, sort_keys=True, ensure_ascii=False,
                                      default=str).encode()).hexdigest()
+
+def _consent_withdrawn_ok(args):
+    """BUG-039: a retry after consent was withdrawn may differ from the
+    original payload only by redaction — no name, no free text (academic:
+    attribution redacted, material link unchanged by the client)."""
+    if args.get("consent_withdrawn") is not True:
+        return False
+    if args.get("public_consent") is True or _clean(args.get("name"), 80):
+        return False
+    if args.get("academic") is True:
+        return True
+    return not (_clean(args.get("extra"), 4000) or _clean(args.get("notes"), 2000)
+                or _clean(args.get("sources"), 2000)
+                or any(t.endswith("::note") or t.startswith("grade-comment:")
+                       for t in (args.get("answers") or {})))
+
+
+def _filtered_receipt(payload, args):
+    want = set((args.get("answers") or {}).keys())
+    acc = sorted(t for t in payload.get("accepted_ids", []) if t in want)
+    return {**payload, "stored": len(acc), "accepted_ids": acc,
+            "free_text_stored": bool(args.get("extra") or args.get("sources")
+                                     or args.get("notes")),
+            "duplicate": True, "consent_withdrawn": True}
+
 
 def submit_review(args, ip="unknown"):
     # BUG-019/changed-payload: reserve the idempotency key atomically.
@@ -113,13 +177,17 @@ def submit_review(args, ip="unknown"):
         return 400, {"error": "submission must be an object"}
     idem = _clean(args.get("idempotency_key"), 120)
     if not idem:
-        return _submit_review_inner(args, ip)
+        # BUG-031: no key = no dedupe possible; retries would duplicate
+        # evidence. Reviewer/academic pages always send one.
+        return 400, {"error": "idempotency_key required — reload the page and send again"}
     phash = _payload_hash(args)
     while True:
         with _idem_lock:
             if idem in _idem_receipts:
                 status, payload, old_hash = _idem_receipts[idem]
                 if old_hash != phash:
+                    if _consent_withdrawn_ok(args) and set(args.get("answers") or {}) <= set(payload.get("accepted_ids", [])):
+                        return status, _filtered_receipt(payload, args)
                     return 409, {"error": "idempotency key reused with changed answers — reload and send again"}
                 return status, {**payload, "duplicate": True}
             event = _idem_pending.get(idem)
@@ -155,10 +223,21 @@ def _submit_review_inner(args, ip="unknown", phash=None):
     for _f in ("country","city","neighborhood","name","age","extra","notes"):
         if args.get(_f) is not None and not isinstance(args.get(_f), str):
             return 400, {"error": f"{_f} must be text"}
+    # BUG-034: oversized fields are rejected field-specifically, never
+    # silently truncated behind a success receipt (URLs included).
+    for _f, _lim in FIELD_LIMITS.items():
+        _v = args.get(_f)
+        if isinstance(_v, str) and len(_v.strip()) > _lim:
+            return 400, {"error": f"{_f} is too long (max {_lim} characters) — shorten it and send again; nothing was stored"}
+    if isinstance(args.get("sources"), list) and \
+            len("\n".join(x for x in args["sources"] if isinstance(x, str))) > FIELD_LIMITS["sources"]:
+        return 400, {"error": "sources is too long (max 2000 characters) — shorten it and send again; nothing was stored"}
     country, city = _clean(args.get("country"), 60), _clean(args.get("city"), 60)
     if not country or not city:
         return 400, {"error": "country and city are required"}
-    if country not in REVIEW_COUNTRIES:
+    # BUG-036: academic material may cover any place in the world; only
+    # ordinary reviewer answers are limited to the reviewer countries.
+    if args.get("academic") is not True and country not in REVIEW_COUNTRIES:
         return 400, {"error": "unknown country"}
     answers = args.get("answers") or {}
     # 133 Ecuador words x (answer+who+note) alone exceeds 200 keys; the
@@ -175,6 +254,8 @@ def _submit_review_inner(args, ip="unknown", phash=None):
                 return 400, {"error": "invalid grade comment key"}
             if not isinstance(answer, str):
                 return 400, {"error": "comment must be text"}
+            if len(answer.strip()) > 1000:  # BUG-034, never truncate
+                return 400, {"error": f"note for {_clean(term, 60)} is too long (max 1000 characters) — shorten it and send again; nothing was stored"}
             clean_answers[_clean(term, 80)] = _clean(answer, 1000); continue
         if term.startswith("grade:"):
             if not _re2.fullmatch(r"grade:(ec|mx|ar|au)-\d+", term) or answer not in GRADE_ANSWERS:
@@ -189,14 +270,35 @@ def _submit_review_inner(args, ip="unknown", phash=None):
         clean_answers[_clean(term, 80)] = answer
     # Who belongs only to Yes/Sometimes; drop stale who from a changed
     # primary answer. Grade texts belong to their own country.
-    _grade_country = {"ec": "Ecuador", "mx": "Mexico", "ar": "Argentina", "au": "Australia"}
+    # BUG-030: validate canonical ids against the versioned inventory —
+    # unknown words/grades/comments are rejected, not stored as votes.
+    # Dependent fields (::who/::note/grade-comment) need their parent in
+    # the same record (BUG-028 chunking keeps records whole).
+    _known = REVIEW_TERMS.get(country, set())
     for _t in list(clean_answers):
-        if _t.endswith("::who") and clean_answers.get(_t[:-5]) not in ("Yes, we say it", "Sometimes"):
-            del clean_answers[_t]
-        if _t.startswith("grade:"):
-            _want = _grade_country.get(_t[6:].split("-")[0])
-            if _want and country != _want:
+        if _t.endswith("::who"):
+            if _t[:-5] not in _known:
+                return 400, {"error": f"unknown word for {_clean(_t, 60)}"}
+            if _t[:-5] not in clean_answers:
+                return 400, {"error": "who answer without its word — send the whole record"}
+            if clean_answers.get(_t[:-5]) not in ("Yes, we say it", "Sometimes"):
+                del clean_answers[_t]
+        elif _t.endswith("::note"):
+            if _t[:-6] not in _known:
+                return 400, {"error": f"unknown word for {_clean(_t, 60)}"}
+            if _t[:-6] not in clean_answers:  # BUG-037 detached note
+                return 400, {"error": "word note without its word — send the whole record"}
+        elif _t.startswith("grade-comment:"):
+            _gid = _t.split(":", 1)[1]
+            if REVIEW_GRADES.get(_gid) != country:
+                return 400, {"error": "grade comment does not belong to this country"}
+            if "grade:" + _gid not in clean_answers:  # BUG-037 detached
+                return 400, {"error": "grade comment without its grade — send the whole record"}
+        elif _t.startswith("grade:"):
+            if REVIEW_GRADES.get(_t[6:]) != country:
                 return 400, {"error": "grade text does not belong to this country"}
+        elif _t not in _known:
+            return 400, {"error": f"unknown word for {_clean(_t, 60)}"}
     sources = args.get("sources")
     if isinstance(sources, list):  # academic form / API clients may send a list
         if not all(isinstance(x, str) for x in sources):
@@ -204,11 +306,37 @@ def _submit_review_inner(args, ip="unknown", phash=None):
         sources = "\n".join(sources)
     elif sources is not None and not isinstance(sources, str):
         return 400, {"error": "sources must be text links"}
+    # BUG-038: every source line must be a real http(s) link. Notes belong
+    # in notes/new-words, never disguised as sources.
+    if sources:
+        for _line in sources.splitlines():
+            if _line.strip() and not _valid_source_url(_line):
+                return 400, {"error": "sources must be links starting with https:// (one per line) — fix the link or move the text to notes; nothing was stored"}
     age = _clean(args.get("age"), 20)
     if age not in ("Under 18", "18-24", "25-34", "35-44", "45-54",
                    "55-64", "65+", "Prefer not to say"):
         age = None  # unknown age labels are dropped, never stored as data
+    if args.get("academic") is True:
+        # Academic schema boundary (Dot hunt04): academic submissions carry
+        # material metadata + source link only — ordinary reviewer
+        # answers/notes/new-words can never ride the publish consent.
+        if clean_answers or _clean(args.get("notes"), 2000):
+            return 400, {"error": "academic submissions cannot carry reviewer answers or notes"}
+        if not _clean(args.get("extra"), 4000).startswith("ACADEMIC:"):
+            return 400, {"error": "academic extra must be ACADEMIC material metadata"}
+        _src = _clean(sources, 2000)
+        if not _src or not all(l.startswith(("https://", "http://"))
+                                for l in _src.splitlines() if l.strip()):
+            return 400, {"error": "academic source link required"}
+    # BUG-040: stable pseudonymous per-place device id (not a name), so
+    # counting treats a later held-note send as the same anonymous
+    # reviewer. Malformed ids are dropped, never stored as identity.
+    _rid = _clean(args.get("reviewer_id"), 60)
+    import re as _re3
+    if not _re3.fullmatch(r"wl-anon-[a-z0-9-]{6,40}", _rid or ""):
+        _rid = None
     record = {
+        "reviewer_id": _rid,
         "place": {"country": country, "city": city,
                   "neighborhood": _clean(args.get("neighborhood"), 60)},
         "credit_name": _clean(args.get("name"), 80) or None,
@@ -276,15 +404,23 @@ def _submit_review_inner(args, ip="unknown", phash=None):
                         except Exception: _rec = {}
                     if _rec.get("idempotency_key") != idem:
                         continue
-                    if phash and _rec.get("payload_hash") and _rec["payload_hash"] != phash:
-                        return 409, {"error": "idempotency key reused with changed answers — reload and send again"}
-                    return 201, {"ok": True, "stored": len(_rec.get("answers") or {}),
+                    _acc = sorted((_rec.get("answers") or {}).keys())
+                    _receipt = {"ok": True, "stored": len(_acc),
+                                 "accepted_ids": _acc,
+                                 "free_text_stored": bool(_rec.get("new_words") or _rec.get("sources") or _rec.get("notes")),
                                  "issue": _iss.get("number"),
                                  "issue_url": _iss.get("html_url"), "duplicate": True}
+                    if phash and _rec.get("payload_hash") and _rec["payload_hash"] != phash:
+                        if _consent_withdrawn_ok(args) and set(args.get("answers") or {}) <= set(_acc):
+                            return 201, _filtered_receipt(_receipt, args)
+                        return 409, {"error": "idempotency key reused with changed answers — reload and send again"}
+                    return 201, _receipt
                 if len(_issues) < 100:
                     break
         except Exception:
-            pass  # lookup is best-effort; in-process reservation still guards
+            # BUG-031: dedupe lookup unavailable -> fail safely, never
+            # create a possible duplicate. Client keeps drafts, retries.
+            return 503, {"error": "could not verify this send was not already stored — press SEND again to retry"}
     place = ", ".join(p for p in (country, city, record["place"]["neighborhood"]) if p)
     lines = "\n".join(f"- {t}: {a}" for t, a in clean_answers.items())
     body = (f"Place: {place}\n"
@@ -312,7 +448,11 @@ def _submit_review_inner(args, ip="unknown", phash=None):
         return 502, {"error": "could not store answers", "github_status": e.code,
                      "fallback": "github"}
     hits.append(now)
+    # BUG-027: exact acknowledgement — accepted ids + free-text flag, so
+    # the client can verify cardinality instead of trusting a count.
     payload = {"ok": True, "stored": len(clean_answers),
+               "accepted_ids": sorted(clean_answers.keys()),
+               "free_text_stored": bool(record["new_words"] or record["sources"] or record.get("notes")),
                "issue": issue.get("number"), "issue_url": issue.get("html_url")}
     return 201, payload
 

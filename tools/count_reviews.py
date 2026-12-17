@@ -16,7 +16,7 @@ Writes data/trust.json. Read-only on GitHub.
 """
 import json, urllib.request, collections, os, re, unicodedata
 
-URL = "https://api.github.com/repos/arturouxd/write-local/issues?state=all&per_page=100"
+URL = "https://api.github.com/repos/arturouxd/write-local/issues?state=all&per_page=100&page={page}"
 YES = "Yes, we say it"
 
 
@@ -43,7 +43,15 @@ def count_submissions(submissions):
     sources = []
     test_submissions = 0
     anon_seq = 0
+    seen_idem = set()
     for d in submissions:
+        # Same idempotency key stored twice (retry after lost response)
+        # is one submission, never two anonymous votes.
+        idem = d.get("idempotency_key")
+        if idem:
+            if idem in seen_idem:
+                continue
+            seen_idem.add(idem)
         place = d.get("place", {}) or {}
         key = f"{place.get('country', '?')}/{place.get('city', '')}".strip("/")
         places[key] += 1
@@ -55,7 +63,14 @@ def count_submissions(submissions):
             continue
         identity = norm_name(name)
         named = identity is not None
-        if not named:
+        # BUG-040: a stable pseudonymous reviewer_id (same device+place)
+        # is the vote identity, so sending a held note later replaces the
+        # same anonymous vote instead of double-counting it. Named
+        # reviewers without an id keep one-vote-per-name.
+        rid = d.get("reviewer_id")
+        if rid:
+            identity = f"reviewer:{rid}"
+        elif not named:
             anon_seq += 1
             identity = f"anonymous-{anon_seq}"
         age = d.get("age_group") or "not given"
@@ -68,6 +83,11 @@ def count_submissions(submissions):
             if term.startswith("grade:"):
                 grade_votes[f"{key}:{term[6:]}"][identity] = (ans, age, named)
             else:
+                # BUG-037 legacy: "Old/Young people" as a primary answer
+                # means yes + who; normalize, never count as a sixth option.
+                if ans in ("Old people", "Young people"):
+                    who_votes[f"{key}:{term}"].setdefault(identity, ans)
+                    ans = YES
                 word_votes[f"{key}:{term}"][identity] = (ans, age, named)
         for line in (d.get("sources") or "").splitlines():
             if line.strip().startswith("http"):
@@ -130,10 +150,21 @@ def count_submissions(submissions):
 
 
 def fetch_submissions():
-    req = urllib.request.Request(
-        URL, headers={"User-Agent": "WriteLocal-count", "Accept": "application/vnd.github+json"}
-    )
-    issues = json.load(urllib.request.urlopen(req, timeout=30))
+    # BUG-041: paginate through ALL issues — reading only the first 100
+    # silently dropped older evidence from trust totals as volume grew.
+    issues = []
+    page = 1
+    while True:
+        req = urllib.request.Request(
+            URL.format(page=page),
+            headers={"User-Agent": "WriteLocal-count", "Accept": "application/vnd.github+json"})
+        batch = json.load(urllib.request.urlopen(req, timeout=30))
+        if not isinstance(batch, list) or not batch:
+            break
+        issues.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
     submissions = []
     # GitHub returns newest first; reverse so latest vote wins per reviewer.
     for i in reversed(issues):

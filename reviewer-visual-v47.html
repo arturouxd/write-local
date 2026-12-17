@@ -22,7 +22,7 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 <div><label for="age">Age group</label><select id="age" onchange="save()"><option value="">Prefer not to say</option><option>Under 18</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
 <div><label for="name">Your name for credit (optional)</label>
 <input id="name" placeholder="How should we credit you?" oninput="save()"></div></div>
-<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="publicConsent" style="width:auto" onchange="save()"> Publish my contribution publicly: my name for credit, age group, neighborhood, and my new words, sources and comments go into the public evidence record. If unchecked, only my word answers and grades are sent (without my name), and my new words/sources/comments stay a private draft on this device.</label>
+<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="publicConsent" style="width:auto" onchange="save();renderHeld()"> Publish my contribution publicly: my name for credit, age group, neighborhood, and my new words, sources and comments go into the public evidence record. If unchecked, only my word answers and grades are sent (without my name), and my new words/sources/comments stay a private draft on this device.</label><p class="sub" id="consentScope" role="status" aria-live="polite"></p>
 </section><section class="review-section" id="s2"><div class="eyebrow">02 / Test our language</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Test our language</h2><p class="sub">Grade this text. Our tool localized this for your place — does it sound like home? Would you publish it?</p>
 <div id="gradeBox"></div>
 </section><section class="review-section" id="s3"><div class="eyebrow">03 / Validate our knowledge</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Validate our knowledge</h2><p class="sub">Confirm words from your place.</p>
@@ -37,13 +37,13 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 <p class="sub" id="sourcePlace"></p><div id="sourceList" oninput="saveDraft()"><input id="firstSource" class="sourceLink" type="url" inputmode="url" aria-label="Source or video link" placeholder="https://..." style="margin-bottom:8px" oninput="saveDraft()"></div>
 <button class="ghost" type="button" onclick="addSource()" style="width:auto;padding:8px 18px;font-size:20px;margin-top:4px">+ Add another link</button>
 </section>
-<div class="submit-area"><input id="website" style="display:none" tabindex="-1" autocomplete="off">
+<div id="heldBox" style="margin-top:24px"></div> <div class="submit-area"><input id="website" style="display:none" tabindex="-1" autocomplete="off">
 <button id="sendBtn" onclick="send()">SEND MY ANSWERS</button>
 <p class="sub">No account needed. Word answers and grades are stored in a public evidence record for your place, without your name unless you tick the public box above — nothing is approved automatically. New words, sources and comments are only sent if you tick that box; otherwise they stay a private draft on this device. If sending fails, everything stays saved here for retry — nothing is published.</p>
 <div id="note" role="status" aria-live="polite" style="display:none;margin-top:20px;padding:22px;border-radius:12px;background:#e3f2ec;border:2px solid var(--accent);font-size:22px;font-weight:bold;text-align:center"></div><section class="academic-section" id="academic" style="margin-top:32px"><div style="font-size:11px;letter-spacing:2px;font-weight:700;color:#176b58;text-transform:uppercase">Universities &amp; institutions</div><h3 style="margin:6px 0">Academic and institutional contributions</h3><p class="sub">Papers, dictionaries, linguistic studies, datasets: share the link below. Submissions are evidence to cross-reference — never auto-validated. PDF upload is planned, not live yet.</p></section><div id="academicForm" style="margin-top:24px;padding:28px;background:#fff;border:1px solid #dcddd5;border-radius:16px;display:grid;gap:12px">
 <label>Institution<input id="acInst" placeholder="University / institution name"></label>
 <label>Your name<input id="acName" placeholder="Name for credit"></label>
-<label>Place this material covers<input id="acPlace" placeholder="Country, city"></label>
+<label>Place this material covers (any country)<input id="acPlace" placeholder="Country, city — e.g. France, Paris"></label>
 <label>Material type<select id="acType"><option>Dictionary / glossary</option><option>Academic paper</option><option>Linguistic study</option><option>Dataset</option><option>Other research</option></select></label>
 <label>Link to material (PDF, paper, dataset)<input id="acLink" placeholder="https://..."></label>
 <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="acRights" style="width:auto"> I have the right to share this material, and I consent to the link and material details being published in the public evidence record for research cross-reference.</label>
@@ -54,24 +54,68 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 <script>
 async function sendAcademic(){
  const inst=document.getElementById('acInst').value.trim(),link=document.getElementById('acLink').value.trim();
- if(!inst||!link){document.getElementById('acNote').textContent='Institution and link required.';return}
- if(!/^https?:\/\//i.test(link)){document.getElementById('acNote').textContent='Link must start with https://';return}
- if(!document.getElementById('acRights').checked){document.getElementById('acNote').textContent='Please confirm sharing rights.';return}
+ const noteEl=document.getElementById('acNote');
+ if(!inst||!link){noteEl.textContent='Institution and link required.';return}
+ // BUG-038/034: real link, field lengths rejected never truncated.
+ let linkOk=false;try{const u=new URL(link);linkOk=(u.protocol==='https:'||u.protocol==='http:')&&u.hostname.includes('.');}catch(e){}
+ if(!linkOk){noteEl.textContent='Link must be a real https:// link.';return}
+ if(inst.length>200||link.length>2000||document.getElementById('acName').value.trim().length>80
+    ||document.getElementById('acPlace').value.trim().length>120){
+  noteEl.textContent='One field is too long — shorten it; nothing was sent.';return}
+ if(!document.getElementById('acRights').checked){noteEl.textContent='Please confirm sharing rights.';return}
+ // BUG-036: academic material may cover any country; place is required
+ // as "Country, city" so it is never misfiled or silently defaulted.
  const place=document.getElementById('acPlace').value.split(',').map(s=>s.trim());
+ if(!place[0]||!place[1]){noteEl.textContent='Place required as Country, city (any country) — e.g. France, Paris.';return}
  const attribution=document.getElementById('acAttribution').checked;
  const extra='ACADEMIC: '+(attribution?inst+' | ':'')+document.getElementById('acType').value+' | '+document.getElementById('acPlace').value;
- const fp=JSON.stringify([inst,link,extra,attribution,document.getElementById('acName').value]);
- if(window._acFp!==fp){window._acFp=fp;window._acIdem='wl-ac-'+Date.now()+'-'+Math.random().toString(36).slice(2,12);}
- const body={country:place[0]||'Academic',city:place[1]||place[0]||'Academic',name:attribution?document.getElementById('acName').value:'',
-  answers:{},academic:true,publish_material:true,public_consent:attribution,idempotency_key:window._acIdem,extra:extra,
-  sources:link};
  const btn=document.getElementById('acBtn');btn.disabled=true;
- try{const r=await fetch('https://write-local.onrender.com/reviewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const d=await r.json().catch(()=>({}));
- const storedOk=r.ok&&d.ok===true&&Number.isInteger(d.issue)&&d.issue>0&&Number.isInteger(d.stored);
- if(storedOk){window._acIdem=null;window._acFp=null;}
- document.getElementById('acNote').textContent=storedOk?'Thank you. Stored as evidence for cross-reference — not auto-validated.':('Could not send: '+(d.error||('server '+r.status))+'. Your text is still here — try again.');}
- catch(e){document.getElementById('acNote').textContent='Could not reach the server — your text is still here, try again in a minute.';}
+ const post=async body=>{const r=await fetch('https://write-local.onrender.com/reviewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  return {r,d:await r.json().catch(()=>({}))};};
+ const receiptOk=(r,d)=>r.ok&&d.ok===true&&Number.isInteger(d.issue)&&d.issue>0&&d.stored===0
+  &&Array.isArray(d.accepted_ids)&&d.accepted_ids.length===0&&d.free_text_stored===true;
+ // BUG-033: unconfirmed academic send is an immutable outstanding
+ // snapshot; edited retry confirms the first send before sending edits.
+ const OUT='write-local-academic-outstanding',LAST='write-local-academic-last';
+ let outstanding=null;try{outstanding=JSON.parse(localStorage.getItem(OUT)||'null');}catch(e){}
+ // BUG-042: fingerprint + idempotency key persist across reload, so
+ // re-sending the same academic material after reload/reopen reuses the
+ // same key (server dedupes) instead of creating a duplicate record.
+ const fp=JSON.stringify([inst,link,extra,attribution,document.getElementById('acName').value,place]);
+ let last=null;try{last=JSON.parse(localStorage.getItem(LAST)||'null');}catch(e){}
+ try{
+  if(outstanding){
+   const outBody=outstanding.body||outstanding; // legacy: bare body
+   // BUG-039: attribution withdrawn since the unconfirmed send — retry
+   // redacted (no name/institution); server confirms-or-stores redacted.
+   let sendBody=outBody;
+   if(!attribution&&outBody.public_consent){
+    sendBody={...outBody,name:'',public_consent:false,consent_withdrawn:true,
+     extra:String(outBody.extra||'').replace(/^ACADEMIC: [^|]*\| /,'ACADEMIC: ')};}
+   const first=await post(sendBody);
+   if(receiptOk(first.r,first.d)){
+    try{localStorage.removeItem(OUT);
+     localStorage.setItem(LAST,JSON.stringify({fp:outstanding.fp||null,idem:outBody.idempotency_key}));}catch(e){}
+    if(outstanding.fp===fp){noteEl.textContent='Thank you. Stored as evidence for cross-reference — not auto-validated.';
+     btn.disabled=false;return;}
+    outstanding=null;}
+   else if([400,413,422].includes(first.r.status)){
+    try{localStorage.removeItem(OUT);}catch(e){} outstanding=null;}
+   else{noteEl.textContent='Your previous academic send is not confirmed yet. Your edits are still here and were not sent again yet — press SEND again to confirm the first send first.';
+    btn.disabled=false;return;}}
+  const idem=(last&&last.fp===fp&&last.idem)?last.idem
+   :'wl-ac-'+Date.now()+'-'+Math.random().toString(36).slice(2,12);
+  const body={country:place[0],city:place[1],name:attribution?document.getElementById('acName').value:'',
+   answers:{},academic:true,publish_material:true,public_consent:attribution,idempotency_key:idem,extra:extra,
+   sources:link};
+  try{localStorage.setItem(OUT,JSON.stringify({body:body,fp:fp}));}catch(e){}
+  const {r,d}=await post(body);
+  const storedOk=receiptOk(r,d);
+  if(storedOk||[400,413,422].includes(r.status)){
+   try{localStorage.removeItem(OUT);}catch(e){}}
+  if(storedOk){try{localStorage.setItem(LAST,JSON.stringify({fp:fp,idem:idem}));}catch(e){}}
+  noteEl.textContent=storedOk?'Thank you. Stored as evidence for cross-reference — not auto-validated.':('Could not send: '+(d.error||('server '+r.status))+'. Your text is still here — try again.');
+ }catch(e){noteEl.textContent='Could not reach the server — your text is still here, try again in a minute.';}
  btn.disabled=false;
 }
 </script>
@@ -83,6 +127,12 @@ const KEY="write-local-reviewer";
 let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
 state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sent||{};
 state.drafts=state.drafts||{}; state.idem=state.idem||{};
+state.outstanding=state.outstanding||{}; // BUG-033 immutable unconfirmed SEND snapshots
+state.anonIds=state.anonIds||{}; // BUG-040 stable per-place anonymous reviewer id
+// BUG-037 legacy migration: "Old/Young people" primary -> Yes + ::who.
+for(const bag of [state.answers,state.done])for(const k of Object.keys(bag)){
+ if(bag[k]==="Old people"||bag[k]==="Young people"){
+  if(!(k+"::who" in bag))bag[k+"::who"]=bag[k];bag[k]="Yes, we say it";}}
 // migrate old unprefixed keys (pre per-country) to Ecuador
 for(const k of Object.keys(state.done)) if(!k.includes(":")&&!k.includes("|")) state.done["Ecuador:"+k]=state.done[k];
 for(const k of Object.keys(state.sent)) if(!k.includes(":")&&!k.includes("|")) state.sent["Ecuador:"+k]=true;
@@ -116,12 +166,20 @@ function saveDraft(){const k=draftKey();
   sources:[...document.querySelectorAll(".sourceLink")].map(i=>i.value)};
  save();}
 function repairDraftOrphans(){const c=document.getElementById("country").value,cty=curCity();if(!c||!cty)return 0;
+ // BUG-025: a draft with a known country NEVER moves to another country.
+ // Only same-country missing-city drafts repair to the entered city, and
+ // genuinely unscoped drafts (typed before any place) adopt the place the
+ // reviewer then enters. Merges concatenate, never silently overwrite.
  let n=0;for(const k of Object.keys(state.drafts)){const p=k.split("|");
-  if(!p[0]||!p[1]){const nk=[c,cty,p[2]||""].join("|");
-   if(nk!==k){const old=state.drafts[k],cur=state.drafts[nk]||{extra:"",notes:"",sources:[]};
-    state.drafts[nk]={extra:cur.extra||old.extra||"",notes:cur.notes||old.notes||"",
-     sources:(cur.sources&&cur.sources.some(Boolean))?cur.sources:(old.sources||[])};
-    delete state.drafts[k];n++;}}}
+  if(p[1])continue;
+  if(p[0]&&p[0]!==c)continue;
+  const nk=[c,cty,p[2]||""].join("|");
+  if(nk!==k){const old=state.drafts[k],cur=state.drafts[nk]||{extra:"",notes:"",sources:[]};
+   const join=(a,b)=>[a,b].map(x=>(x||"").trim()).filter(Boolean)
+     .filter((x,i,arr)=>arr.indexOf(x)===i).join("\n");
+   state.drafts[nk]={extra:join(cur.extra,old.extra),notes:join(cur.notes,old.notes),
+    sources:[...new Set([...(cur.sources||[]),...(old.sources||[])].filter(Boolean))]};
+   delete state.drafts[k];n++;}}
  if(n)save();return n;}
 function restoreDrafts(){repairDraftOrphans();const d=state.drafts[draftKey()]||{extra:"",sources:[]};
  document.getElementById("extra").value=d.extra||"";const _n=document.getElementById("notes");if(_n)_n.value=d.notes||"";
@@ -191,8 +249,9 @@ function placeKey(term){return [document.getElementById("country").value,curCity
 function answer(term,val){const c=document.getElementById("country").value;
  // Dot V59 #4: never create an empty-city orphan draft.
  if(!c||!curCity()){showNote("Add your country and city first — then your answers are kept for that place.");return false;}
- if(term.startsWith("grade:")||term.startsWith("grade-comment:")){
-  for(const k of Object.keys(state.sent)){const p=keyParts(k);if(p.country===c&&p.city.toLowerCase()===curCity().toLowerCase()&&p.term===term)delete state.sent[k];}}
+ // Any changed answer (incl. edited during SEND, BUG-026) is a new vote:
+ // clear its sent marker so the next SEND submits the latest value.
+ for(const k of Object.keys(state.sent)){const p=keyParts(k);if(p.country===c&&p.city.toLowerCase()===curCity().toLowerCase()&&p.term===term)delete state.sent[k];}
  state.answers[placeKey(term)]=val;
  if(!term.includes("::")&&!term.startsWith("grade")&&val!=="Yes, we say it"&&val!=="Sometimes"){
   // Who only belongs to Yes/Sometimes: changing to No/Offensive/Other
@@ -216,7 +275,7 @@ for(const [id,ev,fn] of [["batch","change",handleAnswerChange],["batch","input",
  const el=document.getElementById(id);if(el&&el.addEventListener)el.addEventListener(ev,fn);}
 function nextBatch(){
   for(const t in state.answers) state.done[t]=state.answers[t];
-  save();showBatch();showGrade();
+  save();showBatch();showGrade();renderHeld();
 }
 function showNote(msg){const note=document.getElementById("note");note.style.display="block";note.textContent=msg;}
 // Legacy empty-city orphans: the city the reviewer now enters is their
@@ -228,6 +287,127 @@ function repairOrphans(){const c=document.getElementById("country").value,cty=cu
  if(n)save();return n;}
 function newIdem(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():
  "wl-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);}
+
+// BUG-035: held private drafts stay visible, reviewable and removable,
+// and the consent scope is previewed before SEND — ticking one box must
+// never silently publish free text queued for other places unseen.
+function heldItems(){
+ const items=[];
+ for(const [k,d] of Object.entries(state.drafts||{})){
+  const extra=(d.extra||"").trim(),notes=(d.notes||"").trim(),
+        sources=(d.sources||[]).map(x=>x.trim()).filter(Boolean);
+  if(!extra&&!notes&&!sources.length)continue;
+  const p=k.split("|");
+  items.push({kind:"draft",key:k,place:[p[0],p[1]].filter(Boolean).join(", ")||"place not chosen yet",
+   text:[extra,notes,sources.join(" ")].filter(Boolean).join(" · ")});}
+ for(const [k,v] of Object.entries(state.done||{})){
+  const p=keyParts(k);
+  if((p.term.endsWith("::note")||p.term.startsWith("grade-comment:"))&&!state.sent[k]&&String(v).trim())
+   items.push({kind:"note",key:k,place:[p.country,p.city].filter(Boolean).join(", "),
+    text:p.term.replace("::note","")+" note: "+v});}
+ return items;}
+function renderHeld(){
+ const box=document.getElementById("heldBox"),scope=document.getElementById("consentScope");
+ const items=heldItems();window._held=items;
+ const places=[...new Set(items.map(i=>i.place))];
+ if(scope)scope.textContent=state.publicConsent
+  ?("Public box ticked: SEND will publish your name, age group and neighborhood (if given)"+(items.length?(", plus the held new words/sources/comments below for: "+places.join("; ")+". Review or remove them before sending."):"."))
+  :(items.length?("Public box unticked: only word answers and grades are sent, without your name. The private drafts below stay on this device ("+places.join("; ")+") until you tick the box."):"");
+ if(!box)return;
+ box.innerHTML=items.length?('<section class="review-section"><div class="eyebrow">Private drafts on this device</div>'
+  +'<p class="sub">Held new words, sources and comments — not sent yet. '
+  +(state.publicConsent?"Ticked public box means SEND publishes these.":"They stay private here until you tick the public box.")
+  +' Remove anything you do not want to share.</p>'
+  +items.map((i,idx)=>'<p class="sub"><b>'+esc(i.place)+'</b> — '+esc(i.text.slice(0,240))
+    +' <button type="button" class="ghost" style="width:auto;padding:2px 10px" data-held-remove="'+idx+'">Remove</button></p>').join("")
+  +'</section>'):"";}
+const _heldBox=document.getElementById("heldBox");
+if(_heldBox&&_heldBox.addEventListener)_heldBox.addEventListener("click",e=>{
+ const t=e.target;if(!t||!t.dataset||t.dataset.heldRemove===undefined)return;
+ const item=(window._held||[])[Number(t.dataset.heldRemove)];if(!item)return;
+ if(item.kind==="draft"){delete state.drafts[item.key];
+  if(item.key===draftKey()){document.getElementById("extra").value="";
+   const n=document.getElementById("notes");if(n)n.value="";
+   document.querySelectorAll(".sourceLink").forEach(i=>i.value="");}}
+ else{delete state.done[item.key];delete state.answers[item.key];}
+ save();renderHeld();showBatch();showGrade();});
+// BUG-034/038 client validation: reject oversized/invalid before SEND,
+// field-specifically, drafts kept. Server enforces the same limits.
+function validSourceUrl(line){try{const u=new URL(line.trim());
+ return (u.protocol==="http:"||u.protocol==="https:")&&u.hostname.includes(".");}
+ catch(e){return false;}}
+function validateSendable(consent){
+ for(const [k,d] of Object.entries(state.drafts||{})){
+  if(!consent)continue;
+  const p=k.split("|"),place=[p[0],p[1]].filter(Boolean).join(", ");
+  if((d.extra||"").trim().length>4000)return "New words for "+place+" are too long (max 4000 characters) — shorten them; nothing was sent.";
+  if((d.notes||"").trim().length>2000)return "Notes for "+place+" are too long (max 2000 characters) — shorten them; nothing was sent.";
+  const srcs=(d.sources||[]).map(x=>x.trim()).filter(Boolean);
+  if(srcs.join("\n").length>2000)return "Sources for "+place+" are too long (max 2000 characters) — shorten them; nothing was sent.";
+  for(const src of srcs)if(!validSourceUrl(src))
+   return "A source for "+place+" is not a link: \""+src.slice(0,80)+"\". Sources must start with https:// — fix the link or move the text to notes; nothing was sent.";}
+ for(const [k,v] of Object.entries(state.done||{})){
+  const p=keyParts(k);
+  if((p.term.endsWith("::note")||p.term.startsWith("grade-comment:"))&&!state.sent[k]
+     &&(consent)&&String(v).trim().length>1000)
+   return "A note is too long (max 1000 characters) — shorten it; nothing was sent.";}
+ return null;}
+// BUG-033: an unconfirmed SEND is an immutable outstanding snapshot.
+// Retry resends that exact payload/key first (server dedupes); edits made
+// after a lost response are queued separately and only sent after the
+// first send is confirmed or definitively rejected — never a duplicate.
+async function postReviewer(payload){
+ const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
+  headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+ const data=await r.json().catch(()=>({}));return {r,data};}
+function receiptOk(r,data,payload){
+ const wantIds=Object.keys(payload.answers||{}).sort();
+ const gotIds=Array.isArray(data.accepted_ids)?[...data.accepted_ids].sort():null;
+ const freeSent=!!(payload.extra||payload.sources||payload.notes);
+ return r.ok&&data.ok===true&&Number.isInteger(data.issue)&&data.issue>0
+  &&data.stored===wantIds.length&&gotIds
+  &&JSON.stringify(gotIds)===JSON.stringify(wantIds)
+  &&(!freeSent||data.free_text_stored===true);}
+function ackOutstanding(idem,out){
+ state.ackedFree=state.ackedFree||{};
+ if(out.payload.extra||out.payload.sources||out.payload.notes)
+  state.ackedFree[out.groupKey]=JSON.stringify(out.free);
+ for(const t of out.keys||[]){
+  const term=keyParts(t).term;
+  if(out.payload.answers[term]!==undefined&&state.done[t]===out.payload.answers[term]
+     &&(state.answers[t]===undefined||state.answers[t]===out.payload.answers[term]))
+   state.sent[t]=true;}
+ const dNow=state.drafts[out.groupKey];
+ if((out.free||[]).some(Boolean)&&dNow
+    &&JSON.stringify([(dNow.extra||"").trim(),(dNow.sources||[]).map(x=>x.trim()).filter(Boolean).join("\n"),(dNow.notes||"").trim()])
+      ===JSON.stringify(out.free))delete state.drafts[out.groupKey];
+ delete state.outstanding[idem];save();}
+async function reconcileOutstanding(){
+ let stored=0;
+ for(const [idem,out] of Object.entries(state.outstanding||{})){
+  // BUG-039: consent withdrawn since the unconfirmed SEND — never
+  // publish its extra/sources/notes/name on retry. Send a redacted
+  // copy (answers only, same key); the server confirms the original
+  // if it already stored, or stores only the redacted version.
+  let payload=out.payload,ackOut=out;
+  if(!state.publicConsent&&payload.public_consent
+     &&(payload.extra||payload.sources||payload.notes||payload.name
+        ||Object.keys(payload.answers||{}).some(t=>t.endsWith("::note")||t.startsWith("grade-comment:")))){
+   const answers={};for(const [t,a] of Object.entries(payload.answers||{}))
+    if(!t.endsWith("::note")&&!t.startsWith("grade-comment:"))answers[t]=a;
+   payload={...payload,name:"",age:"",neighborhood:"",public_consent:false,
+    consent_withdrawn:true,extra:"",sources:"",notes:"",answers:answers};
+   ackOut={...out,payload:payload,free:["","",""],
+    keys:(out.keys||[]).filter(t=>answers[keyParts(t).term]!==undefined)};}
+  let res;try{res=await postReviewer(payload);}
+  catch(e){return {blocked:true,stored,error:"could not reach the server"};}
+  if(receiptOk(res.r,res.data,payload)){stored+=res.data.stored;ackOutstanding(idem,ackOut);}
+  else if([400,413,422].includes(res.r.status)){
+   // Definitively rejected: never stored, safe to send the edited version.
+   delete state.outstanding[idem];save();}
+  else return {blocked:true,stored,error:res.data.error||"previous send not confirmed"};}
+ return {blocked:false,stored};}
+
 async function send(){
   save();saveDraft();
   const note=document.getElementById("note"), btn=document.getElementById("sendBtn");
@@ -236,6 +416,22 @@ async function send(){
   if(!state.country||!state.city){showNote("Add your country and city first — your answers are saved here.");return;}
   repairOrphans();repairDraftOrphans();nextBatch();
   const consent=!!state.publicConsent;
+  // BUG-033: confirm any unconfirmed previous SEND exactly as sent
+  // before anything edited since may go out under a fresh key.
+  btn.disabled=true;btn.textContent="Sending… (first send can take up to a minute while the server wakes)";
+  const rec=await reconcileOutstanding();
+  if(rec.blocked){btn.textContent="SEND MY ANSWERS";btn.disabled=false;
+   showNote("Your previous SEND is not confirmed yet ("+rec.error+"). Everything, including any edits since, is saved here and was NOT sent again yet — so nothing duplicates. Press SEND again to confirm the first send first.");
+   renderHeld();return;}
+  const reconciledStored=rec.stored||0;
+  nextBatch(); // fold edits made during reconcile into done before grouping
+  const invalid=validateSendable(consent);
+  if(invalid){btn.textContent="SEND MY ANSWERS";btn.disabled=false;
+   showNote(invalid);renderHeld();return;}
+  // BUG-026 snapshot: identity/consent frozen for this SEND; edits made
+  // while sending stay as newer drafts, never silently cleared.
+  const snapName=state.name,snapAge=state.age;
+  state.ackedFree=state.ackedFree||{};
   // Free text (new words, sources, grade comments) is published in the
   // public evidence record ONLY with the public box ticked (#8). Without
   // it, free text stays as a private draft on this device.
@@ -245,67 +441,121 @@ async function send(){
   const groupFor=(ctry,cty,hd)=>{const k=[ctry,cty,hd].join("|");
    return groups[k]=groups[k]||{key:k,country:ctry,city:cty,neighborhood:hd,answers:{},extra:"",sources:"",notes:"",keys:[]};};
   for(const [t,a] of fresh){const p=keyParts(t);
+   if(!p.city&&p.country!==state.country)continue; // BUG-025 never re-home
    const g=groupFor(p.country,p.city||state.city,p.hood);g.answers[p.term]=a;g.keys.push(t);}
-  let heldFreeText=false;
+  // BUG-035/037: a held ::note/::who/grade-comment travels only with its
+  // parent record. Parent already sent earlier? Include it again (same
+  // value; counting latest-wins) so the note is never detached. No parent
+  // anywhere: hold it visible/removable below, never send it alone.
+  let heldDetached=false;
+  for(const g of Object.values(groups)){
+   for(const t of Object.keys(g.answers)){
+    const parent=t.endsWith("::who")?t.slice(0,-5):t.endsWith("::note")?t.slice(0,-6)
+      :t.startsWith("grade-comment:")?"grade:"+t.slice(14):null;
+    if(!parent||parent in g.answers)continue;
+    const pk=g.keys.map(k=>[k,keyParts(k)]).find(([k,p])=>p.term===t);
+    const parentKey=pk?pk[0].slice(0,pk[0].length-t.length)+parent:null;
+    if(parentKey&&state.done[parentKey]!==undefined){
+     g.answers[parent]=state.done[parentKey];g.keys.push(parentKey);}
+    else{delete g.answers[t];heldDetached=true;}}}
+  let heldFreeText=heldDetached;
   for(const [k,d] of Object.entries(state.drafts)){
    const extra=(d.extra||"").trim(),notes=(d.notes||"").trim(),sources=(d.sources||[]).map(s=>s.trim()).filter(Boolean).join("\n");
    if(!extra&&!sources&&!notes)continue;
    if(!consent){heldFreeText=true;continue;}
    const p=k.split("|");if(!p[0]||!p[1])continue;
-   const g=groupFor(p[0],p[1],p[2]||"");g.extra=extra;g.sources=sources;g.notes=notes;}
+   const g=groupFor(p[0],p[1],p[2]||"");
+   // BUG-029: free text already acknowledged for this place is not replayed.
+   if(state.ackedFree[k]===JSON.stringify([extra,sources,notes])){delete state.drafts[k];continue;}
+   g.extra=extra;g.sources=sources;g.notes=notes;}
   if(!Object.keys(groups).length){
+   btn.textContent="SEND MY ANSWERS";btn.disabled=false;renderHeld();
+   if(reconciledStored&&!heldFreeText){
+    showNote("✓ Thank you! "+reconciledStored+" answer(s) confirmed stored for "+place+". You built this place.");
+    note.scrollIntoView({behavior:"smooth"});return;}
    showNote(heldFreeText?"Your new words/sources are saved as a private draft here. Tick the public box above to share them in the public evidence record — or answer a word to send without them."
     :"Answer at least one word or grade one text first — then SEND.");return;}
-  btn.disabled=true;btn.textContent="Sending… (first send can take up to a minute while the server wakes)";
-  let stored=0,failed=null,storedGroups=0;
+  let stored=reconciledStored,failed=null,storedGroups=0,ackedChunks=reconciledStored?1:0;
   state.idemFp=state.idemFp||{};
   for(const g of Object.values(groups)){
-   // Chunk large places (133 words + who/note exceeds old 200-key cap):
-   // 120 answer entries per request, free text rides the first chunk.
-   const entries=Object.entries(g.answers);
-   const chunks=[];for(let i=0;i<Math.max(entries.length,1);i+=120)chunks.push(entries.slice(i,i+120));
+   // BUG-028 chunk whole linguistic records: a word and its ::who/::note
+   // (or grade + grade-comment) never split across requests.
+   const records={};for(const [t,a] of Object.entries(g.answers)){
+    const base=t.endsWith("::who")?t.slice(0,-5):t.endsWith("::note")?t.slice(0,-6)
+      :t.startsWith("grade-comment:")?"grade:"+t.slice(14):t;
+    (records[base]=records[base]||[]).push([t,a]);}
+   const chunks=[];let cur=[];
+   for(const rec of Object.values(records)){
+    if(cur.length&&cur.length+rec.length>120){chunks.push(cur);cur=[];}
+    cur.push(...rec);}
+   if(cur.length||!chunks.length)chunks.push(cur);
    let groupOk=true;
    for(let ci=0;ci<chunks.length;ci++){
     const chunkAnswers=Object.fromEntries(chunks[ci]);
+    // BUG-040: stable pseudonymous id for this place on this device, so
+    // a later held-note send is the same anonymous reviewer in counting
+    // (latest wins), never a second anonymous vote.
+    if(!state.anonIds[g.key]){state.anonIds[g.key]="wl-anon-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);save();}
     const payload={country:g.country,city:g.city,neighborhood:g.neighborhood,
-      name:state.name,age:state.age,public_consent:consent,
+      name:snapName,age:snapAge,public_consent:consent,reviewer_id:state.anonIds[g.key],
       answers:chunkAnswers,extra:ci===0?g.extra:"",sources:ci===0?g.sources:"",
       notes:ci===0?g.notes:"",website:document.getElementById("website").value};
-    // Changed payload after an ambiguous failure gets a fresh key;
-    // identical retry keeps its key and can never store twice.
-    const fpKey=g.key+"#"+ci, fp=JSON.stringify(payload);
+    // Idempotency key is bound to the exact payload fingerprint:
+    // identical retry (any chunk position) reuses it, edited payload
+    // gets a fresh key and can never collide with the stored record.
+    const fp=JSON.stringify(payload);
+    let fpHash=0;for(let i=0;i<fp.length;i++)fpHash=((fpHash<<5)-fpHash+fp.charCodeAt(i))|0;
+    const fpKey=g.key+"#"+fp.length+"#"+fpHash;
     if(!state.idem[fpKey]||state.idemFp[fpKey]!==fp){
       state.idem[fpKey]=newIdem();state.idemFp[fpKey]=fp;save();}
     payload.idempotency_key=state.idem[fpKey];
+    // BUG-033: persist the immutable outstanding snapshot BEFORE sending.
+    // Lost response + later edit: retry confirms this exact payload
+    // first; the edit queues behind it instead of duplicating votes.
+    const chunkKeys=g.keys.filter(t=>chunkAnswers[keyParts(t).term]!==undefined);
+    state.outstanding[payload.idempotency_key]={
+     payload:JSON.parse(JSON.stringify(payload)),groupKey:g.key,
+     keys:chunkKeys,free:[g.extra,g.sources,g.notes]};save();
     try{
-     const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
-      headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-     const data=await r.json().catch(()=>({}));
-     // BUG-023: only a well-formed receipt counts as stored.
-     if(!(r.ok&&data.ok===true&&Number.isInteger(data.issue)&&data.issue>0&&Number.isInteger(data.stored))){
-      failed=data.error||("server "+r.status);groupOk=false;break;}
-     const chunkTerms=new Set(Object.keys(chunkAnswers));
-     g.keys.filter(t=>chunkTerms.has(keyParts(t).term)).forEach(t=>state.sent[t]=true);
-     stored+=chunks[ci].length;
+     const {r,data}=await postReviewer(payload);
+     // BUG-027 exact acknowledgement (receiptOk): count AND ids AND
+     // free-text flag must match this chunk exactly.
+     if(!receiptOk(r,data,payload)){
+      if([400,413,422].includes(r.status))delete state.outstanding[payload.idempotency_key];
+      save();
+      failed=data.error||"server receipt did not confirm every answer";groupOk=false;break;}
+     ackedChunks++;
+     // BUG-026 inside ackOutstanding: only unchanged answers mark sent.
+     ackOutstanding(payload.idempotency_key,state.outstanding[payload.idempotency_key]);
+     stored+=data.stored;
      delete state.idem[fpKey];delete state.idemFp[fpKey];save();
     }catch(e){failed="could not reach the server";groupOk=false;break;}
    }
-   if(groupOk){storedGroups++;if(g.extra||g.sources||g.notes)delete state.drafts[g.key];save();}
+   if(groupOk){storedGroups++;
+    // BUG-026: clear the draft only if it is still exactly what was sent;
+    // text typed during SEND remains as a newer draft.
+    const dNow=state.drafts[g.key];
+    if((g.extra||g.sources||g.notes)&&dNow
+      &&JSON.stringify([(dNow.extra||"").trim(),(dNow.sources||[]).map(x=>x.trim()).filter(Boolean).join("\n"),(dNow.notes||"").trim()])
+        ===JSON.stringify([g.extra,g.sources,g.notes]))delete state.drafts[g.key];
+    save();}
    if(failed)break;
   }
   btn.textContent="SEND MY ANSWERS";btn.disabled=false;
   if(failed){
    // BUG-024: say plainly if part already stored/published.
-   showNote(stored>0
+   showNote((stored>0||ackedChunks>0)
     ?("Partly sent: "+stored+" answer(s) already stored in the public evidence record. The rest ("+failed+") is saved here as a draft — press SEND again to retry only the unsent part.")
-    :("Not sent yet ("+failed+"). Everything unsent is saved here as a draft — press SEND again to retry. Nothing was published."));
-   restoreDrafts();showBatch();showGrade();return;}
-  restoreDrafts();showBatch();showGrade();
+    :Object.keys(state.outstanding||{}).length
+     ?("Send not confirmed yet ("+failed+"). It may already be stored — everything, including edits since, is saved here and will not be sent again until the first send is confirmed, so nothing duplicates. Press SEND again to confirm.")
+     :("Not sent yet ("+failed+"). Everything unsent is saved here as a draft — press SEND again to retry. Nothing was published."));
+   restoreDrafts();showBatch();showGrade();renderHeld();return;}
+  restoreDrafts();showBatch();showGrade();renderHeld();
   showNote("✓ Thank you! "+stored+" answer(s) stored for "+place+". You built this place."+
    (heldFreeText?" Your new words/sources stay a private draft here until you tick the public box.":""));
   note.scrollIntoView({behavior:"smooth"});
 }
-restoreDrafts();showBatch();showGrade();
+restoreDrafts();showBatch();showGrade();renderHeld();
 </script><script>
 // scrollspy: light up sidebar section where you are
 const links=[...document.querySelectorAll('.review-sidebar a')];

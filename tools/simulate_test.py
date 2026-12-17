@@ -118,6 +118,15 @@ checks.append(("stale who not counted", word(r)["who_counts"] == {}))
 r = count_submissions([sub("Ana", {"grade:ec-1": "Sounds local, publish it"}, country="Mexico", city="Mexico City")])
 checks.append(("grade counted per place", "Mexico/Mexico City:ec-1" in r["grades"]))
 
+# 11. v65 BUG-037/033 counting: legacy Old-people primary = yes+who;
+# same idempotency key twice = one anonymous vote, not two.
+r = count_submissions([sub("Ana", {"abombe": "Old people"})])
+checks.append(("legacy old-people primary normalized",
+               word(r)["counts"] == {YES: 1} and word(r)["who_counts"] == {"Old people": 1}))
+_d = sub(None, {"abombe": YES}); _d["idempotency_key"] = "k-1"
+r = count_submissions([_d, dict(_d)])
+checks.append(("same idempotency key counts once", word(r)["total"] == 1))
+
 for name, ok in checks:
     print(("PASS " if ok else "FAIL ") + name)
 print(f"\n{len(checks) - len(failed)}/{len(checks)} simulation checks passed. Real data untouched.")
