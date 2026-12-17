@@ -53,3 +53,20 @@ No single reviewer is truth; agreement is. Independent reviewers from same place
 place match (Cuenca counts for Cuenca), cross-reference dictionary+videos+reviewers,
 disagreement kept as register data (old/young/offensive), cultural-risk/ties human queue,
 every answer credited/auditable/reversible.
+
+## Music videos (Arturo, 2026-12-17)
+Source type `living-music-video`, format `music-video`, in Layer 2 living use.
+Finder criteria: public official/creator video; artist demonstrably from the place
+(not a tourist/feature-only); city evidence recorded; recent preferred but older
+songs kept as dated register evidence; independent artists, reposts/covers of the
+same song count once; genre + year + age/register caution recorded.
+Extraction: aggregate candidate words/expressions only, meanings in our own words.
+NEVER copy, store or republish lyrics. Inspection basis honest
+(metadata/summary/transcript-fragment); unverified words stay pending, excluded
+from quorum. Music performance is recognition/register evidence — it weighs less
+than natural conversation and never validates alone; quorum still needs
+3+ independent videos, 2+ creators, one place, plus reviewer cross-reference.
+Weekly queries: "music video {city} local artist slang",
+"video musical {city} artista local", "cancion {city} jerga local",
+"rap {city} local lyrics slang", "{city} band song local slang".
+Dashboard counts music videos separately and inside video totals, by country.

@@ -1,6 +1,6 @@
 # Write Local backbone — best source of truth
 
-Collect (3 layers, same time): reference dictionaries/academic, living videos/radio/press (words used only), human reviewers own place.
+Collect (3 layers, same time): reference dictionaries/academic, living videos incl. music videos (aggregate words, no lyrics)/radio/press (words used only), human reviewers own place.
 Cross-reference: one record per word; evidence grows across layers; 3+ videos/2+ creators same place = corroborated living (not validated); reviewer agreement same place; disagreement kept as register/age data; cultural risk human exception.
 Qualify: candidate -> corroborated (3 named yes) -> validated (10 named yes, yes ahead of no) -> database; checker conserved home/foreign away; self-audit + eval + native grade exam; trust counts honest.
 Places: EC Cuenca/Quito/Guayaquil, MX, AR Buenos Aires, AU Sydney. Weekly hunt Tuesdays, burst new place/viral/deadline.

@@ -1,6 +1,6 @@
 Write Local — North Star & Constitution
 Version 0.3 | 17 December 2026 | A governance guide for humans and AI, today and ten years from now.
-REVIEW DRAFT — Formal founder approval pending. Supersedes no approved policy until adopted.
+APPROVED BY AG — Founder-approved governing reference, confirmed 17 December 2026. Technical implementation and release authorization remain separate.
 
 Our mission
 Become the world's most trusted source of living linguistic and cultural intelligence for humans and AI.
@@ -137,8 +137,8 @@ Roles describe present responsibilities, not permanent dependencies on specific 
 Review and adoption
 This document consolidates the agreed direction and expands the earlier North Star. Existing NORTH-v0.2.md and NORTH.md remain preserved. Upon approval, record the decision and version in the canonical repository and Drive reference; align supporting documents without silently changing existing operating decisions.
 Technical review: Pending — dependencies and practical enforcement.
-Founder approval: Pending — approve or request revisions.
-Effective version / date: To be recorded at formal adoption.
+Founder approval: Approved by AG — Arturo Gárate. Approval confirmed 17 December 2026.
+Effective governing version: v0.3; founder approval confirmed 17 December 2026.
 Canonical repository revision: To be recorded after authorized integration.
 Our long-term commitment
 Our North Star should govern the technology, not be defined by it. The intelligence should live in the system, not exclusively in the minds of its creators.
@@ -151,3 +151,10 @@ All work must align with our North Star, Constitution, existing architecture and
 If a proposed change conflicts with these principles, introduces uncertainty or threatens the integrity of the existing system, the affected work must stop until the conflict is understood and resolved.
 No individual, developer or AI may silently override these principles. Amendments require explicit founder approval and a documented revision history.
 This obligation remains in force regardless of changes in technology, AI models, team members or ownership.
+Acknowledged by Takeshi — Technical architecture, implementation, integration and system integrity. I will consult and follow this North Star & Constitution before decisions, changes and releases, stop on conflicts, and never silently override approved principles.
+
+Acknowledged by ChatGPT — System Architecture & Intelligence
+17 December 2026
+I acknowledge the founder-approved Write Local North Star & Constitution v0.3 as the governing reference for my work on Write Local. I will consult the latest approved version and relevant project documentation before substantive work, assess dependencies and protect existing functionality during work, and verify compliance, test affected connections where applicable, and document findings and limitations before completion. I will preserve intellectual history, challenge assumptions with evidence, stop affected work when unresolved conflicts threaten system integrity, and never silently override approved principles or claim verification that has not occurred. If access to the governing documents or required evidence is unavailable, I will disclose that limitation. I will apply the mandatory working protocol and include its compliance record in substantial tasks.
+ChatGPT — Independent challenge, methodology, auditing and UX.
+

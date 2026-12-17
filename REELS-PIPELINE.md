@@ -34,3 +34,8 @@ kind vocabulario-tipico vs natural-use (natural weighs more); public + recent (p
 independent creators not reposts; local comments as extra evidence;
 reject private/personal-data/derogatory-targeting/copied/AI-fake-slang.
 Each video registered with why it passed, auditable.
+
+Music videos (2026-12-17): type `living-music-video` in the same living layer.
+Aggregate candidate words only; never copy/store/republish lyrics. Artist must be
+from the place, city evidence + genre/year/register recorded, covers/reposts of
+one song count once, performance weighs less than natural conversation.

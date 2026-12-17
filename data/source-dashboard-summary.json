@@ -1,37 +1,327 @@
 {
- "sources": 131,
+ "generated": "2026-12-17",
+ "maturity": {
+  "discovery_sources_registered": 175,
+  "investigation_checked": 100,
+  "investigation_pending": 75,
+  "investigation_excluded": 0,
+  "investigation_unknown_state": 0,
+  "inspection_basis_of_checked": {
+   "not-recorded": 78,
+   "fragment": 1,
+   "transcript": 5,
+   "catalogue": 1,
+   "summary": 11,
+   "metadata": 2,
+   "preview": 2
+  },
+  "extraction_candidate_records": 230,
+  "extraction_unique_term_place": 230,
+  "corroboration_expressions": 2,
+  "corroboration_detail": [
+   "manso (AR/Mendoza)",
+   "pandito (AR/Mendoza)"
+  ],
+  "video_evidence_records": 42,
+  "video_evidence_still_candidate": 40,
+  "validation": {
+   "expressions_with_votes": 15,
+   "distinct_named_reviewers": 1,
+   "validated": 0,
+   "human_corroborated": 0,
+   "contested": 0
+  }
+ },
+ "geography": {
+  "AR": {
+   "name": "Argentina",
+   "sources": 40,
+   "checked": 27,
+   "pending": 13,
+   "excluded": 0,
+   "candidate_records": 56,
+   "music_videos": 12,
+   "music_videos_checked": 0,
+   "corroborated": [
+    "manso",
+    "pandito"
+   ],
+   "cities": {
+    "(city not specified)": {
+     "sources": 5,
+     "checked": 4,
+     "pending": 1,
+     "candidates": 0
+    },
+    "Buenos Aires": {
+     "sources": 11,
+     "checked": 8,
+     "pending": 3,
+     "candidates": 30
+    },
+    "Córdoba": {
+     "sources": 9,
+     "checked": 6,
+     "pending": 3,
+     "candidates": 9
+    },
+    "Mendoza": {
+     "sources": 8,
+     "checked": 5,
+     "pending": 3,
+     "candidates": 9
+    },
+    "Rosario": {
+     "sources": 7,
+     "checked": 4,
+     "pending": 3,
+     "candidates": 8
+    }
+   }
+  },
+  "AU": {
+   "name": "Australia",
+   "sources": 39,
+   "checked": 25,
+   "pending": 14,
+   "excluded": 0,
+   "candidate_records": 67,
+   "music_videos": 10,
+   "music_videos_checked": 0,
+   "corroborated": [],
+   "cities": {
+    "(city not specified)": {
+     "sources": 14,
+     "checked": 11,
+     "pending": 3,
+     "candidates": 42
+    },
+    "Adelaide": {
+     "sources": 4,
+     "checked": 2,
+     "pending": 2,
+     "candidates": 4
+    },
+    "Brisbane": {
+     "sources": 3,
+     "checked": 1,
+     "pending": 2,
+     "candidates": 6
+    },
+    "Melbourne": {
+     "sources": 8,
+     "checked": 6,
+     "pending": 2,
+     "candidates": 5
+    },
+    "Perth": {
+     "sources": 4,
+     "checked": 2,
+     "pending": 2,
+     "candidates": 6
+    },
+    "Sydney": {
+     "sources": 6,
+     "checked": 3,
+     "pending": 3,
+     "candidates": 4
+    }
+   }
+  },
+  "EC": {
+   "name": "Ecuador",
+   "sources": 49,
+   "checked": 22,
+   "pending": 27,
+   "excluded": 0,
+   "candidate_records": 41,
+   "music_videos": 11,
+   "music_videos_checked": 0,
+   "corroborated": [],
+   "cities": {
+    "(city not specified)": {
+     "sources": 6,
+     "checked": 2,
+     "pending": 4,
+     "candidates": 3
+    },
+    "Cuenca": {
+     "sources": 19,
+     "checked": 10,
+     "pending": 9,
+     "candidates": 11
+    },
+    "Esmeraldas": {
+     "sources": 1,
+     "checked": 0,
+     "pending": 1,
+     "candidates": 0
+    },
+    "Guayaquil": {
+     "sources": 11,
+     "checked": 5,
+     "pending": 6,
+     "candidates": 14
+    },
+    "Quito": {
+     "sources": 12,
+     "checked": 5,
+     "pending": 7,
+     "candidates": 13
+    }
+   }
+  },
+  "MX": {
+   "name": "Mexico",
+   "sources": 49,
+   "checked": 26,
+   "pending": 23,
+   "excluded": 0,
+   "candidate_records": 66,
+   "music_videos": 12,
+   "music_videos_checked": 0,
+   "corroborated": [],
+   "cities": {
+    "(city not specified)": {
+     "sources": 11,
+     "checked": 8,
+     "pending": 3,
+     "candidates": 14
+    },
+    "Chiapas": {
+     "sources": 2,
+     "checked": 2,
+     "pending": 0,
+     "candidates": 2
+    },
+    "Culiacán": {
+     "sources": 1,
+     "checked": 0,
+     "pending": 1,
+     "candidates": 1
+    },
+    "Guadalajara": {
+     "sources": 6,
+     "checked": 2,
+     "pending": 4,
+     "candidates": 6
+    },
+    "Mexico City": {
+     "sources": 8,
+     "checked": 3,
+     "pending": 5,
+     "candidates": 10
+    },
+    "Monterrey": {
+     "sources": 6,
+     "checked": 2,
+     "pending": 4,
+     "candidates": 12
+    },
+    "Mérida": {
+     "sources": 4,
+     "checked": 1,
+     "pending": 3,
+     "candidates": 7
+    },
+    "Oaxaca": {
+     "sources": 1,
+     "checked": 0,
+     "pending": 1,
+     "candidates": 1
+    },
+    "Sinaloa": {
+     "sources": 1,
+     "checked": 0,
+     "pending": 1,
+     "candidates": 1
+    },
+    "Sonora": {
+     "sources": 2,
+     "checked": 2,
+     "pending": 0,
+     "candidates": 3
+    },
+    "Tijuana": {
+     "sources": 3,
+     "checked": 2,
+     "pending": 1,
+     "candidates": 4
+    },
+    "Veracruz": {
+     "sources": 2,
+     "checked": 2,
+     "pending": 0,
+     "candidates": 5
+    },
+    "Yucatán": {
+     "sources": 2,
+     "checked": 2,
+     "pending": 0,
+     "candidates": 0
+    }
+   }
+  }
+ },
+ "priorities": {
+  "pending_sources": 75,
+  "pending_by_country": {
+   "AR": 13,
+   "AU": 14,
+   "EC": 27,
+   "MX": 23
+  },
+  "single_source_candidates": 157,
+  "weak_basis_checked": 17,
+  "basis_not_recorded": 78,
+  "disagreement_flagged_sources": 7,
+  "excluded_sources": 0,
+  "neighbourhood_coverage": "not yet recorded"
+ },
+ "sources": 175,
  "checked": 100,
- "pending": 31,
- "videos": 34,
- "videos_checked": 14,
- "docs_pdfs": 88,
- "pdfs": 18,
- "queue": 211,
- "quorum_words": 20,
+ "pending": 75,
+ "queue": 230,
+ "quorum_words": 42,
+ "queue_by_country": {
+  "AR": 56,
+  "AU": 67,
+  "EC": 41,
+  "MX": 66
+ },
  "by_country": {
-  "EC": 39,
-  "MX": 37,
-  "AR": 28,
-  "AU": 29
+  "AR": 40,
+  "AU": 39,
+  "EC": 49,
+  "MX": 49
  },
  "by_format": {
   "pdf": 18,
   "doc": 70,
-  "video": 34,
+  "video": 33,
   "carousel": 5,
+  "music-video": 45,
   "book": 2,
   "corpus": 1,
   "dataset": 1
  },
  "by_type": {
   "reference": 90,
-  "living-video": 34,
-  "living": 7
+  "living-video": 33,
+  "living": 7,
+  "living-music-video": 45
  },
- "queue_by_country": {
-  "EC": 39,
-  "MX": 59,
-  "AR": 48,
-  "AU": 65
- }
+ "videos": 78,
+ "videos_checked": 14,
+ "music_videos": 45,
+ "music_videos_checked": 0,
+ "music_videos_pending": 45,
+ "music_videos_by_country": {
+  "AR": 12,
+  "AU": 10,
+  "EC": 11,
+  "MX": 12
+ },
+ "pdfs": 18,
+ "docs_pdfs": 88
 }

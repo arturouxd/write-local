@@ -1096,7 +1096,10 @@ print("v66 Dot Bug Hunt 06 regression passed")
 
 # Source hunt 2026-12-17: dashboard counts derived, city filter, quorum honesty
 dash=json.load(open(root/"data/source-dashboard-summary.json")); reg=json.load(open(root/"data/sources-registry.json"))["sources"]
-assert dash["sources"]==len(reg) and dash["videos"]==sum(1 for s in reg if s.get("format")=="video")
+assert dash["sources"]==len(reg) and dash["videos"]==sum(1 for s in reg if s.get("format") in ("video","music-video"))
+assert dash["music_videos"]==sum(1 for s in reg if s.get("type")=="living-music-video")>=45
+assert dash["music_videos_checked"]+dash["music_videos_pending"]==dash["music_videos"]
+assert sum(dash["music_videos_by_country"].values())==dash["music_videos"]
 assert "ec===city" in rev, "city-specific candidates must not show to other cities"
 qe=json.load(open(root/"data/quorum-evidence.json"))["evidence"]
 assert {e["word"] for e in qe if e["living_use"]=="corroborated"}>={"manso","pandito"}

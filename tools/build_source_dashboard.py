@@ -1,47 +1,359 @@
 #!/usr/bin/env python3
-"""Build sources-dashboard.html from registry/queue/quorum evidence.
-Counts are derived, never hand-entered. Checked = status/checked field says
-checked/extracted/processed; registered pending is shown separately."""
-import json, pathlib, collections, html
-root=pathlib.Path(__file__).resolve().parent.parent
-reg=json.load(open(root/'data/sources-registry.json'))['sources']
-queue=json.load(open(root/'data/candidate-queue.json'))['candidates']
-quorum=json.load(open(root/'data/quorum-evidence.json'))['evidence']
-def countries(s):
- c=s.get('place',{}).get('country','?')
- return [x.strip() for x in c.split('/')]
-def fmt(s):
- if s.get('format'): return s['format']
- u=(s.get('url') or '').lower(); t=s.get('type','')
- if u.endswith('.pdf') or '.pdf' in u: return 'pdf'
- if t=='living-video': return 'video'
- if t=='reference': return 'doc'
- return t or 'other'
-def checked(s):
- st=(str(s.get('status',''))+' '+str(s.get('checked',''))).lower()
- return any(x in st for x in ['checked','extracted','processed','transcript public','fragment public'])
-by_country=collections.Counter(); by_type=collections.Counter(); by_format=collections.Counter(); by_status=collections.Counter()
-rows=[]
-for s in reg:
- for c in countries(s): by_country[c]+=1
- by_type[s.get('type','?')]+=1; by_format[fmt(s)]+=1; by_status['checked' if checked(s) else 'registered pending']+=1
- rows.append(s)
-qby=collections.Counter(c['place']['country'] for c in queue)
-videos=sum(1 for s in reg if fmt(s)=='video'); processed=sum(json.load(open(f)).get('videos',0) for f in sorted((root/'data').glob('reels-evidence*.json'))); videos_checked=max(processed,sum(1 for s in reg if fmt(s)=='video' and checked(s)))
-pdfs=sum(1 for s in reg if fmt(s)=='pdf'); docs=sum(1 for s in reg if fmt(s) in ('doc','pdf'))
-cards=[('Sources registered',len(reg)),('Checked / extracted',by_status['checked']),('Registered pending',by_status['registered pending']),('Videos',f"{videos_checked} checked / {videos} registered"),('Docs + PDFs',docs),('PDFs',pdfs),('Candidate words queued',len(queue)),('Video-quorum words',len(quorum))]
-def table(counter,title):
- return f"<section><h2>{title}</h2>"+"".join(f"<div class=row><span>{html.escape(str(k))}</span><b>{v}</b><i style='width:{max(4,100*v/max(counter.values())) if counter else 0}%'></i></div>" for k,v in counter.most_common())+"</section>"
-trs="".join(f"<tr><td>{html.escape(s.get('place',{}).get('country',''))}</td><td>{html.escape(s.get('place',{}).get('city',''))}</td><td>{html.escape(fmt(s))}</td><td>{'checked' if checked(s) else 'pending'}</td><td><a href='{html.escape(s.get('url',''),quote=True)}'>{html.escape(s.get('name',''))}</a></td><td>{html.escape(str(s.get('status','')))}</td></tr>" for s in sorted(rows,key=lambda x:(x.get('place',{}).get('country',''),fmt(x),x.get('name',''))))
-out=f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Write Local — Source Hunt Dashboard</title><style>
-:root{{--ink:#172b25;--paper:#f7f5ef;--accent:#176b58;--line:#dcdDD5}}*{{box-sizing:border-box}}body{{margin:0;font-family:system-ui;background:var(--paper);color:var(--ink)}}main{{max-width:1180px;margin:auto;padding:36px 22px 64px}}h1{{font-size:clamp(34px,6vw,64px);letter-spacing:-.05em;margin:0}}.sub{{color:#5c6b62}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:28px 0}}.card,section{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}}.card b{{font-size:34px;display:block;color:var(--accent)}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}}.row{{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0}}.row i{{grid-column:1/-1;height:8px;background:var(--accent);border-radius:99px}}table{{width:100%;border-collapse:collapse;background:#fff}}th,td{{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}}a{{color:var(--accent)}}.wrap{{overflow:auto;border:1px solid var(--line);border-radius:16px;margin-top:18px}}</style></head><body><main>
-<p>WRITE LOCAL / EVIDENCE</p><h1>Source hunt dashboard</h1><p class=sub>What we have collected, what we have actually checked, and what is still pending. Evidence first — nothing here is auto-validated. Generated from the registry, candidate queue and quorum evidence.</p>
-<div class=cards>{''.join(f'<div class=card><b>{v}</b>{k}</div>' for k,v in cards)}</div>
-<div class=grid>{table(by_country,'By country')}{table(by_format,'By format')}{table(by_type,'By type')}{table(by_status,'By status')}{table(qby,'Candidate queue by country')}</div>
-<h2>All registered sources</h2><div class=wrap><table><thead><tr><th>Country</th><th>City</th><th>Format</th><th>Status</th><th>Source</th><th>Notes</th></tr></thead><tbody>{trs}</tbody></table></div>
-<p class=sub>Video quorum rule: 3+ independent videos, 2+ creators, same place = corroborated living use. Split places stay candidate. Words are data; creators' scripts are not republished.</p>
+"""Build sources-dashboard.html — evidence maturity first (V67 direction).
+
+The dashboard measures the strength of our knowledge, not the volume of
+our data. Five maturity stages, each with its own unit — they are NOT a
+conversion funnel and are never presented as one:
+
+  Discovery     sources registered
+  Investigation sources checked (with inspection basis) vs pending
+  Extraction    candidate linguistic records (not necessarily unique words)
+  Corroboration distinct expression/place pairs with living-use quorum
+  Validation    independent human validation under the approved criteria
+
+Counts come only from structured canonical data: registry evidence_state /
+inspection_basis, candidate queue, quorum evidence, trust.json. Missing
+structured values are shown as unknown — never inferred from free text.
+Nothing here promotes a candidate or changes corroboration/validation rules.
+"""
+import collections
+import datetime
+import html
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+COUNTRY_NAMES = {"EC": "Ecuador", "MX": "Mexico", "AR": "Argentina", "AU": "Australia"}
+KNOWN_STATES = {"checked", "pending", "excluded"}
+
+
+def load(name):
+    return json.load(open(ROOT / "data" / name, encoding="utf-8"))
+
+
+def countries_of(source):
+    """Canonical country codes for a source; 'EC/MX/AR' spans three."""
+    raw = (source.get("place") or {}).get("country") or ""
+    return [c.strip() for c in str(raw).split("/") if c.strip()]
+
+
+def city_of(record):
+    return ((record.get("place") or {}).get("city") or "").strip()
+
+
+def fmt_of(source):
+    if source.get("format"):
+        return source["format"]
+    url = (source.get("url") or "").lower()
+    if ".pdf" in url:
+        return "pdf"
+    return {"living-video": "video", "living-music-video": "music-video", "reference": "doc"}.get(source.get("type"), source.get("type") or "other")
+
+
+def state_of(source):
+    """Structured evidence state; missing/unrecognised stays unknown."""
+    state = source.get("evidence_state")
+    return state if state in KNOWN_STATES else "unknown"
+
+
+def basis_of(source):
+    return source.get("inspection_basis") or "unknown"
+
+
+def corroborated_pairs(evidence):
+    """Distinct (expression, place) pairs meeting the living-use quorum.
+
+    Recomputed from the evidence itself (3+ videos, 2+ creators, one
+    place); the stored label alone never counts. Duplicate records for
+    the same expression/place count once.
+    """
+    pairs = {}
+    for e in evidence:
+        places = {p for p in e.get("places", []) if p and not p.endswith("/")}
+        if e.get("videos", 0) >= 3 and len(set(e.get("creators", []))) >= 2 and len(places) == 1:
+            pairs[(e.get("word", "").strip().lower(), next(iter(places)))] = e
+    return pairs
+
+
+def validation_summary(trust):
+    """Human validation from trust.json under the approved tiers.
+
+    Returns None when there is no reviewer data to judge from, so the
+    dashboard can say 'not yet verified' instead of inventing a zero.
+    """
+    if not trust or not trust.get("words"):
+        return None
+    tiers = collections.Counter(w.get("agreement", "candidate") for w in trust["words"].values())
+    return {
+        "expressions_with_votes": len(trust["words"]),
+        "distinct_named_reviewers": trust.get("distinct_named_reviewers"),
+        "validated": tiers.get("validated", 0),
+        "human_corroborated": tiers.get("corroborated", 0),
+        "contested": tiers.get("contested", 0),
+    }
+
+
+def summarise(registry, queue, evidence, trust):
+    states = collections.Counter(state_of(s) for s in registry)
+    bases = collections.Counter(basis_of(s) for s in registry if state_of(s) == "checked")
+    pairs = corroborated_pairs(evidence)
+    unique_candidates = {(c["term"].strip().lower(), (c.get("place") or {}).get("country", ""), city_of(c).lower()) for c in queue}
+
+    codes = sorted({c for s in registry for c in countries_of(s)}
+                   | {(c.get("place") or {}).get("country", "") for c in queue} - {""})
+    geo = {}
+    for code in codes:
+        srcs = [s for s in registry if code in countries_of(s)]
+        cands = [c for c in queue if (c.get("place") or {}).get("country") == code]
+        cities = {}
+        for name in sorted({city_of(r) for r in srcs + cands}):
+            cities[name or "(city not specified)"] = {
+                "sources": sum(1 for s in srcs if city_of(s) == name),
+                "checked": sum(1 for s in srcs if city_of(s) == name and state_of(s) == "checked"),
+                "pending": sum(1 for s in srcs if city_of(s) == name and state_of(s) == "pending"),
+                "candidates": sum(1 for c in cands if city_of(c) == name),
+            }
+        geo[code] = {
+            "name": COUNTRY_NAMES.get(code, code),
+            "sources": len(srcs),
+            "checked": sum(1 for s in srcs if state_of(s) == "checked"),
+            "pending": sum(1 for s in srcs if state_of(s) == "pending"),
+            "excluded": sum(1 for s in srcs if state_of(s) == "excluded"),
+            "candidate_records": len(cands),
+            "music_videos": sum(1 for s in srcs if s.get("type") == "living-music-video"),
+            "music_videos_checked": sum(1 for s in srcs if s.get("type") == "living-music-video" and state_of(s) == "checked"),
+            "corroborated": sorted(w for (w, p) in pairs if p.startswith(code + "/")),
+            "cities": cities,
+        }
+
+    def pair_key(e):
+        places = {p for p in e.get("places", []) if p and not p.endswith("/")}
+        return (e.get("word", "").strip().lower(), next(iter(places)) if len(places) == 1 else "")
+
+    disagreement = [s for s in registry if any(k in str(s.get("status", "")).lower()
+                    for k in ("disput", "disagree", "challenged"))]
+    summary = {
+        "generated": datetime.date.today().isoformat(),
+        "maturity": {
+            "discovery_sources_registered": len(registry),
+            "investigation_checked": states.get("checked", 0),
+            "investigation_pending": states.get("pending", 0),
+            "investigation_excluded": states.get("excluded", 0),
+            "investigation_unknown_state": states.get("unknown", 0),
+            "inspection_basis_of_checked": dict(bases),
+            "extraction_candidate_records": len(queue),
+            "extraction_unique_term_place": len(unique_candidates),
+            "corroboration_expressions": len(pairs),
+            "corroboration_detail": sorted(f"{w} ({p})" for (w, p) in pairs),
+            "video_evidence_records": len(evidence),
+            "video_evidence_still_candidate": sum(1 for e in evidence if pair_key(e) not in pairs),
+            "validation": validation_summary(trust),
+        },
+        "geography": geo,
+        "priorities": {
+            "pending_sources": states.get("pending", 0),
+            "pending_by_country": {c: g["pending"] for c, g in geo.items()},
+            "single_source_candidates": sum(1 for c in queue if len(c.get("sources", [])) <= 1),
+            "weak_basis_checked": sum(bases.get(b, 0) for b in ("summary", "metadata", "preview", "catalogue", "fragment")),
+            "basis_not_recorded": bases.get("not-recorded", 0) + bases.get("unknown", 0),
+            "disagreement_flagged_sources": len(disagreement),
+            "excluded_sources": states.get("excluded", 0),
+            "neighbourhood_coverage": "not yet recorded",
+        },
+        # Legacy keys kept for existing consumers (backbone_audit).
+        "sources": len(registry),
+        "checked": states.get("checked", 0),
+        "pending": states.get("pending", 0),
+        "queue": len(queue),
+        "quorum_words": len(evidence),  # legacy name: video-evidence records, NOT corroborated expressions
+        "queue_by_country": {c: g["candidate_records"] for c, g in geo.items()},
+        "by_country": {c: g["sources"] for c, g in geo.items()},
+        "by_format": dict(collections.Counter(fmt_of(s) for s in registry)),
+        "by_type": dict(collections.Counter(s.get("type", "?") for s in registry)),
+    }
+    videos = [s for s in registry if fmt_of(s) in ("video", "music-video")]
+    summary["videos"] = len(videos)
+    summary["videos_checked"] = sum(1 for s in videos if state_of(s) == "checked")
+    music = [s for s in registry if s.get("type") == "living-music-video" or fmt_of(s) == "music-video"]
+    summary["music_videos"] = len(music)
+    summary["music_videos_checked"] = sum(1 for s in music if state_of(s) == "checked")
+    summary["music_videos_pending"] = sum(1 for s in music if state_of(s) == "pending")
+    summary["music_videos_by_country"] = {c: sum(1 for s in music if c in countries_of(s)) for c in geo}
+    summary["pdfs"] = sum(1 for s in registry if fmt_of(s) == "pdf")
+    summary["docs_pdfs"] = sum(1 for s in registry if fmt_of(s) in ("doc", "pdf"))
+    return summary
+
+
+def esc(x):
+    return html.escape(str(x))
+
+
+def render(summary, registry):
+    m, geo, pri = summary["maturity"], summary["geography"], summary["priorities"]
+    basis = m["inspection_basis_of_checked"]
+    basis_text = ", ".join(f"{esc(k)} {v}" for k, v in sorted(basis.items(), key=lambda kv: -kv[1]))
+    val = m["validation"]
+    if val is None:
+        validation_big = "<b>Not yet verified</b>"
+        validation_body = "<p>No reviewer data to judge from yet.</p>"
+    elif val["validated"]:
+        validation_big = f"<b>{val['validated']}</b>"
+        validation_body = ("<p>expressions validated by independent human reviewers "
+                           "(10+ named yes, yes ahead of no).</p>")
+    else:
+        validation_big = "<b>Not yet verified</b>"
+        validation_body = ("<p>No expression yet meets the validation rule "
+                           "(10+ distinct named yes, yes ahead of no). "
+                           f"{val['expressions_with_votes']} expressions have human votes from "
+                           f"{val['distinct_named_reviewers']} distinct named reviewer(s); "
+                           f"{val['human_corroborated']} human-corroborated, {val['contested']} contested.</p>")
+    corroboration_detail = ", ".join(esc(d) for d in m["corroboration_detail"]) or "none yet"
+
+    stages = [
+        ("1 · Discovery", f"<b>{m['discovery_sources_registered']}</b>",
+         "<p>sources registered in the source hunt. Registration is not knowledge — "
+         "it only says we found something worth examining.</p>"),
+        ("2 · Investigation", f"<b>{m['investigation_checked']} of {m['discovery_sources_registered']}</b>",
+         f"<p>sources checked; {m['investigation_pending']} still pending, "
+         f"{m['investigation_excluded']} excluded, {m['investigation_unknown_state']} unknown state. "
+         f"Inspection basis of the checked sources: {basis_text}. "
+         "A summary or metadata check is weaker than inspecting the original or a transcript.</p>"),
+        ("3 · Extraction", f"<b>{m['extraction_candidate_records']}</b>",
+         f"<p>candidate linguistic records extracted ({m['extraction_unique_term_place']} unique "
+         "term + place pairs; records are not necessarily unique words). "
+         "These are source-hunt candidates, not totals for the whole knowledge base, "
+         "and none is promoted automatically.</p>"),
+        ("4 · Corroboration", f"<b>{m['corroboration_expressions']}</b>",
+         f"<p>distinct expressions with corroborated living use "
+         f"(3+ independent videos, 2+ creators, one place): {corroboration_detail}. "
+         f"There are {m['video_evidence_records']} video-evidence records in total; "
+         f"{m['video_evidence_still_candidate']} are still candidate — evidence records "
+         "are not corroborated expressions.</p>"),
+        ("5 · Validation", validation_big, validation_body),
+    ]
+    stage_html = "".join(
+        f"<section class=stage><h2>{esc(t)}</h2>{big}{body}</section>" for t, big, body in stages)
+
+    geo_rows = ""
+    for code, g in geo.items():
+        city_rows = "".join(
+            f"<tr><td>{esc(city)}</td><td>{d['sources']}</td><td>{d['checked']}</td>"
+            f"<td>{d['pending']}</td><td>{d['candidates']}</td></tr>"
+            for city, d in sorted(g["cities"].items(), key=lambda kv: -kv[1]["candidates"]))
+        geo_rows += (
+            f"<section><h2>{esc(g['name'])} ({esc(code)})</h2>"
+            f"<p>{g['sources']} sources · {g['checked']} checked · {g['pending']} pending · "
+            f"{g['candidate_records']} candidate records · "
+            f"{g.get('music_videos_checked',0)}/{g.get('music_videos',0)} music videos checked · corroborated: "
+            f"{esc(', '.join(g['corroborated']) or 'none yet')}</p>"
+            f"<details><summary>Cities</summary><div class=wrap><table>"
+            f"<thead><tr><th>City</th><th>Sources</th><th>Checked</th><th>Pending</th>"
+            f"<th>Candidates</th></tr></thead><tbody>{city_rows}</tbody></table></div></details></section>")
+
+    priorities = (
+        f"<section><h2>Research priorities — what we still need to learn</h2><ul>"
+        f"<li><b>{pri['pending_sources']} sources pending</b> investigation "
+        f"({esc(', '.join(f'{c} {n}' for c, n in pri['pending_by_country'].items() if n))}) — "
+        "mostly videos awaiting transcript or on-screen capture.</li>"
+        f"<li><b>{pri['single_source_candidates']} candidate records rest on a single source</b> — "
+        "the weakest extraction layer; they need a second independent strand or a reviewer.</li>"
+        f"<li><b>{pri['weak_basis_checked']} checked sources were inspected only as summary, "
+        f"metadata, preview, catalogue or fragment</b>, and {pri['basis_not_recorded']} checked "
+        "sources do not record what was inspected — re-inspect originals before relying on them.</li>"
+        f"<li><b>{pri['disagreement_flagged_sources']} sources carry disagreement flags</b> "
+        "(disputed/challenged terms) — kept visible, never silently merged.</li>"
+        f"<li><b>Excluded sources: {pri['excluded_sources']}</b> recorded as excluded; "
+        "pending and excluded are different conditions and stay separate.</li>"
+        f"<li><b>Neighbourhood-level coverage: {esc(pri['neighbourhood_coverage'])}</b> — "
+        "we claim country and city depth only where evidence supports it.</li>"
+        f"<li><b>Human validation is the thinnest layer</b> — reviewer recruitment in the "
+        "places above matters more than registering more sources.</li></ul></section>")
+
+    def counter_table(counter, title):
+        top = max(counter.values()) if counter else 1
+        rows = "".join(
+            f"<div class=row><span>{esc(k)}</span><b>{v}</b>"
+            f"<i style='width:{max(4, 100 * v / top)}%'></i></div>"
+            for k, v in sorted(counter.items(), key=lambda kv: -kv[1]))
+        return f"<section><h2>{esc(title)}</h2>{rows}</section>"
+
+    def source_cell(s):
+        name = esc(s.get("name", ""))
+        if s.get("url"):
+            return f"<a href='{html.escape(s['url'], quote=True)}'>{name}</a>"
+        return name
+
+    trs = "".join(
+        f"<tr><td>{esc((s.get('place') or {}).get('country', ''))}</td>"
+        f"<td>{esc(city_of(s) or '—')}</td><td>{esc(fmt_of(s))}</td>"
+        f"<td>{esc(state_of(s))}</td><td>{esc(basis_of(s))}</td>"
+        f"<td>{source_cell(s)}</td><td>{esc(s.get('status', ''))}</td></tr>"
+        for s in sorted(registry, key=lambda x: ((x.get("place") or {}).get("country", ""), fmt_of(x), x.get("name", ""))))
+
+    return f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Write Local — Evidence Dashboard</title><style>
+:root{{--ink:#172b25;--paper:#f7f5ef;--accent:#176b58;--line:#dcddd5}}
+*{{box-sizing:border-box}}body{{margin:0;font-family:system-ui;background:var(--paper);color:var(--ink)}}
+main{{max-width:1180px;margin:auto;padding:36px 22px 64px}}
+h1{{font-size:clamp(34px,6vw,64px);letter-spacing:-.05em;margin:0}}
+h2{{margin-top:0}}.sub{{color:#5c6b62}}
+.stages{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0}}
+.stage,section{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}}
+.stage b{{font-size:34px;display:block;color:var(--accent)}}
+.stage p,section p,li{{line-height:1.5}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}}
+.row{{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0}}
+.row i{{grid-column:1/-1;height:8px;background:var(--accent);border-radius:99px}}
+table{{width:100%;border-collapse:collapse;background:#fff}}
+th,td{{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}}
+a{{color:var(--accent)}}.wrap{{overflow:auto;border:1px solid var(--line);border-radius:16px;margin-top:18px}}
+details summary{{cursor:pointer;color:var(--accent);font-weight:600}}
+@media (max-width:640px){{main{{padding:22px 14px 48px}}th,td{{padding:8px}}}}
+</style></head><body><main>
+<p>WRITE LOCAL / EVIDENCE</p>
+<h1>How much do we actually know?</h1>
+<p class=sub>Evidence maturity, not data volume. Generated {esc(summary['generated'])} from the
+source registry, candidate queue, video-quorum evidence and reviewer trust data.
+Scope: the current source hunt (Ecuador, Mexico, Argentina, Australia) — candidate records
+below are source-hunt records, not totals for the entire knowledge base.</p>
+<p class=sub><strong>These five stages have different units and overlapping evidence states.
+They are not a funnel</strong> — a source, a candidate record, a corroborated expression and a
+validated expression are different things, and the numbers do not convert into each other.</p>
+<div class=stages>{stage_html}</div>
+<h2>Where do we know it? Country → city</h2>
+<p class=sub>Depth is claimed only where evidence supports it. “City not specified” means the
+record is national or unplaced — it is shown, not hidden or guessed. Neighbourhood depth is
+{esc(pri['neighbourhood_coverage'])}.</p>
+<div class=grid>{geo_rows}</div>
+{priorities}
+<div class=grid>{counter_table(summary['by_format'], 'Sources by format')}
+{counter_table(summary['by_type'], 'Sources by type')}</div>
+<h2>All registered sources</h2>
+<div class=wrap><table><thead><tr><th>Country</th><th>City</th><th>Format</th>
+<th>Evidence state</th><th>Inspection basis</th><th>Source</th><th>Notes</th></tr></thead>
+<tbody>{trs}</tbody></table></div>
+<p class=sub>Rules unchanged: video corroboration needs 3+ independent videos, 2+ creators,
+one place; human corroboration needs 3+ distinct named yes with yes ahead of no; validation
+needs 10+. Nothing is auto-promoted or auto-validated. Reviewer names are never shown here.
+Words are data; creators' scripts and song lyrics are not republished — music videos contribute aggregate candidate words only.</p>
 </main></body></html>"""
-(root/'sources-dashboard.html').write_text(out,encoding='utf-8')
-summary={'sources':len(reg),'checked':by_status['checked'],'pending':by_status['registered pending'],'videos':videos,'videos_checked':videos_checked,'docs_pdfs':docs,'pdfs':pdfs,'queue':len(queue),'quorum_words':len(quorum),'by_country':dict(by_country),'by_format':dict(by_format),'by_type':dict(by_type),'queue_by_country':dict(qby)}
-json.dump(summary,open(root/'data/source-dashboard-summary.json','w'),ensure_ascii=False,indent=1)
-print(json.dumps(summary,ensure_ascii=False))
+
+
+def main():
+    registry = load("sources-registry.json")["sources"]
+    queue = load("candidate-queue.json")["candidates"]
+    evidence = load("quorum-evidence.json")["evidence"]
+    try:
+        trust = load("trust.json")
+    except FileNotFoundError:
+        trust = None
+    summary = summarise(registry, queue, evidence, trust)
+    (ROOT / "sources-dashboard.html").write_text(render(summary, registry), encoding="utf-8")
+    (ROOT / "data/source-dashboard-summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(summary["maturity"], ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
