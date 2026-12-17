@@ -3640,6 +3640,669 @@
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "checked",
    "inspection_basis": "summary"
+  },
+  {
+   "name": "CORPHA — Corpus del Habla del Ecuador",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "EC",
+    "city": ""
+   },
+   "url": "https://www.academiaecuatorianadelalengua.org/corpha-ec-2/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent academy corpus; licensing: public query; no bulk licence seen; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public query; no bulk licence seen; aggregate only",
+   "independence": "independent academy corpus"
+  },
+  {
+   "name": "PRESEEA Quito",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://preseea.uah.es/sites/default/files/2022-12/Consulta%20del%20Corpus%20PRESEEA.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent interviews if access verified; licensing: public sample unverified; full via local team",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public sample unverified; full via local team",
+   "independence": "independent interviews if access verified"
+  },
+  {
+   "name": "CORPES XXI Ecuador filter",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "EC",
+    "city": ""
+   },
+   "url": "http://www.rae.es/banco-de-datos/corpes-xxi",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; academy corpus; may overlap dictionary lineage; licensing: free query; no bulk licence; aggregates only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "free query; no bulk licence; aggregates only",
+   "independence": "academy corpus; may overlap dictionary lineage"
+  },
+  {
+   "name": "PUCE Yuyays Andean interjections thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://repositorio.puce.edu.ec/server/api/core/bitstreams/fe5def84-a08f-4626-8ce3-3379cf81048f/content",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent thesis; licensing: open read; reuse licence unverified; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open read; reuse licence unverified; aggregate only",
+   "independence": "independent thesis"
+  },
+  {
+   "name": "PUCE Guayaquil language attitudes thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://repositorio.puce.edu.ec/items/a8ff580c-3739-4809-99a1-fab9c4c1f1b6",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; register/stigma evidence, not term list; licensing: open access; licence verify",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open access; licence verify",
+   "independence": "register/stigma evidence, not term list"
+  },
+  {
+   "name": "ULEAM Manabí modismos identity project",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Manta"
+   },
+   "url": "https://repositorio.uleam.edu.ec/handle/123456789/8148?mode=full",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; regional university; licensing: copyright reserved; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "copyright reserved; aggregate only",
+   "independence": "regional university"
+  },
+  {
+   "name": "UNEMI Loja archaisms article",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Loja"
+   },
+   "url": "https://repositorio.unemi.edu.ec/xmlui/bitstream/handle/123456789/7529/SHANAY%20SALINAS%20ANA%20LUCIA.pdf?sequence=1&isAllowed=y",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; small older-speaker sample; dated register; licensing: open read; licence unverified",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open read; licence unverified",
+   "independence": "small older-speaker sample; dated register"
+  },
+  {
+   "name": "LUNABIERTA Cuenca podcast",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://open.spotify.com/show/1BkXnt8CJ3ac0JcC8dbIUO",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local interviews; pending listening; licensing: stream only; aggregate words only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "stream only; aggregate words only",
+   "independence": "local interviews; pending listening"
+  },
+  {
+   "name": "La Voz del Tomebamba radio archive",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.ivoox.com/podcast-podcast-la-voz-del-tomebamba_sq_f121851_2.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local radio; date-check episodes; licensing: station copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "station copyright; aggregate only",
+   "independence": "local radio; date-check episodes"
+  },
+  {
+   "name": "CSCM PRESEEA Mexico City corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://lef.colmex.mx/pdf/CSCMmedio.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent quota interviews; licensing: public PDF; transcripts copyrighted; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public PDF; transcripts copyrighted; aggregate only",
+   "independence": "independent quota interviews"
+  },
+  {
+   "name": "PRESEEA Monterrey El habla de Monterrey",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://preseea.uah.es/equipos/monterrey",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent quota interviews; licensing: access via UANL team; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "access via UANL team; aggregate only",
+   "independence": "independent quota interviews"
+  },
+  {
+   "name": "Corpus del Habla de Baja California",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Mexicali"
+   },
+   "url": "https://www.redalyc.org/journal/5337/533786163008/html/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; border cities; do not merge city claims; licensing: portal access; licence unstated; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "portal access; licence unstated; aggregate only",
+   "independence": "border cities; do not merge city claims"
+  },
+  {
+   "name": "Radio UNAM podcast archive",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.radiopodcast.unam.mx/podcast/audio/46430",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; institutional register bias; licensing: UNAM copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "UNAM copyright; aggregate only",
+   "independence": "institutional register bias"
+  },
+  {
+   "name": "Radio UdeG Guadalajara",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.gaceta.udg.mx/radio-udeg-estrena-nueva-programacion/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local university radio; licensing: UdeG copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "UdeG copyright; aggregate only",
+   "independence": "local university radio"
+  },
+  {
+   "name": "Contacto Universitario UADY Mérida",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "http://podcasts.apple.com/ar/podcast/contacto-universitario-uady/id1585229479",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; institutional register; licensing: UADY copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "UADY copyright; aggregate only",
+   "independence": "institutional register"
+  },
+  {
+   "name": "Radio UV Xalapa",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Xalapa"
+   },
+   "url": "https://escuchario.semeescucha.es/podcast/radio-uv",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Xalapa not Veracruz port speech; licensing: UV copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "UV copyright; aggregate only",
+   "independence": "Xalapa not Veracruz port speech"
+  },
+  {
+   "name": "UdeG Guadalajara adolescent style thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://riudg.udg.mx//bitstream/20.500.12104/84086/1/MCUCSH10352FT.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; youth school register 2014; licensing: author authorised repository; aggregate/citation",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "author authorised repository; aggregate/citation",
+   "independence": "youth school register 2014"
+  },
+  {
+   "name": "UNAM Mérida sociolinguistic thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "https://ru.enallt.unam.mx/jspui/handle/ENALLT.UNAM/292",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Maya-origin everyday lexicon; licensing: CC noted variant verify",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "CC noted variant verify",
+   "independence": "Maya-origin everyday lexicon"
+  },
+  {
+   "name": "Guadalajara ey discourse marker article",
+   "type": "university-repository",
+   "format": "article",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://linguisticamexicana-amla.colmex.mx/index.php/Linguistica_mexicana/article/download/493/460/2956",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; SAME strand as PRESEEA corpora; not corroboration; licensing: CC BY-NC 4.0",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "CC BY-NC 4.0",
+   "independence": "SAME strand as PRESEEA corpora; not corroboration"
+  },
+  {
+   "name": "PRESEEA Buenos Aires corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://ojs.ual.es/ojs/index.php/ORALIA/article/view/6674",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent interviews if access verified; licensing: CC BY-NC-ND materials; access verify",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "CC BY-NC-ND materials; access verify",
+   "independence": "independent interviews if access verified"
+  },
+  {
+   "name": "CORdeBA Corpus de Buenos Aires UNLP",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "http://arcas.fahce.unlp.edu.ar/greenstone3/sites/localsite/collect/cordeba/index/assoc/cordeba_/Desc_001/9.dir/CordeBA_0019.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; spontaneous conversations consent metadata; licensing: public archive; licence unstated; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public archive; licence unstated; aggregate only",
+   "independence": "spontaneous conversations consent metadata"
+  },
+  {
+   "name": "Small World of Words Rioplatense norms",
+   "type": "linguistic-corpus",
+   "format": "dataset",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10017069/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; AR+UY pooled; no city claim without split; licensing: open access article; dataset terms verify",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open access article; dataset terms verify",
+   "independence": "AR+UY pooled; no city claim without split"
+  },
+  {
+   "name": "FM La Tribu Buenos Aires",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.ivoox.com/podcast-fm-la-tribu_sq_f1682412_2.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; long-running local voices; licensing: community radio copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "community radio copyright; aggregate only",
+   "independence": "long-running local voices"
+  },
+  {
+   "name": "Radio Eterogenia Córdoba",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://eterogenia.com.ar/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local cultural radio; licensing: public stream; no open licence",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public stream; no open licence",
+   "independence": "local cultural radio"
+  },
+  {
+   "name": "Radio U UNCUYO Mendoza podcasts",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://stream.uncuyo.edu.ar/podcast",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Mendocino voices; licensing: university stream; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "university stream; aggregate only",
+   "independence": "Mendocino voices"
+  },
+  {
+   "name": "Radio Universidad Tucumán",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AR",
+    "city": "San Miguel de Tucumán"
+   },
+   "url": "https://www.ivoox.com/podcast-podcast-radio-universidad-tucuman_sq_f11108676_1.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; fills Tucumán gap; licensing: university copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "university copyright; aggregate only",
+   "independence": "fills Tucumán gap"
+  },
+  {
+   "name": "Vesre rioplatense inversion article UNGS",
+   "type": "university-repository",
+   "format": "article",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://repositorio.ungs.edu.ar/bitstream/handle/UNGS/1981/Inversion.pdf?sequence=1&isAllowed=y",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; mechanism evidence; licensing: open repository; licence unstated",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open repository; licence unstated",
+   "independence": "mechanism evidence"
+  },
+  {
+   "name": "Sin un Luis Mendoza historical lexicon UNCuyo",
+   "type": "university-repository",
+   "format": "book",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://bdigital.uncu.edu.ar/ficha/16023",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; heritage layer only, not living; licensing: open record",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open record",
+   "independence": "heritage layer only, not living"
+  },
+  {
+   "name": "AusTalk Big Australian Speech Corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://arts.unimelb.edu.au/school-of-languages-and-linguistics/our-research/past-research-projects/austalk",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; 861 speakers 15 locations; licensing: registration + licence; no public download",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "registration + licence; no public download",
+   "independence": "861 speakers 15 locations"
+  },
+  {
+   "name": "Sydney Speaks Corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://datacommons.anu.edu.au/DataCommons/rest/display/anudc:6184?layout=def:display",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; city strata over time; licensing: approval + privacy conditions",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "approval + privacy conditions",
+   "independence": "city strata over time"
+  },
+  {
+   "name": "CoANZSE council spoken English corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://preview.aclanthology.org/manual-author-scripts/2022.alta-1.1.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; formal meetings ASR; frequency not slang; licensing: research use; video rights not cleared",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "research use; video rights not cleared",
+   "independence": "formal meetings ASR; frequency not slang"
+  },
+  {
+   "name": "Griffith Corpus Spoken Australian English",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://research-repository.griffith.edu.au/items/363f5959-0a75-45ce-9621-b40a3d87fe0e",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; city conversation; licensing: licence unstated; temporary availability",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "licence unstated; temporary availability",
+   "independence": "city conversation"
+  },
+  {
+   "name": "UWA Corpus English in Australia Perth",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://research-repository.uwa.edu.au/en/datasets/uwa-corpus-of-english-in-australia",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Perth 2011-2020; licensing: mediated access restrictions",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "mediated access restrictions",
+   "independence": "Perth 2011-2020"
+  },
+  {
+   "name": "Australian Radio Talkback Corpus ART",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://researchers.mq.edu.au/en/datasets/australian-radio-talkback-corpus-art",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; talkback callers 2004-06 dated naturalistic; licensing: CC-BY-4.0 record; verify licence file",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "CC-BY-4.0 record; verify licence file",
+   "independence": "talkback callers 2004-06 dated naturalistic"
+  },
+  {
+   "name": "ABC Radio Melbourne talkback",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.abc.net.au/radio/melbourne/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local callers pending listening; licensing: ABC copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "ABC copyright; aggregate only",
+   "independence": "local callers pending listening"
+  },
+  {
+   "name": "Triple R Breakfasters Melbourne",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.rrr.org.au/explore/podcasts/breakfasters",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; community voices; licensing: station copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "station copyright; aggregate only",
+   "independence": "community voices"
+  },
+  {
+   "name": "Edge Radio Hobart",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "AU",
+    "city": "Hobart"
+   },
+   "url": "https://www.edgeradio.org.au/guide/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; youth Tasmanian gap; licensing: station copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "station copyright; aggregate only",
+   "independence": "youth Tasmanian gap"
+  },
+  {
+   "name": "CBAA National Features Documentary Series",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://www.podcastrepublic.net/podcast/1438299940",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; episode city-tagged; transcribe per episode; licensing: producer copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "producer copyright; aggregate only",
+   "independence": "episode city-tagged; transcribe per episode"
+  },
+  {
+   "name": "Australian hypocoristics study",
+   "type": "university-repository",
+   "format": "article",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://pure.mpg.de/rest/items/item_2502704_1/component/file_2502703/content",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; national morphology; city is author base not claim; licensing: Elsevier rights; aggregate findings citation",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "Elsevier rights; aggregate findings citation",
+   "independence": "national morphology; city is author base not claim"
   }
  ],
  "weekly_search_queries": [
@@ -3657,6 +4320,15 @@
   "reels jerga {city}",
   "TikTok vocabulario {city}",
   "Facebook reel como hablamos {city}",
-  "YouTube slang {city} local creator"
+  "YouTube slang {city} local creator",
+  "corpus oral {city} universidad",
+  "PRESEEA {city} corpus",
+  "radio local {city} podcast entrevista",
+  "podcast {city} conversación local",
+  "tesis repositorio {city} habla local",
+  "linguistic corpus {city} spoken",
+  "community radio {city} talkback podcast",
+  "university repository {city} sociolinguistics thesis",
+  "menu signage market {city} local words photo evidence"
  ]
 }

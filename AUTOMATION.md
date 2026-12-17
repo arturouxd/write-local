@@ -70,3 +70,10 @@ Weekly queries: "music video {city} local artist slang",
 "video musical {city} artista local", "cancion {city} jerga local",
 "rap {city} local lyrics slang", "{city} band song local slang".
 Dashboard counts music videos separately and inside video totals, by country.
+
+## Source ecosystem (Dot proposal, critically filtered 2026-12-17)
+First three hunts integrated: linguistic corpora, local radio/podcasts, university repositories.
+Types: `linguistic-corpus`, `living-radio-podcast`, `university-repository`, reserved `everyday-visual`.
+Critical rule: registration is not value. Add only place-tagged, independent, licensable-for-aggregate-analysis sources that fill a gap; gateways, recycled lists, same-corpus derivative papers, historical-only and licence-blocked items are deferred/rejected in SOURCE-ECOSYSTEM-2026-12-17.md, not inflated into counts. Derivative analysis of a corpus is the SAME evidence strand, never corroboration. Radio/podcast = pending until listened/transcribed aggregate; corpora = query aggregates only unless licence clearly allows more; dated layers never prove current use alone.
+Everyday visual dimension (menus, signage, markets, local ads): design recorded, collection NOT started. Future contributor photo needs explicit consent, place/date/context, no faces/plates/private data, business copyright respected, aggregate words only, reviewer confirmation. Type reserved so dashboard shows honest zero.
+Weekly queries include corpus/radio/podcast/university/everyday-visual per city.

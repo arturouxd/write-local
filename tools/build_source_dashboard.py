@@ -179,6 +179,9 @@ def summarise(registry, queue, evidence, trust):
     summary["music_videos_checked"] = sum(1 for s in music if state_of(s) == "checked")
     summary["music_videos_pending"] = sum(1 for s in music if state_of(s) == "pending")
     summary["music_videos_by_country"] = {c: sum(1 for s in music if c in countries_of(s)) for c in geo}
+    for key, typ in [("corpora","linguistic-corpus"),("radio_podcasts","living-radio-podcast"),("university_repositories","university-repository"),("everyday_visual","everyday-visual")]:
+        items=[s for s in registry if s.get("type")==typ]
+        summary[key]=len(items); summary[key+"_checked"]=sum(1 for s in items if state_of(s)=="checked"); summary[key+"_pending"]=sum(1 for s in items if state_of(s)=="pending")
     summary["pdfs"] = sum(1 for s in registry if fmt_of(s) == "pdf")
     summary["docs_pdfs"] = sum(1 for s in registry if fmt_of(s) in ("doc", "pdf"))
     return summary
@@ -266,6 +269,10 @@ def render(summary, registry):
         "pending and excluded are different conditions and stay separate.</li>"
         f"<li><b>Neighbourhood-level coverage: {esc(pri['neighbourhood_coverage'])}</b> — "
         "we claim country and city depth only where evidence supports it.</li>"
+        f"<li><b>Source ecosystem:</b> {summary.get('corpora_checked',0)}/{summary.get('corpora',0)} corpora checked, "
+        f"{summary.get('radio_podcasts_checked',0)}/{summary.get('radio_podcasts',0)} radio/podcasts checked (rest pending listening), "
+        f"{summary.get('university_repositories_checked',0)}/{summary.get('university_repositories',0)} university repositories checked, "
+        f"{summary.get('everyday_visual',0)} everyday-visual sources yet (design recorded, contributor photos need consent/location/privacy rules before collection).</li>"
         f"<li><b>Human validation is the thinnest layer</b> — reviewer recruitment in the "
         "places above matters more than registering more sources.</li></ul></section>")
 
