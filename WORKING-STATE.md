@@ -51,3 +51,7 @@ Risks: behavioral instruction, no hard technical lock; repo governance update aw
 Next: Dot opinion v67, Arturo approve/hold push.
 Compliance: Constitution verified; prior decisions preserved; dependencies assessed; functionality protected; tests N/A; risks/history documented.
 
+
+2026-12-17 | Takeshi | Music videos added to hunt, v68 preview not pushed | Arturo direction
+Sources 175 (45 music EC11 MX12 AR12 AU10, all pending listening, metadata only, no lyrics), queue 230, dashboard music counts, weekly queries+cron updated. Tests regression 212 PASS, dashboard 30, simulation 21/21, eval 30/30, self-audit 545/545, backbone connected. Zip write-local-v68.zip + Dot Drive package. Next Arturo push approval; listening pass later.
+Compliance verified; risks pending-listening documented; history preserved.
