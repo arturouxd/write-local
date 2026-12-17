@@ -1,5 +1,11 @@
 """Bug Audit 01 regression gate. No production submissions."""
-import pathlib, re, sys
+import pathlib, re, sys, subprocess, tempfile, os
+def run_node(script):
+    fd,path=tempfile.mkstemp(suffix=".js")
+    try:
+        os.write(fd,script.encode()); os.close(fd); subprocess.run(["node",path],check=True)
+    finally:
+        os.unlink(path)
 root=pathlib.Path(__file__).resolve().parent.parent
 rev=(root/"reviewer.html").read_text(); srv=(root/"server.py").read_text()
 checks=[
@@ -45,7 +51,7 @@ if shutil.which("node"):
       "const cases="+json.dumps([[list(c),w] for c,w in cases])+";"+\
       "const document={getElementById:()=>({value:'Cuenca'})};const state2=state;"+\
       "for(const [[c,city,t],w] of cases){if(isDone(c,city,t)!==w){console.error('FAIL',c,city,t);process.exit(1)}}console.log('node comeback simulation passed')"
-    subprocess.run(["node","-e",script],check=True)
+    run_node(script)
 print("comeback regression passed")
 
 # Grade more (Arturo Dec 16): all-graded state stays quiet by default, with a
@@ -85,7 +91,7 @@ if shutil.which("node"):
         "if(gradeBox.innerHTML.includes('Localized one')){console.error('FAIL hide re-grade');process.exit(1)}"
         "console.log('node grade-more simulation passed')"
     )
-    subprocess.run(["node", "-e", script], check=True)
+    run_node(script)
 print("grade-more regression passed")
 
 # v59 reviewer bug hunt (before real people test): first-visit country,
@@ -164,7 +170,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v59 journey simulation passed");
 })();
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
 print("v59 reviewer journey regression passed")
 
 # v60 Dot V59 blockers 1-10 (spec: V59-reviewer-blockers-regression-spec)
@@ -250,7 +256,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node Dot v60 scenarios passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
 # Server: free-text strip without consent + idempotency dedupe (mocked GitHub)
 import importlib.util, io, json as _json, os as _os
 _os.environ["GITHUB_ISSUES_TOKEN"] = "test-token-not-real"
@@ -360,7 +366,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node Pip v61 journey passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
 # Server v61: Sometimes/Other/who accepted, bad who 400, notes stripped private
 code, payload = srv_mod.submit_review({
     "country": "Ecuador", "city": "Cuenca", "public_consent": False,
@@ -431,7 +437,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v62 journey passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
 # Server v62: stale who dropped, wrong-country grade 400, age prefer kept
 code, payload = srv_mod.submit_review({
     "country": "Ecuador", "city": "Cuenca", "public_consent": True,
@@ -584,7 +590,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v63 Dot Bug Hunt 03 passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
 print("v63 Dot Bug Hunt 03 regression passed")
 
 # v64 Dot Bug Hunt 04 BUG-025..032 + academic schema boundary
@@ -727,7 +733,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v64 Dot Bug Hunt 04 passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
 print("v64 Dot Bug Hunt 04 regression passed")
 
 # v65 Dot Bug Hunt 05 BUG-033..038
@@ -864,7 +870,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v65 reviewer passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
     acad_tests = r"""
 (async()=>{
  const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v65 academic",m)};
@@ -892,7 +898,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v65 academic passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + acad_js + acad_tests], check=True)
+    run_node(harness + acad_js + acad_tests)
 print("v65 Dot Bug Hunt 05 regression passed")
 
 
@@ -1054,7 +1060,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v66 reviewer passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+    run_node(harness + main_js + tests)
     acad_tests = r"""
 (async()=>{
  const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v66 academic",m)};
@@ -1085,5 +1091,13 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  console.log("node v66 academic passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-    subprocess.run(["node", "-e", harness + acad_js + acad_tests], check=True)
+    run_node(harness + acad_js + acad_tests)
 print("v66 Dot Bug Hunt 06 regression passed")
+
+# Source hunt 2026-12-17: dashboard counts derived, city filter, quorum honesty
+dash=json.load(open(root/"data/source-dashboard-summary.json")); reg=json.load(open(root/"data/sources-registry.json"))["sources"]
+assert dash["sources"]==len(reg) and dash["videos"]==sum(1 for s in reg if s.get("format")=="video")
+assert "ec===city" in rev, "city-specific candidates must not show to other cities"
+qe=json.load(open(root/"data/quorum-evidence.json"))["evidence"]
+assert {e["word"] for e in qe if e["living_use"]=="corroborated"}>={"manso","pandito"}
+print("PASS source hunt dashboard/city-filter/quorum")

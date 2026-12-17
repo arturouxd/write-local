@@ -52,3 +52,4 @@ Missing / next thinking:
 - Design/process stays: approved design implemented exactly (DESIGN.md), preview before site changes, never present demo data as real, every bug becomes a regression test.
 - Roles stay: Dot owns visual/UX, Takeshi owns technical/integrity, Arturo decides; no new direction or features without Arturo; every change checked against NORTH.md.
 - Future bug-hunt emails include the fundamental principles, connecting technical findings to the North Star (Arturo request, 2026-12-17 email).
+- Source hunt 2026-12-17 follow-ups: transcribe/capture 31 pending videos/carousels before quorum use; reviewer volume now main missing input; city batches for MX/AR/AU regions need local reviewers per city; AU still reviewer/exam only in engine.

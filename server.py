@@ -122,6 +122,10 @@ def _load_inventory():
             seed = json.loads((base / fname).read_text(encoding="utf-8"))
             terms[country] = {e["term"] for e in seed
                               if e.get("classification_if_mismatched") != "CULTURAL RISK"}
+        queue = json.loads((base / "candidate-queue.json").read_text(encoding="utf-8"))
+        _names = {"EC": "Ecuador", "MX": "Mexico", "AR": "Argentina", "AU": "Australia"}
+        for e in queue.get("candidates", []):
+            terms.setdefault(_names[e["place"]["country"]], set()).add(e["term"])
         exam = json.loads((base / "grade-exam.json").read_text(encoding="utf-8"))
         grades = {e["id"]: e["country"] for e in exam["items"]}
     except Exception:

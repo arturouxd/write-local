@@ -2,6 +2,44 @@
  "generated": "connect_loop",
  "evidence": [
   {
+   "word": "manso",
+   "videos": 3,
+   "creators": [
+    "El Nueve / Feli Nobili",
+    "Marcelo Ginart",
+    "Turismo Mendoza"
+   ],
+   "places": [
+    "AR/Mendoza"
+   ],
+   "urls": [
+    "https://www.elnueve.com/dijo-que-los-mendocinos-hablan-raro-y-estallo-en-las-redes-sociales",
+    "https://www.instagram.com/reel/DPole6jjQ8h/",
+    "https://www.instagram.com/reel/DY6viX-IRYd/"
+   ],
+   "living_use": "corroborated",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "pandito",
+   "videos": 3,
+   "creators": [
+    "El Nueve / Feli Nobili",
+    "Marcelo Ginart",
+    "Turismo Mendoza"
+   ],
+   "places": [
+    "AR/Mendoza"
+   ],
+   "urls": [
+    "https://www.elnueve.com/dijo-que-los-mendocinos-hablan-raro-y-estallo-en-las-redes-sociales",
+    "https://www.instagram.com/reel/DPole6jjQ8h/",
+    "https://www.instagram.com/reel/DY6viX-IRYd/"
+   ],
+   "living_use": "corroborated",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
    "word": "chulla",
    "videos": 2,
    "creators": [
@@ -12,17 +50,40 @@
     "EC/",
     "EC/Quito"
    ],
+   "urls": [],
    "living_use": "candidate",
    "rule": "3+ independent videos, 2+ creators, same place"
   },
   {
-   "word": "chompa",
-   "videos": 1,
+   "word": "pororó",
+   "videos": 2,
    "creators": [
-    "@nicolasrmunoz"
+    "Flor Sciangula",
+    "Radio Rivadavia Rosario"
    ],
    "places": [
-    "EC/"
+    "AR/Rosario"
+   ],
+   "urls": [
+    "https://www.instagram.com/reel/DVqh6-mj7MC/",
+    "https://www.instagram.com/reel/Dd2PoUnz46e/"
+   ],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "topar",
+   "videos": 2,
+   "creators": [
+    "Marcelo Ginart",
+    "Turismo Mendoza"
+   ],
+   "places": [
+    "AR/Mendoza"
+   ],
+   "urls": [
+    "https://www.instagram.com/reel/DPole6jjQ8h/",
+    "https://www.instagram.com/reel/DY6viX-IRYd/"
    ],
    "living_use": "candidate",
    "rule": "3+ independent videos, 2+ creators, same place"
@@ -36,17 +97,60 @@
    "places": [
     "EC/"
    ],
+   "urls": [],
    "living_use": "candidate",
    "rule": "3+ independent videos, 2+ creators, same place"
   },
   {
-   "word": "pana",
+   "word": "chance",
+   "videos": 1,
+   "creators": [
+    "El Universo"
+   ],
+   "places": [
+    "EC/Quito"
+   ],
+   "urls": [],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "chompa",
    "videos": 1,
    "creators": [
     "@nicolasrmunoz"
    ],
    "places": [
     "EC/"
+   ],
+   "urls": [],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "chuta",
+   "videos": 1,
+   "creators": [
+    "El Universo"
+   ],
+   "places": [
+    "EC/Quito"
+   ],
+   "urls": [],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "fritz",
+   "videos": 1,
+   "creators": [
+    "AFL / Adelaide Crows"
+   ],
+   "places": [
+    "AU/Adelaide"
+   ],
+   "urls": [
+    "https://www.instagram.com/reel/DIOTb5KS7a7/"
    ],
    "living_use": "candidate",
    "rule": "3+ independent videos, 2+ creators, same place"
@@ -60,6 +164,125 @@
    "places": [
     "EC/Quito"
    ],
+   "urls": [],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "pana",
+   "videos": 1,
+   "creators": [
+    "@nicolasrmunoz"
+   ],
+   "places": [
+    "EC/"
+   ],
+   "urls": [],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "posta",
+   "videos": 1,
+   "creators": [
+    "Hola Spanish"
+   ],
+   "places": [
+    "AR/"
+   ],
+   "urls": [
+    "https://www.youtube.com/watch?v=oXyJALhHKwU"
+   ],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "pritiau",
+   "videos": 1,
+   "creators": [
+    "Canal 10 Córdoba"
+   ],
+   "places": [
+    "AR/Córdoba"
+   ],
+   "urls": [
+    "https://www.facebook.com/reel/1085010717633180/"
+   ],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "pururú",
+   "videos": 1,
+   "creators": [
+    "Canal 10 Córdoba"
+   ],
+   "places": [
+    "AR/Córdoba"
+   ],
+   "urls": [
+    "https://www.facebook.com/reel/1085010717633180/"
+   ],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "spit the dummy",
+   "videos": 1,
+   "creators": [
+    "Monty Franklin"
+   ],
+   "places": [
+    "AU/"
+   ],
+   "urls": [
+    "https://www.instagram.com/reel/DIRpHBlxv9N/"
+   ],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "sticky beak",
+   "videos": 1,
+   "creators": [
+    "Monty Franklin"
+   ],
+   "places": [
+    "AU/"
+   ],
+   "urls": [
+    "https://www.instagram.com/reel/DIRpHBlxv9N/"
+   ],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "Stobie pole",
+   "videos": 1,
+   "creators": [
+    "AFL / Adelaide Crows"
+   ],
+   "places": [
+    "AU/Adelaide"
+   ],
+   "urls": [
+    "https://www.instagram.com/reel/DIOTb5KS7a7/"
+   ],
+   "living_use": "candidate",
+   "rule": "3+ independent videos, 2+ creators, same place"
+  },
+  {
+   "word": "tracky-daks",
+   "videos": 1,
+   "creators": [
+    "Aussie English"
+   ],
+   "places": [
+    "AU/Melbourne"
+   ],
+   "urls": [
+    "https://aussieenglish.com.au/podcast/ae-1309-28-aussie-slang-words-foreigners-dont-understand"
+   ],
    "living_use": "candidate",
    "rule": "3+ independent videos, 2+ creators, same place"
   },
@@ -72,30 +295,7 @@
    "places": [
     "EC/Quito"
    ],
-   "living_use": "candidate",
-   "rule": "3+ independent videos, 2+ creators, same place"
-  },
-  {
-   "word": "chuta",
-   "videos": 1,
-   "creators": [
-    "El Universo"
-   ],
-   "places": [
-    "EC/Quito"
-   ],
-   "living_use": "candidate",
-   "rule": "3+ independent videos, 2+ creators, same place"
-  },
-  {
-   "word": "chance",
-   "videos": 1,
-   "creators": [
-    "El Universo"
-   ],
-   "places": [
-    "EC/Quito"
-   ],
+   "urls": [],
    "living_use": "candidate",
    "rule": "3+ independent videos, 2+ creators, same place"
   }

@@ -9,7 +9,8 @@
    },
    "url": "https://www.cuenca.gob.ec/system/files/diccionario%20morlaco-%20cuencanizate.pdf",
    "trust": "high",
-   "status": "checked 2026-12-15, ~150 entries, filter before ingest"
+   "status": "checked 2026-12-15, ~150 entries, filter before ingest",
+   "format": "pdf"
   },
   {
    "name": "DAE Diccionario academico de ecuatorianismos",
@@ -18,7 +19,8 @@
     "country": "EC"
    },
    "trust": "high",
-   "status": "partial online"
+   "status": "partial online",
+   "format": "doc"
   },
   {
    "name": "ASALE Diccionario de americanismos",
@@ -27,7 +29,8 @@
     "country": "EC/MX/AR"
    },
    "trust": "high",
-   "status": "spotty"
+   "status": "spotty",
+   "format": "doc"
   },
   {
    "name": "Instagram reel DfZwikOvzYs",
@@ -38,7 +41,8 @@
    },
    "url": "https://www.instagram.com/reel/DfZwikOvzYs/",
    "trust": "candidate",
-   "status": "shared by Arturo 2026-12-15, vocabulario tipico"
+   "status": "shared by Arturo 2026-12-15, vocabulario tipico",
+   "format": "video"
   },
   {
    "name": "Facebook watch 1690466009345929",
@@ -48,7 +52,8 @@
    },
    "url": "https://www.facebook.com/watch/?v=1690466009345929",
    "trust": "candidate",
-   "status": "shared by Arturo 2026-12-15"
+   "status": "shared by Arturo 2026-12-15",
+   "format": "video"
   },
   {
    "name": "TikTok @sebasshotss 7341638042035178757",
@@ -58,7 +63,8 @@
    },
    "url": "https://www.tiktok.com/@sebasshotss/video/7341638042035178757",
    "trust": "candidate",
-   "status": "shared by Arturo 2026-12-15"
+   "status": "shared by Arturo 2026-12-15",
+   "format": "video"
   },
   {
    "name": "TikTok @joviacosta 7120355022528892166",
@@ -69,7 +75,8 @@
    },
    "url": "https://www.tiktok.com/@joviacosta/video/7120355022528892166",
    "trust": "candidate",
-   "status": "shared by Arturo via reviewer SEND 2026-12-15, weekly pipeline"
+   "status": "shared by Arturo via reviewer SEND 2026-12-15, weekly pipeline",
+   "format": "video"
   },
   {
    "name": "El Mexiconario (Algarabía, estado por estado)",
@@ -79,7 +86,9 @@
    },
    "url": "https://www.penguinlibros.com/us/tematicas/188671-libro-el-mexiconario-9786073184168/fragmento",
    "trust": "high",
-   "status": "found 2026-12-15 source hunt, state-level mexicanismos, fragment public"
+   "status": "found 2026-12-15 source hunt, state-level mexicanismos, fragment public",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15"
   },
   {
    "name": "Diccionario Popular Mexicano",
@@ -89,7 +98,9 @@
    },
    "url": "https://es.scribd.com/doc/52598755/DICCIONARIO-POPULAR-MEXICANO",
    "trust": "candidate",
-   "status": "found 2026-12-15, popular register, filter dated/vulgar"
+   "status": "found 2026-12-15, popular register, filter dated/vulgar",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15"
   },
   {
    "name": "Diccionario lunfardo argentino 114 voces",
@@ -100,7 +111,9 @@
    },
    "url": "https://gofluentacademy.com/argentinismos/lunfardo/",
    "trust": "candidate",
-   "status": "found 2026-12-15, meaning+example+origin, vesre marked"
+   "status": "found 2026-12-15, meaning+example+origin, vesre marked",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15"
   },
   {
    "name": "Diccionario de Lunfardo (La Gazeta Federal)",
@@ -111,7 +124,9 @@
    },
    "url": "https://www.lagazeta.com.ar/lunfardo.htm",
    "trust": "candidate",
-   "status": "found 2026-12-15, large historical, filter dated"
+   "status": "found 2026-12-15, large historical, filter dated",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15"
   },
   {
    "name": "Diccionario quiteño ¿Qué más, ve? (Prensa Mercosur)",
@@ -122,7 +137,9 @@
    },
    "url": "https://prensamercosur.org/2026/11/29/que-mas-ve-un-diccionario-del-quito-que-se-escucha-en-la-calle/",
    "trust": "candidate",
-   "status": "found 2026-12-15, recent Nov 2026, Quito expressions"
+   "status": "found 2026-12-15, recent Nov 2026, Quito expressions",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15"
   },
   {
    "name": "Diccionario de palabras guayaquileñas",
@@ -133,7 +150,9 @@
    },
    "url": "https://es.scribd.com/document/629596748/100829",
    "trust": "candidate",
-   "status": "found 2026-12-15, Guayaquil layer, filter derogatory"
+   "status": "found 2026-12-15, Guayaquil layer, filter derogatory",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15"
   },
   {
    "name": "Vocabulario guayaco ESPOL blog",
@@ -144,7 +163,8 @@
    },
    "url": "https://blog.espol.edu.ec/econde/page/2/",
    "trust": "candidate",
-   "status": "found 2026-12-15, natural register, vulgar filter"
+   "status": "found 2026-12-15, natural register, vulgar filter",
+   "format": "doc"
   },
   {
    "name": "Victoria University Australian slang dictionary",
@@ -154,7 +174,8 @@
    },
    "url": "https://www.vu.edu.au/about-vu/news-events/vu-blog/australian-slang-dictionary",
    "trust": "high",
-   "status": "burst hunt 2026-12-15 new place Australia"
+   "status": "burst hunt 2026-12-15 new place Australia",
+   "format": "doc"
   },
   {
    "name": "IDP 100 Australian slang words",
@@ -164,7 +185,8 @@
    },
    "url": "https://ielts.idp.com/mauritius/about/news-and-articles/article-australian-slang-words-phrases",
    "trust": "candidate",
-   "status": "burst hunt 2026-12-15"
+   "status": "burst hunt 2026-12-15",
+   "format": "doc"
   },
   {
    "name": "mmmEnglish How to understand Australians video",
@@ -174,7 +196,8 @@
    },
    "url": "https://videodb.org/how-to-understand-australians-slang-words-expressions/146LrIJ84Jk",
    "trust": "candidate",
-   "status": "burst hunt 2026-12-15, Emma Australian creator, 40 expressions"
+   "status": "burst hunt 2026-12-15, Emma Australian creator, 40 expressions",
+   "format": "video"
   },
   {
    "name": "Aussie English AE482 50 slang words video/podcast",
@@ -184,7 +207,8 @@
    },
    "url": "https://aussieenglish.com.au/podcast/ae-482-50-australian-slang-words-you-need-to-learn",
    "trust": "candidate",
-   "status": "burst hunt 2026-12-15, transcript public"
+   "status": "burst hunt 2026-12-15, transcript public",
+   "format": "video"
   },
   {
    "name": "Sydney Tours 380 word slang dictionary",
@@ -195,7 +219,1440 @@
    },
    "url": "https://www.sydney-tours.com.au/australian-slang/",
    "trust": "candidate",
-   "status": "burst hunt 2026-12-15, filter dated/stereotype"
+   "status": "burst hunt 2026-12-15, filter dated/stereotype",
+   "format": "doc"
+  },
+  {
+   "name": "La lengua morlaca catalogue 2024",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://biblioteca.cuenca.gob.ec/opac_css/index.php?lvl=notice_display&id=84791",
+   "trust": "high",
+   "status": "checked 2026-12-17 catalogue; print book not full text",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Los términos cuencanos son publicados en un libro",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.uazuay.edu.ec/prensa/los-terminos-cuencanos-son-publicados-en-un-libro",
+   "trust": "high",
+   "status": "checked 2026-12-17; dated press summary",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario del lenguaje juvenil Cuenca",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.academia.edu/61052200/Diccionario_del_lenguaje_juvenil",
+   "trust": "high",
+   "status": "checked 2026-12-17 metadata; youth slang filter",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Expresiones del habla actual de Cuenca",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://islas.uclv.edu.cu/index.php/islas/es/article/download/1571/1194?inline=1",
+   "trust": "high",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Jerga juvenil y alcohol Cuenca",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0719-32622022000100020",
+   "trust": "high",
+   "status": "checked 2026-12-17; alcohol/youth domain only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Cuenca el plan más gara Ecuador Travel",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://ecuador.travel/feriado-en-cuenca/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; tourism simplification",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "De gara a chendo Notimercio",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://notimercio.ec/2026/11/03/de-gara-a-chendo-las-palabras-con-las-que-cuenca-cuenta-su-identidad/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; derivative media one strand",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Lengua Morlaca Cascaritas carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.instagram.com/p/DeiFvLUmsZg/",
+   "trust": "candidate",
+   "status": "pending transcript/on-screen capture; comedy insults flagged",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Vocabulario Cuenca de antaño Memorias Morlaquía",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.facebook.com/reel/740435948906366/",
+   "trust": "candidate",
+   "status": "pending transcript; heritage/dated risk",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "En Cuenca se habla con identidad Banco Central",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.instagram.com/reel/DfSUskeh_tX/",
+   "trust": "candidate",
+   "status": "pending transcript; institutional script",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Cinco palabras que solo un quiteño entiende PUCE",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://conexion.puce.edu.ec/quitenismos-terminos-quito-significado/",
+   "trust": "high",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Chulla vida diccionario quiteños Nueva Mujer",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.nuevamujer.com/ecuador/2026/11/30/chulla-vida-el-diccionario-basico-para-entender-a-los-quitenos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; listicle Sierra-wide risk",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Manual para entender al quiteño El Comercio",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.instagram.com/reel/DR7cXhakUp6/",
+   "trust": "candidate",
+   "status": "pending transcript; sponsored comedy",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Frases que te delatan como quiteño Municipio Quito",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.facebook.com/MunicipioQuito/posts/pfbid026v2dX9bnCzLoxqyrZPyKF73nysTeDAQfpBNbA9ARyTRWBEwtBGstH85uWaXCxfJzl",
+   "trust": "candidate",
+   "status": "pending transcript/on-screen capture; municipal campaign",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Tabú y eufemismo habla quiteña",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://pdfs.semanticscholar.org/6652/94277bccf8b4c7415e839281f679d8cb4181.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; taboo/register warnings",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Achachay qué frío ve marcador discursivo",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.researchgate.net/publication/371627740_Achachay_que_frio_ve_Subjetivizacion_de_'ve'_como_un_marcador_discursivo/fulltext/648d22b495bbbe0c6ecd6dc3/Achachay-que-frio-ve-Subjetivizacion-de-ve-como-un-marcador-discursivo.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; informal ve",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Quiteño Pocho YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.youtube.com/watch?v=HSLGASGnIi0",
+   "trust": "candidate",
+   "status": "pending transcript; dated 2014 comedy",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Qué tan guayaco eres Ruth del Salto",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.instagram.com/reel/DMf-J3bNMe7/",
+   "trust": "candidate",
+   "status": "pending transcript; pride comedy",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "11 expresiones Guayaquil Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated travel listicle",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Mini guía español guayacos Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://matadornetwork.com/es/mini-guia-para-entender-el-raro-espanol-de-los-guayacos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; stereotype/vulgar filter",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "La identidad del guayaco Radio Futura",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.radiofutura-fm.com/la-identidad-del-guayaco/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; identity essay",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Modismos Facebook Guayaquil UPS thesis",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://dspace.ups.edu.ec/bitstream/123456789/22772/1/UPS-GT003798.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; meme-community bias",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario del guayaco Shirley EY YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.youtube.com/watch?v=A0XKXDFHaY8",
+   "trust": "candidate",
+   "status": "pending transcript; creator place unverified",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Guayaquileño de Cepa Gigio Show",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.youtube.com/watch?v=YglU-2g5yPw",
+   "trust": "candidate",
+   "status": "pending transcript; song/comedy profanity",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario del español ecuatoriano Miño-Garcés",
+   "type": "reference",
+   "format": "book",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://es.everand.com/book/482033793/Diccionario-del-espanol-ecuatoriano-Espanol-del-Ecuador-Espanol-de-Espana",
+   "trust": "high",
+   "status": "checked 2026-12-17 preview; paywalled national scope",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Ministerio Turismo Ecuador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://vivecuador.com/html2/esp/diccionario.htm",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated tourism derogatory labels warning only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "10 cosas cuencanos explicar Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://matadornetwork.com/es/cosas-que-los-cuencanos-les-tenemos-que-explicar-los-de-afuera/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated travel",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Lenguaje cuencano redes sociales SciELO",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "http://books.scielo.org/id/c2j3b/pdf/torres-9789978105771-06.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; social corpus aggregate",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras cuencanas Patty Azan MKB",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.facebook.com/reel/2068453856986722/",
+   "trust": "candidate",
+   "status": "pending transcript; summary terms only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario del español de México Colmex",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://dem.colmex.mx/Citar",
+   "trust": "high",
+   "status": "checked 2026-12-17; copyrighted verification only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Corpus español mexicano contemporáneo II",
+   "type": "reference",
+   "format": "corpus",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://cemcii.colmex.mx/",
+   "trust": "high",
+   "status": "checked 2026-12-17; aggregate queries only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario de mexicanismos Academia Mexicana 2010",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://biblioteca.semarnat.gob.mx/janium/Documentos/Ciga/Libros2011/CD000513.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; copyrighted reference only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario breve de mexicanismos 2001",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://commonweb.unifr.ch/artsdean/pub/gestens/f/as/files/4740/29492_142951.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; dated historical",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Regionalismos de México TripleTrad",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.tripletrad.com.mx/regionalismos-de-mexico/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; search trends not speech",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "El lunfardo y los mexicanismos UNAM",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://revistas.unam.mx/index.php/archipielago/article/download/80876/71253/240046",
+   "trust": "high",
+   "status": "checked 2026-12-17; comparative",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario diferencial español Sonora thesis",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX",
+    "city": "Sonora"
+   },
+   "url": "https://tesiunamdocumentos.dgb.unam.mx/pd2006/0606769/0606769.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; older academic",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Sonorense 2006",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX",
+    "city": "Sonora"
+   },
+   "url": "https://ia800605.us.archive.org/4/items/DiccionarioSonorense2006/Diccionario_Sonorense_2006-12-22.pdf",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; community humorous",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario breve español yucateco",
+   "type": "reference",
+   "format": "book",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://es.everand.com/book/669799022/Diccionario-breve-del-espanol-yucateco",
+   "trust": "high",
+   "status": "checked 2026-12-17 preview; paywalled",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Real Xla Academia Yucateca",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://felipehoma.blogspot.com/2011/08/diccionario-de-la-real-xla-academia.html",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; community list recycling risk",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Frases clásicas chilangas Chilango",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "http://www.chilango.com/ocio/frases-clasicas-chilangas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; retro recognition risk",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Guía cosas dicen chilangos Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://matadornetwork.com/es/cosas-que-dicen-los-chilangos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; travel simplification",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "15 Chilango Phrases Babbel",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.babbel.com/learn-spanish/upper-intermediate/chilango-phrases",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; commercial learner",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras frases yucatecos Descubro",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "https://descubro.mx/frases-de-yucatecos-palabras/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; listicle recycling",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario jarocho E-Consulta Veracruz",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://historico.e-veracruz.mx/nota/2021-09-12/veracruz/si-no-eres-jarocho-este-diccionario-es-para-ti",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; syndicated copies one strand",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario jarocho El Momento Veracruz",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://elmomentoveracruz.mx/2025/11/14/estas-son-las-palabras-tipicas-que-todo-jarocho-dice-y-su-significado/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; overlap weak independence",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Breve diccionario tapatío-chilango",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.chilango.com/general/converse-facilmente-con-sus-amigos-de-guanatos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Tapatío Zona Guadalajara",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://zonaguadalajara.com/diccionario-tapatio/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; SEO overlap",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras regias Monterrey Casa en MTY",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.casaenmty.com/blog/palabras-regias-como-hablan-en-monterrey",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; northern not city-only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Expresiones regios Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://matadornetwork.com/es/expresiones-que-solo-los-regios-entendemos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; older humor",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Vocabulario Tijuanense transcript",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX",
+    "city": "Tijuana"
+   },
+   "url": "https://cultureandlanguagecenter.com/wp-content/uploads/2021/06/Transcripcion-–-Vocabulario-Tijuanense-101.pdf",
+   "trust": "candidate",
+   "status": "checked 2026-12-17 transcript; terms only no dialogue",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Vocablos identidad transfronteriza TJ-SD",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Tijuana"
+   },
+   "url": "https://www.sandiegored.com/es/opiniones/230829/Vocablos-que-aportan-una-identidad-unica-a-nuestra-region-transfronteriza-TJSD/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; opinion Baja contrasts",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Frases palabras chiapanecas",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Chiapas"
+   },
+   "url": "https://www.soychiapanecote.com/frases-chiapanecas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; regional variation",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras usadas en Chiapas",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Chiapas"
+   },
+   "url": "https://www.visitachiapas.com.mx/palabras-usadas-en-chiapas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; older tourism overlap",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Culichi reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Culiacán"
+   },
+   "url": "https://www.instagram.com/reel/DY-xrjfxZnf/",
+   "trust": "candidate",
+   "status": "pending transcript; public figure",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Sinaloa northwest visual glossary carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "MX",
+    "city": "Sinaloa"
+   },
+   "url": "https://www.facebook.com/lahuertaysusalrededores/posts/pfbid0BDDy3qQSdyxoQUfGfGMLJpLtLB358QTb8jHqdb9MUx3iEr6DsVZieR1MH7zS1f2el",
+   "trust": "candidate",
+   "status": "pending transcript/on-screen capture; northwest overlap disputed",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Regio slang reel Mike Flores",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.instagram.com/reel/DbvecWaDtck/",
+   "trust": "candidate",
+   "status": "pending transcript; performative",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Manual lenguaje tapatío Gobierno Jalisco",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.instagram.com/reel/DZnoLWDDnmL/",
+   "trust": "candidate",
+   "status": "pending transcript; tourism challenged terms",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "15 frases Tijuana carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "MX",
+    "city": "Tijuana"
+   },
+   "url": "https://www.instagram.com/p/DWIo4lHFPb9/",
+   "trust": "candidate",
+   "status": "pending on-screen capture; generational dispute",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Expresiones Oaxaqueñas carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "MX",
+    "city": "Oaxaca"
+   },
+   "url": "https://www.instagram.com/p/DfUuWjAoHVn/",
+   "trust": "candidate",
+   "status": "pending on-screen capture; political format",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Chilangoñario Algarabía reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.facebook.com/reel/1619311602763312/",
+   "trust": "candidate",
+   "status": "pending transcript; same publisher family flag",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Si fueras de barrio Alex Guizar",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.instagram.com/reel/DOHqTHLiakt/",
+   "trust": "candidate",
+   "status": "pending transcript; class satire authenticity disputed",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "20 dichos antiguos México YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.youtube.com/watch?v=k8sG504Z60s",
+   "trust": "candidate",
+   "status": "pending transcript; creator unverified",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "12 acentos de México YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.youtube.com/watch?v=0khQkLTsXcQ",
+   "trust": "candidate",
+   "status": "pending transcript; secondary synthesis",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Lunfardo palabras diario Cultura Argentina",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.cultura.gob.ar/en-el-dia-del-lunfardo-conoce-de-donde-vienen-muchas-de-las-palabras-que-usamos-a-diario_4604/",
+   "trust": "high",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Academia Porteña Lunfardo Cultura Argentina",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.cultura.gob.ar/un-dia-como-hoy-hace-58-anos-se-fundaba-la-academia-portena-del-lunfar-9923/",
+   "trust": "high",
+   "status": "checked 2026-12-17; youth forms may fade",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Academia Argentina Letras BID102 DiLA",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AR"
+   },
+   "url": "http://www.aal.edu.ar/BID/bid102.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17 pointer not full dictionary",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Lunfardo Words Mansana",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://mansana.com.ar/guides/lunfardo-words",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; learner guide register notes",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Argentinismos Vamos Spanish",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR"
+   },
+   "url": "https://vamospanish.com/es/discover/modismos-espanoles-expresiones-coloquiales-en-argentina/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; voseo/register",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Argentine Spanish secrets Hola Spanish",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR"
+   },
+   "url": "https://www.youtube.com/watch?v=oXyJALhHKwU",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; learner simplification",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario Lunfardo tango.blue",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://tango.blue/es/lunfardo/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated tango layer",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Radiografía idioma cordobés UNC",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://unciencia.unc.edu.ar/lenguas/una-radiografia-del-idioma-cordobes/",
+   "trust": "high",
+   "status": "checked 2026-12-17; 96 interviews",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Las Hablas de Córdoba escuelas PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://villamariaeducativa.ar/wp-content/uploads/2024/09/LashablasdeCordobaenlasescuelas.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; school material filtered",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Atlas expresiones cordobeses Diario Cultura",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.diariodecultura.com.ar/literatura/mas-peligroso-que-cirujano-con-hipo-presentaron-un-atlas-de-las-expresiones-que-inventaron-los-cordobeses/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; UNC research report",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario cordobés República Córdoba",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.republicofcordoba.com/dictionary",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; playful framing niche risk",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Diccionario cordobés Canal 10 reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.facebook.com/reel/1085010717633180/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; street humour",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Culiao history Info Córdoba reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.instagram.com/reel/DfR1yNQRy9x/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; vulgar high-risk warning only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Idioma rosarino Flor Sciangula reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.instagram.com/reel/Dd2PoUnz46e/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; comments corrections preserved",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras Rosario Radio Rivadavia reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.instagram.com/reel/DVqh6-mj7MC/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; disputed terms marked",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Rosarigasino reference",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://es.wikipedia.org/wiki/Rosarigasino",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; playful code not daily speech",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Pequeño Diccionario Viajero Rosario",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://descubrirturismo.com/pequeno-diccionario-del-viajero-informado/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; older tourism",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras Mendoza glosario Mendoza Travel",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.mendozatravel.com/orgullo-mendocino/2026/12/4/palabras-de-mendoza-un-glosario-para-entender-como-hablan-los-mendocinos-8616.html",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; Cuyo shared risk",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Expresiones mendocinas Academia Letras PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.letras.edu.ar/wwwisis/index/arti/Boletin2012-323-324_669-682.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; disappearing terms heritage",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras únicas Mendoza Turismo reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.instagram.com/reel/DPole6jjQ8h/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; tourism uniqueness risk",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Mendocinos hablan raro El Nueve",
+   "type": "living",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.elnueve.com/dijo-que-los-mendocinos-hablan-raro-y-estallo-en-las-redes-sociales",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; disagreement recorded",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Mendoza words Marcelo Ginart reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.instagram.com/reel/DY6viX-IRYd/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; small creator lead only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Lunfardo glosario porteño BePorteño",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.beporteno.com/es/explore/porteno-slang-glossary",
+   "trust": "candidate",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Palabras argentinas Conceptualia",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR"
+   },
+   "url": "https://conceptualia.es/lenguaje/palabras-argentinas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; ASALE-checked claim",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Hablá como argentino Barbie Viajes",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.barbieviajes.com/argentino",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; travel guide",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Australian National Dictionary Centre ANU",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://history.cass.anu.edu.au/centres/andc",
+   "trust": "high",
+   "status": "checked 2026-12-17 gateway",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "ANU regional words appeal",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://reporter.anu.edu.au/all-stories/forget-potato-scallops-and-potato-cakes-the-australian-national-dictionary-is-on-the-hunt-for-australias-hidden-regional-words",
+   "trust": "high",
+   "status": "checked 2026-12-17; submissions unvetted",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Endangered Australian words ANU",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://cass.anu.edu.au/news/endangered-australian-words",
+   "trust": "high",
+   "status": "checked 2026-12-17; dated fading terms",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Australian Slang Survey Data Monash",
+   "type": "reference",
+   "format": "dataset",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://researchdata.edu.au/australian-slang-survey-data/3889662",
+   "trust": "high",
+   "status": "checked 2026-12-17 metadata; CC-BY-NC-ND aggregate only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Speaking like local UWA Perth",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.uwa.edu.au/seek-wisdom/seekers-space/student-life/for-international-students/2026/02/Speaking-like-a-local---your-guide-to-Aussie-slang",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; generic national list",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Aussie slang dictionary UQ Brisbane",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://study.uq.edu.au/stories/your-aussie-slang-dictionary-talk-local?studentType=international&utm_source=facebook&utm_medium=cpm&utm_campaign=int-boosted-post&utm_term=international&utm_content=aussie-slang",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; student marketing",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Melbourne slang Insider Guides",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://insiderguides.com.au/understanding-melbourne-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; sponsored",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Guide Speaking Perth UWA UniHall",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.unihall.uwa.edu.au/news/a-guide-to-speaking-perth",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; Perth-specific",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Australian culture slang Kaplan Adelaide",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Adelaide"
+   },
+   "url": "https://www.kaplancollegeadelaide.edu.au/blog/living-in-australia/understanding-australian-culture-and-slang-a-guide-for-international-students",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; errors cross-check",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Victorianisms RACV",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.racv.com.au/royalauto/travel/victoria/the-unique-language-of-victorians.html",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; rivalry humour",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Ultimate Guide Aussie Slang Scape",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.scape.com.au/scape-stories/culture/the-ultimate-guide-to-aussie-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; mixed dated/insults",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "International student Aussie slang Iglu",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://iglu.com.au/international-students-guide-to-aussie-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; shrimp myth flagged not local",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Aussie slang CSU NSW",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.csu.edu.au/current-students/support/international-students/english-language-support/aussie-slang-words-and-phrases",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; standard/slang mix",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Great Food Debate YouGov Australia",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://yougov.com/articles/32627-great-food-debate",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; survey shares not rules",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "A-Z Aussie slang Australian Geographic",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.australiangeographic.com.au/history-culture/2023/09/the-a-z-of-aussie-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; historical layer",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Aussie English AE1019 transcript",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://aussieenglish.com.au/podcast/ae-1019-how-to-sound-more-australia-accent-slang-uptalk",
+   "trust": "candidate",
+   "status": "checked transcript 2026-12-17; British performers stereotype contrast",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Monty Franklin slang tutorial reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.instagram.com/reel/DIRpHBlxv9N/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; comedy overseas audience",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "AFL Adelaide Crows SA lingo reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Adelaide"
+   },
+   "url": "https://www.instagram.com/reel/DIOTb5KS7a7/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; prompted performers",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Aussie Explains state words reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.instagram.com/reel/DfBNKYNPoll/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; stereotype candidate only",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Yeah-No Australian English journal",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.mdpi.com/2226-471X/9/6/221",
+   "trust": "high",
+   "status": "checked 2026-12-17; perception study",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Ozwords April 2016 ANU PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://slll.cass.anu.edu.au/files/docs/2026/8/Ozwords-April-2016.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; idioms historical",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Ozwords April 2011 ANU PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://history.cass.anu.edu.au/files/docs/2026/8/Ozwords-April-2011.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; lexicography history",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Aussie English AE1309 transcript",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://aussieenglish.com.au/podcast/ae-1309-28-aussie-slang-words-foreigners-dont-understand",
+   "trust": "candidate",
+   "status": "checked transcript 2026-12-17; regional disagreement",
+   "hunt": "2026-12-17 all-countries"
+  },
+  {
+   "name": "Aussie English AE1337 transcript",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://aussieenglish.com.au/podcast/ae-1337-the-goss-do-you-know-these-21-common-aussie-slang-terms",
+   "trust": "candidate",
+   "status": "checked transcript 2026-12-17; generational conversation",
+   "hunt": "2026-12-17 all-countries"
   }
  ],
  "weekly_search_queries": [
