@@ -34,7 +34,7 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 <p class="sub" id="extraPlace"></p><textarea id="extra" rows="3" oninput="saveDraft()" placeholder="word — what it means, example if you can"></textarea><label for="notes">Notes / comments (Other)</label><p class="sub">Anything else we should know — context, who says it, when it would sound wrong.</p><textarea id="notes" rows="2" oninput="saveDraft()" placeholder="Your notes or comments (optional)"></textarea>
 </section><section class="review-section" id="s5"><div class="eyebrow">05 / Share your sources</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Share your sources</h2><p class="sub">Do you know any sources or videos we would benefit from?</p><label for="firstSource">Source / video links</label>
 <p class="sub">Reels, TikTok, Facebook, radio, dictionaries — paste links here.</p>
-<p class="sub" id="sourcePlace"></p><div id="sourceList" oninput="saveDraft()"><input id="firstSource" class="sourceLink" type="url" inputmode="url" aria-label="Source or video link" placeholder="https://..." style="margin-bottom:8px"></div>
+<p class="sub" id="sourcePlace"></p><div id="sourceList" oninput="saveDraft()"><input id="firstSource" class="sourceLink" type="url" inputmode="url" aria-label="Source or video link" placeholder="https://..." style="margin-bottom:8px" oninput="saveDraft()"></div>
 <button class="ghost" type="button" onclick="addSource()" style="width:auto;padding:8px 18px;font-size:20px;margin-top:4px">+ Add another link</button>
 </section>
 <div class="submit-area"><input id="website" style="display:none" tabindex="-1" autocomplete="off">
@@ -46,7 +46,8 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 <label>Place this material covers<input id="acPlace" placeholder="Country, city"></label>
 <label>Material type<select id="acType"><option>Dictionary / glossary</option><option>Academic paper</option><option>Linguistic study</option><option>Dataset</option><option>Other research</option></select></label>
 <label>Link to material (PDF, paper, dataset)<input id="acLink" placeholder="https://..."></label>
-<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="acRights" style="width:auto"> I have the right to share this material for research cross-reference.</label>
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="acRights" style="width:auto"> I have the right to share this material, and I consent to the link and material details being published in the public evidence record for research cross-reference.</label>
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="acAttribution" style="width:auto"> Also publish my name and institution for credit. If unchecked, the material is published without my name or institution.</label>
 <button type="button" id="acBtn" onclick="sendAcademic()">SEND ACADEMIC CONTRIBUTION</button>
 <p class="sub" id="acNote" role="status" aria-live="polite">Evidence to cross-reference — never auto-validated. Direct PDF upload planned later.</p>
 </div>
@@ -57,13 +58,19 @@ async function sendAcademic(){
  if(!/^https?:\/\//i.test(link)){document.getElementById('acNote').textContent='Link must start with https://';return}
  if(!document.getElementById('acRights').checked){document.getElementById('acNote').textContent='Please confirm sharing rights.';return}
  const place=document.getElementById('acPlace').value.split(',').map(s=>s.trim());
- const body={country:place[0]||'Academic',city:place[1]||place[0]||'Academic',name:document.getElementById('acName').value,
-  answers:{},public_consent:true,idempotency_key:(window._acIdem=window._acIdem||('wl-ac-'+Date.now()+'-'+Math.random().toString(36).slice(2,12))),extra:'ACADEMIC: '+inst+' | '+document.getElementById('acType').value+' | '+document.getElementById('acPlace').value,
+ const attribution=document.getElementById('acAttribution').checked;
+ const extra='ACADEMIC: '+(attribution?inst+' | ':'')+document.getElementById('acType').value+' | '+document.getElementById('acPlace').value;
+ const fp=JSON.stringify([inst,link,extra,attribution,document.getElementById('acName').value]);
+ if(window._acFp!==fp){window._acFp=fp;window._acIdem='wl-ac-'+Date.now()+'-'+Math.random().toString(36).slice(2,12);}
+ const body={country:place[0]||'Academic',city:place[1]||place[0]||'Academic',name:attribution?document.getElementById('acName').value:'',
+  answers:{},academic:true,publish_material:true,public_consent:attribution,idempotency_key:window._acIdem,extra:extra,
   sources:link};
  const btn=document.getElementById('acBtn');btn.disabled=true;
  try{const r=await fetch('https://write-local.onrender.com/reviewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  const d=await r.json().catch(()=>({}));
- document.getElementById('acNote').textContent=(r.ok&&d.ok===true)?'Thank you. Stored as evidence for cross-reference — not auto-validated.':('Could not send: '+(d.error||('server '+r.status))+'. Try again.');}
+ const storedOk=r.ok&&d.ok===true&&Number.isInteger(d.issue)&&d.issue>0&&Number.isInteger(d.stored);
+ if(storedOk){window._acIdem=null;window._acFp=null;}
+ document.getElementById('acNote').textContent=storedOk?'Thank you. Stored as evidence for cross-reference — not auto-validated.':('Could not send: '+(d.error||('server '+r.status))+'. Your text is still here — try again.');}
  catch(e){document.getElementById('acNote').textContent='Could not reach the server — your text is still here, try again in a minute.';}
  btn.disabled=false;
 }
@@ -89,6 +96,11 @@ function curCity(){const el=document.getElementById("city");return ((el&&el.valu
 function isDone(c,city,term){if(term===undefined){term=city;city=curCity();}
  for(const bag of [state.done,state.answers,state.sent])for(const k in bag){const p=keyParts(k);
   if(p.country===c&&p.term===term&&(!city||!p.city||p.city.toLowerCase()===city.toLowerCase()))return true;}return false;}
+// Settled = Next five pressed or SEND stored. Answered-but-unsettled words
+// stay visible after reload so who/note (Pip progressive disclosure) can
+// still be finished; settled words never repeat for the same city.
+function isSettled(c,city,term){for(const bag of [state.done,state.sent])for(const k in bag){const p=keyParts(k);
+  if(p.country===c&&p.term===term&&(!city||!p.city||p.city.toLowerCase()===city.toLowerCase()))return true;}return false;}
 for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||"";
 document.getElementById("publicConsent").checked=!!state.publicConsent;
 function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;
@@ -99,17 +111,25 @@ function draftKey(){return [document.getElementById("country").value,curCity(),d
 // Drafts (new words + sources) are place-keyed records, saved on every
 // keystroke (Dot V59 #1/#6): they belong to the place active when typed,
 // survive reload, and never ride along with another place's SEND.
-function saveDraft(){const k=draftKey();if(!k.replace(/\|/g,""))return;
+function saveDraft(){const k=draftKey();
  state.drafts[k]={extra:document.getElementById("extra").value,notes:(document.getElementById("notes")||{}).value||"",
   sources:[...document.querySelectorAll(".sourceLink")].map(i=>i.value)};
  save();}
-function restoreDrafts(){const d=state.drafts[draftKey()]||{extra:"",sources:[]};
+function repairDraftOrphans(){const c=document.getElementById("country").value,cty=curCity();if(!c||!cty)return 0;
+ let n=0;for(const k of Object.keys(state.drafts)){const p=k.split("|");
+  if(!p[0]||!p[1]){const nk=[c,cty,p[2]||""].join("|");
+   if(nk!==k){const old=state.drafts[k],cur=state.drafts[nk]||{extra:"",notes:"",sources:[]};
+    state.drafts[nk]={extra:cur.extra||old.extra||"",notes:cur.notes||old.notes||"",
+     sources:(cur.sources&&cur.sources.some(Boolean))?cur.sources:(old.sources||[])};
+    delete state.drafts[k];n++;}}}
+ if(n)save();return n;}
+function restoreDrafts(){repairDraftOrphans();const d=state.drafts[draftKey()]||{extra:"",sources:[]};
  document.getElementById("extra").value=d.extra||"";const _n=document.getElementById("notes");if(_n)_n.value=d.notes||"";
  const list=document.getElementById("sourceList");
  if(list&&list.children!==undefined){list.innerHTML="";
   const srcs=(d.sources&&d.sources.length)?d.sources:[""];
   srcs.forEach(v=>{const i=document.createElement("input");i.className="sourceLink";i.type="url";i.inputMode="url";
-   i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";i.value=v;list.appendChild(i);});}
+   i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";i.value=v;i.oninput=saveDraft;list.appendChild(i);});}
  const c=document.getElementById("country").value,cty=curCity();
  const hint=c&&cty?("For "+c+", "+cty+" — saved as a draft on this device until you SEND."):"Choose country and city above — drafts are saved per place on this device.";
  for(const id of ["extraPlace","sourcePlace"]){const el=document.getElementById(id);if(el)el.textContent=hint;}}
@@ -124,7 +144,7 @@ let gradeMore=false;
 function savedAnswer(term){return state.answers[placeKey(term)]||state.done[placeKey(term)]||"";}
 function showGrade(more){gradeMore=!!more;const c=document.getElementById("country").value,cty=curCity();
  const all=EXAM.filter(e=>e.country===c);
- const remaining=all.filter(e=>!isDone(c,cty,"grade:"+e.id));
+ const remaining=all.filter(e=>!isSettled(c,cty,"grade:"+e.id));
  const items=gradeMore?all:remaining;
  const intro=gradeMore&&all.length?'<p class="sub"><strong>Optional re-grade.</strong> Your latest grade replaces your earlier one. <button type="button" style="background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px" onclick="showGrade(false)" aria-expanded="true">Hide</button></p>':'';
  document.getElementById("gradeBox").innerHTML=items.length?intro+items.map(e=>{
@@ -136,7 +156,7 @@ function showGrade(more){gradeMore=!!more;const c=document.getElementById("count
   :(!c?"<p class=\"sub\">Choose your country above first.</p>":all.length?"<p class=\"sub\">All texts graded for your place. Thank you.</p><button type=\"button\" style=\"background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px\" onclick=\"showGrade(true)\" aria-expanded=\"false\">Grade more (optional)</button>":"<p class=\"sub\">No grading text for your place yet.</p>");}
 function cand(){return PLACES[document.getElementById("country").value]||[];}
 function batchCity(){const e=cand()[0];return (e&&e.place&&e.place.city)||LEGACY_CITY[document.getElementById("country").value]||"";}
-function remaining(){const c=document.getElementById("country").value;return cand().filter(e=>!isDone(c,curCity(),e.term));}
+function remaining(){const c=document.getElementById("country").value;return cand().filter(e=>!isSettled(c,curCity(),e.term));}
 function updateProgress(){const c=document.getElementById("country").value,cty=curCity();
  const doneN=cand().filter(e=>isDone(c,cty,e.term)).length;
  const bc=batchCity();
@@ -166,14 +186,19 @@ function showBatch(){
    '<div id="wnote-'+idx+'" style="display:'+(cur?"block":"none")+';margin-top:10px"><textarea rows="2" aria-label="Note about this word (optional)" data-wnote="'+esc(e.term)+'" placeholder="Note (optional) — context, who says it, when it sounds wrong">'+esc(note)+'</textarea></div></div>';}).join("")
    :c?"<p>All words reviewed for this city. Thank you — you built this place.</p>":"<p class=\"sub\">Your words appear here once you choose your country.</p>";
 }
-function addSource(){const i=document.createElement("input");i.className="sourceLink";i.type="url";i.inputMode="url";i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";document.getElementById("sourceList").appendChild(i);i.focus();}
+function addSource(){const i=document.createElement("input");i.className="sourceLink";i.type="url";i.inputMode="url";i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";i.oninput=saveDraft;document.getElementById("sourceList").appendChild(i);i.focus();}
 function placeKey(term){return [document.getElementById("country").value,curCity(),document.getElementById("hood").value.trim(),term].join("|");}
 function answer(term,val){const c=document.getElementById("country").value;
  // Dot V59 #4: never create an empty-city orphan draft.
  if(!c||!curCity()){showNote("Add your country and city first — then your answers are kept for that place.");return false;}
  if(term.startsWith("grade:")||term.startsWith("grade-comment:")){
   for(const k of Object.keys(state.sent)){const p=keyParts(k);if(p.country===c&&p.city.toLowerCase()===curCity().toLowerCase()&&p.term===term)delete state.sent[k];}}
- state.answers[placeKey(term)]=val;save();updateProgress();return true;}
+ state.answers[placeKey(term)]=val;
+ if(!term.includes("::")&&!term.startsWith("grade")&&val!=="Yes, we say it"&&val!=="Sometimes"){
+  // Who only belongs to Yes/Sometimes: changing to No/Offensive/Other
+  // must not send a stale who answer from the earlier choice.
+  delete state.answers[placeKey(term+"::who")];delete state.done[placeKey(term+"::who")];}
+ save();updateProgress();return true;}
 // Event listeners + data attributes, no inline handlers with interpolated
 // terms — an apostrophe term (g'day) can no longer break the handler (#5).
 function handleAnswerChange(e){const t=e.target;if(!t||!t.dataset)return;
@@ -209,7 +234,7 @@ async function send(){
   state.city=(state.city||"").trim();state.hood=(state.hood||"").trim();
   const place=[state.country,state.city].filter(Boolean).join(", ");
   if(!state.country||!state.city){showNote("Add your country and city first — your answers are saved here.");return;}
-  repairOrphans();nextBatch();
+  repairOrphans();repairDraftOrphans();nextBatch();
   const consent=!!state.publicConsent;
   // Free text (new words, sources, grade comments) is published in the
   // public evidence record ONLY with the public box ticked (#8). Without
@@ -232,34 +257,48 @@ async function send(){
    showNote(heldFreeText?"Your new words/sources are saved as a private draft here. Tick the public box above to share them in the public evidence record — or answer a word to send without them."
     :"Answer at least one word or grade one text first — then SEND.");return;}
   btn.disabled=true;btn.textContent="Sending… (first send can take up to a minute while the server wakes)";
-  let stored=0,failed=null;
+  let stored=0,failed=null,storedGroups=0;
+  state.idemFp=state.idemFp||{};
   for(const g of Object.values(groups)){
-   // One idempotency key per place-group draft, kept across retries:
-   // a retry after a lost response can never store twice (#3).
-   if(!state.idem[g.key]){state.idem[g.key]=newIdem();save();}
-   try{
-    const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
-     headers:{"Content-Type":"application/json"},
-     body:JSON.stringify({country:g.country,city:g.city,neighborhood:g.neighborhood,
+   // Chunk large places (133 words + who/note exceeds old 200-key cap):
+   // 120 answer entries per request, free text rides the first chunk.
+   const entries=Object.entries(g.answers);
+   const chunks=[];for(let i=0;i<Math.max(entries.length,1);i+=120)chunks.push(entries.slice(i,i+120));
+   let groupOk=true;
+   for(let ci=0;ci<chunks.length;ci++){
+    const chunkAnswers=Object.fromEntries(chunks[ci]);
+    const payload={country:g.country,city:g.city,neighborhood:g.neighborhood,
       name:state.name,age:state.age,public_consent:consent,
-      answers:g.answers,extra:g.extra,sources:g.sources,notes:g.notes,
-      idempotency_key:state.idem[g.key],
-      website:document.getElementById("website").value})});
-    const data=await r.json().catch(()=>({}));
-    // Only an explicit storage receipt counts as sent (#9) — a bare
-    // HTTP 200 or {ok:false} never marks anything stored.
-    if(!(r.ok&&data.ok===true&&(data.issue||data.stored!==undefined))){
-     failed=data.error||("server "+r.status);break;}
-    g.keys.forEach(t=>state.sent[t]=true);stored+=g.keys.length;
-    if(g.extra||g.sources||g.notes)delete state.drafts[g.key];
-    delete state.idem[g.key];save();
-   }catch(e){failed="could not reach the server";break;}
+      answers:chunkAnswers,extra:ci===0?g.extra:"",sources:ci===0?g.sources:"",
+      notes:ci===0?g.notes:"",website:document.getElementById("website").value};
+    // Changed payload after an ambiguous failure gets a fresh key;
+    // identical retry keeps its key and can never store twice.
+    const fpKey=g.key+"#"+ci, fp=JSON.stringify(payload);
+    if(!state.idem[fpKey]||state.idemFp[fpKey]!==fp){
+      state.idem[fpKey]=newIdem();state.idemFp[fpKey]=fp;save();}
+    payload.idempotency_key=state.idem[fpKey];
+    try{
+     const r=await fetch("https://write-local.onrender.com/reviewer",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+     const data=await r.json().catch(()=>({}));
+     // BUG-023: only a well-formed receipt counts as stored.
+     if(!(r.ok&&data.ok===true&&Number.isInteger(data.issue)&&data.issue>0&&Number.isInteger(data.stored))){
+      failed=data.error||("server "+r.status);groupOk=false;break;}
+     const chunkTerms=new Set(Object.keys(chunkAnswers));
+     g.keys.filter(t=>chunkTerms.has(keyParts(t).term)).forEach(t=>state.sent[t]=true);
+     stored+=chunks[ci].length;
+     delete state.idem[fpKey];delete state.idemFp[fpKey];save();
+    }catch(e){failed="could not reach the server";groupOk=false;break;}
+   }
+   if(groupOk){storedGroups++;if(g.extra||g.sources||g.notes)delete state.drafts[g.key];save();}
+   if(failed)break;
   }
   btn.textContent="SEND MY ANSWERS";btn.disabled=false;
   if(failed){
-   // No public GitHub fallback (#2): drafts stay here, retry sends only
-   // what is still unsent, under the same idempotency keys.
-   showNote("Not sent yet ("+failed+"). Everything unsent is saved here as a draft — press SEND again to retry. Nothing was published.");
+   // BUG-024: say plainly if part already stored/published.
+   showNote(stored>0
+    ?("Partly sent: "+stored+" answer(s) already stored in the public evidence record. The rest ("+failed+") is saved here as a draft — press SEND again to retry only the unsent part.")
+    :("Not sent yet ("+failed+"). Everything unsent is saved here as a draft — press SEND again to retry. Nothing was published."));
    restoreDrafts();showBatch();showGrade();return;}
   restoreDrafts();showBatch();showGrade();
   showNote("✓ Thank you! "+stored+" answer(s) stored for "+place+". You built this place."+

@@ -87,7 +87,7 @@ r = count_submissions(
         sub("Ana", {"grade:ec-1": "Sounds local, small fix"}),
     ]
 )
-checks.append(("re-grade counts once, latest wins", r["grades"]["ec-1"]["total"] == 1 and r["grades"]["ec-1"]["small_fix"] == 1))
+checks.append(("re-grade counts once, latest wins", r["grades"]["Ecuador/Cuenca:ec-1"]["total"] == 1 and r["grades"]["Ecuador/Cuenca:ec-1"]["small_fix"] == 1))
 
 # 8. Video evidence: same place corroborates, split places do not.
 checks.append(("videos same place corroborated", video_verdict(3, ["a", "b"], ["EC/Cuenca"]) == "corroborated"))
@@ -109,6 +109,15 @@ r = count_submissions([sub(n, {"abombe": "Sometimes"}) for n in ("Ana", "Luis", 
 checks.append(("sometimes x3 not corroborated as yes", word(r)["agreement"] == "candidate"))
 
 failed = [name for name, ok in checks if not ok]
+# 10. v62: offensive blocks corroboration; stale who not counted.
+r = count_submissions([sub(n, {"abombe": YES}) for n in ("Ana","Luis","Maria")] +
+                      [sub(n, {"abombe": "Offensive"}) for n in ("Jose","Rosa","Pedro","Juan")])
+checks.append(("offensive majority not corroborated", word(r)["agreement"] == "contested"))
+r = count_submissions([sub("Ana", {"abombe": "No", "abombe::who": "Old people"})])
+checks.append(("stale who not counted", word(r)["who_counts"] == {}))
+r = count_submissions([sub("Ana", {"grade:ec-1": "Sounds local, publish it"}, country="Mexico", city="Mexico City")])
+checks.append(("grade counted per place", "Mexico/Mexico City:ec-1" in r["grades"]))
+
 for name, ok in checks:
     print(("PASS " if ok else "FAIL ") + name)
 print(f"\n{len(checks) - len(failed)}/{len(checks)} simulation checks passed. Real data untouched.")

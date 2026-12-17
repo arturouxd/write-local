@@ -17,7 +17,7 @@ body:JSON.stringify({text,country:get('country').value,city:get('city').value,ne
 const ai=await r.json();
 if(ai.localized){get('original').textContent=text;get('localized').textContent=ai.localized;
 get('resultcontext').textContent=get('country').selectedOptions[0].text+(get('city').value?' / '+get('city').value:'')+' · '+get('audience').selectedOptions[0].text+' · '+get('tone').selectedOptions[0].text+' · '+get('purpose').value;
-document.querySelector('#result details p').innerHTML=(ai.choices||[]).map(c=>typeof c==='string'?c:'<b>'+c.term+'</b> — '+c.explanation).join('<br>')||'Local choices explained when matched.';
+const escH=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));document.querySelector('#result details p').innerHTML=(ai.choices||[]).map(c=>typeof c==='string'?escH(c):'<b>'+escH(c.term)+'</b> — '+escH(c.explanation)).join('<br>')||'Local choices explained when matched.';
 const flags=(ai.check&&ai.check.flags)||[];const cons=(ai.check&&ai.check.conserved_local_forms)||[];
 get('assess-correct').textContent=flags.length?flags.map(f=>f.cls+': '+f.term+' — '+f.why).join(' '):'No flags from checker inside.';
 get('assess-local').textContent=cons.length?'Conserved local forms: '+cons.map(c=>c.term).join(', '):'No conserved local form matched yet — coverage growing.';

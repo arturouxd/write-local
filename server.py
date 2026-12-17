@@ -20,7 +20,7 @@ start command `python3 server.py`. Check/localize text is discarded.
 Reviewer answers are the one exception: pressing SEND stores them as a
 GitHub issue, by design, as evidence for the database.
 """
-import json, os, time, urllib.request, urllib.error
+import hashlib, json, os, threading, time, urllib.request, urllib.error
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -84,7 +84,13 @@ REVIEW_ANSWERS = {"Yes, we say it", "Sometimes", "No", "Old people", "Young peop
                   "Sounds local, publish it", "Sounds local, small fix",
                   "Does not sound local", "Offensive / risky"}
 _review_hits = defaultdict(deque)  # ip -> submission times (spam guard)
-_idem_receipts = {}  # idempotency_key -> (status, payload); retry returns same receipt, never a second issue
+_idem_receipts = {}  # key -> (status, payload, payload_hash)
+_idem_pending = {}  # key -> Event; simultaneous identical submissions wait
+_idem_lock = threading.Lock()
+REVIEW_COUNTRIES = {"Ecuador", "Mexico", "Argentina", "Australia", "Other", "Academic"}
+WORD_ANSWERS = {"Yes, we say it", "Sometimes", "No", "Old people", "Young people", "Offensive", "Other"}
+GRADE_ANSWERS = {"Sounds local, publish it", "Sounds local, small fix",
+                 "Does not sound local", "Offensive / risky"}
 
 
 def _clean(value, limit):
@@ -92,7 +98,46 @@ def _clean(value, limit):
     return text.strip()[:limit]
 
 
+def _payload_hash(args):
+    canon = {k: args.get(k) for k in ("country","city","neighborhood","name","age",
+             "public_consent","academic","publish_material","answers","extra","notes","sources")}
+    return hashlib.sha256(json.dumps(canon, sort_keys=True, ensure_ascii=False,
+                                     default=str).encode()).hexdigest()
+
 def submit_review(args, ip="unknown"):
+    # BUG-019/changed-payload: reserve the idempotency key atomically.
+    # Simultaneous identical submissions: one stores, the rest wait and
+    # return the same receipt. Same key + changed payload = 409, never a
+    # silent duplicate or a silently dropped edit.
+    if not isinstance(args, dict):
+        return 400, {"error": "submission must be an object"}
+    idem = _clean(args.get("idempotency_key"), 120)
+    if not idem:
+        return _submit_review_inner(args, ip)
+    phash = _payload_hash(args)
+    while True:
+        with _idem_lock:
+            if idem in _idem_receipts:
+                status, payload, old_hash = _idem_receipts[idem]
+                if old_hash != phash:
+                    return 409, {"error": "idempotency key reused with changed answers — reload and send again"}
+                return status, {**payload, "duplicate": True}
+            event = _idem_pending.get(idem)
+            if event is None:
+                event = threading.Event(); _idem_pending[idem] = event; break
+        event.wait(timeout=35)
+    try:
+        status, payload = _submit_review_inner(args, ip, phash)
+        if status == 201:
+            with _idem_lock:
+                _idem_receipts[idem] = (status, payload, phash)
+        return status, payload
+    finally:
+        with _idem_lock:
+            _idem_pending.pop(idem, None)
+        event.set()
+
+def _submit_review_inner(args, ip="unknown", phash=None):
     """Store reviewer answers as a GitHub issue — the durable source of
     truth. Reviewer needs no account; the server's token (env only,
     issues-write on this repo only) creates the issue. Nothing is
@@ -101,38 +146,67 @@ def submit_review(args, ip="unknown"):
     if args.get("website"):  # honeypot: humans never fill this
         return 400, {"error": "invalid submission"}
     idem = _clean(args.get("idempotency_key"), 120)
-    if idem and idem in _idem_receipts:
-        status, payload = _idem_receipts[idem]
-        return status, {**payload, "duplicate": True}
     now = time.time()
     hits = _review_hits[ip]
     while hits and hits[0] < now - 3600:
         hits.popleft()
     if len(hits) >= 10:
         return 429, {"error": "too many submissions this hour — try later"}
+    for _f in ("country","city","neighborhood","name","age","extra","notes"):
+        if args.get(_f) is not None and not isinstance(args.get(_f), str):
+            return 400, {"error": f"{_f} must be text"}
     country, city = _clean(args.get("country"), 60), _clean(args.get("city"), 60)
     if not country or not city:
         return 400, {"error": "country and city are required"}
+    if country not in REVIEW_COUNTRIES:
+        return 400, {"error": "unknown country"}
     answers = args.get("answers") or {}
-    if not isinstance(answers, dict) or len(answers) > 200:
-        return 400, {"error": "answers must be an object of at most 200 words"}
+    # 133 Ecuador words x (answer+who+note) alone exceeds 200 keys; the
+    # client chunks at 120, the server accepts a full place in one go.
+    if not isinstance(answers, dict) or len(answers) > 1000:
+        return 400, {"error": "answers must be an object of at most 1000 entries"}
     clean_answers = {}
+    import re as _re2
     for term, answer in answers.items():
+        if not isinstance(term, str) or not term.strip() or len(term) > 80 or any(ord(c) < 32 for c in term):
+            return 400, {"error": "invalid answer key"}
         if term.startswith("grade-comment:") or term.endswith("::note"):
+            if term.startswith("grade-comment:") and not _re2.fullmatch(r"grade-comment:(ec|mx|ar|au)-\d+", term):
+                return 400, {"error": "invalid grade comment key"}
+            if not isinstance(answer, str):
+                return 400, {"error": "comment must be text"}
             clean_answers[_clean(term, 80)] = _clean(answer, 1000); continue
+        if term.startswith("grade:"):
+            if not _re2.fullmatch(r"grade:(ec|mx|ar|au)-\d+", term) or answer not in GRADE_ANSWERS:
+                return 400, {"error": f"unknown grade answer for {_clean(term, 60)}"}
+            clean_answers[_clean(term, 80)] = answer; continue
         if term.endswith("::who"):
             if answer not in ("Old people", "Young people", "Both", "Only in some contexts"):
                 return 400, {"error": f"unknown who answer for {_clean(term, 60)}"}
             clean_answers[_clean(term, 80)] = answer; continue
-        if not isinstance(answer, str) or answer not in REVIEW_ANSWERS:
+        if not isinstance(answer, str) or answer not in WORD_ANSWERS:
             return 400, {"error": f"unknown answer for {_clean(term, 60)}"}
         clean_answers[_clean(term, 80)] = answer
+    # Who belongs only to Yes/Sometimes; drop stale who from a changed
+    # primary answer. Grade texts belong to their own country.
+    _grade_country = {"ec": "Ecuador", "mx": "Mexico", "ar": "Argentina", "au": "Australia"}
+    for _t in list(clean_answers):
+        if _t.endswith("::who") and clean_answers.get(_t[:-5]) not in ("Yes, we say it", "Sometimes"):
+            del clean_answers[_t]
+        if _t.startswith("grade:"):
+            _want = _grade_country.get(_t[6:].split("-")[0])
+            if _want and country != _want:
+                return 400, {"error": "grade text does not belong to this country"}
     sources = args.get("sources")
     if isinstance(sources, list):  # academic form / API clients may send a list
-        sources = "\n".join(str(x) for x in sources)
+        if not all(isinstance(x, str) for x in sources):
+            return 400, {"error": "sources must be text links"}
+        sources = "\n".join(sources)
+    elif sources is not None and not isinstance(sources, str):
+        return 400, {"error": "sources must be text links"}
     age = _clean(args.get("age"), 20)
     if age not in ("Under 18", "18-24", "25-34", "35-44", "45-54",
-                   "55-64", "65+"):
+                   "55-64", "65+", "Prefer not to say"):
         age = None  # unknown age labels are dropped, never stored as data
     record = {
         "place": {"country": country, "city": city,
@@ -144,6 +218,7 @@ def submit_review(args, ip="unknown"):
         "notes": _clean(args.get("notes"), 2000),
         "sources": _clean(sources, 2000),
         "submitted_via": "reviewer page (server)", "idempotency_key": idem or None,
+        "payload_hash": phash,
     }
     if not clean_answers and not record["new_words"] and not record["sources"] and not record["notes"]:
         return 400, {"error": "nothing to send yet — answer a word first"}
@@ -151,8 +226,18 @@ def submit_review(args, ip="unknown"):
     if not token:
         return 503, {"error": "reviewer inbox not configured yet",
                      "fallback": "github"}
-    public = bool(args.get("public_consent"))
-    if not public:
+    # BUG-018: only a real JSON true is consent. "false", 1, "true" are not.
+    public = args.get("public_consent") is True
+    academic = args.get("academic") is True
+    if academic and args.get("publish_material") is not True:
+        return 400, {"error": "academic material needs explicit publish consent"}
+    if academic and not public:
+        # Material link publishes (explicit publish_material consent);
+        # attribution (name/institution) stays private without public box.
+        record = {**record, "credit_name": None, "age_group": None,
+                  "place": {**record["place"], "neighborhood": None},
+                  "attribution": "academic material published, attribution private"}
+    elif not public:
         # Private by default covers free text too (Dot V59 #8): new words,
         # sources and grade comments never enter the public issue without
         # explicit public consent. Word answers/grades stay, anonymously.
@@ -166,6 +251,40 @@ def submit_review(args, ip="unknown"):
         clean_answers = record["answers"]
         if not clean_answers:
             return 400, {"error": "nothing public to send — tick the public box to share new words/sources, or answer a word"}
+    if idem:
+        # Durable dedupe (BUG-019): the key+hash live in the stored issue
+        # record, so a retry after a server restart still finds its receipt.
+        try:
+            for _page in (1, 2, 3):
+                _req = urllib.request.Request(
+                    f"https://api.github.com/repos/arturouxd/write-local/issues?state=all&per_page=100&page={_page}",
+                    headers={"Authorization": f"Bearer {token}",
+                             "Accept": "application/vnd.github+json",
+                             "User-Agent": "WriteLocal/1.0"})
+                with urllib.request.urlopen(_req, timeout=15) as _r:
+                    _issues = json.loads(_r.read())
+                if not isinstance(_issues, list) or not _issues:
+                    break
+                for _iss in _issues:
+                    _body = _iss.get("body") or ""
+                    if idem not in _body:
+                        continue
+                    _m = _body.split("WRITE-LOCAL-REVIEWER-JSON-BEGIN -->")
+                    _rec = {}
+                    if len(_m) > 1:
+                        try: _rec = json.loads(_m[1].split("<!--")[0])
+                        except Exception: _rec = {}
+                    if _rec.get("idempotency_key") != idem:
+                        continue
+                    if phash and _rec.get("payload_hash") and _rec["payload_hash"] != phash:
+                        return 409, {"error": "idempotency key reused with changed answers — reload and send again"}
+                    return 201, {"ok": True, "stored": len(_rec.get("answers") or {}),
+                                 "issue": _iss.get("number"),
+                                 "issue_url": _iss.get("html_url"), "duplicate": True}
+                if len(_issues) < 100:
+                    break
+        except Exception:
+            pass  # lookup is best-effort; in-process reservation still guards
     place = ", ".join(p for p in (country, city, record["place"]["neighborhood"]) if p)
     lines = "\n".join(f"- {t}: {a}" for t, a in clean_answers.items())
     body = (f"Place: {place}\n"
@@ -195,8 +314,6 @@ def submit_review(args, ip="unknown"):
     hits.append(now)
     payload = {"ok": True, "stored": len(clean_answers),
                "issue": issue.get("number"), "issue_url": issue.get("html_url")}
-    if idem:
-        _idem_receipts[idem] = (201, payload)
     return 201, payload
 
 

@@ -39,3 +39,4 @@ Missing / next thinking:
 ## Pip feedback 2026-12-16 (Arturo approved)
 - v61: tone casual/formal dimension (homepage localize + reviewer grade context), notes/comments + Other, progressive word disclosure Yes/Sometimes/No/It's offensive/Other then Older/Younger/Both/contexts, contributor incentive copy (credit/proud, private default).
 - Later (business): let businesses add their own content standards/guidelines so their communication style is reflected in localization (Pip point 5). Needs business accounts/profiles design first; do not build into reviewer.
+- v63 Dot Bug Hunt 03 fixed BUG-018..024, >200 chunking, changed-payload idempotency. Honest limit: durable dedupe scans latest 300 GitHub issues for key+hash; real private storage/idempotency store still later before wide scale.

@@ -20,7 +20,7 @@ print("bug audit regression passed")
 # Extract isDone/keyParts from reviewer.html and run them in node if present,
 # else mirror-check the key logic in python against both key eras.
 import json, shutil, subprocess
-assert "function isDone" in rev and "isDone(c,curCity(),e.term)" in rev and 'isDone(c,cty,"grade:"+e.id)' in rev
+assert "function isDone" in rev and "function isSettled" in rev and "isSettled(c,curCity(),e.term)" in rev and 'isSettled(c,cty,"grade:"+e.id)' in rev
 state={"done":{"Ecuador|Cuenca|Centro|abombe":"Yes, we say it","Ecuador:alaja":"No",
                "Ecuador|Cuenca||grade:ec-1":"Sounds local, publish it"},
        "answers":{"Mexico|Mexico City||chido":"Yes, we say it"},
@@ -40,7 +40,7 @@ for (c,city,t),want in cases:
     assert is_done(c,city,t)==want,(c,city,t)
     print(f"PASS comeback {c}/{city}/{t} done={want}")
 if shutil.which("node"):
-    js="const LEGACY_CITY={Ecuador:\"Cuenca\",Mexico:\"Mexico City\",Argentina:\"Buenos Aires\",Australia:\"Sydney\"};\n"+re.search(r"function keyParts.*?return false;\}",rev,re.S).group(0)
+    js="const LEGACY_CITY={Ecuador:\"Cuenca\",Mexico:\"Mexico City\",Argentina:\"Buenos Aires\",Australia:\"Sydney\"};\n"+re.search(r"function keyParts.*?function isSettled.*?return false;\}",rev,re.S).group(0)
     script=f"let state={json.dumps(state)};{js}\n"+\
       "const cases="+json.dumps([[list(c),w] for c,w in cases])+";"+\
       "const document={getElementById:()=>({value:'Cuenca'})};const state2=state;"+\
@@ -93,13 +93,13 @@ print("grade-more regression passed")
 # consent, SEND 4xx handling, partial multi-place failure, fallback privacy.
 for needle in ['Choose your country', 'id="publicConsent"', 'countryChanged()',
                'public_consent:consent', 'aria-live="polite"',
-               'extra:g.extra']:
+               'extra:ci===0?g.extra']:
     assert needle in rev, needle
     print("PASS v59 contains", needle)
 assert 'state.name||"(anonymous)"' not in rev  # fallback must not publish name
 srv_checks = [("sources list joined", 'isinstance(sources, list)' in srv),
               ("non-string answer 400", 'not isinstance(answer, str)' in srv),
-              ("age whitelist", '"65+")' in srv)]
+              ("age whitelist", '"Prefer not to say")' in srv)]
 for n, ok in srv_checks:
     print(("PASS " if ok else "FAIL ") + n); assert ok
 
@@ -163,7 +163,7 @@ async function fetch(url,opts){requests.push(JSON.parse(opts.body));
 print("v59 reviewer journey regression passed")
 
 # v60 Dot V59 blockers 1-10 (spec: V59-reviewer-blockers-regression-spec)
-for needle in ["data-term=", "handleAnswerChange", "idempotency_key:state.idem[g.key]",
+for needle in ["data-term=", "handleAnswerChange", "payload.idempotency_key=state.idem[fpKey]",
                "data.ok===true", "repairOrphans", "saveDraft()", "restoreDrafts()"]:
     assert needle in rev, needle
     print("PASS v60 contains", needle)
@@ -252,6 +252,11 @@ class FakeResp:
     def __enter__(self): return io.BytesIO(_json.dumps({"number": 99, "html_url": "x"}).encode())
     def __exit__(self, *a): return False
 def fake_urlopen(req, timeout=0):
+    if "state=all" in req.full_url:  # durable idempotency lookup
+        class L:
+            def __enter__(self): return io.BytesIO(b"[]")
+            def __exit__(self, *a): return False
+        return L()
     calls.append(_json.loads(req.data.decode())); return FakeResp()
 srv_mod.urllib.request.urlopen = fake_urlopen
 code, payload = srv_mod.submit_review({
@@ -266,8 +271,11 @@ for secret in ["Secret", "Centro", "secret comment", "secret new word", "secret.
     assert secret not in body, secret
 print("PASS Dot 8 server strips free text/name/hood without consent")
 code2, payload2 = srv_mod.submit_review({
-    "country": "Ecuador", "city": "Cuenca", "public_consent": False,
-    "answers": {"abombe": "Yes, we say it"}, "idempotency_key": "test-key-1"}, ip="test-ip-1")
+    "country": "Ecuador", "city": "Cuenca", "neighborhood": "Centro",
+    "name": "Secret", "age": "25-34", "public_consent": False,
+    "answers": {"abombe": "Yes, we say it", "grade-comment:ec-1": "secret comment"},
+    "extra": "secret new word", "sources": "https://secret.example",
+    "idempotency_key": "test-key-1"}, ip="test-ip-1")  # identical retry
 assert payload2.get("duplicate") and len(calls) == 1, (payload2, len(calls))
 print("PASS Dot 3 server idempotency: retry returns receipt, no second issue")
 code3, _ = srv_mod.submit_review({
@@ -354,3 +362,196 @@ print("PASS Pip server bad who rejected")
 assert '"tone"' in srv and "like chatting with a friend" in srv
 print("PASS Pip server tone dimension")
 print("v61 Pip feedback regression passed")
+
+# v62 live v61 bug hunt: stale who, unfinished comeback, source drafts,
+# home choices HTML escaping, grade place, age prefer-not-to-say.
+for needle in ["function isSettled", "isSettled(c,curCity(),e.term)",
+               'oninput="saveDraft()"', "i.oninput=saveDraft",
+               'delete state.answers[placeKey(term+"::who")]']:
+    assert needle in rev, needle; print("PASS v62 reviewer", needle)
+assert "escH(c.term)" in home and "escH(c.explanation)" in home
+print("PASS v62 home choices escaped")
+if shutil.which("node"):
+    main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},addEventListener(){}});}
+let requests=[],fetchPlan=[],stored=null;
+const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
+const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
+async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+  const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  return {ok:r.status<300,status:r.status,json:async()=>r.body};}
+"""
+    tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v62",m)};
+ mk("country").value="Ecuador";mk("city").value="Cuenca";mk("hood").value="";save();showBatch();showGrade();
+ const term=remaining()[0].term;
+ handleAnswerChange({target:{dataset:{term:term,idx:"0"},value:"Yes, we say it"}});
+ handleAnswerChange({target:{dataset:{who:term},value:"Old people"}});
+ // reload before Next/SEND: word stays to finish who/note, checked
+ showBatch();
+ assert(remaining()[0].term===term,"unfinished word stays after reload");
+ assert(mk("batch").innerHTML.includes('value="Yes, we say it" data-term="'+term+'" data-idx="0" checked'),"primary restored checked");
+ // change Yes -> No: stale who cleared client-side
+ handleAnswerChange({target:{dataset:{term:term,idx:"0"},value:"No"}});
+ assert(!state.answers["Ecuador|Cuenca||"+term+"::who"],"stale who cleared on No");
+ assert(mk("who-0").style.display==="none","who hides on No");
+ // grade unfinished stays; settled grade hides
+ answer("grade:ec-1","Sounds local, publish it");showGrade();
+ assert(mk("gradeBox").innerHTML.includes("pan recién"),"unfinished grade stays for comment");
+ nextBatch();showBatch();showGrade();
+ assert(remaining()[0].term!==term,"settled word never reshows same city");
+ assert(!mk("gradeBox").innerHTML.includes("pan recién"),"settled grade hides, grade-more only");
+ console.log("node v62 journey passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+# Server v62: stale who dropped, wrong-country grade 400, age prefer kept
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": True,
+    "name": "Ana", "age": "Prefer not to say",
+    "answers": {"abombe": "No", "abombe::who": "Old people"},
+    "idempotency_key": "v62-key-1"}, ip="v62-ip-1")
+assert code == 201 and "abombe::who" not in calls[-1]["body"], (code, payload)
+assert "Prefer not to say" in calls[-1]["body"]
+print("PASS v62 server stale who dropped, age prefer-not-to-say kept")
+code, _ = srv_mod.submit_review({
+    "country": "Mexico", "city": "Mexico City", "public_consent": True,
+    "answers": {"grade:ec-1": "Sounds local, publish it"},
+    "idempotency_key": "v62-key-2"}, ip="v62-ip-2")
+assert code == 400
+print("PASS v62 server wrong-country grade rejected")
+print("v62 live bug hunt regression passed")
+
+
+# v63 Dot Bug Hunt 03 BUG-018..024 + >200 keys + changed payload
+for needle in ["repairDraftOrphans", "Number.isInteger(data.issue)",
+               "Partly sent", "acAttribution", "publish_material:true",
+               "window._acIdem=null", "state.idemFp"]:
+    assert needle in rev, needle; print("PASS v63 reviewer", needle)
+assert 'args.get("public_consent") is True' in srv
+print("PASS v63 BUG-018 strict consent in server")
+# BUG-018: "false"/1/"true" never publish name or free text
+for i, bad in enumerate(["false", 1, "true"]):
+    code, payload = srv_mod.submit_review({
+        "country": "Ecuador", "city": "Cuenca", "name": "Secret",
+        "public_consent": bad, "answers": {"abombe": "Yes, we say it"},
+        "extra": "secret word", "idempotency_key": f"v63-consent-{i}"}, ip=f"v63-ip-{i}")
+    assert code == 201 and "Secret" not in calls[-1]["body"] and "secret word" not in calls[-1]["body"], bad
+print("PASS v63 BUG-018 string/number consent stripped")
+# BUG-019 simultaneous identical submissions store once
+import threading as _th, time as _time
+_orig_fake = srv_mod.urllib.request.urlopen
+def slow_fake(req, timeout=0):
+    if "state=all" in req.full_url: return _orig_fake(req, timeout)
+    _time.sleep(0.2); return _orig_fake(req, timeout)
+srv_mod.urllib.request.urlopen = slow_fake
+_before = len(calls); _results = []
+_args = {"country": "Ecuador", "city": "Cuenca", "public_consent": False,
+         "answers": {"alaja": "Yes, we say it"}, "idempotency_key": "v63-sim-1"}
+_threads = [_th.Thread(target=lambda: _results.append(
+    srv_mod.submit_review(dict(_args), ip="v63-sim-ip"))) for _ in range(4)]
+[t.start() for t in _threads]; [t.join() for t in _threads]
+srv_mod.urllib.request.urlopen = _orig_fake
+assert len(calls) == _before + 1, len(calls)
+assert all(r[0] == 201 for r in _results)
+print("PASS v63 BUG-019 simultaneous duplicates store once")
+# changed payload, same key -> 409, nothing stored
+code, _ = srv_mod.submit_review({**_args, "answers": {"alaja": "No"}}, ip="v63-sim-ip")
+assert code == 409 and len(calls) == _before + 1
+print("PASS v63 changed payload same key 409")
+# BUG-022 invalid domains
+for i, bad_answers in enumerate([
+        {"abombe": "Sounds local, publish it"}, {"grade:ec-1": "Yes, we say it"},
+        {"grade:xx-9": "Sounds local, publish it"}, {"abombe": 42},
+        {"": "Yes, we say it"}, {"grade-comment:zz-1": "x"}]):
+    code, _ = srv_mod.submit_review({
+        "country": "Ecuador", "city": "Cuenca", "public_consent": True,
+        "answers": bad_answers, "idempotency_key": f"v63-bad-{i}"}, ip=f"v63-bad-ip-{i}")
+    assert code == 400, (bad_answers, code)
+code, _ = srv_mod.submit_review({
+    "country": "Atlantis", "city": "Cuenca", "public_consent": True,
+    "answers": {"abombe": "Yes, we say it"}, "idempotency_key": "v63-bad-c"}, ip="v63-bad-ip-c")
+assert code == 400
+print("PASS v63 BUG-022 invalid values/domains rejected")
+# >200 keys accepted server-side (client chunks at 120)
+_big = {f"word{i}": "Yes, we say it" for i in range(250)}
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": False,
+    "answers": _big, "idempotency_key": "v63-big-1"}, ip="v63-big-ip")
+assert code == 201 and payload["stored"] == 250, (code, payload)
+print("PASS v63 >200 answer keys accepted")
+# BUG-020 academic: publish material, attribution private without public box
+code, payload = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "name": "Secret Scholar",
+    "academic": True, "publish_material": True, "public_consent": False,
+    "answers": {}, "extra": "ACADEMIC: Dictionary | Ecuador, Cuenca",
+    "sources": "https://example.edu/dict.pdf",
+    "idempotency_key": "v63-ac-1"}, ip="v63-ac-ip")
+assert code == 201 and "Secret Scholar" not in calls[-1]["body"]
+assert "example.edu/dict.pdf" in calls[-1]["body"]
+code, _ = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "academic": True,
+    "public_consent": True, "answers": {}, "extra": "ACADEMIC: x",
+    "sources": "https://example.edu/x.pdf",
+    "idempotency_key": "v63-ac-2"}, ip="v63-ac-ip2")
+assert code == 400  # no explicit publish_material consent
+print("PASS v63 BUG-020 academic publish/attribution split")
+if shutil.which("node"):
+    main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},addEventListener(){}});}
+let requests=[],fetchPlan=[],stored=null;
+const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:()=>stored,setItem:(k,v)=>{stored=v}};
+const window={open:()=>{},crypto:{randomUUID:()=>"idem-"+Math.random()}};
+async function fetch(url,opts){requests.push(JSON.parse(opts.body));
+  const r=fetchPlan.shift()||{status:201,body:{ok:true,stored:1,issue:1}};
+  return {ok:r.status<300,status:r.status,json:async()=>r.body};}
+"""
+    tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v63",m)};
+ // BUG-021 draft typed before country/city survives and repairs
+ mk("extra").value="orphan word";mk("notes").value="";saveDraft();
+ assert(state.drafts["||"]&&state.drafts["||"].extra==="orphan word","021 no-place draft saved");
+ mk("country").value="Ecuador";mk("city").value="Cuenca";mk("hood").value="";save();restoreDrafts();
+ assert(mk("extra").value==="orphan word"&&state.drafts["Ecuador|Cuenca|"],"021 draft repaired to entered place");
+ // BUG-023 malformed receipt never marks sent
+ answer("abombe","Yes, we say it");
+ fetchPlan=[{status:200,body:{ok:true,stored:"1",issue:"9"}}];
+ await send();
+ assert(!state.sent["Ecuador|Cuenca||abombe"],"023 malformed receipt not sent");
+ assert(mk("note").textContent.includes("Nothing was published"),"024 zero-stored message honest");
+ // changed payload after ambiguous failure -> fresh idempotency key
+ const key1=requests.at(-1).idempotency_key;
+ answer("alaja","Yes, we say it");
+ fetchPlan=[{status:201,body:{ok:true,stored:2,issue:7}}];
+ await send();
+ assert(requests.at(-1).idempotency_key!==key1,"changed payload fresh key");
+ assert(state.sent["Ecuador|Cuenca||abombe"],"well-formed receipt marks sent");
+ // BUG-024 partial multi-place failure says partly sent
+ state.done["Mexico|Mexico City||chido"]="Yes, we say it";
+ answer("aguado","Yes, we say it");
+ fetchPlan=[{status:201,body:{ok:true,stored:1,issue:8}},{status:503,body:{error:"down"}}];
+ await send();
+ assert(mk("note").textContent.includes("Partly sent"),"024 partial failure message");
+ assert(mk("note").textContent.includes("already stored"),"024 stored part disclosed");
+ // >200 keys chunked at 120 per request
+ for(let i=0;i<250;i++)state.done["Ecuador|Cuenca||word"+i]="Yes, we say it";
+ const before=requests.length;
+ fetchPlan=[{status:201,body:{ok:true,stored:120,issue:9}},{status:201,body:{ok:true,stored:120,issue:10}},{status:201,body:{ok:true,stored:11,issue:11}}];
+ await send();
+ const sent=requests.slice(before);
+ assert(sent.length===3&&sent.every(r=>Object.keys(r.answers).length<=120),">200 keys chunked 120/request");
+ console.log("node v63 Dot Bug Hunt 03 passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    subprocess.run(["node", "-e", harness + main_js + tests], check=True)
+print("v63 Dot Bug Hunt 03 regression passed")

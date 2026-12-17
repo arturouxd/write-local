@@ -66,7 +66,7 @@ def count_submissions(submissions):
                 who_votes[f"{key}:{term[:-5]}"][identity] = ans
                 continue
             if term.startswith("grade:"):
-                grade_votes[term[6:]][identity] = (ans, age, named)
+                grade_votes[f"{key}:{term[6:]}"][identity] = (ans, age, named)
             else:
                 word_votes[f"{key}:{term}"][identity] = (ans, age, named)
         for line in (d.get("sources") or "").splitlines():
@@ -77,7 +77,7 @@ def count_submissions(submissions):
         counts = collections.Counter(a for a, _, _ in votes.values())
         named_yes = sum(1 for a, _, named in votes.values() if named and a == YES)
         yes = counts.get(YES, 0)
-        no = sum(n for a, n in counts.items() if a != YES and a.lower().startswith("no"))
+        no = sum(n for a, n in counts.items() if a != YES and (a.lower().startswith("no") or a.lower().startswith("offensive")))
         by_age = {}
         for ans, age, _ in votes.values():
             by_age.setdefault(age, collections.Counter())[ans] += 1
@@ -91,12 +91,13 @@ def count_submissions(submissions):
             agreement = "candidate"
         else:
             agreement = "unmeasured"
+        who_ok = {i: a for i, a in (who or {}).items() if votes.get(i, ("",))[0] in (YES, "Sometimes")}
         return {
             "counts": dict(counts),
             "total": sum(counts.values()),
             "distinct_named_yes": named_yes,
             "by_age_group": {k: dict(v) for k, v in sorted(by_age.items())},
-            "who_counts": dict(collections.Counter((who or {}).values())),
+            "who_counts": dict(collections.Counter(who_ok.values())),
             "agreement": agreement,
         }
 
