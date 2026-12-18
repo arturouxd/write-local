@@ -83,6 +83,18 @@ m = summarise([], q, [], None)["maturity"]
 check(m["extraction_candidate_records"] == 3 and m["extraction_unique_term_place"] == 2,
       "records are not unique words")
 
+# --- BUG-045 city aliases group as one canonical place ---
+reg = [src(country="AR", city="Cordoba"), src(country="AR", city="Córdoba")]
+q = [cand("manso", country="AR", city="Cordoba"),
+     cand("manso", country="AR", city="CÓRDOBA")]
+g = summarise(reg, q, [], None)
+check(list(g["geography"]["AR"]["cities"]) == ["Córdoba"]
+      and g["geography"]["AR"]["cities"]["Córdoba"]["sources"] == 2
+      and g["geography"]["AR"]["cities"]["Córdoba"]["candidates"] == 2,
+      "BUG-045 dashboard aliases one city")
+check(g["maturity"]["extraction_unique_term_place"] == 1,
+      "BUG-045 unique term+place canonical")
+
 # --- corroboration recomputed; duplicates once; label alone never counts ---
 evidence = [ev("manso"), ev("manso"),  # duplicate record
             ev("pandito", creators=("a", "b", "c")),

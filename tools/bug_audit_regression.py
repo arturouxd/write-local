@@ -1100,7 +1100,250 @@ assert dash["sources"]==len(reg) and dash["videos"]==sum(1 for s in reg if s.get
 assert dash["music_videos"]==sum(1 for s in reg if s.get("type")=="living-music-video")>=45
 assert dash["music_videos_checked"]+dash["music_videos_pending"]==dash["music_videos"]
 assert sum(dash["music_videos_by_country"].values())==dash["music_videos"]
-assert "ec===city" in rev, "city-specific candidates must not show to other cities"
+assert "canonicalPlace(country,ec).id===user.id" in rev, "BUG-045 city candidates match by canonical place identity"
 qe=json.load(open(root/"data/quorum-evidence.json"))["evidence"]
 assert {e["word"] for e in qe if e["living_use"]=="corroborated"}>={"manso","pandito"}
 print("PASS source hunt dashboard/city-filter/quorum")
+
+# v72 preview: V71 bug hunt BUG-043/044/045 (offline, mocked; no live sends)
+_home = (root / "index.html").read_text(encoding="utf-8")
+assert _home == (root / "preview.html").read_text(encoding="utf-8"), "index/preview drift"
+assert rev == (root / "reviewer-visual-v47.html").read_text(encoding="utf-8"), "reviewer/visual drift"
+for needle in ["BUG-043", "BUG-044", "meaning-guard-warning", "localizeSeq",
+               "Object.freeze", "guardState"]:
+    assert needle in _home, needle; print("PASS v72 homepage", needle)
+for needle in ["BUG-045", "PLACE_ALIASES", "canonicalPlace", "city_original",
+               "place_id", "repairDraftAliases"]:
+    assert needle in rev, needle; print("PASS v72 reviewer", needle)
+
+# BUG-045 alias table parity: reviewer embed == data/place-aliases.json,
+# and every candidate city in the reviewer is a known canonical place.
+_aliases = json.load(open(root / "data/place-aliases.json", encoding="utf-8"))
+_embedded = json.loads(re.search(r"const PLACE_ALIASES=(\{.*?\});\nfunction placeFold",
+                                 rev, re.S).group(1))
+assert _embedded == _aliases, "reviewer PLACE_ALIASES drifted from data/place-aliases.json"
+sys.path.insert(0, str(root))
+from place_identity import canonical_place as _cp
+_places = json.loads(re.search(r"const PLACES=(.*?);const EXAM=", rev, re.S).group(1))
+for _country, _entries in _places.items():
+    for _e in _entries:
+        _city = ((_e.get("place") or {}).get("city") or "").strip()
+        assert not _city or _cp(_country, _city)["known"], (_country, _city)
+print("PASS v72 BUG-045 alias parity + every candidate city canonical")
+
+# BUG-045 identity cases: accents/case/aliases merge only when known and
+# country-scoped; ambiguous or unknown names never guess-merge.
+assert _cp("Argentina", "Cordoba") == {"id": "ar-cordoba", "country": "Argentina",
+    "city": "Córdoba", "original": "Cordoba", "known": True}
+assert _cp("Argentina", "CÓRDOBA")["id"] == "ar-cordoba"
+assert _cp("Spain", "Córdoba")["id"] != "ar-cordoba"
+assert _cp("Mexico", "Ciudad de México")["id"] == "mx-mexico-city"
+assert _cp("Mexico", "CDMX")["id"] == "mx-mexico-city"
+assert _cp("Mexico", "Mexico")["id"] != "mx-mexico-city"  # ambiguous: not merged
+assert _cp("Argentina", "Tucumán")["id"] != "ar-san-miguel-de-tucuman"
+assert _cp("Argentina", "San Jose")["id"] != _cp("Argentina", "San José")["id"]
+print("PASS v72 BUG-045 canonical identity + ambiguity guards")
+
+# BUG-045 counting: legacy alias spellings are one place; same city name
+# in another country stays separate.
+def _place_sub(name, city, country="Argentina"):
+    return {"credit_name": name, "age_group": "35-44",
+            "place": {"country": country, "city": city},
+            "answers": {"manso": "Yes, we say it"}, "sources": ""}
+_r = _cr.count_submissions([_place_sub("Ana", "Cordoba"),
+                            _place_sub("Luis", "Córdoba"),
+                            _place_sub("Maria", "CÓRDOBA")])
+assert _r["submissions_by_place"] == {"Argentina/Córdoba": 3}, _r["submissions_by_place"]
+assert _r["place_ids"] == {"Argentina/Córdoba": "ar-cordoba"}
+assert _r["words"]["Argentina/Córdoba:manso"]["agreement"] == "corroborated"
+_r = _cr.count_submissions([_place_sub("Ana", "Córdoba", country="Spain"),
+                            _place_sub("Luis", "Cordoba")])
+assert _r["submissions_by_place"] == {"Spain/Córdoba": 1, "Argentina/Córdoba": 1}
+print("PASS v72 BUG-045 counting merges aliases, keeps countries separate")
+
+# BUG-045 stored record: server canonicalizes, preserves entered spelling,
+# and never trusts a client-sent place_id.
+code, _ = srv_mod.submit_review({
+    "country": "Argentina", "city": "Córdoba", "city_original": "Cordoba",
+    "city_originals": ["Cordoba", "Córdoba"], "place_id": "forged-id",
+    "public_consent": False, "answers": {"manso": "Yes, we say it"},
+    "idempotency_key": "v72-045-a"}, ip="v72-ip-a")
+assert code == 201, code
+assert '"city": "Córdoba"' in calls[-1]["body"]
+assert '"city_original": "Cordoba"' in calls[-1]["body"]
+assert '"place_id": "ar-cordoba"' in calls[-1]["body"]
+assert "forged-id" not in calls[-1]["body"]
+assert "entered as Cordoba" in calls[-1]["body"]
+print("PASS v72 BUG-045 stored canonical identity + original preserved")
+
+if shutil.which("node"):
+    home_js = re.findall(r"<script>(.*?)</script>", _home, re.S)[-1]
+    home_harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",hidden:false,open:false,style:{},disabled:false,
+  addEventListener(){},focus(){},scrollIntoView(){}});}
+function mkSelect(id,labels){const el=mk(id);el._labels=labels;
+  Object.defineProperty(el,"selectedOptions",{get(){return [{text:el._labels[el.value]||el.value}];}});
+  return el;}
+mkSelect("country",{EC:"Ecuador",AR:"Argentina",MX:"Mexico"});
+mkSelect("audience",{formal:"Customers",informal:"Friends"});
+mkSelect("tone",{casual:"Casual (like chatting with a friend)",formal:"Formal"});
+const choicesEl={innerHTML:""};
+const document={getElementById:mk,querySelectorAll:()=>[],
+  querySelector:()=>choicesEl};
+const window={scrollTo(){}};
+let pending=[];
+function fetch(url,opts){return new Promise(resolve=>{
+  pending.push({url,body:JSON.parse(opts.body),resolve});});}
+function respond(i,payload){pending[i].resolve({json:async()=>payload});}
+"""
+    home_tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v72 homepage",m)};
+ const submit=()=>mk("localform").onsubmit({preventDefault(){}});
+ const setForm=(text,country,city,audience,tone,purpose,hood="")=>{
+   mk("source").value=text;mk("country").value=country;mk("city").value=city;
+   mk("neighborhood").value=hood;mk("audience").value=audience;
+   mk("tone").value=tone;mk("purpose").value=purpose;};
+ const passGuard={numbers_preserved:true,negation_source:false,negation_localized:false};
+ // BUG-043 delayed response: form changes while pending; result must
+ // still describe the EC/Cuenca request that was actually sent.
+ setForm("We will deliver 12 packages tomorrow.","EC","Cuenca","formal","formal","Advertisement","Centro");
+ let p=submit();
+ assert(pending.at(-1).body.country==="EC"&&pending.at(-1).body.city==="Cuenca","043 request sent EC/Cuenca");
+ setForm("changed","AR","Córdoba","informal","casual","Blog");
+ respond(pending.length-1,{localized:"Entregaremos 12 paquetes mañana.",
+   meaning_preview:"We will deliver 12 packages tomorrow.",choices:[],
+   check:{flags:[],conserved_local_forms:[]},meaning_guard:passGuard,
+   evidence:{local_forms_considered:1,local_forms_total:2}});
+ await p;
+ assert(mk("resultcontext").textContent.startsWith("Ecuador / Cuenca / Centro"),
+   "043 delayed result keeps request place: "+mk("resultcontext").textContent);
+ assert(mk("resultcontext").textContent.includes("Customers"),"043 delayed result keeps request audience");
+ assert(mk("assess-appropriate").textContent.includes("Customers"),"043 register assessment from snapshot");
+ assert(mk("original").textContent==="We will deliver 12 packages tomorrow.","043 original from snapshot");
+ // BUG-043 stale response must not overwrite a newer result.
+ setForm("First text","EC","Cuenca","formal","formal","Advertisement");
+ const p1=submit();const i1=pending.length-1;
+ setForm("Second text","AR","Córdoba","informal","casual","Blog");
+ const p2=submit();const i2=pending.length-1;
+ respond(i2,{localized:"Segundo",meaning_preview:"Second",choices:[],
+   check:{flags:[],conserved_local_forms:[]},meaning_guard:passGuard,evidence:{}});
+ await p2;
+ respond(i1,{localized:"Primero",meaning_preview:"First",choices:[],
+   check:{flags:[],conserved_local_forms:[]},meaning_guard:passGuard,evidence:{}});
+ await p1;
+ assert(mk("localized").textContent==="Segundo"&&mk("original").textContent==="Second text",
+   "043 stale response ignored");
+ assert(mk("resultcontext").textContent.startsWith("Argentina / Córdoba"),"043 newer context kept");
+ // BUG-044 exact mocked failure: number changed + negation lost.
+ setForm("Do not pay $100","EC","Cuenca","formal","formal","Advertisement");
+ p=submit();
+ respond(pending.length-1,{localized:"Pague $200",meaning_preview:"Pay $200",
+   choices:[],check:{flags:[],conserved_local_forms:[]},
+   meaning_guard:{numbers_preserved:false,negation_source:true,negation_localized:false},
+   evidence:{}});
+ await p;
+ assert(mk("original").textContent==="Do not pay $100"&&mk("localized").textContent==="Pague $200",
+   "044 original and localized preserved for comparison");
+ assert(mk("meaning-guard-warning").hidden===false
+   &&mk("meaning-guard-warning").textContent.includes("Meaning check failed")
+   &&mk("meaning-guard-warning").textContent.includes("numbers changed")
+   &&mk("meaning-guard-warning").textContent.includes("negation"),
+   "044 guard failure prominent");
+ assert(!mk("assess-correct").textContent.startsWith("No flags")
+   &&mk("assess-correct").textContent.includes("does not make this result safe"),
+   "044 no reassuring no-flags verdict");
+ assert(mk("assess-correct-title").textContent.includes("check meaning")
+   &&mk("result-eyebrow").textContent.includes("meaning check failed")
+   &&mk("meaning-details").open===true,"044 headings warn, meaning preview opened");
+ // BUG-044 missing guard data is unverified, never safe.
+ setForm("Pay $100","EC","Cuenca","formal","formal","Advertisement");
+ p=submit();
+ respond(pending.length-1,{localized:"Pague $100",meaning_preview:"Pay $100",
+   choices:[],check:{flags:[],conserved_local_forms:[]},evidence:{}});
+ await p;
+ assert(mk("meaning-guard-warning").hidden===false
+   &&mk("meaning-guard-warning").textContent.includes("not verified")
+   &&mk("assess-correct-title").textContent.includes("not verified"),
+   "044 missing guard shown as unverified");
+ // BUG-044 pass is deterministic only, not independent verification.
+ setForm("Pay $100","EC","Cuenca","formal","formal","Advertisement");
+ p=submit();
+ respond(pending.length-1,{localized:"Pague $100",meaning_preview:"Pay $100",
+   choices:[],check:{flags:[],conserved_local_forms:[]},
+   meaning_guard:{numbers_preserved:true,negation_source:false,negation_localized:false},
+   evidence:{}});
+ await p;
+ assert(mk("meaning-guard-warning").hidden===true
+   &&mk("assess-correct").textContent.includes("Deterministic meaning guard passed")
+   &&mk("assess-warning").textContent.includes("not independent verification"),
+   "044 guard pass labelled deterministic only");
+ console.log("node v72 homepage passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    run_node(home_harness + home_js + home_tests)
+
+    main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    rev_harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},
+  addEventListener(){},setAttribute(){}});}
+let requests=[];
+const document={getElementById:mk,querySelectorAll:()=>[],
+  createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:()=>null,setItem(){}};
+const window={open(){}};
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
+  return {ok:true,status:201,json:async()=>({ok:true,issue:720,
+    stored:Object.keys(req.answers||{}).length,
+    accepted_ids:Object.keys(req.answers||{}).sort(),
+    free_text_stored:!!(req.extra||req.sources||req.notes)})};}
+"""
+    rev_tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v72 reviewer",m)};
+ const tagged=()=>cand().filter(e=>(e.place&&e.place.city||"").trim()).length;
+ mk("country").value="Argentina";
+ for(const spelling of ["Córdoba","Cordoba","CÓRDOBA"," cordoba "]){
+   mk("city").value=spelling;save();
+   assert(cand().length===38&&tagged()===10,
+     "045 cand "+spelling+" = 38 total / 10 city-tagged, got "+cand().length+"/"+tagged());}
+ mk("city").value="Rosario";save();
+ assert(cand().length===36&&tagged()===8,"045 other city still filters to its own words");
+ assert(canonicalPlace("Spain","Córdoba").id!=="ar-cordoba","045 ambiguous name country-scoped");
+ assert(canonicalPlace("Mexico","Mexico").id!=="mx-mexico-city","045 ambiguous Mexico not merged");
+ // Answers/drafts under one spelling belong to the canonical place.
+ mk("city").value="Cordoba";mk("hood").value="";save();
+ answer("manso","Yes, we say it");
+ mk("extra").value="palabra cordobesa";saveDraft();
+ assert(state.drafts["Argentina|Córdoba|"],"045 draft keyed by canonical place");
+ mk("city").value="Córdoba";save();restoreDrafts();
+ assert(savedAnswer("manso")==="Yes, we say it","045 answer found under canonical spelling");
+ assert(mk("extra").value==="palabra cordobesa","045 draft restored under canonical spelling");
+ assert(isDone("Argentina","CÓRDOBA","manso"),"045 done check canonical");
+ // Legacy alias-spelled draft merges into the canonical place.
+ state.drafts["Argentina|Cordoba|"]={extra:"legacy word",notes:"",sources:[]};
+ repairDraftAliases();
+ assert(!state.drafts["Argentina|Cordoba|"]
+   &&state.drafts["Argentina|Córdoba|"].extra.includes("legacy word"),
+   "045 legacy draft merged, not stranded");
+ // Typing partial spellings (save per keystroke) must not pollute
+ // the preserved-originals list or overflow the payload.
+ for(const partial of ["C","Co","Cor","Cordo"]){mk("city").value=partial;save();}
+ assert(!(state.placeOriginals["Argentina|Córdoba|"]||[]).includes("Cor"),
+   "045 partial typing not remembered as entered place");
+ // SEND payload: canonical identity + entered spelling preserved.
+ mk("city").value="Cordoba";save();
+ await send();
+ const req=requests.at(-1);
+ assert(req.city==="Córdoba"&&req.city_original==="Cordoba"
+   &&req.city_originals.includes("Cordoba")&&req.place_id==="ar-cordoba",
+   "045 payload canonical city + original + place_id: "+JSON.stringify(req.city)+"/"+req.city_original+"/"+req.place_id);
+ console.log("node v72 reviewer passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    run_node(rev_harness + main_js + rev_tests)
+print("v72 V71 bug hunt BUG-043/044/045 regression passed")

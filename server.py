@@ -26,6 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from checker import check
+from place_identity import canonical_place
 from mcp_server import handle as mcp_handle
 from mcp_server import tool_lookup_local_form, tool_list_local_forms
 
@@ -48,6 +49,12 @@ def localize(args):
         raise RuntimeError("AI_NOT_CONFIGURED: AI not configured")
     text, country = args["text"], args["country"]
     city, register = args.get("city") or "", args.get("register") or "formal"
+    # BUG-045: known city aliases localize as the canonical place; the
+    # entered spelling is preserved in the result, never rewritten away.
+    _country_names = {"EC": "Ecuador", "MX": "Mexico", "AR": "Argentina",
+                      "AU": "Australia"}
+    _place = canonical_place(_country_names.get(country, country), city)
+    city_original, city = city, _place["city"]
     hood, purpose = args.get("neighborhood") or "", args.get("purpose") or ""
     tone = args.get("tone") if args.get("tone") in ("casual", "formal") else "casual"
     forms = tool_list_local_forms({"country": country, "limit": 30})
@@ -75,7 +82,9 @@ def localize(args):
         "numbers_preserved": _nums(text) == _nums(result.get("localized", "")),
         "negation_source": _neg(text), "negation_localized": _neg(result.get("localized", "")),
         "note": "deterministic guard only; meaning preview is same-AI back-translation, not independent verification"}
-    result["place"] = {"country": country, "city": city, "neighborhood": hood, "purpose": purpose, "tone": tone, "register": register}
+    result["place"] = {"country": country, "city": city, "city_original": city_original,
+                       "place_id": _place["id"], "neighborhood": hood,
+                       "purpose": purpose, "tone": tone, "register": register}
     result["evidence"] = {"local_forms_considered": forms.get("returned", 0) if isinstance(forms, dict) else 0, "local_forms_total": forms.get("total", 0) if isinstance(forms, dict) else 0, "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
     return result
 
@@ -92,7 +101,8 @@ REVIEW_COUNTRIES = {"Ecuador", "Mexico", "Argentina", "Australia", "Other", "Aca
 # word answer. New votes must use the current five primary options.
 WORD_ANSWERS = {"Yes, we say it", "Sometimes", "No", "Offensive", "Other"}
 FIELD_LIMITS = {"extra": 4000, "notes": 2000, "sources": 2000,
-                "country": 60, "city": 60, "neighborhood": 60, "name": 80}
+                "country": 60, "city": 60, "neighborhood": 60, "name": 80,
+                "city_original": 60, "country_original": 60, "place_id": 120}
 
 def _valid_source_url(line):
     """BUG-038: a source is a link, not free text. http(s) + real host."""
@@ -144,6 +154,9 @@ def _payload_hash(args):
     canon = {k: args.get(k) for k in ("country","city","neighborhood","name","age",
              "public_consent","consent_withdrawn","reviewer_id","academic",
              "publish_material","answers","extra","notes","sources")}
+    for _k in ("city_original", "city_originals", "country_original", "place_id"):
+        if _k in args:
+            canon[_k] = args.get(_k)
     return hashlib.sha256(json.dumps(canon, sort_keys=True, ensure_ascii=False,
                                      default=str).encode()).hexdigest()
 
@@ -224,7 +237,8 @@ def _submit_review_inner(args, ip="unknown", phash=None):
         hits.popleft()
     if len(hits) >= 10:
         return 429, {"error": "too many submissions this hour — try later"}
-    for _f in ("country","city","neighborhood","name","age","extra","notes"):
+    for _f in ("country","city","neighborhood","name","age","extra","notes",
+               "city_original","country_original","place_id"):
         if args.get(_f) is not None and not isinstance(args.get(_f), str):
             return 400, {"error": f"{_f} must be text"}
     # BUG-034: oversized fields are rejected field-specifically, never
@@ -239,6 +253,23 @@ def _submit_review_inner(args, ip="unknown", phash=None):
     country, city = _clean(args.get("country"), 60), _clean(args.get("city"), 60)
     if not country or not city:
         return 400, {"error": "country and city are required"}
+    # BUG-045: stored place identity is canonical (known aliases, country-
+    # scoped) and recomputed here — a client-sent place_id is never trusted.
+    # The entered spelling(s) are preserved alongside it.
+    _originals_in = args.get("city_originals")
+    if _originals_in is not None and (not isinstance(_originals_in, list)
+            or len(_originals_in) > 10
+            or not all(isinstance(x, str) and len(x.strip()) <= 60
+                       for x in _originals_in)):
+        return 400, {"error": "city_originals must be a short list of place spellings"}
+    city_original = _clean(args.get("city_original"), 60) or city
+    city_originals = []
+    for _o in [city_original] + [_clean(x, 60) for x in (_originals_in or [])]:
+        if _o and _o not in city_originals:
+            city_originals.append(_o)
+    _canonical = canonical_place(country, city_original)
+    country_original, city_entered = country, city
+    country, city = _canonical["country"], _canonical["city"]
     # BUG-036: academic material may cover any place in the world; only
     # ordinary reviewer answers are limited to the reviewer countries.
     if args.get("academic") is not True and country not in REVIEW_COUNTRIES:
@@ -341,7 +372,10 @@ def _submit_review_inner(args, ip="unknown", phash=None):
         _rid = None
     record = {
         "reviewer_id": _rid,
-        "place": {"country": country, "city": city,
+        "place": {"country": country, "country_original": country_original,
+                  "city": city, "city_original": city_original,
+                  "city_originals": city_originals,
+                  "place_id": _canonical["id"],
                   "neighborhood": _clean(args.get("neighborhood"), 60)},
         "credit_name": _clean(args.get("name"), 80) or None,
         "age_group": age,
@@ -426,6 +460,8 @@ def _submit_review_inner(args, ip="unknown", phash=None):
             # create a possible duplicate. Client keeps drafts, retries.
             return 503, {"error": "could not verify this send was not already stored — press SEND again to retry"}
     place = ", ".join(p for p in (country, city, record["place"]["neighborhood"]) if p)
+    if city_original != city:
+        place += f" (entered as {city_original})"
     lines = "\n".join(f"- {t}: {a}" for t, a in clean_answers.items())
     body = (f"Place: {place}\n"
             f"Reviewer credit name: {record['credit_name'] or '(anonymous)'}\nAge group: {record.get('age_group') or '(not given)'}\n\n"

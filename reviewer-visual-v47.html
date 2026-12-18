@@ -105,7 +105,9 @@ async function sendAcademic(){
     btn.disabled=false;return;}}
   const idem=(last&&last.fp===fp&&last.idem)?last.idem
    :'wl-ac-'+Date.now()+'-'+Math.random().toString(36).slice(2,12);
-  const body={country:place[0],city:place[1],name:attribution?document.getElementById('acName').value:'',
+  const body={country:place[0],city:place[1],city_original:place[1],city_originals:[place[1]],
+   place_id:(typeof canonicalPlace==="function"?canonicalPlace(place[0],place[1]).id:""),
+   name:attribution?document.getElementById('acName').value:'',
    answers:{},academic:true,publish_material:true,public_consent:attribution,idempotency_key:idem,extra:extra,
    sources:link};
   try{localStorage.setItem(OUT,JSON.stringify({body:body,fp:fp}));}catch(e){}
@@ -129,6 +131,7 @@ state.done=state.done||{}; state.answers=state.answers||{}; state.sent=state.sen
 state.drafts=state.drafts||{}; state.idem=state.idem||{};
 state.outstanding=state.outstanding||{}; // BUG-033 immutable unconfirmed SEND snapshots
 state.anonIds=state.anonIds||{}; // BUG-040 stable per-place anonymous reviewer id
+state.placeOriginals=state.placeOriginals||{}; // BUG-045 entered spellings per canonical place
 // BUG-037 legacy migration: "Old/Young people" primary -> Yes + ::who.
 for(const bag of [state.answers,state.done])for(const k of Object.keys(bag)){
  if(bag[k]==="Old people"||bag[k]==="Young people"){
@@ -142,29 +145,70 @@ for(const bag of [state.done,state.sent]) for(const k of Object.keys(bag)) if(/^
 // city they were collected for.
 const LEGACY_CITY={Ecuador:"Cuenca",Mexico:"Mexico City",Argentina:"Buenos Aires",Australia:"Sydney"};
 function keyParts(k){const p=k.split("|");return p.length>=4?{country:p[0],city:p[1],hood:p[2],term:p.slice(3).join("|")}:{country:k.split(":")[0],city:LEGACY_CITY[k.split(":")[0]]||"",hood:"",term:k.split(":").slice(1).join(":")};}
+// BUG-045: known places have one canonical identity (data/place-aliases.json,
+// embedded here; regression-checked for parity). Accents/case fold only for
+// known aliases, country-scoped — Cordoba = Córdoba in Argentina, never a
+// guess-merge of unknown towns, whose identity keeps exact spelling. The
+// entered spelling is preserved in state.city / placeOriginals / payload.
+const PLACE_ALIASES={"Argentina":[{"aliases":["Buenos Aires","Ciudad de Buenos Aires","CABA"],"city":"Buenos Aires","id":"ar-buenos-aires"},{"aliases":["Córdoba"],"city":"Córdoba","id":"ar-cordoba"},{"aliases":["Rosario"],"city":"Rosario","id":"ar-rosario"},{"aliases":["Mendoza"],"city":"Mendoza","id":"ar-mendoza"},{"aliases":["San Miguel de Tucumán"],"city":"San Miguel de Tucumán","id":"ar-san-miguel-de-tucuman"},{"aliases":["La Plata"],"city":"La Plata","id":"ar-la-plata"},{"aliases":["Santa Fe"],"city":"Santa Fe","id":"ar-santa-fe"},{"aliases":["Corrientes"],"city":"Corrientes","id":"ar-corrientes"},{"aliases":["Mar del Plata"],"city":"Mar del Plata","id":"ar-mar-del-plata"},{"aliases":["Salta"],"city":"Salta","id":"ar-salta"}],"Australia":[{"aliases":["Sydney"],"city":"Sydney","id":"au-sydney"},{"aliases":["Melbourne"],"city":"Melbourne","id":"au-melbourne"},{"aliases":["Brisbane"],"city":"Brisbane","id":"au-brisbane"},{"aliases":["Perth"],"city":"Perth","id":"au-perth"},{"aliases":["Adelaide"],"city":"Adelaide","id":"au-adelaide"},{"aliases":["Darwin"],"city":"Darwin","id":"au-darwin"},{"aliases":["Cairns"],"city":"Cairns","id":"au-cairns"},{"aliases":["Wollongong"],"city":"Wollongong","id":"au-wollongong"}],"Ecuador":[{"aliases":["Cuenca"],"city":"Cuenca","id":"ec-cuenca"},{"aliases":["Quito"],"city":"Quito","id":"ec-quito"},{"aliases":["Guayaquil"],"city":"Guayaquil","id":"ec-guayaquil"},{"aliases":["Esmeraldas"],"city":"Esmeraldas","id":"ec-esmeraldas"},{"aliases":["Loja"],"city":"Loja","id":"ec-loja"},{"aliases":["Riobamba"],"city":"Riobamba","id":"ec-riobamba"},{"aliases":["Manta"],"city":"Manta","id":"ec-manta"}],"Mexico":[{"aliases":["Mexico City","Ciudad de México","CDMX"],"city":"Mexico City","id":"mx-mexico-city"},{"aliases":["Guadalajara"],"city":"Guadalajara","id":"mx-guadalajara"},{"aliases":["Monterrey"],"city":"Monterrey","id":"mx-monterrey"},{"aliases":["Mérida"],"city":"Mérida","id":"mx-merida"},{"aliases":["Veracruz"],"city":"Veracruz","id":"mx-veracruz"},{"aliases":["Tijuana"],"city":"Tijuana","id":"mx-tijuana"},{"aliases":["Sonora"],"city":"Sonora","id":"mx-sonora"},{"aliases":["Culiacán"],"city":"Culiacán","id":"mx-culiacan"},{"aliases":["Sinaloa"],"city":"Sinaloa","id":"mx-sinaloa"},{"aliases":["Oaxaca"],"city":"Oaxaca","id":"mx-oaxaca"},{"aliases":["Chiapas"],"city":"Chiapas","id":"mx-chiapas"},{"aliases":["Yucatán"],"city":"Yucatán","id":"mx-yucatan"},{"aliases":["Querétaro"],"city":"Querétaro","id":"mx-queretaro"},{"aliases":["Baja California"],"city":"Baja California","id":"mx-baja-california"}]};
+function placeFold(s){return String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");}
+function canonicalPlace(country,city){
+ const original=String(city||"").trim().replace(/\s+/g," ");
+ if(!original)return {id:"",city:"",original:"",known:false};
+ const folded=placeFold(original);
+ for(const p of (PLACE_ALIASES[country]||[]))
+  if((p.aliases||[p.city]).some(a=>placeFold(a)===folded))
+   return {id:p.id,city:p.city,original:original,known:true};
+ return {id:"unknown:"+placeFold(country)+":"+original.toLowerCase(),city:original,original:original,known:false};}
+function samePlace(country,a,b){return canonicalPlace(country,a).id===canonicalPlace(country,b).id;}
+function canonicalCity(country,city){return canonicalPlace(country,city).city;}
+function placeGroupKey(country,city,hood){return [country,canonicalCity(country,city),String(hood||"").trim()].join("|");}
+function rememberPlaceOriginal(country,city,hood){
+ if(!country||!String(city||"").trim())return;
+ if(!state.placeOriginals||typeof state.placeOriginals!=="object"||Array.isArray(state.placeOriginals))state.placeOriginals={};
+ const k=placeGroupKey(country,city,hood);
+ const originals=state.placeOriginals[k]=state.placeOriginals[k]||[];
+ const original=String(city).trim().replace(/\s+/g," ");
+ if(!originals.includes(original))originals.push(original);}
 function curCity(){const el=document.getElementById("city");return ((el&&el.value)||state.city||"").trim();}
 function isDone(c,city,term){if(term===undefined){term=city;city=curCity();}
  for(const bag of [state.done,state.answers,state.sent])for(const k in bag){const p=keyParts(k);
-  if(p.country===c&&p.term===term&&(!city||!p.city||p.city.toLowerCase()===city.toLowerCase()))return true;}return false;}
+  if(p.country===c&&p.term===term&&(!city||!p.city||samePlace(c,p.city,city)))return true;}return false;}
 // Settled = Next five pressed or SEND stored. Answered-but-unsettled words
 // stay visible after reload so who/note (Pip progressive disclosure) can
 // still be finished; settled words never repeat for the same city.
 function isSettled(c,city,term){for(const bag of [state.done,state.sent])for(const k in bag){const p=keyParts(k);
-  if(p.country===c&&p.term===term&&(!city||!p.city||p.city.toLowerCase()===city.toLowerCase()))return true;}return false;}
+  if(p.country===c&&p.term===term&&(!city||!p.city||samePlace(c,p.city,city)))return true;}return false;}
 for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||"";
 document.getElementById("publicConsent").checked=!!state.publicConsent;
 function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;
  state.publicConsent=document.getElementById("publicConsent").checked;
  state.places=state.places||{};if(state.country)state.places[state.country]={city:state.city,hood:state.hood};
  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){/* private/blocked storage: keep working in memory */}}
-function draftKey(){return [document.getElementById("country").value,curCity(),document.getElementById("hood").value.trim()].join("|");}
+function draftKey(){return placeGroupKey(document.getElementById("country").value,curCity(),document.getElementById("hood").value);}
 // Drafts (new words + sources) are place-keyed records, saved on every
 // keystroke (Dot V59 #1/#6): they belong to the place active when typed,
 // survive reload, and never ride along with another place's SEND.
 function saveDraft(){const k=draftKey();
+ rememberPlaceOriginal(document.getElementById("country").value,curCity(),document.getElementById("hood").value);
  state.drafts[k]={extra:document.getElementById("extra").value,notes:(document.getElementById("notes")||{}).value||"",
   sources:[...document.querySelectorAll(".sourceLink")].map(i=>i.value)};
  save();}
+function repairDraftAliases(){
+ // BUG-045: drafts saved under an alias spelling (Cordoba) belong to the
+ // canonical place (Córdoba) — merge, never strand or overwrite.
+ let n=0;for(const k of Object.keys(state.drafts||{})){const p=k.split("|");
+  if(!p[0]||!p[1])continue;
+  rememberPlaceOriginal(p[0],p[1],p[2]||"");
+  const nk=placeGroupKey(p[0],p[1],p[2]||"");
+  if(nk===k)continue;
+  const old=state.drafts[k],cur=state.drafts[nk]||{extra:"",notes:"",sources:[]};
+  const join=(a,b)=>[a,b].map(x=>(x||"").trim()).filter(Boolean)
+    .filter((x,i,arr)=>arr.indexOf(x)===i).join("\n");
+  state.drafts[nk]={extra:join(cur.extra,old.extra),notes:join(cur.notes,old.notes),
+   sources:[...new Set([...(cur.sources||[]),...(old.sources||[])].filter(Boolean))]};
+  delete state.drafts[k];n++;}
+ if(n)save();return n;}
 function repairDraftOrphans(){const c=document.getElementById("country").value,cty=curCity();if(!c||!cty)return 0;
  // BUG-025: a draft with a known country NEVER moves to another country.
  // Only same-country missing-city drafts repair to the entered city, and
@@ -173,7 +217,7 @@ function repairDraftOrphans(){const c=document.getElementById("country").value,c
  let n=0;for(const k of Object.keys(state.drafts)){const p=k.split("|");
   if(p[1])continue;
   if(p[0]&&p[0]!==c)continue;
-  const nk=[c,cty,p[2]||""].join("|");
+  const nk=[c,canonicalCity(c,cty),p[2]||""].join("|");
   if(nk!==k){const old=state.drafts[k],cur=state.drafts[nk]||{extra:"",notes:"",sources:[]};
    const join=(a,b)=>[a,b].map(x=>(x||"").trim()).filter(Boolean)
      .filter((x,i,arr)=>arr.indexOf(x)===i).join("\n");
@@ -181,7 +225,7 @@ function repairDraftOrphans(){const c=document.getElementById("country").value,c
     sources:[...new Set([...(cur.sources||[]),...(old.sources||[])].filter(Boolean))]};
    delete state.drafts[k];n++;}}
  if(n)save();return n;}
-function restoreDrafts(){repairDraftOrphans();const d=state.drafts[draftKey()]||{extra:"",sources:[]};
+function restoreDrafts(){repairDraftAliases();repairDraftOrphans();const d=state.drafts[draftKey()]||{extra:"",sources:[]};
  document.getElementById("extra").value=d.extra||"";const _n=document.getElementById("notes");if(_n)_n.value=d.notes||"";
  const list=document.getElementById("sourceList");
  if(list&&list.children!==undefined){list.innerHTML="";
@@ -196,10 +240,20 @@ function countryChanged(){const c=document.getElementById("country").value;
  document.getElementById("city").value=saved.city||"";
  document.getElementById("hood").value=saved.hood||"";
  save();restoreDrafts();showBatch();showGrade();}
-function placeChanged(){save();restoreDrafts();showBatch();showGrade();}
+function placeChanged(){save();
+ rememberPlaceOriginal(document.getElementById("country").value,curCity(),document.getElementById("hood").value);
+ save();restoreDrafts();showBatch();showGrade();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let gradeMore=false;
-function savedAnswer(term){return state.answers[placeKey(term)]||state.done[placeKey(term)]||"";}
+function savedAnswer(term){
+ const direct=state.answers[placeKey(term)]||state.done[placeKey(term)];
+ if(direct)return direct;
+ const c=document.getElementById("country").value,cty=curCity(),
+       hood=document.getElementById("hood").value.trim();
+ for(const bag of [state.answers,state.done])for(const k in bag){
+  const p=keyParts(k);
+  if(p.country===c&&p.term===term&&p.hood===hood&&samePlace(c,p.city,cty))return bag[k];}
+ return "";}
 function showGrade(more){gradeMore=!!more;const c=document.getElementById("country").value,cty=curCity();
  const all=EXAM.filter(e=>e.country===c);
  const remaining=all.filter(e=>!isSettled(c,cty,"grade:"+e.id));
@@ -212,7 +266,11 @@ function showGrade(more){gradeMore=!!more;const c=document.getElementById("count
    '<label><input type="radio" name="g-'+e.id+'" value="'+a+'" data-grade="'+e.id+'"'+(g===a?" checked":"")+'> '+a+'</label>').join("")+
   '</div><div id="gc-'+e.id+'" style="display:'+(g||cm?"block":"none")+';margin-top:10px"><textarea rows="2" aria-label="Your fix or comment (optional)" data-comment="'+e.id+'" placeholder="Your fix or comment (optional) — e.g. what would you change, or why is it risky?">'+esc(cm)+'</textarea></div></div>';}).join("")
   :(!c?"<p class=\"sub\">Choose your country above first.</p>":all.length?"<p class=\"sub\">All texts graded for your place. Thank you.</p><button type=\"button\" style=\"background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px\" onclick=\"showGrade(true)\" aria-expanded=\"false\">Grade more (optional)</button>":"<p class=\"sub\">No grading text for your place yet.</p>");}
-function cand(){const city=curCity().trim().toLowerCase();return (PLACES[document.getElementById("country").value]||[]).filter(e=>{const ec=(e.place&&e.place.city||"").trim().toLowerCase();return !ec||!city||ec===city;});}
+function cand(){const country=document.getElementById("country").value;
+ const user=canonicalPlace(country,curCity());
+ return (PLACES[country]||[]).filter(e=>{
+  const ec=(e.place&&e.place.city||"").trim();
+  return !ec||!user.city||canonicalPlace(country,ec).id===user.id;});}
 function batchCity(){const e=cand()[0];return (e&&e.place&&e.place.city)||LEGACY_CITY[document.getElementById("country").value]||"";}
 function remaining(){const c=document.getElementById("country").value;return cand().filter(e=>!isSettled(c,curCity(),e.term));}
 function updateProgress(){const c=document.getElementById("country").value,cty=curCity();
@@ -245,13 +303,14 @@ function showBatch(){
    :c?"<p>All words reviewed for this city. Thank you — you built this place.</p>":"<p class=\"sub\">Your words appear here once you choose your country.</p>";
 }
 function addSource(){const i=document.createElement("input");i.className="sourceLink";i.type="url";i.inputMode="url";i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";i.oninput=saveDraft;document.getElementById("sourceList").appendChild(i);i.focus();}
-function placeKey(term){return [document.getElementById("country").value,curCity(),document.getElementById("hood").value.trim(),term].join("|");}
+function placeKey(term){const c=document.getElementById("country").value;return [c,canonicalCity(c,curCity()),document.getElementById("hood").value.trim(),term].join("|");}
 function answer(term,val){const c=document.getElementById("country").value;
  // Dot V59 #4: never create an empty-city orphan draft.
  if(!c||!curCity()){showNote("Add your country and city first — then your answers are kept for that place.");return false;}
  // Any changed answer (incl. edited during SEND, BUG-026) is a new vote:
  // clear its sent marker so the next SEND submits the latest value.
- for(const k of Object.keys(state.sent)){const p=keyParts(k);if(p.country===c&&p.city.toLowerCase()===curCity().toLowerCase()&&p.term===term)delete state.sent[k];}
+ for(const k of Object.keys(state.sent)){const p=keyParts(k);if(p.country===c&&samePlace(c,p.city,curCity())&&p.term===term)delete state.sent[k];}
+ rememberPlaceOriginal(c,curCity(),document.getElementById("hood").value);
  state.answers[placeKey(term)]=val;
  if(!term.includes("::")&&!term.startsWith("grade")&&val!=="Yes, we say it"&&val!=="Sometimes"){
   // Who only belongs to Yes/Sometimes: changing to No/Offensive/Other
@@ -283,7 +342,7 @@ function showNote(msg){const note=document.getElementById("note");note.style.dis
 function repairOrphans(){const c=document.getElementById("country").value,cty=curCity();if(!c||!cty)return 0;
  let n=0;for(const bag of [state.answers,state.done])for(const k of Object.keys(bag)){
   const p=keyParts(k);if(k.includes("|")&&p.country===c&&!p.city){
-   const nk=[c,cty,p.hood,p.term].join("|");if(!(nk in bag))bag[nk]=bag[k];delete bag[k];n++;}}
+   const nk=[c,canonicalCity(c,cty),p.hood,p.term].join("|");if(!(nk in bag))bag[nk]=bag[k];delete bag[k];n++;}}
  if(n)save();return n;}
 function newIdem(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():
  "wl-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);}
@@ -298,12 +357,12 @@ function heldItems(){
         sources=(d.sources||[]).map(x=>x.trim()).filter(Boolean);
   if(!extra&&!notes&&!sources.length)continue;
   const p=k.split("|");
-  items.push({kind:"draft",key:k,place:[p[0],p[1]].filter(Boolean).join(", ")||"place not chosen yet",
+  items.push({kind:"draft",key:k,place:[p[0],canonicalCity(p[0],p[1])].filter(Boolean).join(", ")||"place not chosen yet",
    text:[extra,notes,sources.join(" ")].filter(Boolean).join(" · ")});}
  for(const [k,v] of Object.entries(state.done||{})){
   const p=keyParts(k);
   if((p.term.endsWith("::note")||p.term.startsWith("grade-comment:"))&&!state.sent[k]&&String(v).trim())
-   items.push({kind:"note",key:k,place:[p.country,p.city].filter(Boolean).join(", "),
+   items.push({kind:"note",key:k,place:[p.country,canonicalCity(p.country,p.city)].filter(Boolean).join(", "),
     text:p.term.replace("::note","")+" note: "+v});}
  return items;}
 function renderHeld(){
@@ -339,7 +398,7 @@ function validSourceUrl(line){try{const u=new URL(line.trim());
 function validateSendable(consent){
  for(const [k,d] of Object.entries(state.drafts||{})){
   if(!consent)continue;
-  const p=k.split("|"),place=[p[0],p[1]].filter(Boolean).join(", ");
+  const p=k.split("|"),place=[p[0],canonicalCity(p[0],p[1])].filter(Boolean).join(", ");
   if((d.extra||"").trim().length>4000)return "New words for "+place+" are too long (max 4000 characters) — shorten them; nothing was sent.";
   if((d.notes||"").trim().length>2000)return "Notes for "+place+" are too long (max 2000 characters) — shorten them; nothing was sent.";
   const srcs=(d.sources||[]).map(x=>x.trim()).filter(Boolean);
@@ -370,17 +429,21 @@ function receiptOk(r,data,payload){
   &&(!freeSent||data.free_text_stored===true);}
 function ackOutstanding(idem,out){
  state.ackedFree=state.ackedFree||{};
+ const canonKey=out.payload&&out.payload.country
+  ?placeGroupKey(out.payload.country,out.payload.city_original||out.payload.city,out.payload.neighborhood||"")
+  :out.groupKey;
  if(out.payload.extra||out.payload.sources||out.payload.notes)
-  state.ackedFree[out.groupKey]=JSON.stringify(out.free);
+  state.ackedFree[canonKey]=JSON.stringify(out.free);
  for(const t of out.keys||[]){
   const term=keyParts(t).term;
   if(out.payload.answers[term]!==undefined&&state.done[t]===out.payload.answers[term]
      &&(state.answers[t]===undefined||state.answers[t]===out.payload.answers[term]))
    state.sent[t]=true;}
- const dNow=state.drafts[out.groupKey];
- if((out.free||[]).some(Boolean)&&dNow
-    &&JSON.stringify([(dNow.extra||"").trim(),(dNow.sources||[]).map(x=>x.trim()).filter(Boolean).join("\n"),(dNow.notes||"").trim()])
-      ===JSON.stringify(out.free))delete state.drafts[out.groupKey];
+ for(const dk of [canonKey,out.groupKey]){
+  const dNow=state.drafts[dk];
+  if((out.free||[]).some(Boolean)&&dNow
+     &&JSON.stringify([(dNow.extra||"").trim(),(dNow.sources||[]).map(x=>x.trim()).filter(Boolean).join("\n"),(dNow.notes||"").trim()])
+       ===JSON.stringify(out.free))delete state.drafts[dk];}
  delete state.outstanding[idem];save();}
 async function reconcileOutstanding(){
  let stored=0;
@@ -414,7 +477,7 @@ async function send(){
   state.city=(state.city||"").trim();state.hood=(state.hood||"").trim();
   const place=[state.country,state.city].filter(Boolean).join(", ");
   if(!state.country||!state.city){showNote("Add your country and city first — your answers are saved here.");return;}
-  repairOrphans();repairDraftOrphans();nextBatch();
+  repairOrphans();repairDraftAliases();repairDraftOrphans();nextBatch();
   const consent=!!state.publicConsent;
   // BUG-033: confirm any unconfirmed previous SEND exactly as sent
   // before anything edited since may go out under a fresh key.
@@ -438,11 +501,17 @@ async function send(){
   const fresh=Object.entries(state.done).filter(([t])=>!state.sent[t]&&
     (consent||!(keyParts(t).term.startsWith("grade-comment:")||keyParts(t).term.endsWith("::note"))));
   const groups={};
-  const groupFor=(ctry,cty,hd)=>{const k=[ctry,cty,hd].join("|");
-   return groups[k]=groups[k]||{key:k,country:ctry,city:cty,neighborhood:hd,answers:{},extra:"",sources:"",notes:"",keys:[]};};
+  const groupFor=(ctry,cty,hd,originalCity)=>{
+   const cp=canonicalPlace(ctry,cty),k=[ctry,cp.city,hd].join("|");
+   const g=groups[k]=groups[k]||{key:k,country:ctry,city:cp.city,placeId:cp.id,
+    neighborhood:hd,answers:{},extra:"",sources:"",notes:"",keys:[],cityOriginals:[]};
+   for(const o of [...((state.placeOriginals||{})[k]||[]),originalCity,cty])
+    if(o&&samePlace(ctry,o,cp.city)&&!g.cityOriginals.includes(String(o).trim()))
+     g.cityOriginals.push(String(o).trim());
+   return g;};
   for(const [t,a] of fresh){const p=keyParts(t);
    if(!p.city&&p.country!==state.country)continue; // BUG-025 never re-home
-   const g=groupFor(p.country,p.city||state.city,p.hood);g.answers[p.term]=a;g.keys.push(t);}
+   const g=groupFor(p.country,p.city||state.city,p.hood,p.city||state.city);g.answers[p.term]=a;g.keys.push(t);}
   // BUG-035/037: a held ::note/::who/grade-comment travels only with its
   // parent record. Parent already sent earlier? Include it again (same
   // value; counting latest-wins) so the note is never detached. No parent
@@ -464,9 +533,10 @@ async function send(){
    if(!extra&&!sources&&!notes)continue;
    if(!consent){heldFreeText=true;continue;}
    const p=k.split("|");if(!p[0]||!p[1])continue;
-   const g=groupFor(p[0],p[1],p[2]||"");
+   const g=groupFor(p[0],p[1],p[2]||"",p[1]);
    // BUG-029: free text already acknowledged for this place is not replayed.
-   if(state.ackedFree[k]===JSON.stringify([extra,sources,notes])){delete state.drafts[k];continue;}
+   if(state.ackedFree[k]===JSON.stringify([extra,sources,notes])
+      ||state.ackedFree[g.key]===JSON.stringify([extra,sources,notes])){delete state.drafts[k];continue;}
    g.extra=extra;g.sources=sources;g.notes=notes;}
   if(!Object.keys(groups).length){
    btn.textContent="SEND MY ANSWERS";btn.disabled=false;renderHeld();
@@ -495,8 +565,13 @@ async function send(){
     // BUG-040: stable pseudonymous id for this place on this device, so
     // a later held-note send is the same anonymous reviewer in counting
     // (latest wins), never a second anonymous vote.
+    if(!state.anonIds[g.key]){
+     for(const ak of Object.keys(state.anonIds)){const ap=ak.split("|");
+      if(ap.length>=3&&placeGroupKey(ap[0],ap[1],ap[2])===g.key){state.anonIds[g.key]=state.anonIds[ak];break;}}}
     if(!state.anonIds[g.key]){state.anonIds[g.key]="wl-anon-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);save();}
-    const payload={country:g.country,city:g.city,neighborhood:g.neighborhood,
+    const payload={country:g.country,city:g.city,
+      city_original:g.cityOriginals.find(o=>o!==g.city)||g.cityOriginals[0]||g.city,
+      city_originals:g.cityOriginals.slice(0,10),place_id:g.placeId,neighborhood:g.neighborhood,
       name:snapName,age:snapAge,public_consent:consent,reviewer_id:state.anonIds[g.key],
       answers:chunkAnswers,extra:ci===0?g.extra:"",sources:ci===0?g.sources:"",
       notes:ci===0?g.notes:"",website:document.getElementById("website").value};

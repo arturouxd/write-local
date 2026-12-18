@@ -21,8 +21,11 @@ import datetime
 import html
 import json
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from place_identity import canonical_place  # BUG-045 canonical place identity
 COUNTRY_NAMES = {"EC": "Ecuador", "MX": "Mexico", "AR": "Argentina", "AU": "Australia"}
 KNOWN_STATES = {"checked", "pending", "excluded"}
 
@@ -37,8 +40,23 @@ def countries_of(source):
     return [c.strip() for c in str(raw).split("/") if c.strip()]
 
 
-def city_of(record):
-    return ((record.get("place") or {}).get("city") or "").strip()
+def city_of(record, code=None):
+    """Canonical city display (BUG-045): known aliases group as one place;
+    unknown cities keep their entered spelling."""
+    raw = ((record.get("place") or {}).get("city") or "").strip()
+    if not raw:
+        return ""
+    country = COUNTRY_NAMES.get(code or (record.get("place") or {}).get("country"),
+                                (record.get("place") or {}).get("country"))
+    return canonical_place(country, raw)["city"]
+
+
+def canonical_place_string(place):
+    """'AR/Cordoba' -> 'AR/Córdoba' for quorum place strings."""
+    code, _, city = str(place).partition("/")
+    if not city:
+        return place
+    return f"{code}/{canonical_place(COUNTRY_NAMES.get(code, code), city)['city']}"
 
 
 def fmt_of(source):
@@ -69,7 +87,8 @@ def corroborated_pairs(evidence):
     """
     pairs = {}
     for e in evidence:
-        places = {p for p in e.get("places", []) if p and not p.endswith("/")}
+        places = {canonical_place_string(p) for p in e.get("places", [])
+                  if p and not p.endswith("/")}
         if e.get("videos", 0) >= 3 and len(set(e.get("creators", []))) >= 2 and len(places) == 1:
             pairs[(e.get("word", "").strip().lower(), next(iter(places)))] = e
     return pairs
@@ -97,7 +116,12 @@ def summarise(registry, queue, evidence, trust):
     states = collections.Counter(state_of(s) for s in registry)
     bases = collections.Counter(basis_of(s) for s in registry if state_of(s) == "checked")
     pairs = corroborated_pairs(evidence)
-    unique_candidates = {(c["term"].strip().lower(), (c.get("place") or {}).get("country", ""), city_of(c).lower()) for c in queue}
+    unique_candidates = {
+        (c["term"].strip().lower(), (c.get("place") or {}).get("country", ""),
+         canonical_place(COUNTRY_NAMES.get((c.get("place") or {}).get("country"),
+                                           (c.get("place") or {}).get("country")),
+                         city_of(c))["id"])
+        for c in queue}
 
     codes = sorted({c for s in registry for c in countries_of(s)}
                    | {(c.get("place") or {}).get("country", "") for c in queue} - {""})
@@ -106,12 +130,12 @@ def summarise(registry, queue, evidence, trust):
         srcs = [s for s in registry if code in countries_of(s)]
         cands = [c for c in queue if (c.get("place") or {}).get("country") == code]
         cities = {}
-        for name in sorted({city_of(r) for r in srcs + cands}):
+        for name in sorted({city_of(r, code) for r in srcs + cands}):
             cities[name or "(city not specified)"] = {
-                "sources": sum(1 for s in srcs if city_of(s) == name),
-                "checked": sum(1 for s in srcs if city_of(s) == name and state_of(s) == "checked"),
-                "pending": sum(1 for s in srcs if city_of(s) == name and state_of(s) == "pending"),
-                "candidates": sum(1 for c in cands if city_of(c) == name),
+                "sources": sum(1 for s in srcs if city_of(s, code) == name),
+                "checked": sum(1 for s in srcs if city_of(s, code) == name and state_of(s) == "checked"),
+                "pending": sum(1 for s in srcs if city_of(s, code) == name and state_of(s) == "pending"),
+                "candidates": sum(1 for c in cands if city_of(c, code) == name),
             }
         geo[code] = {
             "name": COUNTRY_NAMES.get(code, code),
@@ -127,7 +151,8 @@ def summarise(registry, queue, evidence, trust):
         }
 
     def pair_key(e):
-        places = {p for p in e.get("places", []) if p and not p.endswith("/")}
+        places = {canonical_place_string(p) for p in e.get("places", [])
+                  if p and not p.endswith("/")}
         return (e.get("word", "").strip().lower(), next(iter(places)) if len(places) == 1 else "")
 
     disagreement = [s for s in registry if any(k in str(s.get("status", "")).lower()

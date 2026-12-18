@@ -14,7 +14,9 @@ Agreement is truth, not one reviewer. Rules enforced here:
 - Age group is kept per word, so disagreement stays as register/age data.
 Writes data/trust.json. Read-only on GitHub.
 """
-import json, urllib.request, collections, os, re, unicodedata
+import json, urllib.request, collections, os, re, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from place_identity import canonical_place  # BUG-045 canonical place identity
 
 URL = "https://api.github.com/repos/arturouxd/write-local/issues?state=all&per_page=100&page={page}"
 YES = "Yes, we say it"
@@ -39,6 +41,8 @@ def count_submissions(submissions):
     who_votes = collections.defaultdict(dict)  # Pip 2026-12-16 follow-up
     grade_votes = collections.defaultdict(dict)
     places = collections.Counter()
+    place_ids = {}       # canonical display -> canonical geographic id
+    _display_by_id = {}  # id -> first canonical display (unknown-case stable)
     reviewers = set()
     sources = []
     test_submissions = 0
@@ -53,7 +57,17 @@ def count_submissions(submissions):
                 continue
             seen_idem.add(idem)
         place = d.get("place", {}) or {}
-        key = f"{place.get('country', '?')}/{place.get('city', '')}".strip("/")
+        # BUG-045: evidence counts under the canonical place identity, so
+        # legacy "Cordoba" and "Córdoba" submissions are one place; the
+        # entered spelling stays in the stored record, untouched here.
+        _cp = canonical_place(place.get("country", "?"),
+                              place.get("city_original") or place.get("city", ""))
+        if _cp["id"]:
+            key = _display_by_id.setdefault(
+                _cp["id"], f"{_cp['country']}/{_cp['city']}".strip("/"))
+            place_ids[key] = _cp["id"]
+        else:
+            key = f"{_cp['country']}/".strip("/")
         places[key] += 1
         name = d.get("credit_name")
         if name:
@@ -134,6 +148,7 @@ def count_submissions(submissions):
         "distinct_named_reviewers": len({norm_name(r) for r in reviewers if norm_name(r) and not is_test(r)}),
         "attribution": "private by default; names never published in trust.json",
         "submissions_by_place": dict(places),
+        "place_ids": dict(sorted(place_ids.items())),
         "test_submissions_excluded": test_submissions,
         "words": {k: word_verdict(v, who_votes.get(k)) for k, v in sorted(word_votes.items())},
         "grades": {k: grade_verdict(v) for k, v in sorted(grade_votes.items())},
