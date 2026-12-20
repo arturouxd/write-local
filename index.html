@@ -19,11 +19,22 @@ const selLabel=id=>{const el=get(id);return (el.selectedOptions&&el.selectedOpti
 const req=Object.freeze({text,country:get('country').value,countryLabel:selLabel('country'),city:get('city').value,neighborhood:get('neighborhood').value,purpose:get('purpose').value,register:get('audience').value,audienceLabel:selLabel('audience'),tone:get('tone').value,toneLabel:selLabel('tone')});
 try{const r=await fetch('https://write-local.onrender.com/localize',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({text:req.text,country:req.country,city:req.city,neighborhood:req.neighborhood,purpose:req.purpose,register:req.register,tone:req.tone})});
-const ai=await r.json();
+const ai=await r.json().catch(()=>({}));
 if(seq!==localizeSeq)return;
+if(r.ok===false||ai.error){get('inputnote').textContent='The localization server returned an error'+(r.status?' ('+r.status+')':'')+' for your '+[req.countryLabel,req.city].filter(Boolean).join(' / ')+' request. Nothing was localized or relabeled — try again in a minute.';return}
 if(ai.localized){get('original').textContent=req.text;get('localized').textContent=ai.localized;
 get('resultcontext').textContent=[req.countryLabel,req.city,req.neighborhood].filter(Boolean).join(' / ')+' · '+req.audienceLabel+' · '+req.toneLabel+' · '+req.purpose;
-const escH=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));document.querySelector('#result details p').innerHTML=(ai.choices||[]).map(c=>typeof c==='string'?escH(c):'<b>'+escH(c.term)+'</b> — '+escH(c.explanation)).join('<br>')||'Local choices explained when matched.';
+const escH=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+// BUG-047: explanations are anchored in the displayed text. A choice whose
+// term does not appear in the localized result is never shown as a local
+// choice, and an explanation quoting absent phrases is not evidence.
+const foldW=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+const hayW=' '+foldW(ai.localized)+' ';
+const anchoredChoices=(ai.choices||[]).map(c=>typeof c==='string'?{term:c,explanation:''}:c).filter(c=>c&&foldW(c.term)&&hayW.includes(' '+foldW(c.term)+' ')).map(c=>{
+ const quoted=[...String(c.explanation||'').matchAll(/["\u201c\u2018']([^"\u201d\u2019']{2,60})["\u201d\u2019']/g)].map(m=>m[1]);
+ const badQuote=quoted.some(q=>foldW(q)&&!hayW.includes(' '+foldW(q)+' '));
+ return {term:c.term,explanation:badQuote?'This word appears in the localized text above. The AI explanation mentioned wording that is not in the result, so it is not shown as evidence.':(c.explanation||'')}});
+document.querySelector('#result details p').innerHTML=anchoredChoices.length?anchoredChoices.map(c=>'<b>'+escH(c.term)+'</b>'+(c.explanation?' — '+escH(c.explanation):'')).join('<br>'):'No local-word explanation is anchored in the text above — the AI did not name a word that actually appears in this result, so no local choice is claimed.';
 const flags=(ai.check&&ai.check.flags)||[];const cons=(ai.check&&ai.check.conserved_local_forms)||[];
 // BUG-044: the deterministic meaning guard is part of correctness. A
 // failure — or missing guard data — must never sit under a reassuring
@@ -61,8 +72,8 @@ get('assess-appropriate').textContent='Register checked: '+req.audienceLabel+'; 
 get('meaning-preview').textContent=ai.meaning_preview||'Meaning preview unavailable for this result.';
 get('evidence').textContent='Local forms considered: '+((ai.evidence&&ai.evidence.local_forms_considered)??'—')+' of '+((ai.evidence&&ai.evidence.local_forms_total)??'—')+' in the sourced database for this country. Reviewer/quorum counts in data/trust.json on GitHub.';
 get('copystatus').textContent='';show('result');return}
-if(seq===localizeSeq)get('inputnote').textContent='AI unavailable right now. Try again in a minute.';
-}catch(err){if(seq===localizeSeq)get('inputnote').textContent='AI unavailable right now. Try again in a minute.'}};
+if(seq===localizeSeq)get('inputnote').textContent='The localization server sent no usable result for your '+[req.countryLabel,req.city].filter(Boolean).join(' / ')+' request. Nothing was localized or relabeled — try again in a minute.';
+}catch(err){if(seq===localizeSeq)get('inputnote').textContent='Could not reach the localization server for your '+[req.countryLabel,req.city].filter(Boolean).join(' / ')+' request. Nothing was localized or relabeled — check your connection and try again.'}};
 const CITIES={EC:['Cuenca','Quito','Guayaquil'],MX:['Mexico City','Monterrey'],AR:['Buenos Aires','Córdoba'],CO:['Bogotá','Medellín'],ES:['Madrid','Barcelona'],UY:['Montevideo'],US:['Seattle','Texas']};
 function fillCities(){const c=get('country').value;get('city').innerHTML='<option value="">Whole country</option>'+(CITIES[c]||[]).map(x=>'<option>'+x+'</option>').join('')}
 get('country').addEventListener('change',fillCities);fillCities();

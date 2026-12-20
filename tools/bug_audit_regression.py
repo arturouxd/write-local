@@ -1347,3 +1347,244 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
 """
     run_node(rev_harness + main_js + rev_tests)
 print("v72 V71 bug hunt BUG-043/044/045 regression passed")
+
+# v73 preview: V72 live bug hunt BUG-046/047/048/049 + BUG-043 error
+# surfacing (offline, mocked; no live sends). BUG-045 passed live at UI
+# level, BUG-044 partial (mocked failure/missing cases above), BUG-043
+# not verified live — changing the form never cancels the request in
+# code (no abort), so the masked server/network error is now surfaced.
+_home73 = (root / "index.html").read_text()
+for needle in ["BUG-046", "gradeForPlace", "countryOther", "BUG-048",
+               "coverage unknown, not completed", "BUG-049", "skipBatch",
+               "not counted as reviewed"]:
+    assert needle in rev, needle; print("PASS v73 reviewer", needle)
+for needle in ["BUG-047", "anchoredChoices",
+               "No local-word explanation is anchored",
+               "localization server returned an error",
+               "Could not reach the localization server"]:
+    assert needle in _home73, needle; print("PASS v73 homepage", needle)
+
+# BUG-047 server anchoring: Dot's exact mismatch shape.
+_res = srv_mod._anchor_choices({
+    "localized": "No transfieras $75 antes del lunes.",
+    "choices": [
+        {"term": "realizar una transferencia",
+         "explanation": "Used in local business ads."},
+        {"term": "evita", "explanation": "Local business ads say evita."},
+        {"term": "transfieras",
+         "explanation": "Plain verb form in the result."},
+        {"term": "lunes",
+         "explanation": "Claims use of \"antes del viernes\" instead."}]})
+assert [c["term"] for c in _res["choices"]] == ["transfieras", "lunes"], _res
+assert "local business" not in _json.dumps(_res)
+assert "not shown as evidence" in _res["choices"][1]["explanation"]
+print("PASS v73 BUG-047 server choices anchored in displayed text")
+
+# BUG-046 server: cross-place grade/comment rejected, own-place accepted.
+_before = len(calls)
+for _i, (_ctry, _city, _ans) in enumerate([
+        ("Ecuador", "Quito", {"grade:ec-1": "Sounds local, publish it"}),
+        ("Argentina", "Córdoba", {"grade:ar-1": "Sounds local, publish it"}),
+        ("Ecuador", "Quito", {"grade:ec-1": "Sounds local, publish it",
+                              "grade-comment:ec-1": "cuenca text"})]):
+    _code, _resp = srv_mod.submit_review({
+        "country": _ctry, "city": _city, "public_consent": True,
+        "answers": _ans, "idempotency_key": f"v73-046-bad-{_i}"},
+        ip=f"v73-046-ip-{_i}")
+    assert _code == 400 and "only their own place" in _resp["error"], (_code, _resp)
+assert len(calls) == _before
+_code, _resp = srv_mod.submit_review({
+    "country": "Ecuador", "city": "Cuenca", "public_consent": True,
+    "answers": {"grade:ec-1": "Sounds local, publish it"},
+    "idempotency_key": "v73-046-ok"}, ip="v73-046-ok-ip")
+assert _code == 201, (_code, _resp)
+print("PASS v73 BUG-046 server grade place scope (Quito/Córdoba rejected, Cuenca ok)")
+
+# BUG-048 server: actual Other country preserved; answers still bounded.
+_code, _resp = srv_mod.submit_review({
+    "country": "Other", "country_original": "France", "city": "Paris",
+    "public_consent": True, "answers": {}, "extra": "bonjour — hello",
+    "idempotency_key": "v73-048-fr"}, ip="v73-048-ip")
+assert _code == 201, (_code, _resp)
+assert "France, Paris" in calls[-1]["body"] and '"country": "France"' in calls[-1]["body"]
+_code, _resp = srv_mod.submit_review({
+    "country": "France", "city": "Paris", "public_consent": True,
+    "answers": {"abombe": "Yes, we say it"},
+    "idempotency_key": "v73-048-bad"}, ip="v73-048-bad-ip")
+assert _code == 400, (_code, _resp)
+print("PASS v73 BUG-048 France/Paris stored as France, word answers still bounded")
+
+if shutil.which("node"):
+    _home_js = re.findall(r"<script>(.*?)</script>", _home73, re.S)[-1]
+    _home_harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",hidden:false,open:false,style:{},disabled:false,
+  addEventListener(){},focus(){},scrollIntoView(){}});}
+function mkSelect(id,labels){const el=mk(id);el._labels=labels;
+  Object.defineProperty(el,"selectedOptions",{get(){return [{text:el._labels[el.value]||el.value}];}});
+  return el;}
+mkSelect("country",{EC:"Ecuador",AR:"Argentina",MX:"Mexico"});
+mkSelect("audience",{formal:"Customers",informal:"Friends"});
+mkSelect("tone",{casual:"Casual (like chatting with a friend)",formal:"Formal"});
+const choicesEl={innerHTML:""};
+const document={getElementById:mk,querySelectorAll:()=>[],
+  querySelector:()=>choicesEl};
+const window={scrollTo(){}};
+let pending=[];
+function fetch(url,opts){return new Promise((resolve,reject)=>{
+  pending.push({url,body:JSON.parse(opts.body),resolve,reject});});}
+function respond(i,payload,ok=true,status=200){
+  pending[i].resolve({ok,status,json:async()=>payload});}
+"""
+    _home_tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v73 homepage",m)};
+ const submit=()=>mk("localform").onsubmit({preventDefault(){}});
+ const setForm=(text,country,city)=>{mk("source").value=text;
+   mk("country").value=country;mk("city").value=city;mk("neighborhood").value="";
+   mk("audience").value="formal";mk("tone").value="formal";
+   mk("purpose").value="Advertisement";};
+ const guard={numbers_preserved:true,negation_source:true,negation_localized:true};
+ // BUG-047 exact Dot case: absent phrases never claimed as local choices.
+ setForm("Do not transfer $75 before Monday.","EC","Cuenca");
+ let p=submit();
+ respond(pending.length-1,{localized:"No transfieras $75 antes del lunes.",
+   meaning_preview:"Do not transfer $75 before Monday.",
+   choices:[{term:"realizar una transferencia",explanation:"Used in local business ads."},
+            {term:"evita",explanation:"Local business ads say evita."}],
+   check:{flags:[],conserved_local_forms:[]},meaning_guard:guard,evidence:{}});
+ await p;
+ assert(!choicesEl.innerHTML.includes("realizar una transferencia")
+   &&!choicesEl.innerHTML.includes("evita")
+   &&!choicesEl.innerHTML.includes("local business"),
+   "047 absent phrases not explained as used: "+choicesEl.innerHTML);
+ assert(choicesEl.innerHTML.includes("No local-word explanation is anchored"),
+   "047 honest no-anchored-explanation state");
+ assert(mk("assess-local").textContent.includes("No conserved local form"),
+   "047 local dimension does not claim a match");
+ // Anchored choice still shows.
+ setForm("Do not transfer $75 before Monday.","EC","Cuenca");
+ p=submit();
+ respond(pending.length-1,{localized:"No transfieras $75 antes del lunes.",
+   meaning_preview:"x",choices:[{term:"transfieras",explanation:"Plain verb form."}],
+   check:{flags:[],conserved_local_forms:[]},meaning_guard:guard,evidence:{}});
+ await p;
+ assert(choicesEl.innerHTML.includes("transfieras"),"047 anchored choice shown");
+ // BUG-043: changed form + server error = named server error for the
+ // original request, never a relabeled result, never generic masking.
+ setForm("We will deliver 12 packages tomorrow.","EC","Cuenca");
+ p=submit();setForm("changed","AR","Córdoba");
+ respond(pending.length-1,{error:"Groq 429: rate limited"},false,502);
+ await p;
+ assert(mk("inputnote").textContent.includes("server returned an error (502)")
+   &&mk("inputnote").textContent.includes("Ecuador / Cuenca")
+   &&mk("inputnote").textContent.includes("Nothing was localized or relabeled"),
+   "043 server error surfaced for original request: "+mk("inputnote").textContent);
+ // BUG-043: network failure is a different, honest message.
+ setForm("Hello","EC","Cuenca");
+ p=submit();pending.at(-1).reject(new Error("network down"));
+ await p;
+ assert(mk("inputnote").textContent.includes("Could not reach the localization server"),
+   "043 network failure distinguished");
+ console.log("node v73 homepage passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    run_node(_home_harness + _home_js + _home_tests)
+
+    _main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
+    _rev_harness = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",hidden:false,style:{},disabled:false,scrollIntoView(){},focus(){},
+  addEventListener(){},setAttribute(){}});}
+let requests=[];
+const document={getElementById:mk,querySelectorAll:()=>[],
+  createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:()=>null,setItem(){}};
+const window={open(){},crypto:{randomUUID:()=>"idem-"+Math.random()}};
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
+  return {ok:true,status:201,json:async()=>({ok:true,issue:730,
+    stored:Object.keys(req.answers||{}).length,
+    accepted_ids:Object.keys(req.answers||{}).sort(),
+    free_text_stored:!!(req.extra||req.sources||req.notes)})};}
+"""
+    _rev_tests = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}console.log("PASS v73 reviewer",m)};
+ const setPlace=(c,city,other="")=>{mk("country").value=c;mk("city").value=city;
+   mk("hood").value="";mk("countryOther").value=other;save();syncCountryOther();
+   restoreDrafts();showBatch();showGrade();};
+ // BUG-046 Quito gets no Cuenca samples; word queue still Quito's.
+ setPlace("Ecuador","Quito");
+ assert(cand().length===23,"046 Quito word queue 23, got "+cand().length);
+ assert(!mk("gradeBox").innerHTML.includes("pana")
+   &&mk("gradeBox").innerHTML.includes("No grading text for Quito yet"),
+   "046 Quito no Cuenca grade sample: "+mk("gradeBox").innerHTML);
+ // BUG-046 Córdoba gets no Buenos Aires sample; Cuenca gets its own.
+ setPlace("Argentina","Córdoba");
+ assert(!mk("gradeBox").innerHTML.includes("vení")
+   &&mk("gradeBox").innerHTML.includes("No grading text for Córdoba yet"),
+   "046 Córdoba no Buenos Aires grade sample");
+ setPlace("Ecuador","Cuenca");
+ assert(mk("gradeBox").innerHTML.includes("pana"),"046 Cuenca grade sample shown");
+ // Legacy cross-place grade is held visible and never sent.
+ state.done["Ecuador|Quito||grade:ec-1"]="Sounds local, publish it";save();
+ setPlace("Ecuador","Quito");
+ assert(heldItems().some(i=>i.text.includes("Held grade for Cuenca")),
+   "046 legacy cross-place grade held visibly");
+ const before=requests.length;
+ await send();
+ assert(requests.slice(before).every(r=>!("grade:ec-1" in (r.answers||{}))),
+   "046 legacy cross-place grade not sent");
+ delete state.done["Ecuador|Quito||grade:ec-1"];save();
+ // BUG-048 Other/Paris: country name input, honest empty coverage.
+ setPlace("Other","Paris");
+ assert(mk("countryOtherWrap").hidden===false,"048 country-name input shown for Other");
+ assert(mk("batch").innerHTML.includes("Add your country name"),
+   "048 bare Other asks for country name");
+ state.drafts["Other|Paris|"]={extra:"bonjour",notes:"",sources:[]};
+ setPlace("Other","Paris","France");
+ assert(curCountry()==="France","048 effective country is France");
+ assert(state.drafts["France|Paris|"]&&!state.drafts["Other|Paris|"],
+   "048 legacy Other draft migrated to France, Paris");
+ assert(mk("progress").textContent.includes("No batch for your place yet")
+   &&mk("progress").textContent.includes("coverage unknown, not completed"),
+   "048 progress honest empty coverage: "+mk("progress").textContent);
+ assert(mk("batch").innerHTML.includes("coverage unknown, not completed review")
+   &&!mk("batch").innerHTML.includes("All words reviewed"),
+   "048 empty batch is not completed review");
+ assert(mk("placeLabel").textContent==="France, Paris",
+   "048 place label France, Paris: "+mk("placeLabel").textContent);
+ assert(mk("gradeBox").innerHTML.includes("No grading text for Paris yet"),
+   "048 no cross-place grade sample for Paris");
+ mk("publicConsent").checked=true;save();restoreDrafts();
+ const b2=requests.length;await send();
+ const fr=requests.slice(b2).find(r=>r.extra&&r.extra.includes("bonjour"));
+ assert(fr&&fr.country==="France"&&fr.country_original==="France"&&fr.city==="Paris",
+   "048 SEND payload France/Paris: "+JSON.stringify(fr));
+ // BUG-049 Next five with zero answers gives feedback, same five stay.
+ setPlace("Ecuador","Cuenca");
+ const firstFive=remaining().slice(0,5).map(e=>e.term).join(",");
+ nextBatch(true);
+ assert(mk("batchNote").textContent.includes("Answer at least one word")
+   &&mk("batchNote").textContent.includes("Skip these five"),
+   "049 zero-answer Next five feedback: "+mk("batchNote").textContent);
+ assert(remaining().slice(0,5).map(e=>e.term).join(",")===firstFive,
+   "049 zero-answer Next five does not settle or skip");
+ const doneBefore=cand().filter(e=>isDone("Ecuador","Cuenca",e.term)).length;
+ skipBatch();
+ assert(remaining().slice(0,5).map(e=>e.term).join(",")!==firstFive,
+   "049 skip moves to next words");
+ assert(cand().filter(e=>isDone("Ecuador","Cuenca",e.term)).length===doneBefore
+   &&skippedCount()===5,"049 skipped not counted as reviewed");
+ assert(mk("batchNote").textContent.includes("not counted as reviewed"),
+   "049 skip labelled not reviewed");
+ showSkipped();
+ assert(skippedCount()===0&&remaining().slice(0,5).map(e=>e.term).join(",")===firstFive,
+   "049 skipped words can be shown again");
+ console.log("node v73 reviewer passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    run_node(_rev_harness + _main_js + _rev_tests)
+print("v73 V72 live bug hunt BUG-046/047/048/049 regression passed")

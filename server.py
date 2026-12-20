@@ -42,6 +42,39 @@ DOORS = {"tool": "write-local",
          "repo": "https://github.com/arturouxd/write-local"}
 
 
+def _anchor_choices(result):
+    """BUG-047: an explanation may only claim words that are actually in
+    the displayed localized text. AI choices whose term does not appear
+    in `localized` (accent/case-folded) are dropped, never rendered as
+    local evidence; explanations quoting absent phrases are replaced
+    with an honest anchored note. Alternatives are not evidence."""
+    import re as _re, unicodedata as _ud
+    def fold(t):
+        t=_ud.normalize("NFKD",str(t or "")).encode("ascii","ignore").decode()
+        return _re.sub(r"\s+"," ",_re.sub(r"[^a-z0-9]+"," ",t.lower())).strip()
+    localized=result.get("localized","") if isinstance(result,dict) else ""
+    hay=" "+fold(localized)+" "
+    kept=[]
+    for c in (result.get("choices") or []) if isinstance(result,dict) else []:
+        if isinstance(c,str):
+            term,expl=c,""
+        elif isinstance(c,dict):
+            term,expl=str(c.get("term") or ""),str(c.get("explanation") or "")
+        else:
+            continue
+        ft=fold(term)
+        if not ft or (" "+ft+" ") not in hay:
+            continue
+        # Quoted phrases in the explanation must also appear in the text.
+        quoted=_re.findall(r"[\"\u201c\u2018']([^\"\u201d\u2019']{2,60})[\"\u201d\u2019']",expl)
+        if any(fold(q) and (" "+fold(q)+" ") not in hay for q in quoted):
+            expl="This word appears in the localized text above. The AI explanation mentioned wording that is not in the result, so it is not shown as evidence."
+        kept.append({"term":term,"explanation":expl})
+    if isinstance(result,dict):
+        result["choices"]=kept
+    return result
+
+
 def localize(args):
     """AI localize via Groq free tier. Key from env only, never in code."""
     key = os.environ.get("GROQ_API_KEY")
@@ -62,7 +95,7 @@ def localize(args):
               f"({'like chatting with a friend' if tone == 'casual' else 'formal content standards'}), writing type {purpose}. "
               f"Sound from the place, not translated. Use local forms naturally, never force slang. "
               f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
-              "Return JSON only with keys localized, choices, meaning_preview. choices explain local words used. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
+              "Return JSON only with keys localized, choices, meaning_preview. choices explain ONLY local words that appear exactly in localized; each choice term must be copied from localized, and its explanation must not claim or quote any phrase that is not in localized. Never attribute wording to local ads, reviewers or sources unless that wording is in localized. If no local word was used, return choices as an empty list. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps({"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
             "messages": [{"role": "user", "content": prompt}],
@@ -73,7 +106,7 @@ def localize(args):
             out = json.loads(r.read())["choices"][0]["message"]["content"]
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Groq {e.code}: {e.read().decode()[:250]}")
-    result = json.loads(out)
+    result = _anchor_choices(json.loads(out))
     result["check"] = check(result.get("localized", ""), country, register)
     import re as _re
     _nums = lambda t: sorted(_re.findall(r"\d+(?:[.,]\d+)?", t or ""))
@@ -137,7 +170,7 @@ def _load_inventory():
         for e in queue.get("candidates", []):
             terms.setdefault(_names[e["place"]["country"]], set()).add(e["term"])
         exam = json.loads((base / "grade-exam.json").read_text(encoding="utf-8"))
-        grades = {e["id"]: e["country"] for e in exam["items"]}
+        grades = {e["id"]: {"country": e["country"], "city": e.get("city","")} for e in exam["items"]}
     except Exception:
         terms, grades = {}, {}
     return terms, grades
@@ -270,10 +303,19 @@ def _submit_review_inner(args, ip="unknown", phash=None):
     _canonical = canonical_place(country, city_original)
     country_original, city_entered = country, city
     country, city = _canonical["country"], _canonical["city"]
-    # BUG-036: academic material may cover any place in the world; only
-    # ordinary reviewer answers are limited to the reviewer countries.
-    if args.get("academic") is not True and country not in REVIEW_COUNTRIES:
-        return 400, {"error": "unknown country"}
+    # BUG-036/048: academic material may cover any place in the world.
+    # A reviewer from an "Other" country sends their actual country name
+    # (e.g. France, Paris) — never inferred from the city, never stored
+    # as a bare "Other". Word/grade answers stay bounded by the canonical
+    # inventory below: an unknown place has no batch and no grade texts,
+    # so only new words/sources/comments (public consent) can be stored
+    # for it, exactly as "Other" allowed before, now honestly labelled.
+    if args.get("academic") is not True and country == "Other":
+        _other = _clean(args.get("country_original"), 60)
+        if _other and _other != "Other":
+            country_original, country = _other, _other
+            _canonical = canonical_place(country, city_original)
+            city = _canonical["city"]
     answers = args.get("answers") or {}
     # 133 Ecuador words x (answer+who+note) alone exceeds 200 keys; the
     # client chunks at 120, the server accepts a full place in one go.
@@ -325,13 +367,18 @@ def _submit_review_inner(args, ip="unknown", phash=None):
                 return 400, {"error": "word note without its word — send the whole record"}
         elif _t.startswith("grade-comment:"):
             _gid = _t.split(":", 1)[1]
-            if REVIEW_GRADES.get(_gid) != country:
-                return 400, {"error": "grade comment does not belong to this country"}
+            _g = REVIEW_GRADES.get(_gid) or {}
+            # BUG-046: reviewers grade only texts localized for their own
+            # place — country AND city (canonical identity), never a
+            # neighbouring city's sample under their place.
+            if _g.get("country") != country or canonical_place(country, city)["id"] != canonical_place(_g.get("country",""), _g.get("city",""))["id"]:
+                return 400, {"error": f"grade text is for {_g.get('city') or _g.get('country') or 'another place'}, not your place — reviewers grade only their own place; nothing was stored"}
             if "grade:" + _gid not in clean_answers:  # BUG-037 detached
                 return 400, {"error": "grade comment without its grade — send the whole record"}
         elif _t.startswith("grade:"):
-            if REVIEW_GRADES.get(_t[6:]) != country:
-                return 400, {"error": "grade text does not belong to this country"}
+            _g = REVIEW_GRADES.get(_t[6:]) or {}
+            if _g.get("country") != country or canonical_place(country, city)["id"] != canonical_place(_g.get("country",""), _g.get("city",""))["id"]:
+                return 400, {"error": f"grade text is for {_g.get('city') or _g.get('country') or 'another place'}, not your place — reviewers grade only their own place; nothing was stored"}
         elif _t not in _known:
             return 400, {"error": f"unknown word for {_clean(_t, 60)}"}
     sources = args.get("sources")

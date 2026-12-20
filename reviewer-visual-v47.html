@@ -15,6 +15,7 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 <div class="review-layout"><nav class="review-sidebar" aria-label="Contribution sections"><div class="eyebrow sidebar-title">Your contribution</div><a href="#s1">01 Your community</a><a href="#s2">02 Test our language</a><a href="#s3">03 Validate our knowledge</a><a href="#s4">04 Teach us something new</a><a href="#s5">05 Share your sources</a><a href="#academic">Academic contributions</a></nav><div class="review-flow">
 <section class="review-section" id="s1"><div class="eyebrow">01 / Your community</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Your community</h2><p class="sub">Where you live and who you are — reviewers judge only their own place.</p><div class="row">
 <div><label for="country">Country</label><select id="country" onchange="countryChanged()"><option value="">Choose your country</option><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Australia</option><option>Other</option></select></div>
+<div id="countryOtherWrap" hidden><label for="countryOther">Country name</label><input id="countryOther" placeholder="France" oninput="save();syncCountryOther()" onchange="placeChanged()"></div>
 <div><label for="city">City</label><input id="city" placeholder="Cuenca" oninput="save()" onchange="placeChanged()"></div>
 <div><label for="hood">Neighborhood</label><input id="hood" placeholder="Centro" oninput="save()" onchange="placeChanged()"></div>
 </div>
@@ -28,7 +29,7 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 </section><section class="review-section" id="s3"><div class="eyebrow">03 / Validate our knowledge</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Validate our knowledge</h2><p class="sub">Confirm words from your place.</p>
 <p>Words for <b id="placeLabel">your place</b>. Do people still say these? <span class="progress" id="progress"></span></p>
 <div id="batch"></div>
-<button class="ghost" onclick="nextBatch()">Next five</button>
+<button class="ghost" onclick="nextBatch(true)">Next five</button> <button class="ghost" onclick="skipBatch()">Skip these five</button><p class="sub" id="batchNote" role="status" aria-live="polite"></p>
 </section><section class="review-section" id="s4"><div class="eyebrow">04 / Teach us something new</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Teach us something new</h2><p class="sub">Words or phrases people use there, and what they mean.</p><label for="extra">New words / phrases</label>
 <p class="sub">Any word or phrase you have not seen above — the ones only locals know.</p>
 <p class="sub" id="extraPlace"></p><textarea id="extra" rows="3" oninput="saveDraft()" placeholder="word — what it means, example if you can"></textarea><label for="notes">Notes / comments (Other)</label><p class="sub">Anything else we should know — context, who says it, when it would sound wrong.</p><textarea id="notes" rows="2" oninput="saveDraft()" placeholder="Your notes or comments (optional)"></textarea>
@@ -132,6 +133,7 @@ state.drafts=state.drafts||{}; state.idem=state.idem||{};
 state.outstanding=state.outstanding||{}; // BUG-033 immutable unconfirmed SEND snapshots
 state.anonIds=state.anonIds||{}; // BUG-040 stable per-place anonymous reviewer id
 state.placeOriginals=state.placeOriginals||{}; // BUG-045 entered spellings per canonical place
+state.skipped=state.skipped||{}; // BUG-049 skipped words, local only, never reviewed/sent
 // BUG-037 legacy migration: "Old/Young people" primary -> Yes + ::who.
 for(const bag of [state.answers,state.done])for(const k of Object.keys(bag)){
  if(bag[k]==="Old people"||bag[k]==="Young people"){
@@ -171,6 +173,16 @@ function rememberPlaceOriginal(country,city,hood){
  const original=String(city).trim().replace(/\s+/g," ");
  if(!originals.includes(original))originals.push(original);}
 function curCity(){const el=document.getElementById("city");return ((el&&el.value)||state.city||"").trim();}
+// BUG-048: "Other" is not a place. The reviewer's actual country name is
+// the place identity (France, Paris); it is never inferred from the city.
+function curCountry(){const el=document.getElementById("country");
+ const c=((el&&el.value)||state.country||"").trim();
+ if(c!=="Other")return c;
+ const oEl=document.getElementById("countryOther");
+ const other=(((oEl&&oEl.value)||state.countryOther||"")+"").trim().replace(/\s+/g," ");
+ return other||"Other";}
+function syncCountryOther(){const wrap=document.getElementById("countryOtherWrap");
+ if(wrap)wrap.hidden=document.getElementById("country").value!=="Other";}
 function isDone(c,city,term){if(term===undefined){term=city;city=curCity();}
  for(const bag of [state.done,state.answers,state.sent])for(const k in bag){const p=keyParts(k);
   if(p.country===c&&p.term===term&&(!city||!p.city||samePlace(c,p.city,city)))return true;}return false;}
@@ -179,18 +191,19 @@ function isDone(c,city,term){if(term===undefined){term=city;city=curCity();}
 // still be finished; settled words never repeat for the same city.
 function isSettled(c,city,term){for(const bag of [state.done,state.sent])for(const k in bag){const p=keyParts(k);
   if(p.country===c&&p.term===term&&(!city||!p.city||samePlace(c,p.city,city)))return true;}return false;}
-for(const id of ["country","city","hood","name","age"]) document.getElementById(id).value=state[id]||"";
+for(const id of ["country","countryOther","city","hood","name","age"]) document.getElementById(id).value=state[id]||"";
+syncCountryOther();
 document.getElementById("publicConsent").checked=!!state.publicConsent;
-function save(){for(const id of ["country","city","hood","name","age"])state[id]=document.getElementById(id).value;
+function save(){for(const id of ["country","countryOther","city","hood","name","age"])state[id]=document.getElementById(id).value;
  state.publicConsent=document.getElementById("publicConsent").checked;
- state.places=state.places||{};if(state.country)state.places[state.country]={city:state.city,hood:state.hood};
+ state.places=state.places||{};if(state.country)state.places[state.country]={city:state.city,hood:state.hood,countryOther:state.countryOther||""};
  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){/* private/blocked storage: keep working in memory */}}
-function draftKey(){return placeGroupKey(document.getElementById("country").value,curCity(),document.getElementById("hood").value);}
+function draftKey(){return placeGroupKey(curCountry(),curCity(),document.getElementById("hood").value);}
 // Drafts (new words + sources) are place-keyed records, saved on every
 // keystroke (Dot V59 #1/#6): they belong to the place active when typed,
 // survive reload, and never ride along with another place's SEND.
 function saveDraft(){const k=draftKey();
- rememberPlaceOriginal(document.getElementById("country").value,curCity(),document.getElementById("hood").value);
+ rememberPlaceOriginal(curCountry(),curCity(),document.getElementById("hood").value);
  state.drafts[k]={extra:document.getElementById("extra").value,notes:(document.getElementById("notes")||{}).value||"",
   sources:[...document.querySelectorAll(".sourceLink")].map(i=>i.value)};
  save();}
@@ -209,7 +222,7 @@ function repairDraftAliases(){
    sources:[...new Set([...(cur.sources||[]),...(old.sources||[])].filter(Boolean))]};
   delete state.drafts[k];n++;}
  if(n)save();return n;}
-function repairDraftOrphans(){const c=document.getElementById("country").value,cty=curCity();if(!c||!cty)return 0;
+function repairDraftOrphans(){const c=curCountry(),cty=curCity();if(!c||!cty)return 0;
  // BUG-025: a draft with a known country NEVER moves to another country.
  // Only same-country missing-city drafts repair to the entered city, and
  // genuinely unscoped drafts (typed before any place) adopt the place the
@@ -225,37 +238,58 @@ function repairDraftOrphans(){const c=document.getElementById("country").value,c
     sources:[...new Set([...(cur.sources||[]),...(old.sources||[])].filter(Boolean))]};
    delete state.drafts[k];n++;}}
  if(n)save();return n;}
-function restoreDrafts(){repairDraftAliases();repairDraftOrphans();const d=state.drafts[draftKey()]||{extra:"",sources:[]};
+function repairOtherDraft(){const c=curCountry(),cty=curCity();
+ // BUG-048: a draft typed under bare "Other, Paris" belongs to the actual
+ // country once named (France, Paris) — merge, never strand or relabel
+ // it to a guessed country.
+ if(c==="Other"||!cty)return 0;let n=0;
+ for(const k of Object.keys(state.drafts||{})){const p=k.split("|");
+  if(p[0]!=="Other"||!samePlace(c,p[1],cty))continue;
+  const nk=placeGroupKey(c,cty,p[2]||"");if(nk===k)continue;
+  const old=state.drafts[k],cur=state.drafts[nk]||{extra:"",notes:"",sources:[]};
+  const join=(a,b)=>[a,b].map(x=>(x||"").trim()).filter(Boolean)
+    .filter((x,i,arr)=>arr.indexOf(x)===i).join("\n");
+  state.drafts[nk]={extra:join(cur.extra,old.extra),notes:join(cur.notes,old.notes),
+   sources:[...new Set([...(cur.sources||[]),...(old.sources||[])].filter(Boolean))]};
+  delete state.drafts[k];n++;}
+ if(n)save();return n;}
+function restoreDrafts(){repairOtherDraft();repairDraftAliases();repairDraftOrphans();const d=state.drafts[draftKey()]||{extra:"",sources:[]};
  document.getElementById("extra").value=d.extra||"";const _n=document.getElementById("notes");if(_n)_n.value=d.notes||"";
  const list=document.getElementById("sourceList");
  if(list&&list.children!==undefined){list.innerHTML="";
   const srcs=(d.sources&&d.sources.length)?d.sources:[""];
   srcs.forEach(v=>{const i=document.createElement("input");i.className="sourceLink";i.type="url";i.inputMode="url";
    i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";i.value=v;i.oninput=saveDraft;list.appendChild(i);});}
- const c=document.getElementById("country").value,cty=curCity();
- const hint=c&&cty?("For "+c+", "+cty+" — saved as a draft on this device until you SEND."):"Choose country and city above — drafts are saved per place on this device.";
+ const c=curCountry(),cty=curCity();
+ const hint=c&&c!=="Other"&&cty?("For "+c+", "+cty+" — saved as a draft on this device until you SEND."):c==="Other"?"Add your country name and city above — drafts are saved per place on this device, never under a bare \"Other\".":"Choose country and city above — drafts are saved per place on this device.";
  for(const id of ["extraPlace","sourcePlace"]){const el=document.getElementById(id);if(el)el.textContent=hint;}}
 function countryChanged(){const c=document.getElementById("country").value;
  const saved=(state.places||{})[c]||{};
  document.getElementById("city").value=saved.city||"";
  document.getElementById("hood").value=saved.hood||"";
+ document.getElementById("countryOther").value=saved.countryOther||state.countryOther||"";
+ syncCountryOther();
  save();restoreDrafts();showBatch();showGrade();}
-function placeChanged(){save();
- rememberPlaceOriginal(document.getElementById("country").value,curCity(),document.getElementById("hood").value);
+function placeChanged(){save();syncCountryOther();
+ rememberPlaceOriginal(curCountry(),curCity(),document.getElementById("hood").value);
  save();restoreDrafts();showBatch();showGrade();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let gradeMore=false;
 function savedAnswer(term){
  const direct=state.answers[placeKey(term)]||state.done[placeKey(term)];
  if(direct)return direct;
- const c=document.getElementById("country").value,cty=curCity(),
+ const c=curCountry(),cty=curCity(),
        hood=document.getElementById("hood").value.trim();
  for(const bag of [state.answers,state.done])for(const k in bag){
   const p=keyParts(k);
   if(p.country===c&&p.term===term&&p.hood===hood&&samePlace(c,p.city,cty))return bag[k];}
  return "";}
-function showGrade(more){gradeMore=!!more;const c=document.getElementById("country").value,cty=curCity();
- const all=EXAM.filter(e=>e.country===c);
+function gradeForPlace(e,c,cty){return e.country===c&&!!cty&&samePlace(c,e.city,cty);}
+function showGrade(more){gradeMore=!!more;const c=curCountry(),cty=curCity();
+ // BUG-046: grade samples are place-scoped. A Quito reviewer never grades
+ // a Cuenca text as "localized for your place", and Córdoba never gets
+ // Buenos Aires. No compatible sample = honest no-sample state.
+ const all=EXAM.filter(e=>gradeForPlace(e,c,cty));
  const remaining=all.filter(e=>!isSettled(c,cty,"grade:"+e.id));
  const items=gradeMore?all:remaining;
  const intro=gradeMore&&all.length?'<p class="sub"><strong>Optional re-grade.</strong> Your latest grade replaces your earlier one. <button type="button" style="background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px" onclick="showGrade(false)" aria-expanded="true">Hide</button></p>':'';
@@ -265,22 +299,24 @@ function showGrade(more){gradeMore=!!more;const c=document.getElementById("count
   ["Sounds local, publish it","Sounds local, small fix","Does not sound local","Offensive / risky"].map(a=>
    '<label><input type="radio" name="g-'+e.id+'" value="'+a+'" data-grade="'+e.id+'"'+(g===a?" checked":"")+'> '+a+'</label>').join("")+
   '</div><div id="gc-'+e.id+'" style="display:'+(g||cm?"block":"none")+';margin-top:10px"><textarea rows="2" aria-label="Your fix or comment (optional)" data-comment="'+e.id+'" placeholder="Your fix or comment (optional) — e.g. what would you change, or why is it risky?">'+esc(cm)+'</textarea></div></div>';}).join("")
-  :(!c?"<p class=\"sub\">Choose your country above first.</p>":all.length?"<p class=\"sub\">All texts graded for your place. Thank you.</p><button type=\"button\" style=\"background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px\" onclick=\"showGrade(true)\" aria-expanded=\"false\">Grade more (optional)</button>":"<p class=\"sub\">No grading text for your place yet.</p>");}
-function cand(){const country=document.getElementById("country").value;
+  :(!c?"<p class=\"sub\">Choose your country above first.</p>":c==="Other"?"<p class=\"sub\">Add your country name above first — reviewers grade only texts localized for their own place.</p>":!cty?"<p class=\"sub\">Add your city above first — reviewers grade only texts localized for their own place.</p>":!all.length?"<p class=\"sub\">No grading text for "+esc(cty)+" yet. We only ask reviewers to grade texts localized for their own place, so another city\u2019s text is not shown here.</p>":"<p class=\"sub\">All texts graded for your place. Thank you.</p><button type=\"button\" style=\"background:transparent;color:var(--accent);padding:4px 0;margin:0;font-size:14px;text-decoration:underline;text-underline-offset:3px\" onclick=\"showGrade(true)\" aria-expanded=\"false\">Grade more (optional)</button>");}
+function cand(){const country=curCountry();
  const user=canonicalPlace(country,curCity());
  return (PLACES[country]||[]).filter(e=>{
   const ec=(e.place&&e.place.city||"").trim();
   return !ec||!user.city||canonicalPlace(country,ec).id===user.id;});}
-function batchCity(){const e=cand()[0];return (e&&e.place&&e.place.city)||LEGACY_CITY[document.getElementById("country").value]||"";}
-function remaining(){const c=document.getElementById("country").value;return cand().filter(e=>!isSettled(c,curCity(),e.term));}
-function updateProgress(){const c=document.getElementById("country").value,cty=curCity();
+function batchCity(){const e=cand()[0];return (e&&e.place&&e.place.city)||LEGACY_CITY[curCountry()]||"";}
+function isSkipped(term){return !!(state.skipped||{})[placeKey(term)];}
+function skippedCount(){return cand().filter(e=>isSkipped(e.term)&&!isSettled(curCountry(),curCity(),e.term)).length;}
+function remaining(){const c=curCountry();return cand().filter(e=>!isSettled(c,curCity(),e.term)&&!isSkipped(e.term));}
+function updateProgress(){const c=curCountry(),cty=curCity();
  const doneN=cand().filter(e=>isDone(c,cty,e.term)).length;
- const bc=batchCity();
- document.getElementById("placeLabel").textContent=c?(bc?bc+" words, reviewed from "+(cty||c):c):"your place";
- document.getElementById("progress").textContent=!c?"Choose your country above first.":!cty?"Add your city above first — answers are kept per city.":cand().length?doneN+" of "+cand().length+" reviewed for "+cty+" — we never show you the same word twice for the same city.":"No batch for your place yet — add your words and sources below, you start this place.";}
+ const bc=batchCity(),sk=skippedCount();
+ document.getElementById("placeLabel").textContent=!c||c==="Other"?"your place":cand().length?(bc?bc+" words, reviewed from "+(cty||c):c):[c,cty].filter(Boolean).join(", ");
+ document.getElementById("progress").textContent=!c?"Choose your country above first.":c==="Other"?"Add your country name above first — answers are kept per place, never under a bare \"Other\".":!cty?"Add your city above first — answers are kept per city.":cand().length?doneN+" of "+cand().length+" reviewed for "+cty+(sk?"; "+sk+" skipped, not counted as reviewed":"")+" — we never show you the same word twice for the same city.":"No batch for your place yet — coverage unknown, not completed. Add your words and sources below, you start this place.";}
 function showBatch(){
   const left=remaining(), b=left.slice(0,5);
-  const c=document.getElementById("country").value;updateProgress();
+  const c=curCountry();updateProgress();
   // Pip feedback 2026-12-16: progressive disclosure. First: do you say
   // this word? Yes/Sometimes/No/It's offensive/Other. Only after Yes or
   // Sometimes do who/context options appear; a note box appears after any
@@ -300,13 +336,19 @@ function showBatch(){
    '<div id="who-'+idx+'" style="display:'+(showWho?"block":"none")+'"><p class="sub" style="margin:12px 0 0">Who says it?</p><div class="opts">'+
    WHO.map(([v,label])=>'<label><input type="radio" name="w-'+idx+'" value="'+esc(v)+'" data-who="'+esc(e.term)+'"'+(who===v?" checked":"")+'> '+label+'</label>').join("")+'</div></div>'+
    '<div id="wnote-'+idx+'" style="display:'+(cur?"block":"none")+';margin-top:10px"><textarea rows="2" aria-label="Note about this word (optional)" data-wnote="'+esc(e.term)+'" placeholder="Note (optional) — context, who says it, when it sounds wrong">'+esc(note)+'</textarea></div></div>';}).join("")
-   :c?"<p>All words reviewed for this city. Thank you — you built this place.</p>":"<p class=\"sub\">Your words appear here once you choose your country.</p>";
+   :!c?"<p class=\"sub\">Your words appear here once you choose your country.</p>"
+   :c==="Other"?"<p class=\"sub\">Add your country name above first.</p>"
+   :!cand().length?"<p>No batch for your place yet — coverage unknown, not completed review. Add your words and sources below; you start this place.</p>"
+   :skippedCount()?"<p>No more words shown for this city — "+skippedCount()+" skipped, not counted as reviewed. <button type=\"button\" class=\"ghost\" style=\"width:auto;padding:4px 12px\" onclick=\"showSkipped()\">Show skipped again</button></p>"
+   :"<p>All words reviewed for this city. Thank you — you built this place.</p>";
 }
 function addSource(){const i=document.createElement("input");i.className="sourceLink";i.type="url";i.inputMode="url";i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";i.oninput=saveDraft;document.getElementById("sourceList").appendChild(i);i.focus();}
-function placeKey(term){const c=document.getElementById("country").value;return [c,canonicalCity(c,curCity()),document.getElementById("hood").value.trim(),term].join("|");}
-function answer(term,val){const c=document.getElementById("country").value;
- // Dot V59 #4: never create an empty-city orphan draft.
- if(!c||!curCity()){showNote("Add your country and city first — then your answers are kept for that place.");return false;}
+function placeKey(term){const c=curCountry();return [c,canonicalCity(c,curCity()),document.getElementById("hood").value.trim(),term].join("|");}
+function answer(term,val){const c=curCountry();
+ // Dot V59 #4: never create an empty-city orphan draft. BUG-048: never
+ // store an answer under a bare "Other" country either.
+ if(!c||c==="Other"||!curCity()){showNote(c==="Other"?"Add your country name and city first — then your answers are kept for that place, never under a bare \"Other\".":"Add your country and city first — then your answers are kept for that place.");return false;}
+ if(state.skipped)delete state.skipped[placeKey(term)]; // answering un-skips
  // Any changed answer (incl. edited during SEND, BUG-026) is a new vote:
  // clear its sent marker so the next SEND submits the latest value.
  for(const k of Object.keys(state.sent)){const p=keyParts(k);if(p.country===c&&samePlace(c,p.city,curCity())&&p.term===term)delete state.sent[k];}
@@ -332,14 +374,36 @@ function handleAnswerChange(e){const t=e.target;if(!t||!t.dataset)return;
 function handleCommentInput(e){const t=e.target;if(!t||!t.dataset)return;if(t.dataset.comment)answer("grade-comment:"+t.dataset.comment,t.value);else if(t.dataset.wnote)answer(t.dataset.wnote+"::note",t.value);}
 for(const [id,ev,fn] of [["batch","change",handleAnswerChange],["batch","input",handleCommentInput],["gradeBox","change",handleAnswerChange],["gradeBox","input",handleCommentInput]]){
  const el=document.getElementById(id);if(el&&el.addEventListener)el.addEventListener(ev,fn);}
-function nextBatch(){
+function batchNote(msg){const el=document.getElementById("batchNote");if(el)el.textContent=msg||"";}
+function nextBatch(fromUser){
+  // BUG-049: Next five with zero answers in the shown batch must not
+  // silently redisplay the same five. Say what to do; skipping is a
+  // separate, clearly-labelled action that never counts as reviewed.
+  const shown=remaining().slice(0,5);
+  const answered=shown.filter(e=>savedAnswer(e.term)).length;
   for(const t in state.answers) state.done[t]=state.answers[t];
   save();showBatch();showGrade();renderHeld();
+  if(fromUser&&shown.length&&!answered)
+   batchNote("Answer at least one word above, then press Next five — or press Skip these five to move on without counting them as reviewed.");
+  else if(fromUser)batchNote("");
+}
+function skipBatch(){
+  const shown=remaining().slice(0,5);
+  if(!shown.length){batchNote("Nothing to skip — no words are shown for this place yet.");return;}
+  state.skipped=state.skipped||{};
+  for(const t in state.answers)state.done[t]=state.answers[t];
+  for(const e of shown)if(!savedAnswer(e.term))state.skipped[placeKey(e.term)]=true;
+  save();showBatch();showGrade();renderHeld();
+  batchNote("Skipped — not counted as reviewed. You can show skipped words again when no more words are shown.");
+}
+function showSkipped(){
+  for(const e of cand())delete state.skipped[placeKey(e.term)];
+  save();showBatch();batchNote("Skipped words are shown again — still not counted as reviewed until you answer them.");
 }
 function showNote(msg){const note=document.getElementById("note");note.style.display="block";note.textContent=msg;}
 // Legacy empty-city orphans: the city the reviewer now enters is their
 // confirmation of place — rekey, never strand them unsendable (#4).
-function repairOrphans(){const c=document.getElementById("country").value,cty=curCity();if(!c||!cty)return 0;
+function repairOrphans(){const c=curCountry(),cty=curCity();if(!c||!cty)return 0;
  let n=0;for(const bag of [state.answers,state.done])for(const k of Object.keys(bag)){
   const p=keyParts(k);if(k.includes("|")&&p.country===c&&!p.city){
    const nk=[c,canonicalCity(c,cty),p.hood,p.term].join("|");if(!(nk in bag))bag[nk]=bag[k];delete bag[k];n++;}}
@@ -361,6 +425,14 @@ function heldItems(){
    text:[extra,notes,sources.join(" ")].filter(Boolean).join(" · ")});}
  for(const [k,v] of Object.entries(state.done||{})){
   const p=keyParts(k);
+  const _gid=p.term.startsWith("grade:")?p.term.slice(6):p.term.startsWith("grade-comment:")?p.term.slice(14):null;
+  const _exam=_gid?EXAM.find(e=>e.id===_gid):null;
+  if(_exam&&!state.sent[k]&&!gradeForPlace(_exam,p.country,p.city)){
+   // BUG-046 legacy: a grade collected under the wrong place is held
+   // visibly on this device, never sent as that place's evidence and
+   // never silently deleted. Remove it here if you do not want it kept.
+   items.push({kind:"note",key:k,place:[p.country,canonicalCity(p.country,p.city)].filter(Boolean).join(", "),
+    text:"Held grade for "+_exam.city+" text (not sent — reviewers grade only their own place): "+v});continue;}
   if((p.term.endsWith("::note")||p.term.startsWith("grade-comment:"))&&!state.sent[k]&&String(v).trim())
    items.push({kind:"note",key:k,place:[p.country,canonicalCity(p.country,p.city)].filter(Boolean).join(", "),
     text:p.term.replace("::note","")+" note: "+v});}
@@ -475,8 +547,9 @@ async function send(){
   save();saveDraft();
   const note=document.getElementById("note"), btn=document.getElementById("sendBtn");
   state.city=(state.city||"").trim();state.hood=(state.hood||"").trim();
-  const place=[state.country,state.city].filter(Boolean).join(", ");
+  const place=[curCountry(),state.city].filter(Boolean).join(", ");
   if(!state.country||!state.city){showNote("Add your country and city first — your answers are saved here.");return;}
+  if(curCountry()==="Other"){showNote("Add your country name first — your answers are saved here, never sent under a bare \"Other\".");return;}
   repairOrphans();repairDraftAliases();repairDraftOrphans();nextBatch();
   const consent=!!state.publicConsent;
   // BUG-033: confirm any unconfirmed previous SEND exactly as sent
@@ -498,8 +571,14 @@ async function send(){
   // Free text (new words, sources, grade comments) is published in the
   // public evidence record ONLY with the public box ticked (#8). Without
   // it, free text stays as a private draft on this device.
-  const fresh=Object.entries(state.done).filter(([t])=>!state.sent[t]&&
-    (consent||!(keyParts(t).term.startsWith("grade-comment:")||keyParts(t).term.endsWith("::note"))));
+  let heldCrossPlace=false;
+  const fresh=Object.entries(state.done).filter(([t])=>{
+    if(state.sent[t])return false;
+    const p=keyParts(t);
+    const _gid=p.term.startsWith("grade:")?p.term.slice(6):p.term.startsWith("grade-comment:")?p.term.slice(14):null;
+    const _exam=_gid?EXAM.find(e=>e.id===_gid):null;
+    if(_exam&&!gradeForPlace(_exam,p.country,p.city)){heldCrossPlace=true;return false;} // BUG-046 held, see held drafts
+    return consent||!(p.term.startsWith("grade-comment:")||p.term.endsWith("::note"));});
   const groups={};
   const groupFor=(ctry,cty,hd,originalCity)=>{
    const cp=canonicalPlace(ctry,cty),k=[ctry,cp.city,hd].join("|");
@@ -510,7 +589,7 @@ async function send(){
      g.cityOriginals.push(String(o).trim());
    return g;};
   for(const [t,a] of fresh){const p=keyParts(t);
-   if(!p.city&&p.country!==state.country)continue; // BUG-025 never re-home
+   if(!p.city&&p.country!==curCountry())continue; // BUG-025 never re-home
    const g=groupFor(p.country,p.city||state.city,p.hood,p.city||state.city);g.answers[p.term]=a;g.keys.push(t);}
   // BUG-035/037: a held ::note/::who/grade-comment travels only with its
   // parent record. Parent already sent earlier? Include it again (same
@@ -544,6 +623,7 @@ async function send(){
     showNote("✓ Thank you! "+reconciledStored+" answer(s) confirmed stored for "+place+". You built this place.");
     note.scrollIntoView({behavior:"smooth"});return;}
    showNote(heldFreeText?"Your new words/sources are saved as a private draft here. Tick the public box above to share them in the public evidence record — or answer a word to send without them."
+    :heldCrossPlace?"A grade for another city's text is held on this device below and was not sent — reviewers grade only their own place. Answer a word for your place, then SEND."
     :"Answer at least one word or grade one text first — then SEND.");return;}
   let stored=reconciledStored,failed=null,storedGroups=0,ackedChunks=reconciledStored?1:0;
   state.idemFp=state.idemFp||{};
@@ -569,7 +649,7 @@ async function send(){
      for(const ak of Object.keys(state.anonIds)){const ap=ak.split("|");
       if(ap.length>=3&&placeGroupKey(ap[0],ap[1],ap[2])===g.key){state.anonIds[g.key]=state.anonIds[ak];break;}}}
     if(!state.anonIds[g.key]){state.anonIds[g.key]="wl-anon-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);save();}
-    const payload={country:g.country,city:g.city,
+    const payload={country:g.country,country_original:g.country,city:g.city,
       city_original:g.cityOriginals.find(o=>o!==g.city)||g.cityOriginals[0]||g.city,
       city_originals:g.cityOriginals.slice(0,10),place_id:g.placeId,neighborhood:g.neighborhood,
       name:snapName,age:snapAge,public_consent:consent,reviewer_id:state.anonIds[g.key],
@@ -627,7 +707,8 @@ async function send(){
    restoreDrafts();showBatch();showGrade();renderHeld();return;}
   restoreDrafts();showBatch();showGrade();renderHeld();
   showNote("✓ Thank you! "+stored+" answer(s) stored for "+place+". You built this place."+
-   (heldFreeText?" Your new words/sources stay a private draft here until you tick the public box.":""));
+   (heldFreeText?" Your new words/sources stay a private draft here until you tick the public box.":"")+
+   (heldCrossPlace?" A grade for another city's text stays held on this device below and was not sent.":""));
   note.scrollIntoView({behavior:"smooth"});
 }
 restoreDrafts();showBatch();showGrade();renderHeld();

@@ -86,8 +86,105 @@ Arturo) and continues from there. Every entry names its regression.
   Principles: 10 preserve diversity, 12 improve without destroying,
   13 assess connections, 16, 17 trace decisions.
 
+## V72 live retest (ChatGPT/Dot, 2026-12-18, Arturo reports V72 pushed)
+
+- BUG-045: PASS at reviewer UI level (Córdoba/Cordoba 38 eligible words,
+  shared draft, Mendoza did not inherit; Mexico City/Ciudad de
+  México/CDMX 55, Guadalajara 51). Server storage/counting unverified.
+- BUG-044: PARTIAL PASS. Two real fixed-location translations kept
+  amounts/negation and showed the deterministic-only limitation.
+  Failure/missing-guard cases remain mocked-test only (regression above).
+- BUG-043: NOT VERIFIED live. Both changed-context tests (EC/Cuenca →
+  AR/Córdoba while pending) ended "AI unavailable right now"; fixed-
+  location controls succeeded; no mislabeled result displayed.
+  Investigation (v73 preview): changing the form never cancels the
+  request in code (no abort; sequence guard only drops stale responses
+  after a newer submit), so the live failures were masked server/network
+  errors. The UI now distinguishes server error (with status, naming the
+  original request place) from network failure and from an empty result,
+  and states nothing was localized or relabeled. Delayed-success live
+  handling remains unverified; mocked delayed/stale/error cases are
+  permanent regressions.
+
+## BUG-046 — HIGH — Reviewer grade samples cross place
+
+- Found: V72 live bug hunt. Ecuador/Quito was shown two Cuenca-tagged
+  grade samples under "Our tool localized this for your place";
+  AR/Córdoba got the Buenos Aires sample. Quito word queue correctly
+  identified Quito (23). Storage impact was not tested live.
+- Fix (v73 preview): grade samples are place-scoped in the reviewer
+  (country + canonical city; no compatible sample = honest "No grading
+  text for {city} yet", another city's text is never shown) and on the
+  server (grade/grade-comment rejected unless the respondent's canonical
+  place is the sample's place). A legacy grade collected under the wrong
+  place is held visibly on the device, never sent as that place's
+  evidence and never silently deleted.
+- Regression: tools/bug_audit_regression.py v73 — Quito 23 words/no
+  Cuenca sample, Córdoba no Buenos Aires sample, Cuenca sample shown,
+  legacy cross-place grade held + not sent; server Quito/Córdoba grades
+  rejected, Cuenca accepted. Principles: 1, 2, 6, 9, 18.
+- Reviewer invitations: Dot recommends holding broader invitations
+  until this is corrected live or review is limited to compatible
+  locations. Arturo decides; v73 is preview only.
+
+## BUG-047 — HIGH — Explanation/translation mismatch
+
+- Found: V72 live bug hunt. EC/Cuenca result "No transfieras $75 antes
+  del lunes." — "Why these words?" claimed use of "realizar una
+  transferencia" and "evita", neither in the result; Local said no
+  conserved local form matched, yet the explanation attributed phrases
+  to local business ads.
+- Fix (v73 preview): choices are anchored in the displayed text on the
+  server and again in the homepage. A choice whose term does not appear
+  in the localized result (accent/case-folded) is dropped; an explanation
+  quoting absent phrases is replaced with an honest not-evidence note;
+  with no anchored choice the UI says no local-word explanation is
+  anchored and no local choice is claimed. The localize prompt now
+  requires terms copied from the result and forbids attributing wording
+  to ads/reviewers/sources unless it is in the result.
+- Regression: tools/bug_audit_regression.py v73 — Dot's exact case
+  server + homepage, anchored choice still shown, Local dimension does
+  not claim a match. Principles: 1, 2, 16, 19.
+
+## BUG-048 — MEDIUM — Other/Paris place identity + empty coverage
+
+- Found: V72 live bug hunt. Other/Paris had no separate country-name
+  input and drafts were labelled "Other, Paris"; Section 03 said both
+  "No batch for your place yet" and "All words reviewed for this city".
+  Empty coverage is not completed review.
+- Fix (v73 preview): selecting Other shows a Country name input; the
+  actual country (France, Paris) is the place identity for drafts,
+  answers, labels and the SEND payload (country + country_original),
+  never inferred from the city and never stored as a bare "Other".
+  Legacy "Other, Paris" drafts migrate to the named country. Server
+  stores the actual country for free-text place-starting submissions
+  while word/grade answers remain bounded by the canonical inventory.
+  Empty coverage now reads "coverage unknown, not completed" in both
+  progress and batch areas; "All words reviewed" only after a real
+  batch is exhausted.
+- Regression: tools/bug_audit_regression.py v73 — input shown, draft
+  migration, France/Paris label + payload, honest empty states, server
+  France stored / word answer still rejected. Principles: 9, 10, 19.
+
+## BUG-049 — LOW — Next five silent with zero answers
+
+- Found: V72 live bug hunt. Next five silently stayed on the same five
+  when zero answers were selected.
+- Fix (v73 preview): zero-answer Next five gives actionable feedback
+  ("Answer at least one word above… or press Skip these five…") and
+  settles/skips nothing. Skip these five is a separate labelled action:
+  skipped words are local-only, never sent, never counted as reviewed,
+  progress says so, and skipped words can be shown again.
+- Regression: tools/bug_audit_regression.py v73 — feedback shown, same
+  five stay, skip moves on without reviewed count, un-skip restores.
+  Principles: 12, 14, 19.
+
 ## Release status
 
-v72 is a preview only. No production push or release authorization;
-Arturo decides. Deployed V71 parity, real AI responses and
-physical-device behavior remain unverified.
+v72 was pushed by Arturo (public main ecf469c, "Write Local v72: stale
+results meaning guard Cordoba aliases", read 2026-12-18). v73 fixes
+above are preview only — no production push or release authorization;
+Arturo decides, including whether broader reviewer invitations wait for
+BUG-046 to be live. Live server storage/counting, BUG-043 delayed
+success, failure/missing-guard live cases and physical-device behavior
+remain unverified.
