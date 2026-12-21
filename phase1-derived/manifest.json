@@ -1,0 +1,15 @@
+{
+ "inputs_sha256": {
+  "data/candidate-queue.json": "7bbfbda7a3c31fa7e2b4b1884f4c3a93bce8283f178680946f8ba82c4c2d7e41",
+  "data/quorum-evidence.json": "26147f4bc6bf235cc129c7de22c9f3eacb43fb76e7221943b55c2e5621a99c49",
+  "data/sources-registry.json": "5d364da92c040f818204eed44111135fd3646ddef13ce088c735194f9a5cd076",
+  "data/trust.json": "eda2b33748e070c3a3e575074b502f1d732b7246892e741dde7f41209f2d0e4e"
+ },
+ "outputs": {
+  "near-threshold-worklist.json": "c109b3c8b5d0df15b154493b26938bd45d75ff3438f702930838f72d1a5594c2",
+  "sense-records.json": "c4b3d91f579ee06e9d6c2db4abeae7c19e2ac163052d1e3fa9aa1d021d117c52",
+  "sources-normalized.json": "ee64062d5e73895fd8e0f62debb3104b9a4bc99a9690c7f3da0ddd6c86b616a1",
+  "summary.json": "5cafcaea4bc608ca0a8ad633a1fc1f8dc0ebcd53e98a39f4b36a086ebee26b71"
+ },
+ "rules_version": "phase1-rules-v1"
+}

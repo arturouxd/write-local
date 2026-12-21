@@ -108,6 +108,7 @@ def localize(args):
         raise RuntimeError(f"Groq {e.code}: {e.read().decode()[:250]}")
     result = _anchor_choices(json.loads(out))
     result["check"] = check(result.get("localized", ""), country, register)
+    result["confidence"] = result["check"].get("confidence")
     # v75 capture: enrich the context dimension with the full request
     # context (place/audience/tone/purpose). Other dimensions come from
     # checker evidence only -- never from AI self-report.

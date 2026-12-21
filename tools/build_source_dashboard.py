@@ -392,7 +392,21 @@ def main():
     except FileNotFoundError:
         trust = None
     summary = summarise(registry, queue, evidence, trust)
-    (ROOT / "sources-dashboard.html").write_text(render(summary, registry), encoding="utf-8")
+    _html = render(summary, registry)
+    try:
+        _conf = load("confidence.json")
+        _tc = ", ".join(f"{k} {v}" for k, v in sorted(_conf["tier_counts"].items()))
+        _sec = (f"<section><h2>Confidence tiers (v77 preview, provisional)</h2>"
+                f"<p>{_conf['total_records']} sense records: {_tc}. "
+                f"Benchmark gate: {_conf['benchmark_gate']}; usable in production "
+                f"{_conf['usable_in_production']}. Counts and provenance only, no "
+                f"percentages. Candidate/insufficient/conflicting abstain or neutral "
+                f"fallback; conflict gates use; undated never recent; unknown rights "
+                f"aggregate-only; AI output never evidence.</p></section>")
+        _html = _html.replace("</body>", _sec + "</body>") if "</body>" in _html else _html + _sec
+    except Exception:
+        pass
+    (ROOT / "sources-dashboard.html").write_text(_html, encoding="utf-8")
     (ROOT / "data/source-dashboard-summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary["maturity"], ensure_ascii=False))

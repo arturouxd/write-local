@@ -1,0 +1,80 @@
+{
+ "benchmark_gate": "not passed",
+ "changes": [
+  "acequia +1 dated strand 2025-08-03",
+  "acequia tier candidate->source-corroborated strands=3",
+  "caldoso +1 dated strand 2024-10-30",
+  "caldoso tier candidate->source-corroborated strands=3",
+  "chendo +1 dated strand 2026-11-03",
+  "chendo tier candidate->source-corroborated strands=3",
+  "gara duplicate strand collapsed 5->4 observations",
+  "lomito +1 dated strand 2026-12-09",
+  "lomito duplicate strand collapsed 2->1 observations",
+  "manso +1 dated strand 2025-06-13",
+  "manso tier source-corroborated->strongly-corroborated strands=9",
+  "pandito +1 dated strand 2025-02-18",
+  "pandito tier source-corroborated->strongly-corroborated strands=8",
+  "topar +1 dated strand 2025-03-31",
+  "topar tier source-corroborated->strongly-corroborated strands=6",
+  "zonda +1 dated strand 2026-12-20",
+  "zonda tier candidate->source-corroborated strands=3"
+ ],
+ "inputs_sha256": {
+  "phase1-derived/near-threshold-worklist.json": "c109b3c8b5d0df15b154493b26938bd45d75ff3438f702930838f72d1a5594c2",
+  "phase1-derived/sense-records.json": "c4b3d91f579ee06e9d6c2db4abeae7c19e2ac163052d1e3fa9aa1d021d117c52"
+ },
+ "near_threshold_candidate_2strand": 69,
+ "pending_sample": {
+  "metadata_digested": 9,
+  "no_gain": 6,
+  "note": "metadata-digested, pending listening substate; listing/scripted summary is not natural-talk strand; pending total remains 74 for listening/transcript",
+  "sampled": 15
+ },
+ "pending_total": 74,
+ "records": 438,
+ "rules_version": "phase2-rules-v1",
+ "scope_blocked": [
+  {
+   "city": "Cuenca",
+   "expression": "guambra",
+   "found": "Ecuador Chequea 2024-07-05 Quito usage + ASALE Ec. 2010",
+   "reason": "Ecuador/Andean scope, not Cuenca; counter-evidence to Cuenca-only"
+  },
+  {
+   "city": "Cuenca",
+   "expression": "pacheco",
+   "found": "Francisco Stereo FB 2026-09-11",
+   "reason": "Ecuador-wide, city unverified"
+  },
+  {
+   "city": "Mendoza",
+   "expression": "choco",
+   "found": "Guiñazú Viajes reel 2026-12-18 choco=dog generic",
+   "reason": "partial meaning, curly-haired scope unconfirmed, counter-evidence open"
+  },
+  {
+   "city": "Mendoza",
+   "expression": "chiflete",
+   "found": "WineTourFun guide 2024-07-27",
+   "reason": "reference guide, provenance/AI unverified, not natural talk"
+  },
+  {
+   "city": "Cuenca",
+   "expression": "muco",
+   "found": "none",
+   "reason": "only recycled lists; honest gap"
+  }
+ ],
+ "tiers_after": {
+  "candidate": 160,
+  "insufficient": 255,
+  "source-corroborated": 20,
+  "strongly-corroborated": 3
+ },
+ "tiers_before": {
+  "candidate": 164,
+  "insufficient": 255,
+  "source-corroborated": 19
+ },
+ "usable_in_production": 0
+}

@@ -1,0 +1,5270 @@
+{
+ "sources": [
+  {
+   "name": "Diccionario Morlaco",
+   "type": "reference",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.cuenca.gob.ec/system/files/diccionario%20morlaco-%20cuencanizate.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-15, ~150 entries, filter before ingest",
+   "format": "pdf",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "DAE Diccionario academico de ecuatorianismos",
+   "type": "reference",
+   "place": {
+    "country": "EC"
+   },
+   "trust": "high",
+   "status": "partial online; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "format": "doc",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "ASALE Diccionario de americanismos",
+   "type": "reference",
+   "place": {
+    "country": "EC/MX/AR"
+   },
+   "trust": "high",
+   "status": "spotty",
+   "format": "doc",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "verification-lookup-only"
+  },
+  {
+   "name": "Instagram reel DfZwikOvzYs",
+   "type": "living-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.instagram.com/reel/DfZwikOvzYs/",
+   "trust": "candidate",
+   "status": "shared by Arturo 2026-12-15, vocabulario tipico",
+   "format": "video",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "Facebook watch 1690466009345929",
+   "type": "living-video",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://www.facebook.com/watch/?v=1690466009345929",
+   "trust": "candidate",
+   "status": "shared by Arturo 2026-12-15",
+   "format": "video",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "TikTok @sebasshotss 7341638042035178757",
+   "type": "living-video",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://www.tiktok.com/@sebasshotss/video/7341638042035178757",
+   "trust": "candidate",
+   "status": "shared by Arturo 2026-12-15",
+   "format": "video",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "TikTok @joviacosta 7120355022528892166",
+   "type": "living-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.tiktok.com/@joviacosta/video/7120355022528892166",
+   "trust": "candidate",
+   "status": "shared by Arturo via reviewer SEND 2026-12-15, weekly pipeline",
+   "format": "video",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "El Mexiconario (Algarabía, estado por estado)",
+   "type": "reference",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.penguinlibros.com/us/tematicas/188671-libro-el-mexiconario-9786073184168/fragmento",
+   "trust": "high",
+   "status": "found 2026-12-15 source hunt, state-level mexicanismos, fragment public",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15",
+   "evidence_state": "checked",
+   "inspection_basis": "fragment"
+  },
+  {
+   "name": "Diccionario Popular Mexicano",
+   "type": "reference",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://es.scribd.com/doc/52598755/DICCIONARIO-POPULAR-MEXICANO",
+   "trust": "candidate",
+   "status": "found 2026-12-15, popular register, filter dated/vulgar",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario lunfardo argentino 114 voces",
+   "type": "reference",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://gofluentacademy.com/argentinismos/lunfardo/",
+   "trust": "candidate",
+   "status": "found 2026-12-15, meaning+example+origin, vesre marked",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario de Lunfardo (La Gazeta Federal)",
+   "type": "reference",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.lagazeta.com.ar/lunfardo.htm",
+   "trust": "candidate",
+   "status": "found 2026-12-15, large historical, filter dated",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario quiteño ¿Qué más, ve? (Prensa Mercosur)",
+   "type": "reference",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://prensamercosur.org/2026/11/29/que-mas-ve-un-diccionario-del-quito-que-se-escucha-en-la-calle/",
+   "trust": "candidate",
+   "status": "found 2026-12-15, recent Nov 2026, Quito expressions",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario de palabras guayaquileñas",
+   "type": "reference",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://es.scribd.com/document/629596748/100829",
+   "trust": "candidate",
+   "status": "found 2026-12-15, Guayaquil layer, filter derogatory",
+   "format": "doc",
+   "checked": "checked extraction 2026-12-15",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Vocabulario guayaco ESPOL blog",
+   "type": "living",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://blog.espol.edu.ec/econde/page/2/",
+   "trust": "candidate",
+   "status": "found 2026-12-15, natural register, vulgar filter; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "format": "doc",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Victoria University Australian slang dictionary",
+   "type": "reference",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.vu.edu.au/about-vu/news-events/vu-blog/australian-slang-dictionary",
+   "trust": "high",
+   "status": "burst hunt 2026-12-15 new place Australia; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "format": "doc",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "IDP 100 Australian slang words",
+   "type": "reference",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://ielts.idp.com/mauritius/about/news-and-articles/article-australian-slang-words-phrases",
+   "trust": "candidate",
+   "status": "burst hunt 2026-12-15; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "format": "doc",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "mmmEnglish How to understand Australians video",
+   "type": "living-video",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://videodb.org/how-to-understand-australians-slang-words-expressions/146LrIJ84Jk",
+   "trust": "candidate",
+   "status": "burst hunt 2026-12-15, Emma Australian creator, 40 expressions; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "format": "video",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript"
+  },
+  {
+   "name": "Aussie English AE482 50 slang words video/podcast",
+   "type": "living-video",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://aussieenglish.com.au/podcast/ae-482-50-australian-slang-words-you-need-to-learn",
+   "trust": "candidate",
+   "status": "burst hunt 2026-12-15, transcript public",
+   "format": "video",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript"
+  },
+  {
+   "name": "Sydney Tours 380 word slang dictionary",
+   "type": "reference",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.sydney-tours.com.au/australian-slang/",
+   "trust": "candidate",
+   "status": "burst hunt 2026-12-15, filter dated/stereotype; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "format": "doc",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "La lengua morlaca catalogue 2024",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://biblioteca.cuenca.gob.ec/opac_css/index.php?lvl=notice_display&id=84791",
+   "trust": "high",
+   "status": "checked 2026-12-17 catalogue; print book not full text",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "catalogue"
+  },
+  {
+   "name": "Los términos cuencanos son publicados en un libro",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.uazuay.edu.ec/prensa/los-terminos-cuencanos-son-publicados-en-un-libro",
+   "trust": "high",
+   "status": "checked 2026-12-17; dated press summary",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Diccionario del lenguaje juvenil Cuenca",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.academia.edu/61052200/Diccionario_del_lenguaje_juvenil",
+   "trust": "high",
+   "status": "checked 2026-12-17 metadata; youth slang filter",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "Expresiones del habla actual de Cuenca",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://islas.uclv.edu.cu/index.php/islas/es/article/download/1571/1194?inline=1",
+   "trust": "high",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Jerga juvenil y alcohol Cuenca",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0719-32622022000100020",
+   "trust": "high",
+   "status": "checked 2026-12-17; alcohol/youth domain only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Cuenca el plan más gara Ecuador Travel",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://ecuador.travel/feriado-en-cuenca/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; tourism simplification",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "De gara a chendo Notimercio",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://notimercio.ec/2026/11/03/de-gara-a-chendo-las-palabras-con-las-que-cuenca-cuenta-su-identidad/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; derivative media one strand",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario Lengua Morlaca Cascaritas carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.instagram.com/p/DeiFvLUmsZg/",
+   "trust": "candidate",
+   "status": "pending transcript/on-screen capture; comedy insults flagged; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Vocabulario Cuenca de antaño Memorias Morlaquía",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.facebook.com/reel/740435948906366/",
+   "trust": "candidate",
+   "status": "pending transcript; heritage/dated risk; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "En Cuenca se habla con identidad Banco Central",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.instagram.com/reel/DfSUskeh_tX/",
+   "trust": "candidate",
+   "status": "pending transcript; institutional script",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "Cinco palabras que solo un quiteño entiende PUCE",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://conexion.puce.edu.ec/quitenismos-terminos-quito-significado/",
+   "trust": "high",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Chulla vida diccionario quiteños Nueva Mujer",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.nuevamujer.com/ecuador/2026/11/30/chulla-vida-el-diccionario-basico-para-entender-a-los-quitenos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; listicle Sierra-wide risk",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Manual para entender al quiteño El Comercio",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.instagram.com/reel/DR7cXhakUp6/",
+   "trust": "candidate",
+   "status": "pending transcript; sponsored comedy; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Frases que te delatan como quiteño Municipio Quito",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.facebook.com/MunicipioQuito/posts/pfbid026v2dX9bnCzLoxqyrZPyKF73nysTeDAQfpBNbA9ARyTRWBEwtBGstH85uWaXCxfJzl",
+   "trust": "candidate",
+   "status": "pending transcript/on-screen capture; municipal campaign; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Tabú y eufemismo habla quiteña",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://pdfs.semanticscholar.org/6652/94277bccf8b4c7415e839281f679d8cb4181.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; taboo/register warnings",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Achachay qué frío ve marcador discursivo",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.researchgate.net/publication/371627740_Achachay_que_frio_ve_Subjetivizacion_de_'ve'_como_un_marcador_discursivo/fulltext/648d22b495bbbe0c6ecd6dc3/Achachay-que-frio-ve-Subjetivizacion-de-ve-como-un-marcador-discursivo.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; informal ve",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario Quiteño Pocho YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.youtube.com/watch?v=HSLGASGnIi0",
+   "trust": "candidate",
+   "status": "pending transcript; dated 2014 comedy; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "Qué tan guayaco eres Ruth del Salto",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.instagram.com/reel/DMf-J3bNMe7/",
+   "trust": "candidate",
+   "status": "pending transcript; pride comedy; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "11 expresiones Guayaquil Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://matadornetwork.com/es/expresiones-que-tienes-que-dominar-antes-de-visitar-guayaquil/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated travel listicle",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Mini guía español guayacos Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://matadornetwork.com/es/mini-guia-para-entender-el-raro-espanol-de-los-guayacos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; stereotype/vulgar filter",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "La identidad del guayaco Radio Futura",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.radiofutura-fm.com/la-identidad-del-guayaco/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; identity essay",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Modismos Facebook Guayaquil UPS thesis",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://dspace.ups.edu.ec/bitstream/123456789/22772/1/UPS-GT003798.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; meme-community bias",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario del guayaco Shirley EY YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.youtube.com/watch?v=A0XKXDFHaY8",
+   "trust": "candidate",
+   "status": "pending transcript; creator place unverified",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "Guayaquileño de Cepa Gigio Show",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.youtube.com/watch?v=YglU-2g5yPw",
+   "trust": "candidate",
+   "status": "pending transcript; song/comedy profanity; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Diccionario del español ecuatoriano Miño-Garcés",
+   "type": "reference",
+   "format": "book",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://es.everand.com/book/482033793/Diccionario-del-espanol-ecuatoriano-Espanol-del-Ecuador-Espanol-de-Espana",
+   "trust": "high",
+   "status": "checked 2026-12-17 preview; paywalled national scope",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "preview"
+  },
+  {
+   "name": "Diccionario Ministerio Turismo Ecuador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC"
+   },
+   "url": "https://vivecuador.com/html2/esp/diccionario.htm",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated tourism derogatory labels warning only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "10 cosas cuencanos explicar Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://matadornetwork.com/es/cosas-que-los-cuencanos-les-tenemos-que-explicar-los-de-afuera/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated travel",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Lenguaje cuencano redes sociales SciELO",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "http://books.scielo.org/id/c2j3b/pdf/torres-9789978105771-06.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; social corpus aggregate",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Palabras cuencanas Patty Azan MKB",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.facebook.com/reel/2068453856986722/",
+   "trust": "candidate",
+   "status": "pending transcript; summary terms only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Diccionario del español de México Colmex",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://dem.colmex.mx/Citar",
+   "trust": "high",
+   "status": "checked 2026-12-17; copyrighted verification only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Corpus español mexicano contemporáneo II",
+   "type": "reference",
+   "format": "corpus",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://cemcii.colmex.mx/",
+   "trust": "high",
+   "status": "checked 2026-12-17; aggregate queries only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario de mexicanismos Academia Mexicana 2010",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://biblioteca.semarnat.gob.mx/janium/Documentos/Ciga/Libros2011/CD000513.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; copyrighted reference only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario breve de mexicanismos 2001",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://commonweb.unifr.ch/artsdean/pub/gestens/f/as/files/4740/29492_142951.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; dated historical",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Regionalismos de México TripleTrad",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.tripletrad.com.mx/regionalismos-de-mexico/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; search trends not speech",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "El lunfardo y los mexicanismos UNAM",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://revistas.unam.mx/index.php/archipielago/article/download/80876/71253/240046",
+   "trust": "high",
+   "status": "checked 2026-12-17; comparative",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario diferencial español Sonora thesis",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX",
+    "city": "Sonora"
+   },
+   "url": "https://tesiunamdocumentos.dgb.unam.mx/pd2006/0606769/0606769.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; older academic",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario Sonorense 2006",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX",
+    "city": "Sonora"
+   },
+   "url": "https://ia800605.us.archive.org/4/items/DiccionarioSonorense2006/Diccionario_Sonorense_2006-12-22.pdf",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; community humorous",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario breve español yucateco",
+   "type": "reference",
+   "format": "book",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://es.everand.com/book/669799022/Diccionario-breve-del-espanol-yucateco",
+   "trust": "high",
+   "status": "checked 2026-12-17 preview; paywalled",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "preview"
+  },
+  {
+   "name": "Diccionario Real Xla Academia Yucateca",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://felipehoma.blogspot.com/2011/08/diccionario-de-la-real-xla-academia.html",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; community list recycling risk",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Frases clásicas chilangas Chilango",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "http://www.chilango.com/ocio/frases-clasicas-chilangas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; retro recognition risk",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Guía cosas dicen chilangos Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://matadornetwork.com/es/cosas-que-dicen-los-chilangos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; travel simplification",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "15 Chilango Phrases Babbel",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.babbel.com/learn-spanish/upper-intermediate/chilango-phrases",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; commercial learner",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Palabras frases yucatecos Descubro",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "https://descubro.mx/frases-de-yucatecos-palabras/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; listicle recycling",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario jarocho E-Consulta Veracruz",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://historico.e-veracruz.mx/nota/2021-09-12/veracruz/si-no-eres-jarocho-este-diccionario-es-para-ti",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; syndicated copies one strand",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario jarocho El Momento Veracruz",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://elmomentoveracruz.mx/2025/11/14/estas-son-las-palabras-tipicas-que-todo-jarocho-dice-y-su-significado/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; overlap weak independence",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Breve diccionario tapatío-chilango",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.chilango.com/general/converse-facilmente-con-sus-amigos-de-guanatos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario Tapatío Zona Guadalajara",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://zonaguadalajara.com/diccionario-tapatio/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; SEO overlap",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Palabras regias Monterrey Casa en MTY",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.casaenmty.com/blog/palabras-regias-como-hablan-en-monterrey",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; northern not city-only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Expresiones regios Matador",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://matadornetwork.com/es/expresiones-que-solo-los-regios-entendemos/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; older humor",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Vocabulario Tijuanense transcript",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "MX",
+    "city": "Tijuana"
+   },
+   "url": "https://cultureandlanguagecenter.com/wp-content/uploads/2021/06/Transcripcion-–-Vocabulario-Tijuanense-101.pdf",
+   "trust": "candidate",
+   "status": "checked 2026-12-17 transcript; terms only no dialogue",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript"
+  },
+  {
+   "name": "Vocablos identidad transfronteriza TJ-SD",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Tijuana"
+   },
+   "url": "https://www.sandiegored.com/es/opiniones/230829/Vocablos-que-aportan-una-identidad-unica-a-nuestra-region-transfronteriza-TJSD/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; opinion Baja contrasts",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Frases palabras chiapanecas",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Chiapas"
+   },
+   "url": "https://www.soychiapanecote.com/frases-chiapanecas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; regional variation",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Palabras usadas en Chiapas",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "MX",
+    "city": "Chiapas"
+   },
+   "url": "https://www.visitachiapas.com.mx/palabras-usadas-en-chiapas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; older tourism overlap",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario Culichi reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Culiacán"
+   },
+   "url": "https://www.instagram.com/reel/DY-xrjfxZnf/",
+   "trust": "candidate",
+   "status": "pending transcript; public figure; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Sinaloa northwest visual glossary carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "MX",
+    "city": "Sinaloa"
+   },
+   "url": "https://www.facebook.com/lahuertaysusalrededores/posts/pfbid0BDDy3qQSdyxoQUfGfGMLJpLtLB358QTb8jHqdb9MUx3iEr6DsVZieR1MH7zS1f2el",
+   "trust": "candidate",
+   "status": "pending transcript/on-screen capture; northwest overlap disputed",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "Regio slang reel Mike Flores",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.instagram.com/reel/DbvecWaDtck/",
+   "trust": "candidate",
+   "status": "pending transcript; performative; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Manual lenguaje tapatío Gobierno Jalisco",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.instagram.com/reel/DZnoLWDDnmL/",
+   "trust": "candidate",
+   "status": "pending transcript; tourism challenged terms",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "pending",
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "15 frases Tijuana carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "MX",
+    "city": "Tijuana"
+   },
+   "url": "https://www.instagram.com/p/DWIo4lHFPb9/",
+   "trust": "candidate",
+   "status": "pending on-screen capture; generational dispute; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Expresiones Oaxaqueñas carousel",
+   "type": "living",
+   "format": "carousel",
+   "place": {
+    "country": "MX",
+    "city": "Oaxaca"
+   },
+   "url": "https://www.instagram.com/p/DfUuWjAoHVn/",
+   "trust": "candidate",
+   "status": "pending on-screen capture; political format; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Chilangoñario Algarabía reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.facebook.com/reel/1619311602763312/",
+   "trust": "candidate",
+   "status": "pending transcript; same publisher family flag; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Si fueras de barrio Alex Guizar",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.instagram.com/reel/DOHqTHLiakt/",
+   "trust": "candidate",
+   "status": "pending transcript; class satire authenticity disputed; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "20 dichos antiguos México YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.youtube.com/watch?v=k8sG504Z60s",
+   "trust": "candidate",
+   "status": "pending transcript; creator unverified; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "12 acentos de México YouTube",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX"
+   },
+   "url": "https://www.youtube.com/watch?v=0khQkLTsXcQ",
+   "trust": "candidate",
+   "status": "pending transcript; secondary synthesis; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "Lunfardo palabras diario Cultura Argentina",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.cultura.gob.ar/en-el-dia-del-lunfardo-conoce-de-donde-vienen-muchas-de-las-palabras-que-usamos-a-diario_4604/",
+   "trust": "high",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Academia Porteña Lunfardo Cultura Argentina",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.cultura.gob.ar/un-dia-como-hoy-hace-58-anos-se-fundaba-la-academia-portena-del-lunfar-9923/",
+   "trust": "high",
+   "status": "checked 2026-12-17; youth forms may fade",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Academia Argentina Letras BID102 DiLA",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AR"
+   },
+   "url": "http://www.aal.edu.ar/BID/bid102.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17 pointer not full dictionary",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Lunfardo Words Mansana",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://mansana.com.ar/guides/lunfardo-words",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; learner guide register notes",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Argentinismos Vamos Spanish",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR"
+   },
+   "url": "https://vamospanish.com/es/discover/modismos-espanoles-expresiones-coloquiales-en-argentina/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; voseo/register",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Argentine Spanish secrets Hola Spanish",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR"
+   },
+   "url": "https://www.youtube.com/watch?v=oXyJALhHKwU",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; learner simplification",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Diccionario Lunfardo tango.blue",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://tango.blue/es/lunfardo/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; dated tango layer",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Radiografía idioma cordobés UNC",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://unciencia.unc.edu.ar/lenguas/una-radiografia-del-idioma-cordobes/",
+   "trust": "high",
+   "status": "checked 2026-12-17; 96 interviews",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Las Hablas de Córdoba escuelas PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://villamariaeducativa.ar/wp-content/uploads/2024/09/LashablasdeCordobaenlasescuelas.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; school material filtered",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Atlas expresiones cordobeses Diario Cultura",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.diariodecultura.com.ar/literatura/mas-peligroso-que-cirujano-con-hipo-presentaron-un-atlas-de-las-expresiones-que-inventaron-los-cordobeses/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; UNC research report",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario cordobés República Córdoba",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.republicofcordoba.com/dictionary",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; playful framing niche risk",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Diccionario cordobés Canal 10 reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.facebook.com/reel/1085010717633180/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; street humour",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Culiao history Info Córdoba reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.instagram.com/reel/DfR1yNQRy9x/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; vulgar high-risk warning only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Idioma rosarino Flor Sciangula reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.instagram.com/reel/Dd2PoUnz46e/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; comments corrections preserved",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Palabras Rosario Radio Rivadavia reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.instagram.com/reel/DVqh6-mj7MC/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; disputed terms marked",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Rosarigasino reference",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://es.wikipedia.org/wiki/Rosarigasino",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; playful code not daily speech",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Pequeño Diccionario Viajero Rosario",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://descubrirturismo.com/pequeno-diccionario-del-viajero-informado/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; older tourism",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Palabras Mendoza glosario Mendoza Travel",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.mendozatravel.com/orgullo-mendocino/2026/12/4/palabras-de-mendoza-un-glosario-para-entender-como-hablan-los-mendocinos-8616.html",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; Cuyo shared risk",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Expresiones mendocinas Academia Letras PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.letras.edu.ar/wwwisis/index/arti/Boletin2012-323-324_669-682.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; disappearing terms heritage",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Palabras únicas Mendoza Turismo reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.instagram.com/reel/DPole6jjQ8h/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; tourism uniqueness risk",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Mendocinos hablan raro El Nueve",
+   "type": "living",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.elnueve.com/dijo-que-los-mendocinos-hablan-raro-y-estallo-en-las-redes-sociales",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; disagreement recorded",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Mendoza words Marcelo Ginart reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.instagram.com/reel/DY6viX-IRYd/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; small creator lead only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Lunfardo glosario porteño BePorteño",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.beporteno.com/es/explore/porteno-slang-glossary",
+   "trust": "candidate",
+   "status": "checked 2026-12-17",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Palabras argentinas Conceptualia",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR"
+   },
+   "url": "https://conceptualia.es/lenguaje/palabras-argentinas/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; ASALE-checked claim",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Hablá como argentino Barbie Viajes",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.barbieviajes.com/argentino",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; travel guide",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Australian National Dictionary Centre ANU",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://history.cass.anu.edu.au/centres/andc",
+   "trust": "high",
+   "status": "checked 2026-12-17 gateway",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "ANU regional words appeal",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://reporter.anu.edu.au/all-stories/forget-potato-scallops-and-potato-cakes-the-australian-national-dictionary-is-on-the-hunt-for-australias-hidden-regional-words",
+   "trust": "high",
+   "status": "checked 2026-12-17; submissions unvetted",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Endangered Australian words ANU",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://cass.anu.edu.au/news/endangered-australian-words",
+   "trust": "high",
+   "status": "checked 2026-12-17; dated fading terms",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Australian Slang Survey Data Monash",
+   "type": "reference",
+   "format": "dataset",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://researchdata.edu.au/australian-slang-survey-data/3889662",
+   "trust": "high",
+   "status": "checked 2026-12-17 metadata; CC-BY-NC-ND aggregate only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "Speaking like local UWA Perth",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.uwa.edu.au/seek-wisdom/seekers-space/student-life/for-international-students/2026/02/Speaking-like-a-local---your-guide-to-Aussie-slang",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; generic national list",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Aussie slang dictionary UQ Brisbane",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://study.uq.edu.au/stories/your-aussie-slang-dictionary-talk-local?studentType=international&utm_source=facebook&utm_medium=cpm&utm_campaign=int-boosted-post&utm_term=international&utm_content=aussie-slang",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; student marketing",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Melbourne slang Insider Guides",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://insiderguides.com.au/understanding-melbourne-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; sponsored",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Guide Speaking Perth UWA UniHall",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.unihall.uwa.edu.au/news/a-guide-to-speaking-perth",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; Perth-specific",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Australian culture slang Kaplan Adelaide",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Adelaide"
+   },
+   "url": "https://www.kaplancollegeadelaide.edu.au/blog/living-in-australia/understanding-australian-culture-and-slang-a-guide-for-international-students",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; errors cross-check",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Victorianisms RACV",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.racv.com.au/royalauto/travel/victoria/the-unique-language-of-victorians.html",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; rivalry humour",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Ultimate Guide Aussie Slang Scape",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.scape.com.au/scape-stories/culture/the-ultimate-guide-to-aussie-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; mixed dated/insults",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "International student Aussie slang Iglu",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://iglu.com.au/international-students-guide-to-aussie-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; shrimp myth flagged not local",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Aussie slang CSU NSW",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.csu.edu.au/current-students/support/international-students/english-language-support/aussie-slang-words-and-phrases",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; standard/slang mix",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Great Food Debate YouGov Australia",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://yougov.com/articles/32627-great-food-debate",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; survey shares not rules",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "A-Z Aussie slang Australian Geographic",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.australiangeographic.com.au/history-culture/2023/09/the-a-z-of-aussie-slang/",
+   "trust": "candidate",
+   "status": "checked 2026-12-17; historical layer",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Aussie English AE1019 transcript",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://aussieenglish.com.au/podcast/ae-1019-how-to-sound-more-australia-accent-slang-uptalk",
+   "trust": "candidate",
+   "status": "checked transcript 2026-12-17; British performers stereotype contrast",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript"
+  },
+  {
+   "name": "Monty Franklin slang tutorial reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.instagram.com/reel/DIRpHBlxv9N/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; comedy overseas audience",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "AFL Adelaide Crows SA lingo reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Adelaide"
+   },
+   "url": "https://www.instagram.com/reel/DIOTb5KS7a7/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; prompted performers",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Aussie Explains state words reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://www.instagram.com/reel/DfBNKYNPoll/",
+   "trust": "candidate",
+   "status": "checked summary 2026-12-17; stereotype candidate only",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Yeah-No Australian English journal",
+   "type": "reference",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.mdpi.com/2226-471X/9/6/221",
+   "trust": "high",
+   "status": "checked 2026-12-17; perception study",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Ozwords April 2016 ANU PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://slll.cass.anu.edu.au/files/docs/2026/8/Ozwords-April-2016.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; idioms historical",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Ozwords April 2011 ANU PDF",
+   "type": "reference",
+   "format": "pdf",
+   "place": {
+    "country": "AU"
+   },
+   "url": "https://history.cass.anu.edu.au/files/docs/2026/8/Ozwords-April-2011.pdf",
+   "trust": "high",
+   "status": "checked 2026-12-17; lexicography history",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "not-recorded"
+  },
+  {
+   "name": "Aussie English AE1309 transcript",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://aussieenglish.com.au/podcast/ae-1309-28-aussie-slang-words-foreigners-dont-understand",
+   "trust": "candidate",
+   "status": "checked transcript 2026-12-17; regional disagreement",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript"
+  },
+  {
+   "name": "Aussie English AE1337 transcript",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://aussieenglish.com.au/podcast/ae-1337-the-goss-do-you-know-these-21-common-aussie-slang-terms",
+   "trust": "candidate",
+   "status": "checked transcript 2026-12-17; generational conversation",
+   "hunt": "2026-12-17 all-countries",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript"
+  },
+  {
+   "name": "Q'GARA — Cuencana mi amor (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.facebook.com/reel/3588706667945424/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2026 Latin pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Alex Ponce — Plan (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.youtube.com/watch?v=conJpYDOTXw",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2023 pop urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Muvi & Trance Mental — Quality (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.youtube.com/watch?v=0-P2hy2DvYk",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2024 rap; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Mugre Sur — Raprendizaje (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.youtube.com/embed/i33gKUoluwQ",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; c.2013 rap andino; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Papaya Dada — El Chulla Quiteño (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.youtube.com/watch?v=LSBgsyhzBxc",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2019 pasacalle/chicha; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Star Squad et al. — UIO (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.youtube.com/watch?v=PeVvlBkWOs4",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2026 urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Rocola Bacalao — Guayaquil City (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.youtube.com/watch?v=XnkRA_DnFgY",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2013 bolero-salsa; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "place-scope-verification"
+  },
+  {
+   "name": "Ludovico — Amor BBB (A Dólar) (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.youtube.com/embed/lZz6t2TqA4w",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2026 dance rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "CRIIS_A x YOFRII — SADIKEO (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.youtube.com/watch?v=PoaZ_emxNqI",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2026 urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Jombriel et al. — La Jama (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Esmeraldas"
+   },
+   "url": "https://www.youtube.com/watch?v=nhz2cznahO4",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2024 dancehall/urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Café Tacvba — Chilanga Banda (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.youtube.com/watch?v=bKjn26agAEs",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 1996 alternative rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Los Ángeles Azules — Cómo te voy a olvidar (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.youtube.com/embed/nxXvOEPsE0s",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 1996 cumbia; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Panteón Rococó — La dosis perfecta (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.youtube.com/embed/o0H2IZLc9dY",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 1999 ska; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Celso Piña — Cumbia sobre el río (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.youtube.com/watch?v=k0jjy2sUjQ0",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2001 cumbia; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "El Gran Silencio — Chúntaro Style (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.youtube.com/watch?v=oIOuEe0et1w",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2001 cumbia/rock/rap; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Kinky — Soun tha mi primer amor Unplugged (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.youtube.com/watch?v=rvD9pXxaCps",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2014 electronic rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Porter — Espiral (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.youtube.com/watch?v=Jb7BgzFaMZc",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2005 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Maná — Labios compartidos (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.youtube.com/watch?v=1IgOZaQqB58",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2006 rock en español; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Siddhartha — Únicos (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.youtube.com/embed/-mOzzXJuQS0",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2018 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Francely Abreuu — Gondwana (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "https://www.youtube.com/watch?v=QmeLilO59ok",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2024 urbano/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Ave Delta — Inicio y final (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "https://www.youtube.com/embed/PEAeHtERois",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2021 indie pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Armando Manzanero — Esta tarde vi llover (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "https://www.youtube.com/watch?v=QG5aReNdWes",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 1967 bolero; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Soda Stereo — En la ciudad de la furia (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.youtube.com/embed/AVEDgT_lG60",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 1989 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Los Fabulosos Cadillacs — Matador (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.youtube.com/embed/pjPA7CXutDw",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 1993 ska/murga rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Conociendo Rusia — Cabildo y Juramento film",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.youtube.com/embed/0CzuHVdasqY",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2019 pop/rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Los Caligaris — Asado y Fernet (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.youtube.com/watch?v=YncBUkm9BfY",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2012 cuarteto/ska; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Luck Ra & BM — La Morocha (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.youtube.com/embed/mo7MpQZRd5Q",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2023 cuarteto/urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Paulo Londra — Adán y Eva (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.youtube.com/embed/aSjflT_J0Xo",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2018 trap/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Gauchito Club — Papito Barloa (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.youtube.com/embed/ynO0i3Am7zA",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2023 indie tropical; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Usted Señálemelo — Agua Marfil session video",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.youtube.com/embed/3NQoPCxqn9o",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2015 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Pasado Verde — Volcán (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.youtube.com/embed/_xEijlWFUBE",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2023 rock/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Fito Páez — 11 y 6 (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.youtube.com/embed/j6pCHLfo0KI",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 1985 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Nicki Nicole — Años Luz (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.youtube.com/watch?v=YPiE6ropWFY",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2019 trap/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "La Trova Rosarina — Era en abril live video",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.youtube.com/watch?v=Pwv4SUwieeQ",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2019 trova; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Ocean Alley — Confidence (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.youtube.com/embed/PGGjXdlbW58",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2018 surf rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Lime Cordiale — Robbery (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.youtube.com/embed/AA9zNmjBdMM",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2019 pop rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Courtney Barnett — Depreston (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.youtube.com/embed/1NVOawOXxSA",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2015 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Vance Joy — Riptide (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.youtube.com/embed/uJ_1HMAGb4k",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2013 indie folk; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Ball Park Music — The New Me Starts Tomorrow (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://www.youtube.com/watch?v=uluWETAYXGk",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2026 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "The Wet Whistles — Do A Little Damage (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://www.youtube.com/embed/4V4XXFvkFns",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2024 country; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Spacey Jane — Booster Seat (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.youtube.com/embed/XxKuwlnx58g",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2020 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Pond — (I'm) Stung (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.youtube.com/watch?v=_-1Jo22w-q4",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2024 psych rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Teenage Joans — Bandits official video (article link, canonical URL pending)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Adelaide"
+   },
+   "url": "https://mhf-mag.com/teenage-joans-release-official-video-for-new-single-bandits/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2026 pop-punk; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Street Legal — Modern Ruins (music video)",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Adelaide"
+   },
+   "url": "https://www.youtube.com/embed/y9GIt40m7lo",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 music hunt; 2023 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "hunt": "2026-12-17 music videos",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "El Jose Cuenca reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.instagram.com/reel/DU6yHQvDT9J/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Miguel Urgiles Cuenca reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.facebook.com/reel/1385006963287710/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Shaman EC Cuenca TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.tiktok.com/@shaman.ec/video/7611674614149811488",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "JC Patricio Cuenca TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.tiktok.com/@jcpatriciocondor/video/7631705068059839762",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "PHA Cuenca music video",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.youtube.com/watch?v=e516Z8MB8EI",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "DiabloDeQuito TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.tiktok.com/@diablodequito/video/7639556051620154644",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Manager Ecuador chullas TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.tiktok.com/@manager_ecuadorcecilia/video/7606457739837050113",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "DJ Exlayer Fiestas de Quito music",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.youtube.com/watch?v=-iXQTIC6X1g",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Shangrila Sushi huecas TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.tiktok.com/@shangrilasushi/video/7679223047173278983",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Hunger Strike picada guayaca TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.tiktok.com/@hungerstrike.ec/video/7658432991873568018",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Jimmy Rasta Guayaquil live music",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.youtube.com/watch?v=ThoIgHIAstA",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Aprende con Genaro Manabí TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Manabí"
+   },
+   "url": "https://www.tiktok.com/@aprende.con.genaro/video/7644586275319614741",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Michael Pazmiño Esmeraldas reel",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Esmeraldas"
+   },
+   "url": "https://www.instagram.com/reel/DgTMiMVvbnB/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "CarlitosDom Ambato reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Ambato"
+   },
+   "url": "https://www.instagram.com/reel/Dg2WkjpKM-o/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Isra Ruiz Ambato reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Ambato"
+   },
+   "url": "https://www.instagram.com/reel/Dg8l78-vZmV/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Amazonia Ecuador Riobamba reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Riobamba"
+   },
+   "url": "https://www.instagram.com/reel/DYk2S0-BSMe/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Olmedo Producciones Loja reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Loja"
+   },
+   "url": "https://www.facebook.com/reel/1477565194507401/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Dayanara Machala concert reel",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "EC",
+    "city": "Machala"
+   },
+   "url": "https://www.facebook.com/reel/4431198697024867/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Christochef diccionario yucateco reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://www.instagram.com/reel/DNdzYRcPRm5/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Rommel Pacheco diccionario yucateco reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://www.instagram.com/reel/DWw6jaEkVqj/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Dao con el malix diccionario yucateco reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://www.instagram.com/reel/DgYO1e2Pp8g/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Tila Maria Sesto TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Yucatán"
+   },
+   "url": "https://www.tiktok.com/@tilamariasesto/video/7595768357408787768",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "transcript-or-onscreen-capture-required"
+  },
+  {
+   "name": "ZulyMar palabras jarochas reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://www.facebook.com/reel/1270494181660824/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Yosweely palabras jarochas reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://www.instagram.com/reel/DbWWynEhfwl/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Abelchelo Veracruz street reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://www.facebook.com/reel/632483776191003/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Los Hijos del Pueblo Veracruz music",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "MX",
+    "city": "Veracruz"
+   },
+   "url": "https://www.youtube.com/watch?v=VBmUT8hjShs",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "Sesiones drone diccionario regio reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.facebook.com/reel/971235521975478/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Isaac el curioso Monterrey reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.instagram.com/reel/DcMlIDzE_8s/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Radio Fórmula Monterrey street reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.instagram.com/reel/DZaVPfON-3j/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Joss de la Rosa regio TikTok",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://www.tiktok.com/@_jossdelarosa/video/7597539681424772363",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "Qué Pasa Guadalajara lenguaje tapatío reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.instagram.com/reel/DW2ZWbgiIpX/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Hey Jalisco diccionario tapatío reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.facebook.com/reel/1882182855668926/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Lalo Lomelí abecedario tapatío reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.instagram.com/reel/DUvksuREbwj/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Margarito palabras Oaxaca reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Oaxaca"
+   },
+   "url": "https://www.facebook.com/reel/1172973134399134/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Telemax diccionario sonorense reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Sonora"
+   },
+   "url": "https://www.instagram.com/reel/DTbTTjDEsRx/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "CDMX slang YouTube Short",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.youtube.com/shorts/bAfG_VoGpWw",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
+  },
+  {
+   "name": "Profe Zac lunfardo reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.facebook.com/reel/2242372213010243/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "La Mama Fitness slang reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.instagram.com/reel/DMbU7noPU0z/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Peto tonada cordobesa reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.instagram.com/reel/DRs4-JtDVxb/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Andres Pomiro tonada reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://www.facebook.com/reel/3913910525585334/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Choco Mendoza street reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.instagram.com/reel/DHuiPjSMaSs/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Sub Triforifai expresiones mendocinas reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.instagram.com/reel/DH9NmjBSDYL/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Viniciuz diccionario Mendoza reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://www.instagram.com/reel/DQM_X9CD1Q6/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Tucumán Random street reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "San Miguel de Tucumán"
+   },
+   "url": "https://www.facebook.com/reel/1168728379206606/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Visit Salta folk reel",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Salta"
+   },
+   "url": "https://www.instagram.com/reel/Df-2FsXMjd9/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Dani en Argentina Oroño reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.instagram.com/reel/DgvnG19RM_H/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Martin Taylor San Lorenzo reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "San Lorenzo"
+   },
+   "url": "https://www.facebook.com/reel/1836243077516671/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Agustín Creevy palabras La Plata reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "La Plata"
+   },
+   "url": "https://www.instagram.com/reel/DXjo9HQFdge/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Legendarios cumbia santafesina music",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Santa Fe"
+   },
+   "url": "https://www.youtube.com/watch?v=TO4VrITR2TM",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Los Palmeras official music video",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Santa Fe"
+   },
+   "url": "https://www.youtube.com/watch?v=3jiyWYDQZWU",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Session Chamamé Corrientes music",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Corrientes"
+   },
+   "url": "https://www.youtube.com/watch?v=b8Z83RGotCo",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Session Chamamé Santa Ana music",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AR",
+    "city": "Santa Ana"
+   },
+   "url": "https://www.youtube.com/watch?v=zgHUEd9ZIHE",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Karpik Mar del Plata reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "Mar del Plata"
+   },
+   "url": "https://www.instagram.com/reel/Dgz4ioTB-gu/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Diario La Provincia San Juan reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AR",
+    "city": "San Juan"
+   },
+   "url": "https://www.facebook.com/reel/1166040432988791/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Melbourne slang Facebook reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.facebook.com/reel/2435644373537971/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Melbourne culture Instagram reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.instagram.com/reel/Ddam1LiB1Uf/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Sydney Melbourne terms reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.instagram.com/reel/DUt_CaXE0fz/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Sydney street interviews reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.instagram.com/reel/DfXZvKBS15I/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "South West Sydney rap music video",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://www.youtube.com/watch?v=Av3KbkIQd2o",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Brisbane slang explainer video",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://www.youtube.com/watch?v=MBfVIVb2pNs",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Brisbane vlog video",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://www.youtube.com/watch?v=BRd0_inY6S8",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Cairns local words reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Cairns"
+   },
+   "url": "https://www.instagram.com/reel/DXFWjdnzT3V/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Queensland slang comedy reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Queensland"
+   },
+   "url": "https://www.facebook.com/reel/1765625170785365/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Perth slang reel caution Indigenous origin",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.instagram.com/reel/DcQKMdPP3_A/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Freo Dockers music reel",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Fremantle"
+   },
+   "url": "https://www.facebook.com/reel/1089760570208537/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Darwin Top End reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Darwin"
+   },
+   "url": "https://www.facebook.com/reel/1821973328771380/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Darwin Territory Day reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Darwin"
+   },
+   "url": "https://www.instagram.com/reel/DaQG8y3zqoO/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "Tasmanian hip-hop music video",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Hobart"
+   },
+   "url": "https://www.youtube.com/watch?v=v6z53BuCVro",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Canberra rap reel",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Canberra"
+   },
+   "url": "https://www.instagram.com/reel/DbxTU21hxRf/",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Canberra rap music video",
+   "type": "living-music-video",
+   "format": "music-video",
+   "place": {
+    "country": "AU",
+    "city": "Canberra"
+   },
+   "url": "https://www.youtube.com/watch?v=hv9CVce4eE4",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
+  },
+  {
+   "name": "Australian word origins video",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://www.youtube.com/watch?v=Mp4SydyLQVA",
+   "trust": "candidate",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, aggregate words only, no scripts/lyrics",
+   "hunt": "2026-12-17 video hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
+  },
+  {
+   "name": "CORPHA — Corpus del Habla del Ecuador",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "EC",
+    "city": ""
+   },
+   "url": "https://www.academiaecuatorianadelalengua.org/corpha-ec-2/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent academy corpus; licensing: public query; no bulk licence seen; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public query; no bulk licence seen; aggregate only",
+   "independence": "independent academy corpus"
+  },
+  {
+   "name": "PRESEEA Quito",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://preseea.uah.es/sites/default/files/2022-12/Consulta%20del%20Corpus%20PRESEEA.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent interviews if access verified; licensing: public sample unverified; full via local team",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public sample unverified; full via local team",
+   "independence": "independent interviews if access verified",
+   "pending_reason": "access-or-consent-required"
+  },
+  {
+   "name": "CORPES XXI Ecuador filter",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "EC",
+    "city": ""
+   },
+   "url": "http://www.rae.es/banco-de-datos/corpes-xxi",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; academy corpus; may overlap dictionary lineage; licensing: free query; no bulk licence; aggregates only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "free query; no bulk licence; aggregates only",
+   "independence": "academy corpus; may overlap dictionary lineage"
+  },
+  {
+   "name": "PUCE Yuyays Andean interjections thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://repositorio.puce.edu.ec/server/api/core/bitstreams/fe5def84-a08f-4626-8ce3-3379cf81048f/content",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent thesis; licensing: open read; reuse licence unverified; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open read; reuse licence unverified; aggregate only",
+   "independence": "independent thesis"
+  },
+  {
+   "name": "PUCE Guayaquil language attitudes thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://repositorio.puce.edu.ec/items/a8ff580c-3739-4809-99a1-fab9c4c1f1b6",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; register/stigma evidence, not term list; licensing: open access; licence verify",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open access; licence verify",
+   "independence": "register/stigma evidence, not term list"
+  },
+  {
+   "name": "ULEAM Manabí modismos identity project",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Manta"
+   },
+   "url": "https://repositorio.uleam.edu.ec/handle/123456789/8148?mode=full",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; regional university; licensing: copyright reserved; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "copyright reserved; aggregate only",
+   "independence": "regional university"
+  },
+  {
+   "name": "UNEMI Loja archaisms article",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Loja"
+   },
+   "url": "https://repositorio.unemi.edu.ec/xmlui/bitstream/handle/123456789/7529/SHANAY%20SALINAS%20ANA%20LUCIA.pdf?sequence=1&isAllowed=y",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; small older-speaker sample; dated register; licensing: open read; licence unverified",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open read; licence unverified",
+   "independence": "small older-speaker sample; dated register"
+  },
+  {
+   "name": "LUNABIERTA Cuenca podcast",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://open.spotify.com/show/1BkXnt8CJ3ac0JcC8dbIUO",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local interviews; pending listening; licensing: stream only; aggregate words only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "stream only; aggregate words only",
+   "independence": "local interviews; pending listening"
+  },
+  {
+   "name": "La Voz del Tomebamba radio archive",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "https://www.ivoox.com/podcast-podcast-la-voz-del-tomebamba_sq_f121851_2.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local radio; date-check episodes; licensing: station copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "station copyright; aggregate only",
+   "independence": "local radio; date-check episodes",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "CSCM PRESEEA Mexico City corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://lef.colmex.mx/pdf/CSCMmedio.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent quota interviews; licensing: public PDF; transcripts copyrighted; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public PDF; transcripts copyrighted; aggregate only",
+   "independence": "independent quota interviews"
+  },
+  {
+   "name": "PRESEEA Monterrey El habla de Monterrey",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://preseea.uah.es/equipos/monterrey",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent quota interviews; licensing: access via UANL team; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "access via UANL team; aggregate only",
+   "independence": "independent quota interviews"
+  },
+  {
+   "name": "Corpus del Habla de Baja California",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Mexicali"
+   },
+   "url": "https://www.redalyc.org/journal/5337/533786163008/html/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; border cities; do not merge city claims; licensing: portal access; licence unstated; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "portal access; licence unstated; aggregate only",
+   "independence": "border cities; do not merge city claims"
+  },
+  {
+   "name": "Radio UNAM podcast archive",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.radiopodcast.unam.mx/podcast/audio/46430",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; institutional register bias; licensing: UNAM copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "UNAM copyright; aggregate only",
+   "independence": "institutional register bias",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Radio UdeG Guadalajara",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.gaceta.udg.mx/radio-udeg-estrena-nueva-programacion/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local university radio; licensing: UdeG copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "UdeG copyright; aggregate only",
+   "independence": "local university radio",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Contacto Universitario UADY Mérida",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "http://podcasts.apple.com/ar/podcast/contacto-universitario-uady/id1585229479",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; institutional register; licensing: UADY copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "UADY copyright; aggregate only",
+   "independence": "institutional register",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Radio UV Xalapa",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Xalapa"
+   },
+   "url": "https://escuchario.semeescucha.es/podcast/radio-uv",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Xalapa not Veracruz port speech; licensing: UV copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "UV copyright; aggregate only",
+   "independence": "Xalapa not Veracruz port speech",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "UdeG Guadalajara adolescent style thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://riudg.udg.mx//bitstream/20.500.12104/84086/1/MCUCSH10352FT.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; youth school register 2014; licensing: author authorised repository; aggregate/citation",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "author authorised repository; aggregate/citation",
+   "independence": "youth school register 2014"
+  },
+  {
+   "name": "UNAM Mérida sociolinguistic thesis",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "MX",
+    "city": "Mérida"
+   },
+   "url": "https://ru.enallt.unam.mx/jspui/handle/ENALLT.UNAM/292",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Maya-origin everyday lexicon; licensing: CC noted variant verify",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "CC noted variant verify",
+   "independence": "Maya-origin everyday lexicon"
+  },
+  {
+   "name": "Guadalajara ey discourse marker article",
+   "type": "university-repository",
+   "format": "article",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://linguisticamexicana-amla.colmex.mx/index.php/Linguistica_mexicana/article/download/493/460/2956",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; SAME strand as PRESEEA corpora; not corroboration; licensing: CC BY-NC 4.0",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "CC BY-NC 4.0",
+   "independence": "SAME strand as PRESEEA corpora; not corroboration"
+  },
+  {
+   "name": "PRESEEA Buenos Aires corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://ojs.ual.es/ojs/index.php/ORALIA/article/view/6674",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; independent interviews if access verified; licensing: CC BY-NC-ND materials; access verify; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "CC BY-NC-ND materials; access verify",
+   "independence": "independent interviews if access verified"
+  },
+  {
+   "name": "CORdeBA Corpus de Buenos Aires UNLP",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "http://arcas.fahce.unlp.edu.ar/greenstone3/sites/localsite/collect/cordeba/index/assoc/cordeba_/Desc_001/9.dir/CordeBA_0019.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; spontaneous conversations consent metadata; licensing: public archive; licence unstated; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public archive; licence unstated; aggregate only",
+   "independence": "spontaneous conversations consent metadata"
+  },
+  {
+   "name": "Small World of Words Rioplatense norms",
+   "type": "linguistic-corpus",
+   "format": "dataset",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10017069/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; AR+UY pooled; no city claim without split; licensing: open access article; dataset terms verify",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open access article; dataset terms verify",
+   "independence": "AR+UY pooled; no city claim without split"
+  },
+  {
+   "name": "FM La Tribu Buenos Aires",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://www.ivoox.com/podcast-fm-la-tribu_sq_f1682412_2.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; long-running local voices; licensing: community radio copyright; aggregate only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "community radio copyright; aggregate only",
+   "independence": "long-running local voices"
+  },
+  {
+   "name": "Radio Eterogenia Córdoba",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://eterogenia.com.ar/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local cultural radio; licensing: public stream; no open licence; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public stream; no open licence",
+   "independence": "local cultural radio"
+  },
+  {
+   "name": "Radio U UNCUYO Mendoza podcasts",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://stream.uncuyo.edu.ar/podcast",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Mendocino voices; licensing: university stream; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "university stream; aggregate only",
+   "independence": "Mendocino voices",
+   "pending_reason": "fetch-failed-retry-later"
+  },
+  {
+   "name": "Radio Universidad Tucumán",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AR",
+    "city": "San Miguel de Tucumán"
+   },
+   "url": "https://www.ivoox.com/podcast-podcast-radio-universidad-tucuman_sq_f11108676_1.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; fills Tucumán gap; licensing: university copyright; aggregate only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "university copyright; aggregate only",
+   "independence": "fills Tucumán gap"
+  },
+  {
+   "name": "Vesre rioplatense inversion article UNGS",
+   "type": "university-repository",
+   "format": "article",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://repositorio.ungs.edu.ar/bitstream/handle/UNGS/1981/Inversion.pdf?sequence=1&isAllowed=y",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; mechanism evidence; licensing: open repository; licence unstated",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open repository; licence unstated",
+   "independence": "mechanism evidence"
+  },
+  {
+   "name": "Sin un Luis Mendoza historical lexicon UNCuyo",
+   "type": "university-repository",
+   "format": "book",
+   "place": {
+    "country": "AR",
+    "city": "Mendoza"
+   },
+   "url": "https://bdigital.uncu.edu.ar/ficha/16023",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; heritage layer only, not living; licensing: open record",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "open record",
+   "independence": "heritage layer only, not living"
+  },
+  {
+   "name": "AusTalk Big Australian Speech Corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://arts.unimelb.edu.au/school-of-languages-and-linguistics/our-research/past-research-projects/austalk",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; 861 speakers 15 locations; licensing: registration + licence; no public download",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "registration + licence; no public download",
+   "independence": "861 speakers 15 locations"
+  },
+  {
+   "name": "Sydney Speaks Corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://datacommons.anu.edu.au/DataCommons/rest/display/anudc:6184?layout=def:display",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; city strata over time; licensing: approval + privacy conditions",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "approval + privacy conditions",
+   "independence": "city strata over time"
+  },
+  {
+   "name": "CoANZSE council spoken English corpus",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://preview.aclanthology.org/manual-author-scripts/2022.alta-1.1.pdf",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; formal meetings ASR; frequency not slang; licensing: research use; video rights not cleared",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "research use; video rights not cleared",
+   "independence": "formal meetings ASR; frequency not slang"
+  },
+  {
+   "name": "Griffith Corpus Spoken Australian English",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://research-repository.griffith.edu.au/items/363f5959-0a75-45ce-9621-b40a3d87fe0e",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; city conversation; licensing: licence unstated; temporary availability",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "licence unstated; temporary availability",
+   "independence": "city conversation"
+  },
+  {
+   "name": "UWA Corpus English in Australia Perth",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://research-repository.uwa.edu.au/en/datasets/uwa-corpus-of-english-in-australia",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; Perth 2011-2020; licensing: mediated access restrictions",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "mediated access restrictions",
+   "independence": "Perth 2011-2020"
+  },
+  {
+   "name": "Australian Radio Talkback Corpus ART",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://researchers.mq.edu.au/en/datasets/australian-radio-talkback-corpus-art",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; talkback callers 2004-06 dated naturalistic; licensing: CC-BY-4.0 record; verify licence file",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "CC-BY-4.0 record; verify licence file",
+   "independence": "talkback callers 2004-06 dated naturalistic"
+  },
+  {
+   "name": "ABC Radio Melbourne talkback",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.abc.net.au/radio/melbourne/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; local callers pending listening; licensing: ABC copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "ABC copyright; aggregate only",
+   "independence": "local callers pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Triple R Breakfasters Melbourne",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.rrr.org.au/explore/podcasts/breakfasters",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; community voices; licensing: station copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "station copyright; aggregate only",
+   "independence": "community voices",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Edge Radio Hobart",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "AU",
+    "city": "Hobart"
+   },
+   "url": "https://www.edgeradio.org.au/guide/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; youth Tasmanian gap; licensing: station copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "station copyright; aggregate only",
+   "independence": "youth Tasmanian gap",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "CBAA National Features Documentary Series",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://www.podcastrepublic.net/podcast/1438299940",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; episode city-tagged; transcribe per episode; licensing: producer copyright; aggregate only",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "producer copyright; aggregate only",
+   "independence": "episode city-tagged; transcribe per episode",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Australian hypocoristics study",
+   "type": "university-repository",
+   "format": "article",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://pure.mpg.de/rest/items/item_2502704_1/component/file_2502703/content",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt; national morphology; city is author base not claim; licensing: Elsevier rights; aggregate findings citation",
+   "hunt": "2026-12-17 Dot ecosystem first-three",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "Elsevier rights; aggregate findings citation",
+   "independence": "national morphology; city is author base not claim"
+  },
+  {
+   "name": "CHARG Corpus de Habla Radiofónica de Guayaquil",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://d-nb.info/1299158706/34",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 24h transcribed radio,142 speakers; corpus licence/access unverified, aggregate only",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "24h transcribed radio,142 speakers; corpus licence/access unverified, aggregate only"
+  },
+  {
+   "name": "Fondo Documental Afro-Andino UASB",
+   "type": "oral-archive",
+   "format": "audio-archive",
+   "place": {
+    "country": "EC",
+    "city": "Esmeraldas"
+   },
+   "url": "https://www.uasb.edu.ec/vinculacion/fondo-documental-afro%e2%88%92andino/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 3000h Afro-Ecuadorian oral tradition; on-site/consent governs, no extraction",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "3000h Afro-Ecuadorian oral tradition; on-site/consent governs, no extraction",
+   "pending_reason": "access-or-consent-required"
+  },
+  {
+   "name": "UCE jergas jóvenes Quito y Manta 2022",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Manta"
+   },
+   "url": "https://www.dspace.uce.edu.ec/entities/publication/7153383b-f8fa-488c-b490-5b60bc7cd626",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; comparative youth slang; extraction pending",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "comparative youth slang; extraction pending"
+  },
+  {
+   "name": "UNACH quichuismos Riobamba 2023",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Riobamba"
+   },
+   "url": "http://dspace.unach.edu.ec/handle/51000/10378",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; Kichwa-contact youth interviews; extraction pending",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "Kichwa-contact youth interviews; extraction pending"
+  },
+  {
+   "name": "UTA expresiones orales Ambato 2021",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Ambato"
+   },
+   "url": "https://repositorio.uta.edu.ec/handle/123456789/32067",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; heritage/tourism bias, date-check; extraction pending",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "heritage/tourism bias, date-check; extraction pending"
+  },
+  {
+   "name": "Universidad de Cuenca jerga juvenil corpus 935 términos",
+   "type": "university-repository",
+   "format": "thesis",
+   "place": {
+    "country": "EC",
+    "city": "Cuenca"
+   },
+   "url": "http://dspace.ucuenca.edu.ec/handle/123456789/38545",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; ages15-24 narrow domain, vulgar filter; extraction pending",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "ages15-24 narrow domain, vulgar filter; extraction pending"
+  },
+  {
+   "name": "Omnia modismos urbanos ecuatorianos 2018",
+   "type": "university-repository",
+   "format": "journal-article",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.produccioncientificaluz.org/index.php/omnia/article/download/36368/38951?inline=1",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 2018 Quito/Guayaquil surveys, historical, revalidate",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "2018 Quito/Guayaquil surveys, historical, revalidate"
+  },
+  {
+   "name": "Diario Extra prensa popular",
+   "type": "newspaper",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://www.extra.ec/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; popular headlines only, sensationalism warning",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "popular headlines only, sensationalism warning"
+  },
+  {
+   "name": "Diario Crónica Loja",
+   "type": "newspaper",
+   "format": "doc",
+   "place": {
+    "country": "EC",
+    "city": "Loja"
+   },
+   "url": "https://cronica.com.ec/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; Loja place/date anchor, standard register",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "Loja place/date anchor, standard register"
+  },
+  {
+   "name": "Castigo Divino entrevistas",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://www.ivoox.com/podcast-castigo-divino_sq_f1375301_1.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; comedy interviews Quito/Guayaquil per episode; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "comedy interviews Quito/Guayaquil per episode; pending listening"
+  },
+  {
+   "name": "WEBVEO podcast Guanaco",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "EC",
+    "city": "Quito"
+   },
+   "url": "https://creators.spotify.com/pod/profile/guanaco/episodes/WEBVEO--Capitulo-00-piloto-mijo-piloto-ei23pk",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 2020-23 comedy, city per episode; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "2020-23 comedy, city per episode; pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Ñawi lenguaje humorístico youtubers ecuatorianos",
+   "type": "university-repository",
+   "format": "journal-article",
+   "place": {
+    "country": "EC",
+    "city": "Guayaquil"
+   },
+   "url": "https://nawi.espol.edu.ec/index.php/nawi/article/download/1090/1088",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; register analysis 2019-20 videos; extraction pending",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "register analysis 2019-20 videos; extraction pending"
+  },
+  {
+   "name": "Alcaldía de Manta diccionario manabita reel",
+   "type": "living-video",
+   "format": "video",
+   "place": {
+    "country": "EC",
+    "city": "Manta"
+   },
+   "url": "https://www.facebook.com/reel/4501650743391567/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; municipal bias, comments not scraped; corroborate elsewhere",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "municipal bias, comments not scraped; corroborate elsewhere"
+  },
+  {
+   "name": "Corpus Ameresco Ciudad de México",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://corpusameresco.org/conversacion/MEX_011_03_20",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; spontaneous conversations, licence variant unverified aggregate only",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "spontaneous conversations, licence variant unverified aggregate only"
+  },
+  {
+   "name": "Corpus Ameresco Monterrey",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://corpusameresco.org/conversacion/MTY_052_03_16",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; spontaneous conversations; independent strand",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "spontaneous conversations; independent strand"
+  },
+  {
+   "name": "Corpus Ameresco Querétaro",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "MX",
+    "city": "Querétaro"
+   },
+   "url": "https://corpusameresco.org/conversacion/QRO_011_05_21",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; new city spontaneous conversations",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "new city spontaneous conversations"
+  },
+  {
+   "name": "Viven para contarla habla de Guadalajara",
+   "type": "university-repository",
+   "format": "book",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://www.gaceta.udg.mx/a-los-tapatios-nos-gustan-ldquomuchitordquo-los-diminutivos/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; same strand PRESEEA-GDL, usage patterns not exclusive terms",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "same strand PRESEEA-GDL, usage patterns not exclusive terms"
+  },
+  {
+   "name": "Jergario tapatío ilustrado",
+   "type": "reference",
+   "format": "book",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://editorial.udg.mx/gpd-jergario-tapatio-ilustrado.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 130 curated terms, purchase access; terms pending verification; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "catalogue",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "130 curated terms, purchase access; terms pending verification"
+  },
+  {
+   "name": "Habla coloquial juvenil Baja California Semas",
+   "type": "university-repository",
+   "format": "article",
+   "place": {
+    "country": "MX",
+    "city": "Baja California"
+   },
+   "url": "https://revistas.uaq.mx/index.php/semas/article/download/397/412/369",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; state-level, partly same CHBC strand, minors aggregate only",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "state-level, partly same CHBC strand, minors aggregate only"
+  },
+  {
+   "name": "Ciudadano Oaxaqueño podcast",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Oaxaca"
+   },
+   "url": "https://castbox.fm/channel/id5389948",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; local interviews; pending listening, guest place per episode",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "local interviews; pending listening, guest place per episode",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Voces del Totonacapan",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Papantla"
+   },
+   "url": "https://podcastdex.com/podcast/voces-del-totonacapan",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; community radio; primary feed/listening pending",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "community radio; primary feed/listening pending",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Radio Teocelo",
+   "type": "living-radio-podcast",
+   "format": "radio",
+   "place": {
+    "country": "MX",
+    "city": "Teocelo"
+   },
+   "url": "https://radioteocelo.mx/programacion/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; community station; archive/listening pending, exclude children",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "community station; archive/listening pending, exclude children",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "En Guadalajara Fue podcast",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Guadalajara"
+   },
+   "url": "https://castbox.fm/channel/id5288102",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; local conversation; pending listening, exclude ads",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "local conversation; pending listening, exclude ads",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Los Tripl3ts podcast",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://podcasts.apple.com/mx/podcast/los-tripl3ts/id1896937797",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; current regio comedy; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "current regio comedy; pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Retomando Podcast Hermosillo",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Hermosillo"
+   },
+   "url": "https://pocketcasts.com/podcast/retomando-podcast/2a4ce3e0-4691-0139-3368-0acc26574db2",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; Sonora gap; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "Sonora gap; pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Calle 11 podcast CDMX",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "MX",
+    "city": "Mexico City"
+   },
+   "url": "https://www.ivoox.com/en/podcast-calle-11_sq_f12058392_4.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; neighbourhood interviews; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "neighbourhood interviews; pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Después del desierto antología regiomontana",
+   "type": "literature",
+   "format": "book",
+   "place": {
+    "country": "MX",
+    "city": "Monterrey"
+   },
+   "url": "https://editorialuniversitaria.uanl.mx/alejandro-vazquez-ortiz-y-carlos-lejaim-gomez-comp-despues-del-desierto-antologia-del-nuevo-cuento-regiomontano/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; contemporary fiction, text access pending, one source",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "catalogue",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "contemporary fiction, text access pending, one source",
+   "pending_reason": "text-access-required"
+  },
+  {
+   "name": "Observatorio Hablas de Córdoba PRESEEA COHIC",
+   "type": "linguistic-corpus",
+   "format": "oral corpus",
+   "place": {
+    "country": "AR",
+    "city": "Córdoba"
+   },
+   "url": "https://lenguas.unc.edu.ar/sucedio_en_lenguas/e/observatorios-en-san-millan",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 96 records, open claims verify licence; same UNC family not double corroboration",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "96 records, open claims verify licence; same UNC family not double corroboration"
+  },
+  {
+   "name": "DIEA y Diccionario lengua Argentina analysis",
+   "type": "reference",
+   "format": "journal article",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://portal.amelica.org/ameli/jatsRepo/260/2602045006/index.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; print dictionaries pointer, aggregate terms only",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "print dictionaries pointer, aggregate terms only"
+  },
+  {
+   "name": "Archivo Radio UNR 2015-2022",
+   "type": "living-radio-podcast",
+   "format": "podcast archive",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://www.ivoox.com/podcast-archivo-radio-unr-2015-2022_sq_f1173778_6.html",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; university radio archive; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "university radio archive; pending listening"
+  },
+  {
+   "name": "FM Poriajhú radio comunitaria",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AR",
+    "city": "Rosario"
+   },
+   "url": "https://creators.spotify.com/pod/profile/radio-comunitaria-poriajh/episodes/Encuentro-13-Ivn-Fina-e275070",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; community voices; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "community voices; pending listening"
+  },
+  {
+   "name": "Voces Mujeres Radio Salta UNSa",
+   "type": "oral-archive",
+   "format": "sound cycle",
+   "place": {
+    "country": "AR",
+    "city": "Salta"
+   },
+   "url": "https://www.unsa.edu.ar/2024/06/conoce-a-las-protagonistas-del-ciclo-sonoro-las-voces-de-las-mujeres-de-la-radio-en-salta/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; women broadcasters heritage/living; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "women broadcasters heritage/living; pending listening",
+   "pending_reason": "fetch-failed-retry-later"
+  },
+  {
+   "name": "Hablemos de Radio UNJu",
+   "type": "living-radio-podcast",
+   "format": "podcast transcript",
+   "place": {
+    "country": "AR",
+    "city": "San Salvador de Jujuy"
+   },
+   "url": "https://investigacion.fhycs.unju.edu.ar/repositorio-tesis/items/show/364",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 2019 Jujuy radio transcripts, aggregate only",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "2019 Jujuy radio transcripts, aggregate only"
+  },
+  {
+   "name": "Antena Libre UNCo",
+   "type": "living-radio-podcast",
+   "format": "radio podcast",
+   "place": {
+    "country": "AR",
+    "city": "General Roca"
+   },
+   "url": "https://www.antena-libre.com.ar/category/noticias-destacadas/page/134/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; Patagonia community/university; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "Patagonia community/university; pending listening"
+  },
+  {
+   "name": "Crónicas Patagonia Museo UNCo",
+   "type": "oral-archive",
+   "format": "podcast cycle",
+   "place": {
+    "country": "AR",
+    "city": "General Roca"
+   },
+   "url": "https://uncoma.edu.ar/ultimas-noticias/la-unco-da-voz-a-la-memoria-patagonica-con-un-nuevo-ciclo-de-podcasts/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; same UNCo family as Antena Libre, AI production verify testimony; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "same UNCo family as Antena Libre, AI production verify testimony"
+  },
+  {
+   "name": "ANCCOM UBA student news",
+   "type": "university-newspaper",
+   "format": "online newspaper",
+   "place": {
+    "country": "AR",
+    "city": "Buenos Aires"
+   },
+   "url": "https://anccom.sociales.uba.ar/nosotros/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; student youth written register",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "student youth written register"
+  },
+  {
+   "name": "Léxico futbolístico de Salta UNSa",
+   "type": "university-repository",
+   "format": "journal article",
+   "place": {
+    "country": "AR",
+    "city": "Salta"
+   },
+   "url": "https://portalderevistas.unsa.edu.ar/index.php/cdh/article/download/598/578",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; older study, verify currency",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "older study, verify currency"
+  },
+  {
+   "name": "ICE-AUS corpus Macquarie",
+   "type": "linguistic-corpus",
+   "format": "corpus",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://researchdata.edu.au/international-corpus-english-ice/3993905",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 1992-95 dated baseline CC BY record verify download",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "metadata",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "1992-95 dated baseline CC BY record verify download"
+  },
+  {
+   "name": "Amplify NSW oral histories",
+   "type": "living-oral-history",
+   "format": "audio-transcript",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://amplify.gov.au/?page=2&per_page=50&seed=4f559b1cb24bb505a69aa6fea5c00f687b439283",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; machine transcripts verify audio, item rights",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "machine transcripts verify audio, item rights"
+  },
+  {
+   "name": "Voices of the Hunter Newcastle",
+   "type": "living-oral-history",
+   "format": "audio",
+   "place": {
+    "country": "AU",
+    "city": "Newcastle"
+   },
+   "url": "https://livinghistories.newcastle.edu.au/pages/oralhistory",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 800 recordings historical; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "catalogue",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "800 recordings historical; pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Illawarra Stories transcripts",
+   "type": "living-oral-history",
+   "format": "transcript",
+   "place": {
+    "country": "AU",
+    "city": "Wollongong"
+   },
+   "url": "https://illawarrastories.com.au/grahame-bond-interview-transcript/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; one 2009 transcript, sample more",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "one 2009 transcript, sample more"
+  },
+  {
+   "name": "NFSA Ads collection",
+   "type": "living-ads",
+   "format": "video",
+   "place": {
+    "country": "AU",
+    "city": ""
+   },
+   "url": "https://www.nfsa.gov.au/stories/ads",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; scripted marketing register, never alone",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "catalogue",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "scripted marketing register, never alone"
+  },
+  {
+   "name": "Farrago Melbourne student magazine",
+   "type": "university-newspaper",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://umsu.unimelb.edu.au/express-yourself/media-department/farrago/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; current student youth register",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "current student youth register"
+  },
+  {
+   "name": "Honi Soit Sydney student newspaper",
+   "type": "university-newspaper",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Sydney"
+   },
+   "url": "https://srcusyd.net.au/student-media/honi-soit/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; current campus register",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "catalogue",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "current campus register"
+  },
+  {
+   "name": "Semper Floreat UQ Brisbane",
+   "type": "university-newspaper",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://fliphtml5.com/SemperFloreat/payl/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 2026 student magazine",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "2026 student magazine"
+  },
+  {
+   "name": "4ZZZ Brisbane community radio",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AU",
+    "city": "Brisbane"
+   },
+   "url": "https://4zzz.org.au/program/eco-radio",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; current community voices; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "current community voices; pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "RTRFM Perth community radio",
+   "type": "living-radio-podcast",
+   "format": "podcast",
+   "place": {
+    "country": "AU",
+    "city": "Perth"
+   },
+   "url": "https://rtrfm.com.au/faqs/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; local talks, short archive; pending listening",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "pending",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "local talks, short archive; pending listening",
+   "pending_reason": "episode-selection-and-listening"
+  },
+  {
+   "name": "Overland literary journal",
+   "type": "literature",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://overland.org.au/2026/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; edited literary, author place per piece",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "edited literary, author place per piece"
+  },
+  {
+   "name": "InDaily Adelaide newspaper",
+   "type": "newspaper",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Adelaide"
+   },
+   "url": "https://www.indailysa.com.au",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; local independent current written register",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "local independent current written register"
+  },
+  {
+   "name": "BigFooty Footy Slang forum",
+   "type": "forum",
+   "format": "doc",
+   "place": {
+    "country": "AU",
+    "city": "Melbourne"
+   },
+   "url": "https://www.bigfooty.com/forum/threads/footy-slang.989430/",
+   "trust": "candidate",
+   "status": "2026-12-17 ecosystem hunt 2; 2013 dated banter, filter offensive, reviewer verify",
+   "hunt": "2026-12-17 ecosystem hunt 2",
+   "evidence_state": "checked",
+   "inspection_basis": "transcript",
+   "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
+   "independence": "2013 dated banter, filter offensive, reviewer verify"
+  }
+ ],
+ "weekly_search_queries": [
+  "diccionario {city} pdf",
+  "vocabulario tipico {city}",
+  "glosario {region} palabras",
+  "como hablamos en {city}",
+  "reels vocabulario {place}",
+  "radio local {city} transcripcion",
+  "music video {city} local artist slang",
+  "video musical {city} artista local",
+  "cancion {city} jerga local",
+  "rap {city} local lyrics slang",
+  "{city} band song local slang",
+  "reels jerga {city}",
+  "TikTok vocabulario {city}",
+  "Facebook reel como hablamos {city}",
+  "YouTube slang {city} local creator",
+  "corpus oral {city} universidad",
+  "PRESEEA {city} corpus",
+  "radio local {city} podcast entrevista",
+  "podcast {city} conversación local",
+  "tesis repositorio {city} habla local",
+  "linguistic corpus {city} spoken",
+  "community radio {city} talkback podcast",
+  "university repository {city} sociolinguistics thesis",
+  "menu signage market {city} local words photo evidence",
+  "corpus oral {city} spontaneous conversation",
+  "radio comunitaria {city} podcast transcript",
+  "university student newspaper {city} slang",
+  "oral history archive {city} transcript",
+  "local newspaper {city} everyday vocabulary",
+  "comedy podcast {city} local hosts",
+  "literature {city} contemporary local writers",
+  "community forum {city} local expressions",
+  "menus signage advertising {city} everyday visual pending consent flow",
+  "pending digestion transcript {city}",
+  "podcast {city} episode transcript aggregate words",
+  "music video {city} captions aggregate candidate words no lyrics"
+ ]
+}

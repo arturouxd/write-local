@@ -1,0 +1,53 @@
+{
+ "candidates": 438,
+ "data_debt": {
+  "candidates_country_only": 100,
+  "candidates_neighborhood_evidence": 0,
+  "observations_total": 563,
+  "observations_unmatched_registry": 157,
+  "sources_inspection_not_recorded": 87,
+  "sources_missing_independence": 246,
+  "sources_missing_rights": 246,
+  "sources_place_label_unknown": 333
+ },
+ "inputs_sha256": {
+  "data/candidate-queue.json": "7bbfbda7a3c31fa7e2b4b1884f4c3a93bce8283f178680946f8ba82c4c2d7e41",
+  "data/quorum-evidence.json": "26147f4bc6bf235cc129c7de22c9f3eacb43fb76e7221943b55c2e5621a99c49",
+  "data/sources-registry.json": "5d364da92c040f818204eed44111135fd3646ddef13ce088c735194f9a5cd076",
+  "data/trust.json": "eda2b33748e070c3a3e575074b502f1d732b7246892e741dde7f41209f2d0e4e"
+ },
+ "near_threshold_count": 92,
+ "rules_version": "phase1-rules-v1",
+ "single_strand": 346,
+ "sources": 335,
+ "sources_checked": 261,
+ "sources_pending": 74,
+ "tiers": {
+  "candidate": 164,
+  "insufficient": 255,
+  "source-corroborated": 19
+ },
+ "tiers_by_country": {
+  "AR": {
+   "candidate": 36,
+   "insufficient": 49,
+   "source-corroborated": 6
+  },
+  "AU": {
+   "candidate": 40,
+   "insufficient": 95,
+   "source-corroborated": 6
+  },
+  "EC": {
+   "candidate": 48,
+   "insufficient": 40,
+   "source-corroborated": 2
+  },
+  "MX": {
+   "candidate": 40,
+   "insufficient": 71,
+   "source-corroborated": 5
+  }
+ },
+ "usable_in_production": 0
+}

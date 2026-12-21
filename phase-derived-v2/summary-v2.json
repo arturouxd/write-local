@@ -1,0 +1,1854 @@
+{
+ "benchmark_gate": "not passed",
+ "conflicting_records": [
+  {
+   "counter": [
+    {
+     "gates_promotion": true,
+     "gates_use": true,
+     "kind": "sense-scope-counter-evidence",
+     "material": true,
+     "provenance": "Phase2 scope-blocked find",
+     "scope": "generic dog sense; curly-haired Mendoza scope unconfirmed",
+     "status": "unresolved"
+    }
+   ],
+   "expression": "choco",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   }
+  },
+  {
+   "counter": [
+    {
+     "gates_promotion": true,
+     "gates_use": true,
+     "kind": "fading-dated-usage",
+     "material": true,
+     "provenance": "digestion report counter-evidence, now structured record",
+     "scope": "AU",
+     "status": "unresolved"
+    }
+   ],
+   "expression": "dunny",
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   }
+  },
+  {
+   "counter": [
+    {
+     "gates_promotion": true,
+     "gates_use": true,
+     "kind": "scope-counter-evidence",
+     "material": true,
+     "provenance": "Phase2 scope-blocked: Ecuador Chequea Quito + ASALE Ec.",
+     "scope": "Ecuador/Andean, not Cuenca-specific",
+     "status": "unresolved"
+    }
+   ],
+   "expression": "guambra",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   }
+  }
+ ],
+ "inputs_sha256": {
+  "candidate-queue.json": "7bbfbda7a3c31fa7e2b4b1884f4c3a93bce8283f178680946f8ba82c4c2d7e41",
+  "quorum-evidence.json": "26147f4bc6bf235cc129c7de22c9f3eacb43fb76e7221943b55c2e5621a99c49",
+  "sense-records-phase2.json": "fd2033e8eba5971a6c3a41974d7832f23a9c9ec21775068c3d50f91acfdf6b01",
+  "sources-registry.json": "5d364da92c040f818204eed44111135fd3646ddef13ce088c735194f9a5cd076",
+  "trust.json": "eda2b33748e070c3a3e575074b502f1d732b7246892e741dde7f41209f2d0e4e"
+ },
+ "observations": {
+  "by_match": {
+   "containment": 31,
+   "exact": 320,
+   "phase2-targeted": 8,
+   "quorum-evidence": 53,
+   "unmatched": 157
+  },
+  "qualifying": 328,
+  "supporting_only": 241,
+  "total": 569,
+  "unknown_creator": 77
+ },
+ "records": 438,
+ "rules_version": "derived-rules-v2",
+ "tier_changes": [
+  {
+   "expression": "choco",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 2,
+   "reasons": [
+    "unresolved material counter-evidence gates promotion"
+   ],
+   "supporting_observations": 0,
+   "tier_after": "conflicting",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "guambra",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 2,
+   "reasons": [
+    "unresolved material counter-evidence gates promotion"
+   ],
+   "supporting_observations": 0,
+   "tier_after": "conflicting",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "asado",
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "bloke",
+   "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "bomba",
+   "place": {
+    "city": "Mérida",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "canelazo",
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "carita de Dios",
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "carnita asada",
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "chamamé",
+   "place": {
+    "city": "Corrientes",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "cheeky",
+   "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "chilango",
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "chuniar",
+   "place": {
+    "city": "San Miguel de Tucumán",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "cruceta",
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "cuarteto",
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "cumbia rebajada",
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "cumbia santafesina",
+   "place": {
+    "city": "Santa Fe",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "de ley",
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "2 supporting-only obs cannot raise tier",
+    "strands 2->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 2,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "dónde topa",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "en chinga",
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "encocado",
+   "place": {
+    "city": "Esmeraldas",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "fernet",
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "Freo",
+   "place": {
+    "city": "Fremantle",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "heaps keen",
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "hueca",
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "icy pole",
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "jama",
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "jarana",
+   "place": {
+    "city": "Mérida",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "jericalla",
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "la plena",
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "marplatense",
+   "place": {
+    "city": "Mar del Plata",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "me late",
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "mote pillo",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "muchito",
+   "place": {
+    "city": "Oaxaca",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "murga",
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "nel pastel",
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "parmi",
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "piteado",
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "pollajería",
+   "place": {
+    "city": "La Plata",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "porteño",
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "regio",
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "rosarino",
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "sabucán",
+   "place": {
+    "city": "Yucatán",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "sanga",
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "sapukái",
+   "place": {
+    "city": "Corrientes",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "simón",
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "smiley fritz",
+   "place": {
+    "city": "Adelaide",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "sonidero",
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "stinger suit",
+   "place": {
+    "city": "Cairns",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "tapatío",
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "tonada",
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "Top End",
+   "place": {
+    "city": "Darwin",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "trova",
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 2->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "yapita",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "yeyo",
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 1->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "insufficient",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "dunny",
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "unresolved material counter-evidence gates promotion"
+   ],
+   "supporting_observations": 0,
+   "tier_after": "conflicting",
+   "tier_before": "insufficient"
+  },
+  {
+   "expression": "Brissie",
+   "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 2,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 3->2 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "candidate",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "chendo",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "2 supporting-only obs cannot raise tier",
+    "strands 3->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 2,
+   "tier_after": "candidate",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "fritz",
+   "place": {
+    "city": "Adelaide",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 2,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 3->2 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "candidate",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "lonche",
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 2,
+   "reasons": [
+    "2 supporting-only obs cannot raise tier",
+    "strands 4->2 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 2,
+   "tier_after": "candidate",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "pororó",
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "2 supporting-only obs cannot raise tier",
+    "strands 3->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 2,
+   "tier_after": "candidate",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "pritiau",
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 2,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 3->2 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "candidate",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "sticky beak",
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strands": 2,
+   "reasons": [
+    "1 supporting-only obs cannot raise tier",
+    "strands 3->2 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 1,
+   "tier_after": "candidate",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "chulla",
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "3 supporting-only obs cannot raise tier",
+    "strands 3->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 3,
+   "tier_after": "insufficient",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "huerco",
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "3 supporting-only obs cannot raise tier",
+    "strands 3->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 3,
+   "tier_after": "insufficient",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "jiribilla",
+   "place": {
+    "city": "Veracruz",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 1,
+   "reasons": [
+    "2 supporting-only obs cannot raise tier",
+    "strands 3->1 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 2,
+   "tier_after": "insufficient",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "negociante",
+   "place": {
+    "city": "Yucatán",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "3 supporting-only obs cannot raise tier",
+    "strands 3->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 3,
+   "tier_after": "insufficient",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "popocha",
+   "place": {
+    "city": "Veracruz",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strands": 0,
+   "reasons": [
+    "3 supporting-only obs cannot raise tier",
+    "strands 3->0 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 3,
+   "tier_after": "insufficient",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "manso",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 4,
+   "reasons": [
+    "strands 9->4 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 5,
+   "tier_after": "source-corroborated",
+   "tier_before": "strongly-corroborated"
+  },
+  {
+   "expression": "pandito",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 3,
+   "reasons": [
+    "strands 8->3 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 5,
+   "tier_after": "source-corroborated",
+   "tier_before": "strongly-corroborated"
+  },
+  {
+   "expression": "topar",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": 4,
+   "reasons": [
+    "strands 6->4 qualifying after identity/provenance rules"
+   ],
+   "supporting_observations": 2,
+   "tier_after": "source-corroborated",
+   "tier_before": "strongly-corroborated"
+  }
+ ],
+ "tiers_after_v2": {
+  "candidate": 113,
+  "conflicting": 3,
+  "insufficient": 311,
+  "source-corroborated": 11
+ },
+ "tiers_before_v2": {
+  "candidate": 160,
+  "insufficient": 255,
+  "source-corroborated": 20,
+  "strongly-corroborated": 3
+ },
+ "usable_in_production": 0,
+ "worklist_count": 75,
+ "worklist_top20": [
+  {
+   "expression": "manso",
+   "missing": [
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 145,
+   "rank": 1,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 20,
+    "supporting_leads": 10,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-7e74df1d61c3",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 5,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "pandito",
+   "missing": [
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 140,
+   "rank": 2,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 10,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-4d6a439b9ebe",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 5,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "topar",
+   "missing": [
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 134,
+   "rank": 3,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 20,
+    "supporting_leads": 4,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-daa14a71d90b",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 2,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "acequia",
+   "missing": [],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 130,
+   "rank": 4,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-e64bb1d67b93",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "zonda",
+   "missing": [],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 130,
+   "rank": 5,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-31ac11ce275b",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "caldoso",
+   "missing": [],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 125,
+   "rank": 6,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-eae4118b9157",
+   "source_types": [
+    "living-radio-podcast",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "chendo",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 124,
+   "rank": 7,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 10,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 4,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-1c6efa4d0d83",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chiflete",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 120,
+   "rank": 8,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-9d5efde1b4f7",
+   "source_types": [
+    "living",
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "lomito",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 112,
+   "rank": 9,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 2,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-83bc133ec282",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "candidate"
+  },
+  {
+   "expression": "gara",
+   "missing": [
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 90,
+   "rank": 10,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 20,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-e048b94b3b7e",
+   "source_types": [
+    "living-music-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "muco",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 75,
+   "rank": 11,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-beb4d36183e3",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "pacheco",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 75,
+   "rank": 12,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-9f0d1dcd4b59",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "achachay",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 13,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ac2186f7a884",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "aguanta un cinco",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 14,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-830f1a40369a",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "chazo",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 15,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-0fc3c5362be1",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chirisiqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 16,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-e325427e00cf",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chumal",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 17,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-6a7077fcb420",
+   "source_types": [
+    "living-radio-podcast"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cushqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 18,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-c10e0a14c156",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "hacer vaca",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 19,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-7d780f425a02",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "irqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 20,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-f88cedb59343",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  }
+ ]
+}

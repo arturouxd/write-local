@@ -1,0 +1,1810 @@
+{
+ "rules_version": "phase1-rules-v1",
+ "worklist": [
+  {
+   "expression": "manso",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 184,
+   "sense_id": "sense-7e74df1d61c3",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 8,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "pandito",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 174,
+   "sense_id": "sense-4d6a439b9ebe",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 7,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "gara",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 154,
+   "sense_id": "sense-e048b94b3b7e",
+   "source_types": [
+    "living-music-video",
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 5,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "topar",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 154,
+   "sense_id": "sense-daa14a71d90b",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 5,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "acequia",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 123,
+   "sense_id": "sense-e64bb1d67b93",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chiflete",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 123,
+   "sense_id": "sense-9d5efde1b4f7",
+   "source_types": [
+    "living",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "choco",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 123,
+   "sense_id": "sense-5c6b07b3616f",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "lomito",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 123,
+   "sense_id": "sense-83bc133ec282",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "zonda",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 123,
+   "sense_id": "sense-31ac11ce275b",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "caldoso",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 118,
+   "sense_id": "sense-eae4118b9157",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "guambra",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 118,
+   "sense_id": "sense-6e97e45d28eb",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "muco",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 118,
+   "sense_id": "sense-beb4d36183e3",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "pacheco",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 118,
+   "sense_id": "sense-9f0d1dcd4b59",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chendo",
+   "missing": [
+    "1 independent strand to reach 3",
+    "source registry match/metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 117,
+   "sense_id": "sense-1c6efa4d0d83",
+   "source_types": [
+    "reference",
+    "reviewer"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "lonche",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 44,
+   "sense_id": "sense-576393935a7a",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 4,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "Brissie",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 34,
+   "sense_id": "sense-0f4ccfadca10",
+   "source_types": [
+    "living-music-video",
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "fritz",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Adelaide",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 34,
+   "sense_id": "sense-2d132880a29c",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "jiribilla",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Veracruz",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 34,
+   "sense_id": "sense-094db0acf70a",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "pororó",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 34,
+   "sense_id": "sense-58f7900335e1",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "pritiau",
+   "missing": [
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 34,
+   "sense_id": "sense-a3839c01aba1",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "chulla",
+   "missing": [
+    "source registry match/metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 33,
+   "sense_id": "sense-ab08768f4b19",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "huerco",
+   "missing": [
+    "source registry match/metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 33,
+   "sense_id": "sense-f46b5ed6d899",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "negociante",
+   "missing": [
+    "source registry match/metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Yucatán",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 33,
+   "sense_id": "sense-00001bce6edc",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "popocha",
+   "missing": [
+    "source registry match/metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Veracruz",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 33,
+   "sense_id": "sense-4918ae410f29",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "sticky beak",
+   "missing": [
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 33,
+   "sense_id": "sense-1267ef396c18",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "parma",
+   "missing": [
+    "1 dated natural-talk strand",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 28,
+   "sense_id": "sense-54be699616f5",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "posta",
+   "missing": [
+    "1 dated natural-talk strand",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 28,
+   "sense_id": "sense-b1d0dc4b9950",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "potato cake",
+   "missing": [
+    "1 dated natural-talk strand",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 28,
+   "sense_id": "sense-2a793628a047",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "woop woop",
+   "missing": [
+    "1 dated natural-talk strand",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 27,
+   "sense_id": "sense-852f06b5ecb6",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 3,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "asado",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-ef365eec7b75",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "baica",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-af332740bb66",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "bloke",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-3f193e7b52f7",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "bomba",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mérida",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-95109068c222",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "bubbler",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-b11aa56fd3c6",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "buqui",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Sonora",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-fe4ea3403220",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "calafia",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-c3c29c22fff5",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "carita de Dios",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-272cb7b60e8a",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "carlito",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-b4f8c7817479",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cheeky",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-338d9e7f8882",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cheve",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-a0ff9b20d781",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chilango",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-705bf2f4d02a",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cuarteto",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-854759bda63d",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cumbia rebajada",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-3cf40896c361",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "curada",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-dd3ad334bfda",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "fernet",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-e659b6ff09e8",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "hueca",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-9eb48690b106",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "jarana",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mérida",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-948d25e21b3d",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "la línea",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-36ef1ae69b6d",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "la plena",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-ab3689d1cf5c",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "masita",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-4a014a116646",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "murga",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-123083149d14",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "ocupar",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-b6d1489cd451",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "parmi",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Adelaide",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-4e7a619389a7",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "plebe",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Culiacán",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-5f7e71cf6f41",
+   "source_types": [
+    "living",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "porteño",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-6b6c35ba2485",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "pururú",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-9fb81393897f",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "regio",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-effd2e42f9c8",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "rosarino",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-bbc342b70788",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "shunsho",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-2f2d7702756f",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "sonidero",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mexico City",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-519c4762d333",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "Stobie pole",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Adelaide",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-fb358e2cbbf5",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "tapatío",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-4e2720bcf4fe",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "trova",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-f8ead2c67c86",
+   "source_types": [
+    "living-music-video",
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "tuch",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Mérida",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 23,
+   "sense_id": "sense-1e682022b04b",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "spit the dummy",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 22,
+   "sense_id": "sense-cfb18374701a",
+   "source_types": [
+    "living-video"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "tracky-daks",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 22,
+   "sense_id": "sense-9a835a7cf0de",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "avispado",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-6cbe48d225c6",
+   "source_types": [
+    "living-music-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "bathers",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-b36b9de25c28",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "birote",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-1c3085090f68",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "birra",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-2c2c5fdc72a1",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chamuyar",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-fb0df604f09b",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "copado",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-041ff661a222",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cozzie",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-509ad368e527",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "Fremantle Doctor",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Perth",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-2174d296c6d3",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "Freo",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Perth",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-911ff73d58c6",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "milk bar",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-ddd1da894597",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "morfar",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-234e8fbdf2d9",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "piola",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-d25800ca9757",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "potato scallop",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-faddce94da80",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "previa",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-207eb1bb0540",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "simón",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-98c8c4254428",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "totoreco",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Chiapas",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-4a22fdd9254d",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "trucho",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-e5f1f73c9190",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "zafar",
+   "missing": [
+    "1 independent strand to reach 3",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "priority": 18,
+   "sense_id": "sense-4aa753e321c4",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "bring a plate",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-485ea586464b",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chuchaqui",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-e47ea80db197",
+   "source_types": [
+    "living-music-video",
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chuck a sickie",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-e341b2d375e0",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "de ley",
+   "missing": [
+    "1 independent strand to reach 3",
+    "source registry match/metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-6fe6d354da5e",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "flanno",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-bde36508b3f8",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "sanga",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-1f5a6199c21c",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "squiz",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-fa9eb954063d",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "stoked",
+   "missing": [
+    "1 independent strand to reach 3",
+    "city scope metadata",
+    "observed date (undated never recent)"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "priority": 17,
+   "sense_id": "sense-a01a5228253f",
+   "source_types": [
+    "reference"
+   ],
+   "strand_count": 2,
+   "tier": "candidate"
+  }
+ ]
+}

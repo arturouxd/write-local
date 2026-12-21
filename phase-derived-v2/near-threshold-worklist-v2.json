@@ -1,0 +1,2436 @@
+{
+ "ranking": "evidence quality: first-proof place, dated natural talk, natural, recency, city scope, type diversity, qualifying strands, metadata fixability, supporting leads",
+ "rules_version": "derived-rules-v2",
+ "worklist": [
+  {
+   "expression": "manso",
+   "missing": [
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 145,
+   "rank": 1,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 20,
+    "supporting_leads": 10,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-7e74df1d61c3",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 5,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "pandito",
+   "missing": [
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 140,
+   "rank": 2,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 10,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-4d6a439b9ebe",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 5,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "topar",
+   "missing": [
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 134,
+   "rank": 3,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 20,
+    "supporting_leads": 4,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-daa14a71d90b",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 2,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "acequia",
+   "missing": [],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 130,
+   "rank": 4,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-e64bb1d67b93",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "zonda",
+   "missing": [],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 130,
+   "rank": 5,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-31ac11ce275b",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "caldoso",
+   "missing": [],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 125,
+   "rank": 6,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-eae4118b9157",
+   "source_types": [
+    "living-radio-podcast",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "chendo",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 124,
+   "rank": 7,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 10,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 4,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-1c6efa4d0d83",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chiflete",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 120,
+   "rank": 8,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-9d5efde1b4f7",
+   "source_types": [
+    "living",
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "lomito",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 112,
+   "rank": 9,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 2,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-83bc133ec282",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "candidate"
+  },
+  {
+   "expression": "gara",
+   "missing": [
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 90,
+   "rank": 10,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 20,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-e048b94b3b7e",
+   "source_types": [
+    "living-music-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "muco",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 75,
+   "rank": 11,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-beb4d36183e3",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "pacheco",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 75,
+   "rank": 12,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-9f0d1dcd4b59",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "achachay",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 13,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ac2186f7a884",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "aguanta un cinco",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 14,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-830f1a40369a",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "chazo",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 15,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-0fc3c5362be1",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chirisiqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 16,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-e325427e00cf",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chumal",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 17,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-6a7077fcb420",
+   "source_types": [
+    "living-radio-podcast"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cushqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 18,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-c10e0a14c156",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "hacer vaca",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 19,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-7d780f425a02",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "irqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 20,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-f88cedb59343",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "la foca",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 21,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-851461d05cc7",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "mijín",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 22,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ca1288d2cbc2",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "oshotas",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 23,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-229cfa09aafb",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "solano",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 24,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ea5b8a9d3674",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "sopaipilla",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 25,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-f36ad7880a6f",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "trucha",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 26,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-370dddd781ea",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "fritz",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Adelaide",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 52,
+   "rank": 27,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 2,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-2d132880a29c",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "candidate"
+  },
+  {
+   "expression": "pritiau",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Córdoba",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 52,
+   "rank": 28,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 2,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-a3839c01aba1",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "candidate"
+  },
+  {
+   "expression": "baica",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 29,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-af332740bb66",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "bubbler",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 30,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-b11aa56fd3c6",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "buqui",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Sonora",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 31,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-fe4ea3403220",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "calafia",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 32,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-c3c29c22fff5",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "carlito",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 33,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-b4f8c7817479",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cheve",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 34,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-a0ff9b20d781",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "curada",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 35,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-dd3ad334bfda",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "la línea",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 36,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-36ef1ae69b6d",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "masita",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Rosario",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 37,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-4a014a116646",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "ocupar",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 38,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-b6d1489cd451",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "parmi",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Adelaide",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 39,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-4e7a619389a7",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "plebe",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Culiacán",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 40,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-5f7e71cf6f41",
+   "source_types": [
+    "living",
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "shunsho",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Quito",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 41,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-2f2d7702756f",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "tuch",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Mérida",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 50,
+   "rank": 42,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-1e682022b04b",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "Brissie",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 37,
+   "rank": 43,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 2,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-0f4ccfadca10",
+   "source_types": [
+    "living-music-video",
+    "reference"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "candidate"
+  },
+  {
+   "expression": "sticky beak",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 37,
+   "rank": 44,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 2,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-1267ef396c18",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "candidate"
+  },
+  {
+   "expression": "avispado",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 35,
+   "rank": 45,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-6cbe48d225c6",
+   "source_types": [
+    "living-music-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "parma",
+   "missing": [
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 35,
+   "rank": 46,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-54be699616f5",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "posta",
+   "missing": [
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 35,
+   "rank": 47,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-b1d0dc4b9950",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "potato cake",
+   "missing": [
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 35,
+   "rank": 48,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-2a793628a047",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "tracky-daks",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 35,
+   "rank": 49,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-9a835a7cf0de",
+   "source_types": [
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "lonche",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "provenance-match supporting observations or replace with qualifying sources"
+   ],
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 34,
+   "rank": 50,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 4,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-576393935a7a",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 2,
+   "tier": "candidate"
+  },
+  {
+   "expression": "bathers",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 51,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-b36b9de25c28",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "birote",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Guadalajara",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 52,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-1c3085090f68",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "birra",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 53,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-2c2c5fdc72a1",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chamuyar",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 54,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-fb0df604f09b",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "copado",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 55,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-041ff661a222",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cozzie",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 56,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-509ad368e527",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "Fremantle Doctor",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Perth",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 57,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-2174d296c6d3",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "Freo",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Perth",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 58,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-911ff73d58c6",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "milk bar",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Melbourne",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 59,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ddd1da894597",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "morfar",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 60,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-234e8fbdf2d9",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "piola",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 61,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-d25800ca9757",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "potato scallop",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 62,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-faddce94da80",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "previa",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 63,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-207eb1bb0540",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "simón",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Guayaquil",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 64,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-98c8c4254428",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "totoreco",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Chiapas",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 65,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-4a22fdd9254d",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "trucho",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 66,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-e5f1f73c9190",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "zafar",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand"
+   ],
+   "place": {
+    "city": "Buenos Aires",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 30,
+   "rank": 67,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-4aa753e321c4",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chuchaqui",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 20,
+   "rank": 68,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-e47ea80db197",
+   "source_types": [
+    "living-music-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "woop woop",
+   "missing": [
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 20,
+   "rank": 69,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-852f06b5ecb6",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "bring a plate",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 15,
+   "rank": 70,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-485ea586464b",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chuck a sickie",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 15,
+   "rank": 71,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-e341b2d375e0",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "flanno",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 15,
+   "rank": 72,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-bde36508b3f8",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "sanga",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 15,
+   "rank": 73,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-1f5a6199c21c",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "squiz",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 15,
+   "rank": 74,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-fa9eb954063d",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "stoked",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated natural-talk strand",
+    "city scope"
+   ],
+   "place": {
+    "city": null,
+    "country": "AU",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 15,
+   "rank": 75,
+   "score_components": {
+    "city_scope": 0,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-a01a5228253f",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  }
+ ]
+}

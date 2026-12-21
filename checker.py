@@ -196,9 +196,22 @@ def check(text, country="MX", register="formal"):
                     else:
                         add("local_form_wrong_country", variant, why)
                     break
+    try:
+        from confidence import summary as _conf_summary
+        _conf = _conf_summary(text, country)
+    except Exception:
+        _conf = {"benchmark_gate": "not passed", "usable_in_production": 0,
+                 "matched": [], "note": "confidence data unavailable; abstain"}
+    _cap = _capture(country, register, flags, conserved)
+    for _m in _conf.get("matched", []):
+        _cap["specific_terminology"]["evidence"].append(
+            f"{_m['expression']}: {_m['tier']}"
+            f"{' (provisional)' if _m.get('provisional') else ''}, "
+            f"{_m['qualifying_strands']} qualifying strand(s), "
+            f"provenance {', '.join(_m['strand_keys']) or 'none'}; {_m['policy']}")
     return {"country": country, "register": register, "ok": len(flags) == 0,
             "flags": flags, "conserved_local_forms": conserved,
-            "capture": _capture(country, register, flags, conserved)}
+            "confidence": _conf, "capture": _cap}
 
 
 def _capture(country, register, flags, conserved):
