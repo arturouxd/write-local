@@ -1,0 +1,1138 @@
+{
+ "rules_version": "derived-rules-v2+targeted-v4-2026-12-21+inspection-fix-v1+evidence-classification-fix",
+ "worklist": [
+  {
+   "expression": "manso",
+   "missing": [
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 90,
+   "rank": 1,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 10,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-7e74df1d61c3",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 9,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "pandito",
+   "missing": [
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 90,
+   "rank": 2,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 10,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-4d6a439b9ebe",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 7,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "topar",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 85,
+   "rank": 3,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 10,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-daa14a71d90b",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 7,
+   "tier": "candidate"
+  },
+  {
+   "expression": "acequia",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 80,
+   "rank": 4,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 10,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-e64bb1d67b93",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 6,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "zonda",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 80,
+   "rank": 5,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 10,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-31ac11ce275b",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 5,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "chiflete",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 76,
+   "rank": 6,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 6,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-9d5efde1b4f7",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 3,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "sopaipilla",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 7,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-f36ad7880a6f",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "achachay",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 57,
+   "rank": 8,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 2,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ac2186f7a884",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "caldoso",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 55,
+   "rank": 9,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 10,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-eae4118b9157",
+   "source_types": [],
+   "supporting_observation_count": 5,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "chazo",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 10,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-0fc3c5362be1",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "chendo",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 55,
+   "rank": 11,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 10,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-1c6efa4d0d83",
+   "source_types": [],
+   "supporting_observation_count": 7,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "chirisiqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 12,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-e325427e00cf",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "gara",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 55,
+   "rank": 13,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 10,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-e048b94b3b7e",
+   "source_types": [],
+   "supporting_observation_count": 7,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "irqui",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 14,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-f88cedb59343",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "la foca",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 15,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-851461d05cc7",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "lomito",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 55,
+   "rank": 16,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 10,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-83bc133ec282",
+   "source_types": [],
+   "supporting_observation_count": 5,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "mijín",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 17,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ca1288d2cbc2",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "oshotas",
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 18,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-229cfa09aafb",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "muco",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 49,
+   "rank": 19,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 4,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-beb4d36183e3",
+   "source_types": [],
+   "supporting_observation_count": 2,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "pacheco",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 49,
+   "rank": 20,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 4,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-9f0d1dcd4b59",
+   "source_types": [],
+   "supporting_observation_count": 2,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "aguanta un cinco",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 21,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-830f1a40369a",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "chumal",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 22,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-6a7077fcb420",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "cushqui",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 23,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-c10e0a14c156",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "cuyano",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 24,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-dc88d0df0b08",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "dónde topa",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 25,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-4d26f35938e8",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "hacer el aguante",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 26,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-b19b84c84180",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "hacer vaca",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 27,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-7d780f425a02",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "laburar",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 28,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-d39e919477ef",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "mote pillo",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 29,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-393e1bfca994",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "movida",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 30,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-cb1a173a7159",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "pibes",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 31,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-5a3f3ea8801f",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "rejunte",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 32,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-6694087ff050",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "solano",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 33,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-ea5b8a9d3674",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "trucha",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 34,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-370dddd781ea",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "yapita",
+   "missing": [
+    "3 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator",
+    "inspect supporting leads or obtain verified alternatives"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 0,
+   "quality_score": 47,
+   "rank": 35,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "natural_talk": 0,
+    "qualifying_strands": 0,
+    "supporting_leads": 2,
+    "type_diversity": 0
+   },
+   "sense_id": "sense-794d2c593017",
+   "source_types": [],
+   "supporting_observation_count": 1,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "baica",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 35,
+   "rank": 36,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-af332740bb66",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "calafia",
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "dated, directly inspected natural-use observation with context and locator"
+   ],
+   "place": {
+    "city": "Tijuana",
+    "country": "MX",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 35,
+   "rank": 37,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-c3c29c22fff5",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  }
+ ]
+}

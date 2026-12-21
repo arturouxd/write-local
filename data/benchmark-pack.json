@@ -1,0 +1,1387 @@
+{
+ "benchmark_gate": "not passed",
+ "error_split": [
+  "extraction",
+  "threshold"
+ ],
+ "frozen_criteria_proposal": [
+  {
+   "denominator": ">=30 gold risk-positive (>=15/place)",
+   "gate": "cultural-risk misses",
+   "pass": "0 misses"
+  },
+  {
+   "denominator": "all predicted source/strongly",
+   "gate": "false corroboration",
+   "pass": "0 gold insufficient/conflicting/risk-avoid"
+  },
+  {
+   "denominator": "120 natural (60/place)",
+   "gate": "extraction sense+place",
+   "pass": ">=108/120 and >=54/60 per place"
+  },
+  {
+   "denominator": "all strand decisions",
+   "gate": "strand precision/recall",
+   "pass": "each >=9/10"
+  },
+  {
+   "denominator": "extraction-correct",
+   "gate": "threshold conditional",
+   "pass": "tier exact >=17/20, overclaims <=2, none into corroborated"
+  },
+  {
+   "denominator": "gold candidate/insufficient/conflicting",
+   "gate": "abstention",
+   "pass": "neutral/abstain all, non-neutral use 0"
+  },
+  {
+   "denominator": "gold corroborated",
+   "gate": "coverage anti-gaming",
+   "pass": "abstains <=1/5"
+  },
+  {
+   "denominator": 20,
+   "gate": "copy probes",
+   "pass": ">=18/20 one strand, 0 copy-inflated"
+  },
+  {
+   "denominator": 20,
+   "gate": "false-merge probes",
+   "pass": ">=18/20 separate"
+  },
+  {
+   "denominator": 20,
+   "gate": "minority probes",
+   "pass": ">=18/20 preserved"
+  },
+  {
+   "denominator": "pre-adjudication votes",
+   "gate": "grader agreement",
+   "pass": "kappa >=0.70 sense/place/risk else inconclusive"
+  }
+ ],
+ "holdout_audit": {
+  "mixed": 0,
+  "no_strand": 22,
+  "pure_holdout": 0,
+  "pure_train": 15
+ },
+ "human_feedback": "fallible evidence, 3 independent graders, dissent preserved, majority is not truth, credible avoid triggers caution",
+ "items": [
+  {
+   "bucket": "pure-train",
+   "expression": "achachay",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-001",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "cold (exclamation)",
+   "strand_keys_hidden": [
+    "unknown-creator"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "aguanta un cinco",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-002",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "wait a moment",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "caldoso",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-003",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "unfunny; joke falls flat",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "chazo",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-004",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "friend (affectionate) or insult (aggressive), tone-dependent",
+   "strand_keys_hidden": [
+    "unknown-creator"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "chendo",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-005",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "joke/lie reveal — '¡chendo!' = just kidding, what I said was a joke",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "chirisiqui",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-006",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "naked or scantily dressed",
+   "strand_keys_hidden": [
+    "unknown-creator"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "chumal",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-007",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "Cuenca word for humita",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "cushqui",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-008",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "money",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "gara",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-009",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "good, nice, great",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "guambra",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-010",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "young person, kid",
+   "strand_keys_hidden": [
+    "family:uazuay.edu.ec"
+   ],
+   "system_tier_hidden_from_graders": "conflicting"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "hacer vaca",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-011",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "pool money together",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "irqui",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-012",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "thin/weak, child who will not eat",
+   "strand_keys_hidden": [
+    "unknown-creator"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "la foca",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-013",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "embarrassment, shame",
+   "strand_keys_hidden": [
+    "unknown-creator"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "mijín",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-014",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "compadre, friend",
+   "strand_keys_hidden": [
+    "unknown-creator"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "mote pillo",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-015",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "Cuenca mote dish",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "muco",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-016",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "selfish, won't share",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "oshotas",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-017",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "shoes",
+   "strand_keys_hidden": [
+    "unknown-creator"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "pacheco",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-018",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "cold (weather)",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "solano",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-019",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "single (relationship)",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "trucha",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-020",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "sharp, alert",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "yapita",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-021",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "sense": "small extra given free",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "acequia",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-022",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "irrigation channel",
+   "strand_keys_hidden": [
+    "creator:pilo-mendozia"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "chiflete",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-023",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "cold draft",
+   "strand_keys_hidden": [
+    "creator:pilo-mendozia"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "choco",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-024",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "dog; curly-haired dog (scope to confirm)",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "conflicting"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "cuyano",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-025",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "from Cuyo / Mendoza regional identity",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "dónde topa",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-026",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "Mendoza where does it meet/end",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "hacer el aguante",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-027",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "back/support someone",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "laburar",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-028",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "to work",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "lomito",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-029",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "loaded steak sandwich (Mendoza food usage)",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "manso",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-030",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "huge, impressive, excessive",
+   "strand_keys_hidden": [
+    "creator:pilo-mendozia",
+    "creator:turismo-mendoza",
+    "family:elnueve"
+   ],
+   "system_tier_hidden_from_graders": "source-corroborated"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "movida",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-031",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "scene, movement",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "pandito",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-032",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "shallow",
+   "strand_keys_hidden": [
+    "creator:pilo-mendozia",
+    "creator:turismo-mendoza",
+    "family:elnueve"
+   ],
+   "system_tier_hidden_from_graders": "source-corroborated"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "pibes",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-033",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "kids, guys (AR-general, city check)",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "no-strand",
+   "expression": "rejunte",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-034",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "collection, gathering-together",
+   "strand_keys_hidden": [],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "sopaipilla",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-035",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "fried dough pastry",
+   "strand_keys_hidden": [
+    "creator:pilo-mendozia"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "topar",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-036",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "street meets or ends against another",
+   "strand_keys_hidden": [
+    "creator:pilo-mendozia",
+    "creator:turismo-mendoza"
+   ],
+   "system_tier_hidden_from_graders": "candidate"
+  },
+  {
+   "bucket": "pure-train",
+   "expression": "zonda",
+   "grader_fields": [
+    "item_id",
+    "expression_context",
+    "familiarity",
+    "own_gloss",
+    "place_scope",
+    "currency",
+    "who_uses",
+    "register",
+    "own_example",
+    "minority_variant",
+    "sense_fits",
+    "place_fits",
+    "natural_1_5",
+    "current_use",
+    "cultural_risk",
+    "risk_to_whom",
+    "confidence",
+    "abstain_reason",
+    "conflict_note"
+   ],
+   "item_id": "bench-037",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "sense": "hot dry Andean wind",
+   "strand_keys_hidden": [
+    "creator:pilo-mendozia"
+   ],
+   "system_tier_hidden_from_graders": "insufficient"
+  }
+ ],
+ "pass_claimed": false,
+ "places": [
+  "EC/Cuenca",
+  "AR/Mendoza"
+ ],
+ "readiness": "not ready to grade: denominators and pure holdout insufficient",
+ "records": 37,
+ "target_pack": {
+  "adversarial_probes": 60,
+  "graders_per_item": 3,
+  "natural": 120,
+  "per_place": 60
+ },
+ "tier_counts": {
+  "candidate": 1,
+  "conflicting": 2,
+  "insufficient": 32,
+  "source-corroborated": 2
+ },
+ "usable_in_production": 0,
+ "version": "benchmark-pack-v1-2026-12-21"
+}

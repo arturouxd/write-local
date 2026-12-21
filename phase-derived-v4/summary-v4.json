@@ -1,0 +1,1149 @@
+{
+ "benchmark_gate": "not passed",
+ "changes": [
+  {
+   "expression": "acequia",
+   "list_only": false,
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:pilo-mendozia",
+    "family:617.news",
+    "family:mendozapost.com",
+    "family:mendozatravel.com",
+    "family:mendozaviva.com",
+    "family:ruta7digital.com.ar"
+   ],
+   "strands_after": 6,
+   "strands_before": 4,
+   "tier_after": "strongly-corroborated",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "caldoso",
+   "list_only": true,
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "family:ecuador-travel-notimercio-derivative",
+    "family:ecuasurfmradio.com",
+    "family:matadornetwork"
+   ],
+   "strands_after": 3,
+   "strands_before": 2,
+   "tier_after": "source-corroborated",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "chendo",
+   "list_only": true,
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "family:ecuasurfmradio.com",
+    "family:matadornetwork",
+    "family:notimercio.ec"
+   ],
+   "strands_after": 3,
+   "strands_before": 2,
+   "tier_after": "source-corroborated",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "chiflete",
+   "list_only": false,
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:demendozasoyok",
+    "creator:pilo-mendozia",
+    "family:elnueve",
+    "family:winetourfun.com"
+   ],
+   "strands_after": 4,
+   "strands_before": 2,
+   "tier_after": "source-corroborated",
+   "tier_before": "candidate"
+  },
+  {
+   "expression": "gara",
+   "list_only": false,
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:pablo-control",
+    "family:ecuador-travel-notimercio-derivative",
+    "family:ecuasurfmradio.com",
+    "family:matadornetwork",
+    "unknown-creator"
+   ],
+   "strands_after": 5,
+   "strands_before": 4,
+   "tier_after": "source-corroborated",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "lomito",
+   "list_only": false,
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:mikeduarteok",
+    "creator:ramitagram",
+    "family:3copas.com.ar",
+    "family:inmendoza.com"
+   ],
+   "strands_after": 4,
+   "strands_before": 3,
+   "tier_after": "source-corroborated",
+   "tier_before": "source-corroborated"
+  },
+  {
+   "expression": "manso",
+   "list_only": false,
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:demendozasoyok",
+    "creator:pilo-mendozia",
+    "creator:turismo-mendoza",
+    "creator:wabifunclub",
+    "family:elnueve",
+    "family:mendoza.gov.ar/emetur",
+    "family:mendozatravel.com"
+   ],
+   "strands_after": 7,
+   "strands_before": 5,
+   "tier_after": "strongly-corroborated",
+   "tier_before": "strongly-corroborated"
+  },
+  {
+   "expression": "pandito",
+   "list_only": false,
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:pilo-mendozia",
+    "creator:sub-triforifai",
+    "creator:turismo-mendoza",
+    "family:elnueve",
+    "family:irrigacion-mendoza",
+    "family:mendozatravel.com",
+    "family:sanrafaeldigital.com",
+    "family:winetourfun.com"
+   ],
+   "strands_after": 8,
+   "strands_before": 6,
+   "tier_after": "strongly-corroborated",
+   "tier_before": "strongly-corroborated"
+  },
+  {
+   "expression": "topar",
+   "list_only": false,
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:gold-group-argentina",
+    "creator:pilo-mendozia",
+    "creator:tortitaspandito",
+    "creator:turismo-mendoza",
+    "family:cdguaymallen.gob.ar",
+    "family:elmedio.com",
+    "family:letras.edu.ar",
+    "family:mendozatravel.com",
+    "family:winetourfun.com"
+   ],
+   "strands_after": 9,
+   "strands_before": 7,
+   "tier_after": "strongly-corroborated",
+   "tier_before": "strongly-corroborated"
+  },
+  {
+   "expression": "zonda",
+   "list_only": false,
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strands": [
+    "creator:pilo-mendozia",
+    "family:diariouno",
+    "family:elnueve",
+    "family:mendoza.gov.ar",
+    "family:mendozatimes.com.ar",
+    "family:mendozatravel.com"
+   ],
+   "strands_after": 6,
+   "strands_before": 4,
+   "tier_after": "strongly-corroborated",
+   "tier_before": "source-corroborated"
+  }
+ ],
+ "corrections": [
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "acequia"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "chiflete"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "manso"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "manso"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "pandito"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "pandito"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "sopaipilla"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "topar"
+  },
+  {
+   "correction": "pilo-original-ginart-derivative",
+   "expression": "zonda"
+  }
+ ],
+ "inputs_sha256": {
+  "sense-records-v3.json": "0d73238a90064eae52e5c1bf036c43ec6ec161783eeb0707abf9a51bbd27a44e",
+  "summary-v3.json": "23c88071a61a985382f1010431d364d6fd93e91bcc0f7fc049ba425a88254128"
+ },
+ "new_observations": [
+  {
+   "city": "Cuenca",
+   "creator": "ECUASUR 102.1 FM",
+   "date": "2024-10-30",
+   "expression": "chendo",
+   "natural": false,
+   "qualifying": true,
+   "strand": "family:ecuasurfmradio.com",
+   "url": "https://ecuasurfmradio.com/2024/10/30/no-vayas-a-cuenca-sin-saber-esto/"
+  },
+  {
+   "city": "Cuenca",
+   "creator": "Matador Network",
+   "date": "2015-07-17",
+   "expression": "caldoso",
+   "natural": false,
+   "qualifying": true,
+   "strand": "family:matadornetwork",
+   "url": "https://matadornetwork.com/es/senales-de-que-creciste-en-cuenca/"
+  },
+  {
+   "city": "Cuenca",
+   "creator": "ECUASUR 102.1 FM",
+   "date": "2024-10-30",
+   "expression": "gara",
+   "natural": false,
+   "qualifying": true,
+   "strand": "family:ecuasurfmradio.com",
+   "url": "https://ecuasurfmradio.com/2024/10/30/no-vayas-a-cuenca-sin-saber-esto/"
+  },
+  {
+   "city": "Cuenca",
+   "creator": "Ricardo Andrade Malo",
+   "date": "2026-11-15",
+   "expression": "gara",
+   "natural": true,
+   "qualifying": false,
+   "strand": "creator:ricardo-andrade-malo",
+   "url": "https://www.instagram.com/reel/DfxRGSai7NF/"
+  },
+  {
+   "city": "Cuenca",
+   "creator": "Banco Central del Ecuador",
+   "date": "2026-11-03",
+   "expression": "chendo",
+   "natural": false,
+   "qualifying": false,
+   "strand": "family:banco-central-ecuador",
+   "url": "https://www.instagram.com/reel/DfSUskeh_tX/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "DeMendozaSoy @demendozasoyok",
+   "date": "2026-10-22",
+   "expression": "chiflete",
+   "natural": true,
+   "qualifying": true,
+   "strand": "creator:demendozasoyok",
+   "url": "https://www.instagram.com/reel/DezysF4FL4Q/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "WineTourFun / Maipu Bikes",
+   "date": "2024-07-27",
+   "expression": "chiflete",
+   "natural": false,
+   "qualifying": true,
+   "strand": "family:winetourfun.com",
+   "url": "https://winetourfun.com/es/frases-tipicas-de-mendoza/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "617 News FM 91.9 Mendoza",
+   "date": "2026-11-18",
+   "expression": "acequia",
+   "natural": true,
+   "qualifying": true,
+   "strand": "family:617.news",
+   "url": "https://617.news/un-conductor-de-aplicacion-se-emborracho-y-cayo-con-su-auto-a-una-acequia/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "Mendoza Viva",
+   "date": "2026-09-03",
+   "expression": "acequia",
+   "natural": true,
+   "qualifying": true,
+   "strand": "family:mendozaviva.com",
+   "url": "https://mendozaviva.com/2026/09/03/ciudad-impulsa-ley-agravar-multas-residuos-cauces/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "Gobierno de Mendoza / Defensa Civil",
+   "date": "2025-08-21",
+   "expression": "zonda",
+   "natural": true,
+   "qualifying": true,
+   "strand": "family:mendoza.gov.ar",
+   "url": "https://www.mendoza.gov.ar/prensa/defensa-civil-recomienda-precauciones-ante-la-posibilidad-de-viento-zonda-en-mendoza/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "Diario UNO",
+   "date": "2026-12-05",
+   "expression": "zonda",
+   "natural": true,
+   "qualifying": true,
+   "strand": "family:diariouno",
+   "url": "https://www.threads.com/@diariounocomar/post/DgkMkWyDUvz"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "Mike Duarte @mikeduarteok",
+   "date": "2025-09-13",
+   "expression": "lomito",
+   "natural": true,
+   "qualifying": true,
+   "strand": "creator:mikeduarteok",
+   "url": "https://www.instagram.com/reel/DOhpW_jjGr5/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "Gobierno de Mendoza / Emetur",
+   "date": "2025-05-15",
+   "expression": "manso",
+   "natural": false,
+   "qualifying": true,
+   "strand": "family:mendoza.gov.ar/emetur",
+   "url": "https://www.mendoza.gov.ar/prensa/mendoza-lanza-su-nueva-campana-mendoza-manso-destino-una-apuesta-estrategica-para-captar-al-turismo-nacional-e-internacional/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "DeMendozaSoy @demendozasoyok",
+   "date": "2026-10-22",
+   "expression": "manso",
+   "natural": true,
+   "qualifying": true,
+   "strand": "creator:demendozasoyok",
+   "url": "https://www.instagram.com/reel/DezysF4FL4Q/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "WineTourFun / Maipu Bikes",
+   "date": "2024-07-27",
+   "expression": "pandito",
+   "natural": false,
+   "qualifying": true,
+   "strand": "family:winetourfun.com",
+   "url": "https://winetourfun.com/es/frases-tipicas-de-mendoza/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "Sub Triforifai @sub.triforifai",
+   "date": "2025-04-02",
+   "expression": "pandito",
+   "natural": true,
+   "qualifying": true,
+   "strand": "creator:sub-triforifai",
+   "url": "https://www.instagram.com/reel/DH9NmjBSDYL/"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "El Medio / Rolando Lopez",
+   "date": "2025-11-07",
+   "expression": "topar",
+   "natural": true,
+   "qualifying": true,
+   "strand": "family:elmedio.com",
+   "url": "https://www.elmedio.com/sociedad/2025/11/7/el-dia-que-un-falso-paralitico-un-guitarrista-asaltaron-un-camion-blindado-en-mendoza-8827.html"
+  },
+  {
+   "city": "Mendoza",
+   "creator": "WineTourFun / Maipu Bikes",
+   "date": "2024-07-27",
+   "expression": "topar",
+   "natural": false,
+   "qualifying": true,
+   "strand": "family:winetourfun.com",
+   "url": "https://winetourfun.com/es/frases-tipicas-de-mendoza/"
+  }
+ ],
+ "no_emails": true,
+ "records": 438,
+ "rules_version": "derived-rules-v2+targeted-v4-2026-12-21",
+ "tiers_after": {
+  "candidate": 108,
+  "conflicting": 3,
+  "insufficient": 313,
+  "source-corroborated": 9,
+  "strongly-corroborated": 5
+ },
+ "tiers_before": {
+  "candidate": 111,
+  "conflicting": 3,
+  "insufficient": 313,
+  "source-corroborated": 8,
+  "strongly-corroborated": 3
+ },
+ "usable_in_production": 0,
+ "worklist_count": 70,
+ "worklist_top20": [
+  {
+   "expression": "gara",
+   "list_only": false,
+   "missing": [],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 5,
+   "quality_score": 147,
+   "rank": 1,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 25,
+    "supporting_leads": 2,
+    "type_diversity": 20
+   },
+   "sense_id": "sense-e048b94b3b7e",
+   "source_types": [
+    "living-music-video",
+    "living-radio-podcast",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "chiflete",
+   "list_only": false,
+   "missing": [
+    "1 strand(s) to strongly threshold"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 135,
+   "rank": 2,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 20,
+    "supporting_leads": 0,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-9d5efde1b4f7",
+   "source_types": [
+    "living",
+    "living-video",
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "lomito",
+   "list_only": false,
+   "missing": [
+    "1 strand(s) to strongly threshold"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 4,
+   "quality_score": 132,
+   "rank": 3,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 20,
+    "supporting_leads": 2,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-83bc133ec282",
+   "source_types": [
+    "living",
+    "living-video"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "achachay",
+   "list_only": false,
+   "missing": [
+    "1 qualifying independent strand(s) to source-corroborated",
+    "3 strand(s) to strongly threshold"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 2,
+   "quality_score": 115,
+   "rank": 4,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 25,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 15,
+    "qualifying_strands": 10,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ac2186f7a884",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chendo",
+   "list_only": true,
+   "missing": [
+    "2 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 108,
+   "rank": 5,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 10,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 8,
+    "type_diversity": 15
+   },
+   "sense_id": "sense-1c6efa4d0d83",
+   "source_types": [
+    "living",
+    "living-radio-podcast",
+    "reference"
+   ],
+   "supporting_observation_count": 4,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "caldoso",
+   "list_only": true,
+   "missing": [
+    "2 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 3,
+   "quality_score": 87,
+   "rank": 6,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 15,
+    "supporting_leads": 2,
+    "type_diversity": 10
+   },
+   "sense_id": "sense-eae4118b9157",
+   "source_types": [
+    "living-radio-podcast",
+    "reference"
+   ],
+   "supporting_observation_count": 1,
+   "tier": "source-corroborated"
+  },
+  {
+   "expression": "aguanta un cinco",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 7,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-830f1a40369a",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "hacer vaca",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 8,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-7d780f425a02",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "muco",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 9,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-beb4d36183e3",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "pacheco",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 10,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-9f0d1dcd4b59",
+   "source_types": [
+    "reference"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "insufficient"
+  },
+  {
+   "expression": "sopaipilla",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 70,
+   "rank": 11,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 15,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-f36ad7880a6f",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chazo",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 12,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-0fc3c5362be1",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chirisiqui",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 13,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-e325427e00cf",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "chumal",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 14,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-6a7077fcb420",
+   "source_types": [
+    "living-radio-podcast"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "cushqui",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 15,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-c10e0a14c156",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "irqui",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 16,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-f88cedb59343",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "la foca",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 17,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-851461d05cc7",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "mijín",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 18,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ca1288d2cbc2",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "oshotas",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 19,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-229cfa09aafb",
+   "source_types": [
+    "living"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  },
+  {
+   "expression": "solano",
+   "list_only": true,
+   "missing": [
+    "2 qualifying independent strand(s) to source-corroborated",
+    "4 strand(s) to strongly threshold",
+    "dated natural-talk strand",
+    "natural talk: currently list/mention only"
+   ],
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "qualifying_strand_count": 1,
+   "quality_score": 55,
+   "rank": 20,
+   "score_components": {
+    "city_scope": 15,
+    "dated_natural_talk": 0,
+    "dated_recent": 0,
+    "first_proof_place": 30,
+    "metadata_fixable": 0,
+    "natural_talk": 0,
+    "qualifying_strands": 5,
+    "supporting_leads": 0,
+    "type_diversity": 5
+   },
+   "sense_id": "sense-ea5b8a9d3674",
+   "source_types": [
+    "living-video"
+   ],
+   "supporting_observation_count": 0,
+   "tier": "candidate"
+  }
+ ]
+}

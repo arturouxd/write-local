@@ -1745,3 +1745,6 @@ for _term76 in ("chumal", "abitacharse", "por ahí", "arvo"):
     assert _term76 in _rev76, _term76
 print("PASS v76 reviewer offers digested candidates, visual identical")
 print("v76 pending-source digestion regression passed")
+
+# Evidence classification regression (Minga inspection fix, v79)
+subprocess.run([sys.executable,str(root/"phase-evidence-fix/test_fix.py")],check=True)

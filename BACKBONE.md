@@ -15,3 +15,6 @@ Recorded 2026-12-17 source hunt EC/MX/AR/AU: sources 19->131 (100 checked, 31 pe
 
 Recorded 2026-12-17 ecosystem: corpora/radio-podcasts/university types connected registry->dashboard->weekly; everyday-visual reserved zero pending consent design; derivative=same strand; batch release, no per-source approval.
 Digestion v76 preview (2026-12-21, unpushed, on v75): 56 of 130 pending sources digested text-layer (aggregate words only), checked 205->261, pending 74 with structured pending_reason on every pending source, queue 325->438 (+113 candidates), corroborated still manso/pandito, validation none. Dashboard shows pending by type/reason; backbone asserts reasons recorded; weekly queries digestion-first. Report DIGESTION-2026-12-21.md.
+
+
+v79 preview (2026-12-21, unpushed): phase-derived-v4 (v78 targeted, preserved) -> phase-evidence-fix/build_fix.py (Minga inspection + evidence classification) -> data/confidence.json -> checker/localize/dashboard. Rollback: restore write-local-v78-before-v79-inspection copy / remove phase-evidence-fix from candidate. No release, benchmark closed.

@@ -1,0 +1,13 @@
+{
+ "candidate": "derived-v3-evidence-fix1",
+ "inputs_sha256": {
+  "sense-records-v3.json": "0d73238a90064eae52e5c1bf036c43ec6ec161783eeb0707abf9a51bbd27a44e",
+  "summary-v3.json": "23c88071a61a985382f1010431d364d6fd93e91bcc0f7fc049ba425a88254128"
+ },
+ "outputs": {
+  "near-threshold-worklist-evidence-fix.json": "098fee9c45062f2a5e861ba751f1cd4a7bc6369c8df68ac65500fe664b32ec83",
+  "sense-records-evidence-fix.json": "d50e81cc920cc4921d157fd2ceaefd8a98d0de985dd15c10d225983b7e9d871a",
+  "summary-evidence-fix.json": "66afb922b9c028a6b1ac730eb868e4163785ca60ea68dec9957f9e2d8f4a6b6c"
+ },
+ "rules_version": "derived-rules-v3+evidence-classification-fix-2026-12-21"
+}

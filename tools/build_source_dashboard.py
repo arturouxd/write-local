@@ -396,7 +396,7 @@ def main():
     try:
         _conf = load("confidence.json")
         _tc = ", ".join(f"{k} {v}" for k, v in sorted(_conf["tier_counts"].items()))
-        _sec = (f"<section><h2>Confidence tiers (v77 preview, provisional)</h2>"
+        _sec = (f"<section><h2>Confidence tiers (v79 preview, provisional)</h2>"
                 f"<p>{_conf['total_records']} sense records: {_tc}. "
                 f"Benchmark gate: {_conf['benchmark_gate']}; usable in production "
                 f"{_conf['usable_in_production']}. Counts and provenance only, no "

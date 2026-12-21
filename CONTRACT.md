@@ -79,3 +79,6 @@ and confidence updates, ML when the data earns it — all flow through
 every door at once, because every door reads the same `data/` source
 of truth and the same checker. New output fields may be added; old
 ones stay.
+
+
+- v79 preview: confidence response shape unchanged; tier/strand/natural values derive from inspection-aware qualification. Benchmark gate closed, review/consent contract unchanged.

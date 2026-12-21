@@ -188,3 +188,7 @@ place-scoped grades are live. v74 bigger grade exam (40 texts,
 10/place) is preview only — Arturo decides release. Live server
 storage/counting, BUG-043 delayed success, failure/missing-guard live
 cases and physical-device behavior remain unverified.
+
+
+## Evidence classification fix integrated v79 preview (2026-12-21)
+- Type/genre cannot prove natural use; explicit false/unknown is not natural; metadata/unknown inspection cannot qualify strands. Fixed in phase-evidence-fix, regression test_fix.py 28 checks in bug audit. Tiers drop honestly to 430/3/2/0/3. No live claim until Arturo release + benchmark.
