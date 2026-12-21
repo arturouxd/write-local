@@ -147,4 +147,19 @@ check(ms["by_type"].get("living-music-video") == 2 and ms["by_format"].get("musi
       "music type/format counters")
 check(ms["geography"]["EC"]["music_videos"] == 2, "music by country")
 check("music videos checked" in render(ms, reg), "dashboard renders music counts")
+# --- v76 digestion: pending by type/reason, missing reason never guessed ---
+reg = [src(type="living-music-video", format="music-video", state="pending",
+           basis="metadata", pending_reason="listening-required"),
+       src(type="living-radio-podcast", format="podcast", state="pending",
+           basis="metadata", pending_reason="listening-required"),
+       src(state="pending", basis="not-inspected"),
+       src(state="checked")]
+ps = summarise(reg, [], [], None)["priorities"]
+check(ps["pending_by_type"] == {"living-music-video": 1, "living-radio-podcast": 1,
+                                "reference": 1}, f"pending by type: {ps['pending_by_type']}")
+check(ps["pending_by_reason"] == {"listening-required": 2, "reason-not-recorded": 1},
+      f"pending reasons structured, missing shown: {ps['pending_by_reason']}")
+check("Why still pending" in render(summarise(reg, [], [], None), reg)
+      and "listening-required 2" in render(summarise(reg, [], [], None), reg),
+      "dashboard renders pending reasons")
 print(f"source dashboard regression passed ({CHECKS} checks)")

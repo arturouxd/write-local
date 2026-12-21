@@ -27,4 +27,20 @@ for e in qe.get("evidence",[]):
         assert e["videos"]>=3 and len(e.get("creators",[]))>=2 and len(distinct)==1, f"corroborated without quorum: {e}"
 if dash and "_error" not in dash:
     assert dash["sources"]==len(src) and dash["queue"]==len(q.get("candidates",[])), "dashboard summary stale: rerun build_source_dashboard.py"
-print("backbone loop connected: queue = reviewer batches = reviewer page; sources unique; dashboard current")
+
+# v74 grade exam: 10 texts per place, reviewer EXAM identical to data file
+import collections as _c
+_items=exam.get("items",[])
+assert len(_items)==40 and len({e["id"] for e in _items})==40, "grade exam must be 40 unique texts"
+assert set(_c.Counter((e["country"],e["city"]) for e in _items).values())=={10}, "grade exam must be 10 per place"
+_embedded=json.loads(re.search(r"const EXAM=(\[.*?\]);\s*const KEY=",rev,re.S).group(1))
+assert _embedded==_items, "reviewer EXAM != data/grade-exam.json"
+# v76 digestion: every pending source carries an explicit structured
+# pending_reason; checked sources must not still claim one.
+for _s in src:
+    if _s.get("evidence_state") == "pending":
+        assert _s.get("pending_reason"), f"pending source without reason: {_s.get('name')}"
+    if _s.get("evidence_state") == "checked":
+        assert not _s.get("pending_reason"), f"checked source still pending_reason: {_s.get('name')}"
+print("pending reasons recorded:", sum(1 for _s in src if _s.get("evidence_state")=="pending"))
+print("backbone loop connected: grade exam 40 = reviewer EXAM;  queue = reviewer batches = reviewer page; sources unique; dashboard current")

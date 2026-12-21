@@ -154,14 +154,31 @@ def check(text, country="MX", register="formal"):
     def variants(term):
         out=[]
         for v in [x.strip().lower() for x in term.split("/")]:
-            v=v.split("(")[0].strip()
+            v=v.split("(")[0].strip().strip("¿?¡!")  # v75: ¿qué onda? must match qué onda
             if v: out += [v, v+"s", v+"es"]
         return out
     for e in load_local_entries(country):
         for variant in variants(e["term"]):
             if find(t, variant):
+                # v75 capture kind: distinguish idiomatic expressions from
+                # specific local terminology in explanation derivation.
+                # Multiword forms and entries described as expressions are
+                # idioms; entries with a generic contrast are terminology
+                # choices; the rest are local terms. Derivation only --
+                # data schema and contract v1 unchanged (add-only fields).
+                _meaning = str(e.get("meaning", "")).lower()
+                if " " in variant or "expression" in _meaning:
+                    _kind = "idiomatic_expression"
+                elif e.get("contrast"):
+                    _kind = "specific_terminology"
+                else:
+                    _kind = "local_term"
                 conserved.append({"term": variant, "meaning": e["meaning"],
-                                  "place": e["place"], "status": e["status"]})
+                                  "place": e["place"], "status": e["status"],
+                                  "kind": _kind,
+                                  "register": e.get("register"),
+                                  "contrast_term": (e.get("contrast") or {}).get("term"),
+                                  "source": (e.get("source") or {}).get("name")})
                 break
     # A local form from another country is a LOCALE flag for this audience:
     # conserved at home, foreign away. (Arturo caught ñaños -> Spain formal PASS.)
@@ -180,7 +197,76 @@ def check(text, country="MX", register="formal"):
                         add("local_form_wrong_country", variant, why)
                     break
     return {"country": country, "register": register, "ok": len(flags) == 0,
-            "flags": flags, "conserved_local_forms": conserved}
+            "flags": flags, "conserved_local_forms": conserved,
+            "capture": _capture(country, register, flags, conserved)}
+
+
+def _capture(country, register, flags, conserved):
+    """v75: four-dimension capture (Arturo, 2026-12-20, UNESCO contrast).
+
+    Generic translation tools warn they may not capture context, cultural
+    nuances, idiomatic expressions, or specific terminologies. Write Local
+    is built to capture exactly those four -- and to say so checkably:
+    each dimension reports captured / flagged / insufficient_coverage with
+    the evidence behind it. No scores, no percentages, nothing invented.
+    Insufficient coverage means no evidence matched; it never claims the
+    dimension is fine, and idioms are never stuffed in to fill the box.
+    """
+    def dim(state, evidence, note):
+        return {"state": state, "evidence": evidence, "note": note}
+    nuance_flags = [f for f in flags
+                    if f["classification"] in ("REGISTER", "CULTURAL RISK")]
+    term_flags = [f for f in flags
+                  if f["classification"] in ("LOCALE", "STYLE")]
+    idioms = [c for c in conserved if c.get("kind") == "idiomatic_expression"]
+    terms = [c for c in conserved if c.get("kind") != "idiomatic_expression"]
+    if nuance_flags:
+        nuance = dim("flagged",
+                     [f"{f['classification']}: {f['term']}" for f in nuance_flags],
+                     "Register or cultural-risk flag above; fix before sending.")
+    elif conserved:
+        nuance = dim("captured",
+                     [f"{c['term']} conserved ({c.get('register') or 'register not recorded'}, {c['status']})"
+                      for c in conserved],
+                     "Local identity conserved, not corrected away.")
+    else:
+        nuance = dim("insufficient_coverage", [],
+                     "No cultural-nuance evidence matched this text. "
+                     "That is not proof none exists; coverage is growing.")
+    if idioms:
+        idiom = dim("captured",
+                    [f"{c['term']} — {c['meaning']} ({c['status']})" for c in idioms],
+                    "Local idiomatic expression kept because it belongs here.")
+    else:
+        idiom = dim("insufficient_coverage", [],
+                    "No local idiom matched. None was forced in — "
+                    "idioms are kept when natural, never stuffed.")
+    if term_flags:
+        terminology = dim("flagged",
+                          [f"{f['classification']}: {f['term']} — {f['why']}" for f in term_flags],
+                          "Terminology flag above; local term preferred.")
+    elif terms:
+        terminology = dim("captured",
+                          [f"{c['term']} chosen"
+                           + (f" over generic '{c['contrast_term']}'" if c.get("contrast_term") else "")
+                           + f" ({c['status']}"
+                           + (f", source: {c['source']}" if c.get("source") else "")
+                           + ")" for c in terms],
+                          "Specific local terminology, traceable to source/trust tier.")
+    else:
+        terminology = dim("insufficient_coverage", [],
+                          "No specific local terminology matched yet; "
+                          "generic wording was not dressed up as local.")
+    return {
+        "context": dim("captured",
+                       [f"audience country {country}", f"register {register}"],
+                       "Place and audience register checked. City, "
+                       "neighborhood, tone and purpose are added by the "
+                       "localize door when given."),
+        "cultural_nuance": nuance,
+        "idiomatic_expressions": idiom,
+        "specific_terminology": terminology,
+    }
 
 def main():
     p = argparse.ArgumentParser(description="Write Local Spanish checker v1")
@@ -194,6 +280,8 @@ def main():
     print(f"Audience: {r['country']} / {r['register']}")
     for c in r.get("conserved_local_forms",[]):
         print(f"[CONSERVED] '{c['term']}' — local form ({c['meaning']}). Keep it.")
+    for _name, _d in (r.get("capture") or {}).items():
+        print(f"[CAPTURE {_name}] {_d['state']} — {_d['note']}")
     if r["ok"]: print("PASS — natural and appropriate. No flags."); return
     for f in r["flags"]:
         sec = f" + {f['secondary']}" if f.get("secondary") else ""

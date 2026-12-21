@@ -40,6 +40,7 @@ def count_submissions(submissions):
     word_votes = collections.defaultdict(dict)
     who_votes = collections.defaultdict(dict)  # Pip 2026-12-16 follow-up
     grade_votes = collections.defaultdict(dict)
+    grade_miss_tags = collections.defaultdict(dict)  # v75 capture miss tags
     places = collections.Counter()
     place_ids = {}       # canonical display -> canonical geographic id
     _display_by_id = {}  # id -> first canonical display (unknown-case stable)
@@ -89,7 +90,18 @@ def count_submissions(submissions):
             identity = f"anonymous-{anon_seq}"
         age = d.get("age_group") or "not given"
         for term, ans in (d.get("answers") or {}).items():
-            if term.startswith("grade-comment:") or term.endswith("::note"):
+            if term.startswith("grade-comment:"):
+                # v75: structured capture miss tags inside the existing
+                # grade comment, e.g. "[idiom] we would not say that".
+                # Latest comment per reviewer wins, like the grade itself.
+                # Tags are evidence counts, never votes; untagged comments
+                # keep working exactly as before.
+                _tags = sorted({t for t in re.findall(
+                    r"\[(context|nuance|idiom|terminology)\]",
+                    str(ans).lower())})
+                grade_miss_tags[f"{key}:{term[14:]}"][identity] = _tags
+                continue
+            if term.endswith("::note"):
                 continue  # free-text notes are evidence, never votes
             if term.endswith("::who"):
                 who_votes[f"{key}:{term[:-5]}"][identity] = ans
@@ -135,13 +147,19 @@ def count_submissions(submissions):
             "agreement": agreement,
         }
 
-    def grade_verdict(votes):
+    def grade_verdict(votes, miss_tags=None):
         counts = collections.Counter(a for a, _, _ in votes.values())
+        # Only reviewers who actually graded this text count their tags.
+        tag_counts = collections.Counter(
+            t for ident, tags in (miss_tags or {}).items()
+            if ident in votes for t in tags)
         return {
             "counts": dict(counts),
             "total": sum(counts.values()),
             "publish_ready": counts.get("Sounds local, publish it", 0),
             "small_fix": counts.get("Sounds local, small fix", 0),
+            "miss_tags": {t: tag_counts.get(t, 0) for t in
+                          ("context", "nuance", "idiom", "terminology")},
         }
 
     return {
@@ -151,7 +169,7 @@ def count_submissions(submissions):
         "place_ids": dict(sorted(place_ids.items())),
         "test_submissions_excluded": test_submissions,
         "words": {k: word_verdict(v, who_votes.get(k)) for k, v in sorted(word_votes.items())},
-        "grades": {k: grade_verdict(v) for k, v in sorted(grade_votes.items())},
+        "grades": {k: grade_verdict(v, grade_miss_tags.get(k)) for k, v in sorted(grade_votes.items())},
         "source_links_submitted": sorted(set(sources)),
         "rule": (
             "One vote per named reviewer per word/place; test votes excluded; "

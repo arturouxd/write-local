@@ -1309,10 +1309,10 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  mk("country").value="Argentina";
  for(const spelling of ["Córdoba","Cordoba","CÓRDOBA"," cordoba "]){
    mk("city").value=spelling;save();
-   assert(cand().length===38&&tagged()===10,
-     "045 cand "+spelling+" = 38 total / 10 city-tagged, got "+cand().length+"/"+tagged());}
+   assert(cand().length===42&&tagged()===14, // v76 digestion +4 Córdoba candidates
+     "045 cand "+spelling+" = 42 total / 14 city-tagged, got "+cand().length+"/"+tagged());}
  mk("city").value="Rosario";save();
- assert(cand().length===36&&tagged()===8,"045 other city still filters to its own words");
+ assert(cand().length===38&&tagged()===10,"045 other city still filters to its own words");
  assert(canonicalPlace("Spain","Córdoba").id!=="ar-cordoba","045 ambiguous name country-scoped");
  assert(canonicalPlace("Mexico","Mexico").id!=="mx-mexico-city","045 ambiguous Mexico not merged");
  // Answers/drafts under one spelling belong to the canonical place.
@@ -1517,7 +1517,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
    restoreDrafts();showBatch();showGrade();};
  // BUG-046 Quito gets no Cuenca samples; word queue still Quito's.
  setPlace("Ecuador","Quito");
- assert(cand().length===23,"046 Quito word queue 23, got "+cand().length);
+ assert(cand().length===30,"046 Quito word queue 30 (v76 digestion), got "+cand().length);
  assert(!mk("gradeBox").innerHTML.includes("pana")
    &&mk("gradeBox").innerHTML.includes("No grading text for Quito yet"),
    "046 Quito no Cuenca grade sample: "+mk("gradeBox").innerHTML);
@@ -1588,3 +1588,160 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
 """
     run_node(_rev_harness + _main_js + _rev_tests)
 print("v73 V72 live bug hunt BUG-046/047/048/049 regression passed")
+
+# v74 bigger grade exam (Arturo 2026-12-20): 10 texts per place, original
+# 6 unchanged, reviewer EXAM identical to data, place scope holds for new
+# ids server-side, counting accepts new ids per place.
+import collections as _col74
+_exam74 = json.loads((root / "data/grade-exam.json").read_text(encoding="utf-8"))["items"]
+assert len(_exam74) == 40, len(_exam74)
+assert _col74.Counter((e["country"], e["city"]) for e in _exam74) == _col74.Counter({
+    ("Ecuador", "Cuenca"): 10, ("Mexico", "Mexico City"): 10,
+    ("Argentina", "Buenos Aires"): 10, ("Australia", "Sydney"): 10})
+assert len({e["id"] for e in _exam74}) == 40
+assert _col74.Counter(e["register"] for e in _exam74) == {"informal": 20, "formal": 20}
+_orig74 = {e["id"]: e["localized"] for e in _exam74}
+assert _orig74["ec-1"].endswith("pana!") and "probá" in _orig74["ar-1"] \
+    and _orig74["au-2"].endswith("reschedule."), "original 6 texts must stay unchanged"
+for _f74 in ("reviewer.html", "reviewer-visual-v47.html"):
+    _s74 = (root / _f74).read_text(encoding="utf-8")
+    _embedded74 = json.loads(re.search(r"const EXAM=(\[.*?\]);\s*const KEY=", _s74, re.S).group(1))
+    assert _embedded74 == _exam74, f"{_f74} EXAM != data/grade-exam.json"
+print("PASS v74 grade exam 40 texts, 10/place, reviewer EXAM = data, originals kept")
+_before74 = len(calls)
+for _i74, (_ctry74, _city74, _gid74) in enumerate([
+        ("Ecuador", "Quito", "ec-10"), ("Mexico", "Guadalajara", "mx-10"),
+        ("Argentina", "Córdoba", "ar-10"), ("Australia", "Melbourne", "au-10"),
+        ("Ecuador", "Cuenca", "mx-10")]):
+    _code74, _resp74 = srv_mod.submit_review({
+        "country": _ctry74, "city": _city74, "public_consent": True,
+        "answers": {f"grade:{_gid74}": "Sounds local, publish it"},
+        "idempotency_key": f"v74-scope-bad-{_i74}"}, ip=f"v74-scope-ip-{_i74}")
+    assert _code74 == 400 and "only their own place" in _resp74["error"], (_code74, _resp74)
+assert len(calls) == _before74
+for _i74, (_ctry74, _city74, _gid74) in enumerate([
+        ("Ecuador", "Cuenca", "ec-10"), ("Mexico", "Mexico City", "mx-2"),
+        ("Argentina", "Buenos Aires", "ar-10"), ("Australia", "Sydney", "au-10")]):
+    _code74, _resp74 = srv_mod.submit_review({
+        "country": _ctry74, "city": _city74, "public_consent": True,
+        "answers": {f"grade:{_gid74}": "Sounds local, small fix",
+                    f"grade-comment:{_gid74}": "small thing"},
+        "idempotency_key": f"v74-scope-ok-{_i74}"}, ip=f"v74-scope-ok-ip-{_i74}")
+    assert _code74 == 201, (_code74, _resp74)
+print("PASS v74 server place scope for new grade ids (cross-place 400, own-place 201)")
+sys.path.insert(0, str(root / "tools"))
+from count_reviews import count_submissions as _count74
+_r74 = _count74([{"credit_name": "Ana", "age_group": "35-44",
+                  "place": {"country": "Argentina", "city": "Buenos Aires"},
+                  "answers": {"grade:ar-10": "Does not sound local"}, "sources": ""}])
+assert _r74["grades"]["Argentina/Buenos Aires:ar-10"]["total"] == 1, _r74["grades"]
+print("PASS v74 counting new grade id per place")
+print("v74 bigger grade exam regression passed")
+
+# v75 UNESCO four-dimension capture (Arturo 2026-12-20): context,
+# cultural nuance, idiomatic expressions, specific terminology --
+# captured/flagged/insufficient_coverage with evidence, no scores,
+# idioms never stuffed, contract v1 add-only.
+sys.path.insert(0, str(root))
+from checker import check as _check75
+_r75 = _check75("Es la chulla vida, pana. ¿Me das una yapa, veci?", "EC", "informal")
+_cap75 = _r75["capture"]
+assert set(_cap75) == {"context", "cultural_nuance",
+                       "idiomatic_expressions", "specific_terminology"}, _cap75
+assert _cap75["context"]["state"] == "captured"
+assert _cap75["cultural_nuance"]["state"] == "captured"
+assert _cap75["idiomatic_expressions"]["state"] == "captured" \
+    and "chulla vida" in _cap75["idiomatic_expressions"]["evidence"][0], _cap75
+assert _cap75["specific_terminology"]["state"] == "captured" \
+    and any("yapa" in e or "veci" in e
+            for e in _cap75["specific_terminology"]["evidence"]), _cap75
+_kinds75 = {c["term"]: c["kind"] for c in _r75["conserved_local_forms"]}
+assert _kinds75.get("chulla vida") == "idiomatic_expression", _kinds75
+assert _kinds75.get("yapa") in ("specific_terminology", "local_term"), _kinds75
+print("PASS v75 capture four dimensions with evidence (EC idiom+terminology)")
+# Honest insufficient coverage + no slang stuffing: plain formal text
+# gets no invented idiom/nuance/terminology capture, and no score.
+_r75b = _check75("Pague $100 mañana. Gracias.", "MX", "formal")
+_cap75b = _r75b["capture"]
+for _dim75 in ("cultural_nuance", "idiomatic_expressions", "specific_terminology"):
+    assert _cap75b[_dim75]["state"] == "insufficient_coverage", _cap75b
+    assert _cap75b[_dim75]["evidence"] == [], _cap75b
+assert "never stuffed" in _cap75b["idiomatic_expressions"]["note"]
+assert not re.search(r"\d+\s*%|score", json.dumps(_cap75b)), _cap75b
+assert _r75b["conserved_local_forms"] == [] and _r75b["ok"], _r75b
+print("PASS v75 insufficient coverage honest, no stuffing, no invented score")
+# Flagged dimensions reuse existing classifications.
+_r75c = _check75("Hola, ¿tienes un minuto? Vale, coger el bus.", "MX", "formal")
+assert _r75c["capture"]["cultural_nuance"]["state"] == "flagged", _r75c["capture"]
+assert _r75c["capture"]["specific_terminology"]["state"] == "flagged", _r75c["capture"]
+assert {f["classification"] for f in _r75c["flags"]} <= {
+    "PASS", "STYLE", "LOCALE", "REGISTER", "CULTURAL RISK"}
+print("PASS v75 flagged nuance/terminology from existing classifications")
+# ¿qué onda? punctuation variant conserves as idiom at home.
+_r75d = _check75("Qué onda, ¿cómo estás?", "MX", "informal")
+assert _r75d["capture"]["idiomatic_expressions"]["state"] == "captured", _r75d
+print("PASS v75 qué onda idiom conserved at home")
+# Homepage/server/reviewer wiring, visuals otherwise untouched.
+_home75 = (root / "index.html").read_text(encoding="utf-8")
+assert _home75 == (root / "preview.html").read_text(encoding="utf-8")
+for _needle75 in ("capture-dimensions", "What we captured",
+                  "insufficient coverage", "capLabels"):
+    assert _needle75 in _home75, _needle75
+assert "Capture context, cultural nuance, idiomatic expressions" in srv
+assert "never force slang or stuff idioms" in srv
+_rev75 = (root / "reviewer.html").read_text(encoding="utf-8")
+assert _rev75 == (root / "reviewer-visual-v47.html").read_text(encoding="utf-8")
+assert "[context] [nuance] [idiom] [terminology]" in _rev75
+print("PASS v75 homepage capture panel + server prompt + reviewer miss tags")
+# Counting: miss tags latest-per-reviewer, only from graders, untagged ok.
+_r75e = _count74([
+    {"credit_name": "Ana", "place": {"country": "Ecuador", "city": "Cuenca"},
+     "answers": {"grade:ec-1": "Sounds local, small fix",
+                 "grade-comment:ec-1": "[idiom] [terminology] not our way"},
+     "sources": ""},
+    {"credit_name": "Ana", "place": {"country": "Ecuador", "city": "Cuenca"},
+     "answers": {"grade:ec-1": "Sounds local, publish it",
+                 "grade-comment:ec-1": "better now"}, "sources": ""},
+    {"credit_name": "Luis", "place": {"country": "Ecuador", "city": "Cuenca"},
+     "answers": {"grade:ec-1": "Does not sound local",
+                 "grade-comment:ec-1": "[context] wrong audience"},
+     "sources": ""}])
+_g75 = _r75e["grades"]["Ecuador/Cuenca:ec-1"]
+assert _g75["miss_tags"] == {"context": 1, "nuance": 0, "idiom": 0,
+                             "terminology": 0}, _g75
+assert _g75["total"] == 2 and _g75["publish_ready"] == 1, _g75
+print("PASS v75 counting miss tags latest-wins, grades unchanged")
+print("v75 UNESCO four-dimension capture regression passed")
+
+# v76 pending-source digestion (Arturo 2026-12-21): 56 of 130 pending
+# digested text-layer, 74 remain pending with structured reasons,
+# candidates extracted aggregate-only, nothing auto-validated,
+# corroboration unchanged (manso/pandito only).
+_reg76 = json.loads((root / "data/sources-registry.json").read_text(encoding="utf-8"))["sources"]
+assert len(_reg76) == 335
+assert sum(s["evidence_state"] == "checked" for s in _reg76) == 261
+assert sum(s["evidence_state"] == "pending" for s in _reg76) == 74
+assert all(s.get("pending_reason") for s in _reg76 if s["evidence_state"] == "pending")
+assert all(not s.get("pending_reason") for s in _reg76 if s["evidence_state"] == "checked")
+print("PASS v76 digestion 261 checked / 74 pending, every pending reason recorded")
+_q76 = json.loads((root / "data/candidate-queue.json").read_text(encoding="utf-8"))["candidates"]
+assert len(_q76) == 438, len(_q76)
+_new76 = [c for c in _q76 if any(s.get("type") == "digestion-2026-12-21" for s in c.get("sources", []))]
+assert len(_new76) == 113 and all(c["status"] == "candidate" for c in _new76)
+assert len({(c["place"]["country"], c["place"].get("city") or "", c["term"].lower()) for c in _q76}) == 438
+print("PASS v76 113 new candidates, all candidate status, no duplicates")
+_qe76 = json.loads((root / "data/quorum-evidence.json").read_text(encoding="utf-8"))["evidence"]
+assert sorted(e["word"] for e in _qe76 if e["living_use"] == "corroborated") == ["manso", "pandito"]
+print("PASS v76 corroboration unchanged manso/pandito, nothing auto-validated")
+_dash76 = json.loads((root / "data/source-dashboard-summary.json").read_text(encoding="utf-8"))
+assert _dash76["checked"] == 261 and _dash76["pending"] == 74 and _dash76["queue"] == 438
+assert sum(_dash76["priorities"]["pending_by_reason"].values()) == 74
+assert sum(_dash76["priorities"]["pending_by_type"].values()) == 74
+assert "Why still pending" in (root / "sources-dashboard.html").read_text(encoding="utf-8")
+print("PASS v76 dashboard pending by type/reason reconciles to 74")
+_rev76 = (root / "reviewer.html").read_text(encoding="utf-8")
+assert _rev76 == (root / "reviewer-visual-v47.html").read_text(encoding="utf-8")
+for _term76 in ("chumal", "abitacharse", "por ahí", "arvo"):
+    assert _term76 in _rev76, _term76
+print("PASS v76 reviewer offers digested candidates, visual identical")
+print("v76 pending-source digestion regression passed")

@@ -183,8 +183,8 @@ Arturo) and continues from there. Every entry names its regression.
 
 v72 was pushed by Arturo (public main ecf469c, "Write Local v72: stale
 results meaning guard Cordoba aliases", read 2026-12-18). v73 fixes
-above are preview only — no production push or release authorization;
-Arturo decides, including whether broader reviewer invitations wait for
-BUG-046 to be live. Live server storage/counting, BUG-043 delayed
-success, failure/missing-guard live cases and physical-device behavior
-remain unverified.
+above were pushed by Arturo 2026-12-20 (ecf469c..151feb6), so BUG-046
+place-scoped grades are live. v74 bigger grade exam (40 texts,
+10/place) is preview only — Arturo decides release. Live server
+storage/counting, BUG-043 delayed success, failure/missing-guard live
+cases and physical-device behavior remain unverified.

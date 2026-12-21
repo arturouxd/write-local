@@ -93,7 +93,7 @@ def localize(args):
     forms = tool_list_local_forms({"country": country, "limit": 30})
     prompt = (f"Localize this text for {country} {city} {hood}, audience register {register}, tone {tone} "
               f"({'like chatting with a friend' if tone == 'casual' else 'formal content standards'}), writing type {purpose}. "
-              f"Sound from the place, not translated. Use local forms naturally, never force slang. "
+              f"Sound from the place, not translated. Capture context, cultural nuance, idiomatic expressions and specific local terminology where they naturally belong; never force slang or stuff idioms to sound local. "
               f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
               "Return JSON only with keys localized, choices, meaning_preview. choices explain ONLY local words that appear exactly in localized; each choice term must be copied from localized, and its explanation must not claim or quote any phrase that is not in localized. Never attribute wording to local ads, reviewers or sources unless that wording is in localized. If no local word was used, return choices as an empty list. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
@@ -108,6 +108,20 @@ def localize(args):
         raise RuntimeError(f"Groq {e.code}: {e.read().decode()[:250]}")
     result = _anchor_choices(json.loads(out))
     result["check"] = check(result.get("localized", ""), country, register)
+    # v75 capture: enrich the context dimension with the full request
+    # context (place/audience/tone/purpose). Other dimensions come from
+    # checker evidence only -- never from AI self-report.
+    _cap = result["check"].get("capture") or {}
+    if isinstance(_cap.get("context"), dict):
+        _cap["context"] = {
+            "state": "captured",
+            "evidence": [x for x in [
+                f"place {country}" + (f" / {city}" if city else "")
+                + (f" / {hood}" if hood else ""),
+                f"audience register {register}", f"tone {tone}",
+                f"purpose {purpose}" if purpose else ""] if x],
+            "note": "Localized for this place, audience, tone and purpose."}
+        result["check"]["capture"] = _cap
     import re as _re
     _nums = lambda t: sorted(_re.findall(r"\d+(?:[.,]\d+)?", t or ""))
     _neg = lambda t: bool(_re.search(r"\b(no|not|never|cancel\w*|sin|nunca|jamás)\b", (t or "").lower()))

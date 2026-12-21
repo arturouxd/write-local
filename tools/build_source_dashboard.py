@@ -178,6 +178,14 @@ def summarise(registry, queue, evidence, trust):
         "priorities": {
             "pending_sources": states.get("pending", 0),
             "pending_by_country": {c: g["pending"] for c, g in geo.items()},
+            # v76 digestion: pending is a reasoned queue, not a mystery pile.
+            # Reasons come only from the structured pending_reason field;
+            # a pending source without one shows as reason-not-recorded.
+            "pending_by_type": dict(collections.Counter(
+                s.get("type", "?") for s in registry if state_of(s) == "pending")),
+            "pending_by_reason": dict(collections.Counter(
+                (s.get("pending_reason") or "reason-not-recorded")
+                for s in registry if state_of(s) == "pending")),
             "single_source_candidates": sum(1 for c in queue if len(c.get("sources", [])) <= 1),
             "weak_basis_checked": sum(bases.get(b, 0) for b in ("summary", "metadata", "preview", "catalogue", "fragment")),
             "basis_not_recorded": bases.get("not-recorded", 0) + bases.get("unknown", 0),
@@ -281,8 +289,11 @@ def render(summary, registry):
     priorities = (
         f"<section><h2>Research priorities — what we still need to learn</h2><ul>"
         f"<li><b>{pri['pending_sources']} sources pending</b> investigation "
-        f"({esc(', '.join(f'{c} {n}' for c, n in pri['pending_by_country'].items() if n))}) — "
-        "mostly videos awaiting transcript or on-screen capture.</li>"
+        f"({esc(', '.join(f'{c} {n}' for c, n in pri['pending_by_country'].items() if n))}). "
+        f"By type: {esc(', '.join(f'{t} {n}' for t, n in sorted(pri.get('pending_by_type', {}).items(), key=lambda kv: -kv[1])))}. "
+        f"Why still pending: {esc(', '.join(f'{r} {n}' for r, n in sorted(pri.get('pending_by_reason', {}).items(), key=lambda kv: -kv[1])))} — "
+        "pending sources are excluded from extraction and quorum until honestly digested; "
+        "a reason is recorded, never guessed.</li>"
         f"<li><b>{pri['single_source_candidates']} candidate records rest on a single source</b> — "
         "the weakest extraction layer; they need a second independent strand or a reviewer.</li>"
         f"<li><b>{pri['weak_basis_checked']} checked sources were inspected only as summary, "

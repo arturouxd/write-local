@@ -40,3 +40,19 @@ Confidence bar: advertisers confident to use it in bulk.
 Bulk confidence needs: batch localize API, per-place quality evals with native scores,
 risk report per text, brand glossary/voice, consistent terminology, audit trail of local choices,
 rate limits/SLA honesty, pricing only after value proven. Free as long as possible.
+
+## Capture requirement — UNESCO contrast (Arturo, 2026-12-20)
+Arturo provided this disclaimer from a UNESCO 200-languages translation AI
+tool: "The tool may not fully capture the context, cultural nuances,
+idiomatic expressions, or specific terminologies."
+His direction: Write Local specially wants to capture all that. This is a
+design requirement, not marketing copy. Every localized result surfaces
+four checkable dimensions — context (place/audience/tone/purpose),
+cultural nuance (register, cultural risk, conserved local identity),
+idiomatic expressions (kept when natural, never stuffed), specific
+terminology (local term chosen vs generic, with source/trust tier).
+Where evidence does not exist, the tool says insufficient coverage
+honestly. No invented scores or percentages. Reviewers grading texts can
+tag misses [context] [nuance] [idiom] [terminology] so the four
+dimensions improve from native evidence. (Quote as provided by Arturo;
+no other claim about that tool.)

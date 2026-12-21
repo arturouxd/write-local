@@ -6,6 +6,13 @@ Created by **Arturo Gárate**, December 2026 —
 https://github.com/arturouxd/write-local · Code: Apache-2.0 ·
 Data/docs: CC BY 4.0 (credit required, see License & credit below).
 
+**Capture, checkably.** Generic translation tools warn they may not
+capture context, cultural nuances, idiomatic expressions, or specific
+terminologies (UNESCO tool disclaimer, provided by Arturo 2026-12-20).
+Write Local is built to capture exactly those four — and every result
+shows the evidence per dimension, or says insufficient coverage honestly.
+No invented scores. Idioms kept when natural, never stuffed.
+
 Global mission, local proof: conserve cultural lingo at country, region, and neighborhood level, instead of flattening languages into platform boxes. First collection: Spanish, Ecuador first (Suena a Casa).
 
 A checker for customer-facing Spanish. Built Dec 2026.

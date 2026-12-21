@@ -1,7 +1,7 @@
 {
  "exam": "localize-quality-v1",
  "created": "2026-12-15",
- "note": "Tool took exam via hosted /localize. Local reviewers grade own place only: sounds local? publish-ready?",
+ "note": "Local reviewers grade own place only: sounds local? publish-ready? Expanded 2026-12-20 from 6 to 40 texts (10 each Cuenca, Mexico City, Buenos Aires, Sydney); original 6 unchanged. New texts are drafts awaiting native grading — that grading is the evidence, not a claim they are correct.",
  "items": [
   {
    "id": "ec-1",
@@ -20,6 +20,70 @@
    "localized": "Estimado cliente, su cita queda confirmada para mañana a las 9 h."
   },
   {
+   "id": "ec-3",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "informal",
+   "source": "Today's lunch special is soup, chicken and juice. Come hungry, we are next to the market!",
+   "localized": "Hoy el almuerzo es sopa, pollo y jugo. ¡Ven con hambre, veci, estamos junto al mercado!"
+  },
+  {
+   "id": "ec-4",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "informal",
+   "source": "Hi, I'm running a bit late. Wait for me at the corner and we'll take the bus together.",
+   "localized": "Hola, voy un poco tarde. Espérame en la esquina y cogemos el bus juntos."
+  },
+  {
+   "id": "ec-5",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "formal",
+   "source": "We are looking for a salesperson with experience. Send your résumé by Friday.",
+   "localized": "Buscamos vendedor/a con experiencia. Envíe su hoja de vida hasta el viernes."
+  },
+  {
+   "id": "ec-6",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "informal",
+   "source": "This Saturday we are celebrating our neighborhood festival with music and food. Bring your family!",
+   "localized": "Este sábado celebramos la fiesta del barrio con música y comida. ¡Trae a tu familia!"
+  },
+  {
+   "id": "ec-7",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "formal",
+   "source": "We apologize for the delay with your order. It will arrive tomorrow morning.",
+   "localized": "Le pedimos disculpas por la demora con su pedido. Llegará mañana por la mañana."
+  },
+  {
+   "id": "ec-8",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "informal",
+   "source": "This week only: two for one on all jackets. Don't miss it, friend!",
+   "localized": "¡Solo esta semana: dos por uno en todas las chompas! No te lo pierdas, pana."
+  },
+  {
+   "id": "ec-9",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "formal",
+   "source": "We are open Monday to Saturday, 8 to 6. We are two blocks from the park, next to the pharmacy.",
+   "localized": "Atendemos de lunes a sábado, de 8 a 18 h. Estamos a dos cuadras del parque, junto a la farmacia."
+  },
+  {
+   "id": "ec-10",
+   "country": "Ecuador",
+   "city": "Cuenca",
+   "register": "formal",
+   "source": "Neighbors, please do not leave trash on the corner. The truck passes on Tuesdays and Fridays.",
+   "localized": "Vecinos, por favor no dejen la basura en la esquina. El carro recolector pasa los martes y viernes."
+  },
+  {
    "id": "mx-1",
    "country": "Mexico",
    "city": "Mexico City",
@@ -28,12 +92,156 @@
    "localized": "¡Vecino, anímate a probar nuestro pan recién horneado, amigo!"
   },
   {
+   "id": "mx-2",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "formal",
+   "source": "Dear customer, your appointment is confirmed for tomorrow at 9.",
+   "localized": "Estimado cliente, su cita queda confirmada para mañana a las 9 de la mañana."
+  },
+  {
+   "id": "mx-3",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "informal",
+   "source": "Today's lunch special is soup, chicken and juice. Come hungry, we are next to the market!",
+   "localized": "Hoy hay comida corrida: sopa, pollo en salsa verde y agua fresca. ¡Pásele, vecino, estamos junto al mercado!"
+  },
+  {
+   "id": "mx-4",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "informal",
+   "source": "Hi, I'm running a bit late. Wait for me at the corner and we'll take the bus together.",
+   "localized": "Qué onda, voy un poco tarde. Espérame en la esquina y nos vamos juntos en el camión."
+  },
+  {
+   "id": "mx-5",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "formal",
+   "source": "We are looking for a salesperson with experience. Send your résumé by Friday.",
+   "localized": "Solicitamos vendedor(a) con experiencia. Envíe su currículum antes del viernes."
+  },
+  {
+   "id": "mx-6",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "informal",
+   "source": "This Saturday we are celebrating our neighborhood festival with music and food. Bring your family!",
+   "localized": "Este sábado es la fiesta de la colonia, habrá música y antojitos. ¡Trae a toda la familia!"
+  },
+  {
+   "id": "mx-7",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "formal",
+   "source": "We apologize for the delay with your order. It will arrive tomorrow morning.",
+   "localized": "Le pedimos una disculpa por el retraso de su pedido. Llegará mañana en la mañana."
+  },
+  {
+   "id": "mx-8",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "informal",
+   "source": "This week only: two for one on all jackets. Don't miss it, friend!",
+   "localized": "¡Solo esta semana, dos por uno en chamarras! No te lo pierdas, amigo."
+  },
+  {
+   "id": "mx-9",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "formal",
+   "source": "We are open Monday to Saturday, 8 to 6. We are two blocks from the park, next to the pharmacy.",
+   "localized": "Abrimos de lunes a sábado, de 8 a 6. Estamos a dos cuadras del parque, junto a la farmacia."
+  },
+  {
+   "id": "mx-10",
+   "country": "Mexico",
+   "city": "Mexico City",
+   "register": "formal",
+   "source": "Neighbors, please do not leave trash on the corner. The truck passes on Tuesdays and Fridays.",
+   "localized": "Vecinos, por favor no tiren basura en la esquina. El camión pasa martes y viernes, ¡órale!"
+  },
+  {
    "id": "ar-1",
    "country": "Argentina",
    "city": "Buenos Aires",
    "register": "informal",
    "source": "Neighbor, come try our fresh bread today, friend!",
    "localized": "Vecino, vení a probá nuestro pan recién horneado hoy, amigo!"
+  },
+  {
+   "id": "ar-2",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "formal",
+   "source": "Dear customer, your appointment is confirmed for tomorrow at 9.",
+   "localized": "Estimado cliente: su turno queda confirmado para mañana a las 9."
+  },
+  {
+   "id": "ar-3",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "informal",
+   "source": "Today's lunch special is soup, chicken and juice. Come hungry, we are next to the market!",
+   "localized": "Hoy el menú del día es sopa, pollo y jugo. ¡Vení con hambre, estamos al lado del mercado!"
+  },
+  {
+   "id": "ar-4",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "informal",
+   "source": "Hi, I'm running a bit late. Wait for me at the corner and we'll take the bus together.",
+   "localized": "Che, llego un poco tarde. Esperame en la esquina y nos tomamos el bondi juntos."
+  },
+  {
+   "id": "ar-5",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "formal",
+   "source": "We are looking for a salesperson with experience. Send your résumé by Friday.",
+   "localized": "Buscamos vendedor/a con experiencia. Envíe su CV antes del viernes."
+  },
+  {
+   "id": "ar-6",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "informal",
+   "source": "This Saturday we are celebrating our neighborhood festival with music and food. Bring your family!",
+   "localized": "Este sábado festejamos el día del barrio con música y comida. ¡Traé a tu familia!"
+  },
+  {
+   "id": "ar-7",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "formal",
+   "source": "We apologize for the delay with your order. It will arrive tomorrow morning.",
+   "localized": "Le pedimos disculpas por la demora en su pedido. Llegará mañana a la mañana."
+  },
+  {
+   "id": "ar-8",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "informal",
+   "source": "This week only: two for one on all jackets. Don't miss it, friend!",
+   "localized": "¡Solo esta semana: dos por uno en camperas! No te lo pierdas, amigo."
+  },
+  {
+   "id": "ar-9",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "formal",
+   "source": "We are open Monday to Saturday, 8 to 6. We are two blocks from the park, next to the pharmacy.",
+   "localized": "Abrimos de lunes a sábado de 8 a 18. Estamos a dos cuadras de la plaza, al lado de la farmacia."
+  },
+  {
+   "id": "ar-10",
+   "country": "Argentina",
+   "city": "Buenos Aires",
+   "register": "formal",
+   "source": "Neighbors, please do not leave trash on the corner. The truck passes on Tuesdays and Fridays.",
+   "localized": "Vecinos: por favor no dejen basura en la esquina. El camión recolector pasa los martes y viernes, ¿dale?"
   },
   {
    "id": "au-1",
@@ -50,6 +258,71 @@
    "register": "formal",
    "source": "Dear customer, your appointment is confirmed for tomorrow at 9.",
    "localized": "Dear customer, your appointment is confirmed for tomorrow at 9am. No worries if you need to reschedule."
+  },
+  {
+   "id": "au-3",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "informal",
+   "source": "Today's lunch special is soup, chicken and juice. Come hungry, we are next to the market!",
+   "localized": "Today's lunch special is soup, roast chicken and juice. Pop in hungry — we're next to the market!"
+  },
+  {
+   "id": "au-4",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "informal",
+   "source": "Hi, I'm running a bit late. Wait for me at the corner and we'll take the bus together.",
+   "localized": "Hey mate, running a bit late. Wait for me on the corner and we'll grab the bus together."
+  },
+  {
+   "id": "au-5",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "formal",
+   "source": "We are looking for a salesperson with experience. Send your résumé by Friday.",
+   "localized": "We are looking for an experienced salesperson. Please send your CV by Friday."
+  },
+  {
+   "id": "au-6",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "informal",
+   "source": "This Saturday we are celebrating our neighborhood festival with music and food. Bring your family!",
+   "localized": "This Saturday we're having a street party with music and a barbie. Bring the family!"
+  },
+  {
+   "id": "au-7",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "formal",
+   "source": "We apologize for the delay with your order. It will arrive tomorrow morning.",
+   "localized": "We apologise for the delay with your order. It will arrive tomorrow morning."
+  },
+  {
+   "id": "au-8",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "informal",
+   "source": "This week only: two for one on all jackets. Don't miss it, friend!",
+   "localized": "This week only: two for one on all jackets. Don't miss out, mate!"
+  },
+  {
+   "id": "au-9",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "formal",
+   "source": "We are open Monday to Saturday, 8 to 6. We are two blocks from the park, next to the pharmacy.",
+   "localized": "We're open Monday to Saturday, 8am to 6pm. You'll find us two blocks from the park, next to the chemist."
+  },
+  {
+   "id": "au-10",
+   "country": "Australia",
+   "city": "Sydney",
+   "register": "formal",
+   "source": "Neighbors, please do not leave trash on the corner. The truck passes on Tuesdays and Fridays.",
+   "localized": "Residents, please don't leave rubbish on the corner. Collection is on Tuesdays and Fridays, no worries."
   }
- ]
+ ],
+ "expanded": "2026-12-20"
 }

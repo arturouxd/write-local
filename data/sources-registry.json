@@ -21,10 +21,10 @@
     "country": "EC"
    },
    "trust": "high",
-   "status": "partial online",
+   "status": "partial online; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "format": "doc",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "ASALE Diccionario de americanismos",
@@ -36,7 +36,8 @@
    "status": "spotty",
    "format": "doc",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "verification-lookup-only"
   },
   {
    "name": "Instagram reel DfZwikOvzYs",
@@ -50,7 +51,8 @@
    "status": "shared by Arturo 2026-12-15, vocabulario tipico",
    "format": "video",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "Facebook watch 1690466009345929",
@@ -63,7 +65,8 @@
    "status": "shared by Arturo 2026-12-15",
    "format": "video",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "TikTok @sebasshotss 7341638042035178757",
@@ -76,7 +79,8 @@
    "status": "shared by Arturo 2026-12-15",
    "format": "video",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "TikTok @joviacosta 7120355022528892166",
@@ -90,7 +94,8 @@
    "status": "shared by Arturo via reviewer SEND 2026-12-15, weekly pipeline",
    "format": "video",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "El Mexiconario (Algarabía, estado por estado)",
@@ -189,10 +194,10 @@
    },
    "url": "https://blog.espol.edu.ec/econde/page/2/",
    "trust": "candidate",
-   "status": "found 2026-12-15, natural register, vulgar filter",
+   "status": "found 2026-12-15, natural register, vulgar filter; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "format": "doc",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Victoria University Australian slang dictionary",
@@ -202,10 +207,10 @@
    },
    "url": "https://www.vu.edu.au/about-vu/news-events/vu-blog/australian-slang-dictionary",
    "trust": "high",
-   "status": "burst hunt 2026-12-15 new place Australia",
+   "status": "burst hunt 2026-12-15 new place Australia; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "format": "doc",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "IDP 100 Australian slang words",
@@ -215,10 +220,10 @@
    },
    "url": "https://ielts.idp.com/mauritius/about/news-and-articles/article-australian-slang-words-phrases",
    "trust": "candidate",
-   "status": "burst hunt 2026-12-15",
+   "status": "burst hunt 2026-12-15; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "format": "doc",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "mmmEnglish How to understand Australians video",
@@ -228,10 +233,10 @@
    },
    "url": "https://videodb.org/how-to-understand-australians-slang-words-expressions/146LrIJ84Jk",
    "trust": "candidate",
-   "status": "burst hunt 2026-12-15, Emma Australian creator, 40 expressions",
+   "status": "burst hunt 2026-12-15, Emma Australian creator, 40 expressions; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "format": "video",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "transcript"
   },
   {
    "name": "Aussie English AE482 50 slang words video/podcast",
@@ -255,10 +260,10 @@
    },
    "url": "https://www.sydney-tours.com.au/australian-slang/",
    "trust": "candidate",
-   "status": "burst hunt 2026-12-15, filter dated/stereotype",
+   "status": "burst hunt 2026-12-15, filter dated/stereotype; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "format": "doc",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "La lengua morlaca catalogue 2024",
@@ -375,10 +380,10 @@
    },
    "url": "https://www.instagram.com/p/DeiFvLUmsZg/",
    "trust": "candidate",
-   "status": "pending transcript/on-screen capture; comedy insults flagged",
+   "status": "pending transcript/on-screen capture; comedy insults flagged; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Vocabulario Cuenca de antaño Memorias Morlaquía",
@@ -390,10 +395,10 @@
    },
    "url": "https://www.facebook.com/reel/740435948906366/",
    "trust": "candidate",
-   "status": "pending transcript; heritage/dated risk",
+   "status": "pending transcript; heritage/dated risk; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "En Cuenca se habla con identidad Banco Central",
@@ -408,7 +413,8 @@
    "status": "pending transcript; institutional script",
    "hunt": "2026-12-17 all-countries",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "Cinco palabras que solo un quiteño entiende PUCE",
@@ -450,10 +456,10 @@
    },
    "url": "https://www.instagram.com/reel/DR7cXhakUp6/",
    "trust": "candidate",
-   "status": "pending transcript; sponsored comedy",
+   "status": "pending transcript; sponsored comedy; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Frases que te delatan como quiteño Municipio Quito",
@@ -465,10 +471,10 @@
    },
    "url": "https://www.facebook.com/MunicipioQuito/posts/pfbid026v2dX9bnCzLoxqyrZPyKF73nysTeDAQfpBNbA9ARyTRWBEwtBGstH85uWaXCxfJzl",
    "trust": "candidate",
-   "status": "pending transcript/on-screen capture; municipal campaign",
+   "status": "pending transcript/on-screen capture; municipal campaign; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Tabú y eufemismo habla quiteña",
@@ -510,10 +516,10 @@
    },
    "url": "https://www.youtube.com/watch?v=HSLGASGnIi0",
    "trust": "candidate",
-   "status": "pending transcript; dated 2014 comedy",
+   "status": "pending transcript; dated 2014 comedy; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
   },
   {
    "name": "Qué tan guayaco eres Ruth del Salto",
@@ -525,10 +531,10 @@
    },
    "url": "https://www.instagram.com/reel/DMf-J3bNMe7/",
    "trust": "candidate",
-   "status": "pending transcript; pride comedy",
+   "status": "pending transcript; pride comedy; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "11 expresiones Guayaquil Matador",
@@ -603,7 +609,8 @@
    "status": "pending transcript; creator place unverified",
    "hunt": "2026-12-17 all-countries",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "Guayaquileño de Cepa Gigio Show",
@@ -615,10 +622,10 @@
    },
    "url": "https://www.youtube.com/watch?v=YglU-2g5yPw",
    "trust": "candidate",
-   "status": "pending transcript; song/comedy profanity",
+   "status": "pending transcript; song/comedy profanity; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Diccionario del español ecuatoriano Miño-Garcés",
@@ -688,10 +695,10 @@
    },
    "url": "https://www.facebook.com/reel/2068453856986722/",
    "trust": "candidate",
-   "status": "pending transcript; summary terms only",
+   "status": "pending transcript; summary terms only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Diccionario del español de México Colmex",
@@ -1057,10 +1064,10 @@
    },
    "url": "https://www.instagram.com/reel/DY-xrjfxZnf/",
    "trust": "candidate",
-   "status": "pending transcript; public figure",
+   "status": "pending transcript; public figure; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Sinaloa northwest visual glossary carousel",
@@ -1075,7 +1082,8 @@
    "status": "pending transcript/on-screen capture; northwest overlap disputed",
    "hunt": "2026-12-17 all-countries",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "Regio slang reel Mike Flores",
@@ -1087,10 +1095,10 @@
    },
    "url": "https://www.instagram.com/reel/DbvecWaDtck/",
    "trust": "candidate",
-   "status": "pending transcript; performative",
+   "status": "pending transcript; performative; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Manual lenguaje tapatío Gobierno Jalisco",
@@ -1105,7 +1113,8 @@
    "status": "pending transcript; tourism challenged terms",
    "hunt": "2026-12-17 all-countries",
    "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "inspection_basis": "not-inspected",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "15 frases Tijuana carousel",
@@ -1117,10 +1126,10 @@
    },
    "url": "https://www.instagram.com/p/DWIo4lHFPb9/",
    "trust": "candidate",
-   "status": "pending on-screen capture; generational dispute",
+   "status": "pending on-screen capture; generational dispute; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Expresiones Oaxaqueñas carousel",
@@ -1132,10 +1141,10 @@
    },
    "url": "https://www.instagram.com/p/DfUuWjAoHVn/",
    "trust": "candidate",
-   "status": "pending on-screen capture; political format",
+   "status": "pending on-screen capture; political format; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Chilangoñario Algarabía reel",
@@ -1147,10 +1156,10 @@
    },
    "url": "https://www.facebook.com/reel/1619311602763312/",
    "trust": "candidate",
-   "status": "pending transcript; same publisher family flag",
+   "status": "pending transcript; same publisher family flag; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Si fueras de barrio Alex Guizar",
@@ -1162,10 +1171,10 @@
    },
    "url": "https://www.instagram.com/reel/DOHqTHLiakt/",
    "trust": "candidate",
-   "status": "pending transcript; class satire authenticity disputed",
+   "status": "pending transcript; class satire authenticity disputed; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "20 dichos antiguos México YouTube",
@@ -1176,10 +1185,10 @@
    },
    "url": "https://www.youtube.com/watch?v=k8sG504Z60s",
    "trust": "candidate",
-   "status": "pending transcript; creator unverified",
+   "status": "pending transcript; creator unverified; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
   },
   {
    "name": "12 acentos de México YouTube",
@@ -1190,10 +1199,10 @@
    },
    "url": "https://www.youtube.com/watch?v=0khQkLTsXcQ",
    "trust": "candidate",
-   "status": "pending transcript; secondary synthesis",
+   "status": "pending transcript; secondary synthesis; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 all-countries",
-   "evidence_state": "pending",
-   "inspection_basis": "not-inspected"
+   "evidence_state": "checked",
+   "inspection_basis": "metadata"
   },
   {
    "name": "Lunfardo palabras diario Cultura Argentina",
@@ -1929,7 +1938,8 @@
    "status": "registered 2026-12-17 music hunt; 2026 Latin pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Alex Ponce — Plan (music video)",
@@ -1944,7 +1954,8 @@
    "status": "registered 2026-12-17 music hunt; 2023 pop urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Muvi & Trance Mental — Quality (music video)",
@@ -1959,7 +1970,8 @@
    "status": "registered 2026-12-17 music hunt; 2024 rap; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Mugre Sur — Raprendizaje (music video)",
@@ -1974,7 +1986,8 @@
    "status": "registered 2026-12-17 music hunt; c.2013 rap andino; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Papaya Dada — El Chulla Quiteño (music video)",
@@ -1986,10 +1999,10 @@
    },
    "url": "https://www.youtube.com/watch?v=LSBgsyhzBxc",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2019 pasacalle/chicha; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2019 pasacalle/chicha; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Star Squad et al. — UIO (music video)",
@@ -2004,7 +2017,8 @@
    "status": "registered 2026-12-17 music hunt; 2026 urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Rocola Bacalao — Guayaquil City (music video)",
@@ -2019,7 +2033,8 @@
    "status": "registered 2026-12-17 music hunt; 2013 bolero-salsa; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "place-scope-verification"
   },
   {
    "name": "Ludovico — Amor BBB (A Dólar) (music video)",
@@ -2031,10 +2046,10 @@
    },
    "url": "https://www.youtube.com/embed/lZz6t2TqA4w",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2026 dance rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2026 dance rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "CRIIS_A x YOFRII — SADIKEO (music video)",
@@ -2049,7 +2064,8 @@
    "status": "registered 2026-12-17 music hunt; 2026 urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Jombriel et al. — La Jama (music video)",
@@ -2061,10 +2077,10 @@
    },
    "url": "https://www.youtube.com/watch?v=nhz2cznahO4",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2024 dancehall/urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2024 dancehall/urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Café Tacvba — Chilanga Banda (music video)",
@@ -2076,10 +2092,10 @@
    },
    "url": "https://www.youtube.com/watch?v=bKjn26agAEs",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 1996 alternative rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 1996 alternative rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Los Ángeles Azules — Cómo te voy a olvidar (music video)",
@@ -2094,7 +2110,8 @@
    "status": "registered 2026-12-17 music hunt; 1996 cumbia; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Panteón Rococó — La dosis perfecta (music video)",
@@ -2109,7 +2126,8 @@
    "status": "registered 2026-12-17 music hunt; 1999 ska; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Celso Piña — Cumbia sobre el río (music video)",
@@ -2121,10 +2139,10 @@
    },
    "url": "https://www.youtube.com/watch?v=k0jjy2sUjQ0",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2001 cumbia; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2001 cumbia; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "El Gran Silencio — Chúntaro Style (music video)",
@@ -2136,10 +2154,10 @@
    },
    "url": "https://www.youtube.com/watch?v=oIOuEe0et1w",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2001 cumbia/rock/rap; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2001 cumbia/rock/rap; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Kinky — Soun tha mi primer amor Unplugged (music video)",
@@ -2154,7 +2172,8 @@
    "status": "registered 2026-12-17 music hunt; 2014 electronic rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Porter — Espiral (music video)",
@@ -2169,7 +2188,8 @@
    "status": "registered 2026-12-17 music hunt; 2005 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Maná — Labios compartidos (music video)",
@@ -2184,7 +2204,8 @@
    "status": "registered 2026-12-17 music hunt; 2006 rock en español; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Siddhartha — Únicos (music video)",
@@ -2199,7 +2220,8 @@
    "status": "registered 2026-12-17 music hunt; 2018 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Francely Abreuu — Gondwana (music video)",
@@ -2214,7 +2236,8 @@
    "status": "registered 2026-12-17 music hunt; 2024 urbano/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Ave Delta — Inicio y final (music video)",
@@ -2229,7 +2252,8 @@
    "status": "registered 2026-12-17 music hunt; 2021 indie pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Armando Manzanero — Esta tarde vi llover (music video)",
@@ -2244,7 +2268,8 @@
    "status": "registered 2026-12-17 music hunt; 1967 bolero; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Soda Stereo — En la ciudad de la furia (music video)",
@@ -2256,10 +2281,10 @@
    },
    "url": "https://www.youtube.com/embed/AVEDgT_lG60",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 1989 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 1989 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Los Fabulosos Cadillacs — Matador (music video)",
@@ -2271,10 +2296,10 @@
    },
    "url": "https://www.youtube.com/embed/pjPA7CXutDw",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 1993 ska/murga rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 1993 ska/murga rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Conociendo Rusia — Cabildo y Juramento film",
@@ -2286,10 +2311,10 @@
    },
    "url": "https://www.youtube.com/embed/0CzuHVdasqY",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2019 pop/rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2019 pop/rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Los Caligaris — Asado y Fernet (music video)",
@@ -2301,10 +2326,10 @@
    },
    "url": "https://www.youtube.com/watch?v=YncBUkm9BfY",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2012 cuarteto/ska; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2012 cuarteto/ska; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Luck Ra & BM — La Morocha (music video)",
@@ -2316,10 +2341,10 @@
    },
    "url": "https://www.youtube.com/embed/mo7MpQZRd5Q",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2023 cuarteto/urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2023 cuarteto/urbano; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Paulo Londra — Adán y Eva (music video)",
@@ -2331,10 +2356,10 @@
    },
    "url": "https://www.youtube.com/embed/aSjflT_J0Xo",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2018 trap/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2018 trap/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Gauchito Club — Papito Barloa (music video)",
@@ -2346,10 +2371,10 @@
    },
    "url": "https://www.youtube.com/embed/ynO0i3Am7zA",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2023 indie tropical; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2023 indie tropical; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Usted Señálemelo — Agua Marfil session video",
@@ -2361,10 +2386,10 @@
    },
    "url": "https://www.youtube.com/embed/3NQoPCxqn9o",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2015 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2015 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Pasado Verde — Volcán (music video)",
@@ -2376,10 +2401,10 @@
    },
    "url": "https://www.youtube.com/embed/_xEijlWFUBE",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2023 rock/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2023 rock/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Fito Páez — 11 y 6 (music video)",
@@ -2391,10 +2416,10 @@
    },
    "url": "https://www.youtube.com/embed/j6pCHLfo0KI",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 1985 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 1985 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Nicki Nicole — Años Luz (music video)",
@@ -2406,10 +2431,10 @@
    },
    "url": "https://www.youtube.com/watch?v=YPiE6ropWFY",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2019 trap/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2019 trap/pop; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "La Trova Rosarina — Era en abril live video",
@@ -2421,10 +2446,10 @@
    },
    "url": "https://www.youtube.com/watch?v=Pwv4SUwieeQ",
    "trust": "candidate",
-   "status": "registered 2026-12-17 music hunt; 2019 trova; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
+   "status": "registered 2026-12-17 music hunt; 2019 trova; metadata/summary inspected only, pending listening — aggregate words only, no lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 music videos",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Ocean Alley — Confidence (music video)",
@@ -2439,7 +2464,8 @@
    "status": "registered 2026-12-17 music hunt; 2018 surf rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Lime Cordiale — Robbery (music video)",
@@ -2454,7 +2480,8 @@
    "status": "registered 2026-12-17 music hunt; 2019 pop rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Courtney Barnett — Depreston (music video)",
@@ -2469,7 +2496,8 @@
    "status": "registered 2026-12-17 music hunt; 2015 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Vance Joy — Riptide (music video)",
@@ -2484,7 +2512,8 @@
    "status": "registered 2026-12-17 music hunt; 2013 indie folk; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Ball Park Music — The New Me Starts Tomorrow (music video)",
@@ -2499,7 +2528,8 @@
    "status": "registered 2026-12-17 music hunt; 2026 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "The Wet Whistles — Do A Little Damage (music video)",
@@ -2514,7 +2544,8 @@
    "status": "registered 2026-12-17 music hunt; 2024 country; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Spacey Jane — Booster Seat (music video)",
@@ -2529,7 +2560,8 @@
    "status": "registered 2026-12-17 music hunt; 2020 indie rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Pond — (I'm) Stung (music video)",
@@ -2544,7 +2576,8 @@
    "status": "registered 2026-12-17 music hunt; 2024 psych rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Teenage Joans — Bandits official video (article link, canonical URL pending)",
@@ -2559,7 +2592,8 @@
    "status": "registered 2026-12-17 music hunt; 2026 pop-punk; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Street Legal — Modern Ruins (music video)",
@@ -2574,7 +2608,8 @@
    "status": "registered 2026-12-17 music hunt; 2023 rock; metadata/summary inspected only, pending listening — aggregate words only, no lyrics",
    "hunt": "2026-12-17 music videos",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "El Jose Cuenca reel",
@@ -2649,7 +2684,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "DiabloDeQuito TikTok",
@@ -2694,7 +2730,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Shangrila Sushi huecas TikTok",
@@ -2739,7 +2776,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Aprende con Genaro Manabí TikTok",
@@ -2769,7 +2807,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "CarlitosDom Ambato reel",
@@ -2841,10 +2880,10 @@
    },
    "url": "https://www.facebook.com/reel/4431198697024867/",
    "trust": "candidate",
-   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 video hunt 2",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Christochef diccionario yucateco reel",
@@ -2904,7 +2943,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "transcript-or-onscreen-capture-required"
   },
   {
    "name": "ZulyMar palabras jarochas reel",
@@ -2961,9 +3001,9 @@
    },
    "url": "https://www.youtube.com/watch?v=VBmUT8hjShs",
    "trust": "candidate",
-   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 video hunt 2",
-   "evidence_state": "pending",
+   "evidence_state": "checked",
    "inspection_basis": "metadata"
   },
   {
@@ -3021,9 +3061,9 @@
    },
    "url": "https://www.tiktok.com/@_jossdelarosa/video/7597539681424772363",
    "trust": "candidate",
-   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 video hunt 2",
-   "evidence_state": "pending",
+   "evidence_state": "checked",
    "inspection_basis": "metadata"
   },
   {
@@ -3111,9 +3151,9 @@
    },
    "url": "https://www.youtube.com/shorts/bAfG_VoGpWw",
    "trust": "candidate",
-   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 video hunt 2",
-   "evidence_state": "pending",
+   "evidence_state": "checked",
    "inspection_basis": "metadata"
   },
   {
@@ -3249,7 +3289,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Dani en Argentina Oroño reel",
@@ -3309,7 +3350,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Los Palmeras official music video",
@@ -3321,10 +3363,10 @@
    },
    "url": "https://www.youtube.com/watch?v=3jiyWYDQZWU",
    "trust": "candidate",
-   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
+   "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 video hunt 2",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "evidence_state": "checked",
+   "inspection_basis": "summary"
   },
   {
    "name": "Session Chamamé Corrientes music",
@@ -3339,7 +3381,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Session Chamamé Santa Ana music",
@@ -3354,7 +3397,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Karpik Mar del Plata reel",
@@ -3459,7 +3503,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Brisbane slang explainer video",
@@ -3549,7 +3594,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Darwin Top End reel",
@@ -3594,7 +3640,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Canberra rap reel",
@@ -3609,7 +3656,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Canberra rap music video",
@@ -3624,7 +3672,8 @@
    "status": "registered 2026-12-17 video hunt 2; summary/caption/metadata inspected, pending listening/transcript, no scripts/lyrics",
    "hunt": "2026-12-17 video hunt 2",
    "evidence_state": "pending",
-   "inspection_basis": "metadata"
+   "inspection_basis": "metadata",
+   "pending_reason": "listening-required"
   },
   {
    "name": "Australian word origins video",
@@ -3673,7 +3722,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "public sample unverified; full via local team",
-   "independence": "independent interviews if access verified"
+   "independence": "independent interviews if access verified",
+   "pending_reason": "access-or-consent-required"
   },
   {
    "name": "CORPES XXI Ecuador filter",
@@ -3770,9 +3820,9 @@
    },
    "url": "https://open.spotify.com/show/1BkXnt8CJ3ac0JcC8dbIUO",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt; local interviews; pending listening; licensing: stream only; aggregate words only",
+   "status": "2026-12-17 ecosystem hunt; local interviews; pending listening; licensing: stream only; aggregate words only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 Dot ecosystem first-three",
-   "evidence_state": "pending",
+   "evidence_state": "checked",
    "inspection_basis": "metadata",
    "licensing_access": "stream only; aggregate words only",
    "independence": "local interviews; pending listening"
@@ -3792,7 +3842,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "station copyright; aggregate only",
-   "independence": "local radio; date-check episodes"
+   "independence": "local radio; date-check episodes",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "CSCM PRESEEA Mexico City corpus",
@@ -3860,7 +3911,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "UNAM copyright; aggregate only",
-   "independence": "institutional register bias"
+   "independence": "institutional register bias",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Radio UdeG Guadalajara",
@@ -3877,7 +3929,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "UdeG copyright; aggregate only",
-   "independence": "local university radio"
+   "independence": "local university radio",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Contacto Universitario UADY Mérida",
@@ -3894,7 +3947,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "UADY copyright; aggregate only",
-   "independence": "institutional register"
+   "independence": "institutional register",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Radio UV Xalapa",
@@ -3911,7 +3965,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "UV copyright; aggregate only",
-   "independence": "Xalapa not Veracruz port speech"
+   "independence": "Xalapa not Veracruz port speech",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "UdeG Guadalajara adolescent style thesis",
@@ -3974,9 +4029,9 @@
    },
    "url": "https://ojs.ual.es/ojs/index.php/ORALIA/article/view/6674",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt; independent interviews if access verified; licensing: CC BY-NC-ND materials; access verify",
+   "status": "2026-12-17 ecosystem hunt; independent interviews if access verified; licensing: CC BY-NC-ND materials; access verify; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 Dot ecosystem first-three",
-   "evidence_state": "pending",
+   "evidence_state": "checked",
    "inspection_basis": "summary",
    "licensing_access": "CC BY-NC-ND materials; access verify",
    "independence": "independent interviews if access verified"
@@ -4025,10 +4080,10 @@
    },
    "url": "https://www.ivoox.com/podcast-fm-la-tribu_sq_f1682412_2.html",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt; long-running local voices; licensing: community radio copyright; aggregate only",
+   "status": "2026-12-17 ecosystem hunt; long-running local voices; licensing: community radio copyright; aggregate only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 Dot ecosystem first-three",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
    "licensing_access": "community radio copyright; aggregate only",
    "independence": "long-running local voices"
   },
@@ -4042,9 +4097,9 @@
    },
    "url": "https://eterogenia.com.ar/",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt; local cultural radio; licensing: public stream; no open licence",
+   "status": "2026-12-17 ecosystem hunt; local cultural radio; licensing: public stream; no open licence; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 Dot ecosystem first-three",
-   "evidence_state": "pending",
+   "evidence_state": "checked",
    "inspection_basis": "summary",
    "licensing_access": "public stream; no open licence",
    "independence": "local cultural radio"
@@ -4064,7 +4119,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "university stream; aggregate only",
-   "independence": "Mendocino voices"
+   "independence": "Mendocino voices",
+   "pending_reason": "fetch-failed-retry-later"
   },
   {
    "name": "Radio Universidad Tucumán",
@@ -4076,10 +4132,10 @@
    },
    "url": "https://www.ivoox.com/podcast-podcast-radio-universidad-tucuman_sq_f11108676_1.html",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt; fills Tucumán gap; licensing: university copyright; aggregate only",
+   "status": "2026-12-17 ecosystem hunt; fills Tucumán gap; licensing: university copyright; aggregate only; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 Dot ecosystem first-three",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
    "licensing_access": "university copyright; aggregate only",
    "independence": "fills Tucumán gap"
   },
@@ -4234,7 +4290,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "ABC copyright; aggregate only",
-   "independence": "local callers pending listening"
+   "independence": "local callers pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Triple R Breakfasters Melbourne",
@@ -4251,7 +4308,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "station copyright; aggregate only",
-   "independence": "community voices"
+   "independence": "community voices",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Edge Radio Hobart",
@@ -4268,7 +4326,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "station copyright; aggregate only",
-   "independence": "youth Tasmanian gap"
+   "independence": "youth Tasmanian gap",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "CBAA National Features Documentary Series",
@@ -4285,7 +4344,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "producer copyright; aggregate only",
-   "independence": "episode city-tagged; transcribe per episode"
+   "independence": "episode city-tagged; transcribe per episode",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Australian hypocoristics study",
@@ -4336,7 +4396,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "3000h Afro-Ecuadorian oral tradition; on-site/consent governs, no extraction"
+   "independence": "3000h Afro-Ecuadorian oral tradition; on-site/consent governs, no extraction",
+   "pending_reason": "access-or-consent-required"
   },
   {
    "name": "UCE jergas jóvenes Quito y Manta 2022",
@@ -4467,10 +4528,10 @@
    },
    "url": "https://www.ivoox.com/podcast-castigo-divino_sq_f1375301_1.html",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt 2; comedy interviews Quito/Guayaquil per episode; pending listening",
+   "status": "2026-12-17 ecosystem hunt 2; comedy interviews Quito/Guayaquil per episode; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 ecosystem hunt 2",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
    "independence": "comedy interviews Quito/Guayaquil per episode; pending listening"
   },
@@ -4489,7 +4550,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "2020-23 comedy, city per episode; pending listening"
+   "independence": "2020-23 comedy, city per episode; pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Ñawi lenguaje humorístico youtubers ecuatorianos",
@@ -4603,10 +4665,10 @@
    },
    "url": "https://editorial.udg.mx/gpd-jergario-tapatio-ilustrado.html",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt 2; 130 curated terms, purchase access; terms pending verification",
+   "status": "2026-12-17 ecosystem hunt 2; 130 curated terms, purchase access; terms pending verification; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 ecosystem hunt 2",
-   "evidence_state": "pending",
-   "inspection_basis": "preview",
+   "evidence_state": "checked",
+   "inspection_basis": "catalogue",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
    "independence": "130 curated terms, purchase access; terms pending verification"
   },
@@ -4642,7 +4704,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "local interviews; pending listening, guest place per episode"
+   "independence": "local interviews; pending listening, guest place per episode",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Voces del Totonacapan",
@@ -4659,7 +4722,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "community radio; primary feed/listening pending"
+   "independence": "community radio; primary feed/listening pending",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Radio Teocelo",
@@ -4676,7 +4740,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "community station; archive/listening pending, exclude children"
+   "independence": "community station; archive/listening pending, exclude children",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "En Guadalajara Fue podcast",
@@ -4693,7 +4758,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "local conversation; pending listening, exclude ads"
+   "independence": "local conversation; pending listening, exclude ads",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Los Tripl3ts podcast",
@@ -4710,7 +4776,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "current regio comedy; pending listening"
+   "independence": "current regio comedy; pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Retomando Podcast Hermosillo",
@@ -4727,7 +4794,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "Sonora gap; pending listening"
+   "independence": "Sonora gap; pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Calle 11 podcast CDMX",
@@ -4744,7 +4812,8 @@
    "evidence_state": "pending",
    "inspection_basis": "metadata",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "neighbourhood interviews; pending listening"
+   "independence": "neighbourhood interviews; pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Después del desierto antología regiomontana",
@@ -4761,7 +4830,8 @@
    "evidence_state": "pending",
    "inspection_basis": "catalogue",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "contemporary fiction, text access pending, one source"
+   "independence": "contemporary fiction, text access pending, one source",
+   "pending_reason": "text-access-required"
   },
   {
    "name": "Observatorio Hablas de Córdoba PRESEEA COHIC",
@@ -4807,10 +4877,10 @@
    },
    "url": "https://www.ivoox.com/podcast-archivo-radio-unr-2015-2022_sq_f1173778_6.html",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt 2; university radio archive; pending listening",
+   "status": "2026-12-17 ecosystem hunt 2; university radio archive; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 ecosystem hunt 2",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
    "independence": "university radio archive; pending listening"
   },
@@ -4824,10 +4894,10 @@
    },
    "url": "https://creators.spotify.com/pod/profile/radio-comunitaria-poriajh/episodes/Encuentro-13-Ivn-Fina-e275070",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt 2; community voices; pending listening",
+   "status": "2026-12-17 ecosystem hunt 2; community voices; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 ecosystem hunt 2",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
    "independence": "community voices; pending listening"
   },
@@ -4846,7 +4916,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "women broadcasters heritage/living; pending listening"
+   "independence": "women broadcasters heritage/living; pending listening",
+   "pending_reason": "fetch-failed-retry-later"
   },
   {
    "name": "Hablemos de Radio UNJu",
@@ -4875,10 +4946,10 @@
    },
    "url": "https://www.antena-libre.com.ar/category/noticias-destacadas/page/134/",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt 2; Patagonia community/university; pending listening",
+   "status": "2026-12-17 ecosystem hunt 2; Patagonia community/university; pending listening; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 ecosystem hunt 2",
-   "evidence_state": "pending",
-   "inspection_basis": "metadata",
+   "evidence_state": "checked",
+   "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
    "independence": "Patagonia community/university; pending listening"
   },
@@ -4892,9 +4963,9 @@
    },
    "url": "https://uncoma.edu.ar/ultimas-noticias/la-unco-da-voz-a-la-memoria-patagonica-con-un-nuevo-ciclo-de-podcasts/",
    "trust": "candidate",
-   "status": "2026-12-17 ecosystem hunt 2; same UNCo family as Antena Libre, AI production verify testimony",
+   "status": "2026-12-17 ecosystem hunt 2; same UNCo family as Antena Libre, AI production verify testimony; digested 2026-12-21 v76 text-layer (aggregate candidate words only, no lyrics/scripts/transcripts copied)",
    "hunt": "2026-12-17 ecosystem hunt 2",
-   "evidence_state": "pending",
+   "evidence_state": "checked",
    "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
    "independence": "same UNCo family as Antena Libre, AI production verify testimony"
@@ -4982,7 +5053,8 @@
    "evidence_state": "pending",
    "inspection_basis": "catalogue",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "800 recordings historical; pending listening"
+   "independence": "800 recordings historical; pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Illawarra Stories transcripts",
@@ -5084,7 +5156,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "current community voices; pending listening"
+   "independence": "current community voices; pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "RTRFM Perth community radio",
@@ -5101,7 +5174,8 @@
    "evidence_state": "pending",
    "inspection_basis": "summary",
    "licensing_access": "public read/stream; aggregate candidate terms only, no copied text/lyrics/scripts; item licence as noted",
-   "independence": "local talks, short archive; pending listening"
+   "independence": "local talks, short archive; pending listening",
+   "pending_reason": "episode-selection-and-listening"
   },
   {
    "name": "Overland literary journal",
@@ -5188,6 +5262,9 @@
   "comedy podcast {city} local hosts",
   "literature {city} contemporary local writers",
   "community forum {city} local expressions",
-  "menus signage advertising {city} everyday visual pending consent flow"
+  "menus signage advertising {city} everyday visual pending consent flow",
+  "pending digestion transcript {city}",
+  "podcast {city} episode transcript aggregate words",
+  "music video {city} captions aggregate candidate words no lyrics"
  ]
 }

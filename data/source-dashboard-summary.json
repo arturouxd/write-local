@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-21",
  "maturity": {
   "discovery_sources_registered": 335,
-  "investigation_checked": 205,
-  "investigation_pending": 130,
+  "investigation_checked": 261,
+  "investigation_pending": 74,
   "investigation_excluded": 0,
   "investigation_unknown_state": 0,
   "inspection_basis_of_checked": {
    "not-recorded": 78,
+   "summary": 148,
    "fragment": 1,
-   "transcript": 8,
-   "catalogue": 3,
-   "summary": 101,
-   "metadata": 12,
+   "transcript": 9,
+   "catalogue": 4,
+   "metadata": 19,
    "preview": 2
   },
-  "extraction_candidate_records": 325,
-  "extraction_unique_term_place": 325,
+  "extraction_candidate_records": 438,
+  "extraction_unique_term_place": 438,
   "corroboration_expressions": 2,
   "corroboration_detail": [
    "manso (AR/Mendoza)",
@@ -36,12 +36,12 @@
   "AR": {
    "name": "Argentina",
    "sources": 77,
-   "checked": 49,
-   "pending": 28,
+   "checked": 70,
+   "pending": 7,
    "excluded": 0,
-   "candidate_records": 69,
+   "candidate_records": 91,
    "music_videos": 17,
-   "music_videos_checked": 0,
+   "music_videos_checked": 13,
    "corroborated": [
     "manso",
     "pandito"
@@ -55,9 +55,9 @@
     },
     "Buenos Aires": {
      "sources": 20,
-     "checked": 15,
-     "pending": 5,
-     "candidates": 33
+     "checked": 20,
+     "pending": 0,
+     "candidates": 41
     },
     "Corrientes": {
      "sources": 1,
@@ -67,15 +67,15 @@
     },
     "Córdoba": {
      "sources": 13,
-     "checked": 9,
-     "pending": 4,
-     "candidates": 10
+     "checked": 13,
+     "pending": 0,
+     "candidates": 14
     },
     "General Roca": {
      "sources": 2,
-     "checked": 0,
-     "pending": 2,
-     "candidates": 0
+     "checked": 2,
+     "pending": 0,
+     "candidates": 1
     },
     "La Plata": {
      "sources": 1,
@@ -91,15 +91,15 @@
     },
     "Mendoza": {
      "sources": 13,
-     "checked": 9,
-     "pending": 4,
-     "candidates": 10
+     "checked": 12,
+     "pending": 1,
+     "candidates": 16
     },
     "Rosario": {
      "sources": 10,
-     "checked": 5,
-     "pending": 5,
-     "candidates": 8
+     "checked": 10,
+     "pending": 0,
+     "candidates": 10
     },
     "Salta": {
      "sources": 3,
@@ -121,8 +121,8 @@
     },
     "San Miguel de Tucumán": {
      "sources": 2,
-     "checked": 1,
-     "pending": 1,
+     "checked": 2,
+     "pending": 0,
      "candidates": 1
     },
     "San Salvador de Jujuy": {
@@ -139,28 +139,28 @@
     },
     "Santa Fe": {
      "sources": 2,
-     "checked": 0,
-     "pending": 2,
-     "candidates": 1
+     "checked": 1,
+     "pending": 1,
+     "candidates": 2
     }
    }
   },
   "AU": {
    "name": "Australia",
    "sources": 80,
-   "checked": 54,
-   "pending": 26,
+   "checked": 58,
+   "pending": 22,
    "excluded": 0,
-   "candidate_records": 103,
+   "candidate_records": 141,
    "music_videos": 15,
    "music_videos_checked": 0,
    "corroborated": [],
    "cities": {
     "(city not specified)": {
      "sources": 19,
-     "checked": 15,
-     "pending": 4,
-     "candidates": 45
+     "checked": 18,
+     "pending": 1,
+     "candidates": 81
     },
     "Adelaide": {
      "sources": 5,
@@ -208,7 +208,7 @@
      "sources": 16,
      "checked": 12,
      "pending": 4,
-     "candidates": 22
+     "candidates": 23
     },
     "Newcastle": {
      "sources": 1,
@@ -230,9 +230,9 @@
     },
     "Sydney": {
      "sources": 13,
-     "checked": 9,
-     "pending": 4,
-     "candidates": 10
+     "checked": 10,
+     "pending": 3,
+     "candidates": 11
     },
     "Wollongong": {
      "sources": 1,
@@ -245,19 +245,19 @@
   "EC": {
    "name": "Ecuador",
    "sources": 89,
-   "checked": 51,
-   "pending": 38,
+   "checked": 67,
+   "pending": 22,
    "excluded": 0,
-   "candidate_records": 64,
+   "candidate_records": 90,
    "music_videos": 16,
-   "music_videos_checked": 0,
+   "music_videos_checked": 5,
    "corroborated": [],
    "cities": {
     "(city not specified)": {
      "sources": 8,
-     "checked": 4,
-     "pending": 4,
-     "candidates": 3
+     "checked": 5,
+     "pending": 3,
+     "candidates": 5
     },
     "Ambato": {
      "sources": 3,
@@ -267,21 +267,21 @@
     },
     "Cuenca": {
      "sources": 27,
-     "checked": 15,
-     "pending": 12,
-     "candidates": 13
+     "checked": 19,
+     "pending": 8,
+     "candidates": 21
     },
     "Esmeraldas": {
      "sources": 3,
-     "checked": 0,
-     "pending": 3,
-     "candidates": 1
+     "checked": 1,
+     "pending": 2,
+     "candidates": 3
     },
     "Guayaquil": {
      "sources": 18,
-     "checked": 11,
-     "pending": 7,
-     "candidates": 16
+     "checked": 15,
+     "pending": 3,
+     "candidates": 25
     },
     "Loja": {
      "sources": 3,
@@ -291,8 +291,8 @@
     },
     "Machala": {
      "sources": 1,
-     "checked": 0,
-     "pending": 1,
+     "checked": 1,
+     "pending": 0,
      "candidates": 0
     },
     "Manabí": {
@@ -309,9 +309,9 @@
     },
     "Quito": {
      "sources": 20,
-     "checked": 9,
-     "pending": 11,
-     "candidates": 23
+     "checked": 14,
+     "pending": 6,
+     "candidates": 28
     },
     "Riobamba": {
      "sources": 2,
@@ -324,18 +324,18 @@
   "MX": {
    "name": "Mexico",
    "sources": 91,
-   "checked": 51,
-   "pending": 40,
+   "checked": 66,
+   "pending": 25,
    "excluded": 0,
-   "candidate_records": 89,
+   "candidate_records": 116,
    "music_videos": 13,
-   "music_videos_checked": 0,
+   "music_videos_checked": 4,
    "corroborated": [],
    "cities": {
     "(city not specified)": {
      "sources": 11,
-     "checked": 8,
-     "pending": 3,
+     "checked": 10,
+     "pending": 1,
      "candidates": 14
     },
     "Baja California": {
@@ -352,15 +352,15 @@
     },
     "Culiacán": {
      "sources": 1,
-     "checked": 0,
-     "pending": 1,
-     "candidates": 1
+     "checked": 1,
+     "pending": 0,
+     "candidates": 4
     },
     "Guadalajara": {
      "sources": 15,
-     "checked": 8,
-     "pending": 7,
-     "candidates": 10
+     "checked": 9,
+     "pending": 6,
+     "candidates": 15
     },
     "Hermosillo": {
      "sources": 1,
@@ -376,15 +376,15 @@
     },
     "Mexico City": {
      "sources": 13,
-     "checked": 5,
-     "pending": 8,
-     "candidates": 13
+     "checked": 9,
+     "pending": 4,
+     "candidates": 22
     },
     "Monterrey": {
      "sources": 14,
-     "checked": 7,
-     "pending": 7,
-     "candidates": 16
+     "checked": 11,
+     "pending": 3,
+     "candidates": 21
     },
     "Mérida": {
      "sources": 6,
@@ -394,9 +394,9 @@
     },
     "Oaxaca": {
      "sources": 3,
-     "checked": 1,
-     "pending": 2,
-     "candidates": 2
+     "checked": 2,
+     "pending": 1,
+     "candidates": 3
     },
     "Papantla": {
      "sources": 1,
@@ -430,15 +430,15 @@
     },
     "Tijuana": {
      "sources": 3,
-     "checked": 2,
-     "pending": 1,
-     "candidates": 4
+     "checked": 3,
+     "pending": 0,
+     "candidates": 7
     },
     "Veracruz": {
      "sources": 6,
-     "checked": 5,
-     "pending": 1,
-     "candidates": 6
+     "checked": 6,
+     "pending": 0,
+     "candidates": 7
     },
     "Xalapa": {
      "sources": 1,
@@ -456,30 +456,51 @@
   }
  },
  "priorities": {
-  "pending_sources": 130,
+  "pending_sources": 74,
   "pending_by_country": {
-   "AR": 28,
-   "AU": 26,
-   "EC": 38,
-   "MX": 40
+   "AR": 7,
+   "AU": 22,
+   "EC": 22,
+   "MX": 25
   },
-  "single_source_candidates": 252,
-  "weak_basis_checked": 119,
+  "pending_by_type": {
+   "reference": 1,
+   "living-video": 8,
+   "living": 1,
+   "living-music-video": 39,
+   "linguistic-corpus": 1,
+   "living-radio-podcast": 20,
+   "oral-archive": 2,
+   "literature": 1,
+   "living-oral-history": 1
+  },
+  "pending_by_reason": {
+   "verification-lookup-only": 1,
+   "transcript-or-onscreen-capture-required": 9,
+   "listening-required": 38,
+   "place-scope-verification": 1,
+   "access-or-consent-required": 2,
+   "episode-selection-and-listening": 20,
+   "fetch-failed-retry-later": 2,
+   "text-access-required": 1
+  },
+  "single_source_candidates": 365,
+  "weak_basis_checked": 174,
   "basis_not_recorded": 78,
   "disagreement_flagged_sources": 7,
   "excluded_sources": 0,
   "neighbourhood_coverage": "not yet recorded"
  },
  "sources": 335,
- "checked": 205,
- "pending": 130,
- "queue": 325,
+ "checked": 261,
+ "pending": 74,
+ "queue": 438,
  "quorum_words": 47,
  "queue_by_country": {
-  "AR": 69,
-  "AU": 103,
-  "EC": 64,
-  "MX": 89
+  "AR": 91,
+  "AU": 141,
+  "EC": 90,
+  "MX": 116
  },
  "by_country": {
   "AR": 77,
@@ -531,10 +552,10 @@
   "forum": 1
  },
  "videos": 151,
- "videos_checked": 68,
+ "videos_checked": 104,
  "music_videos": 61,
- "music_videos_checked": 0,
- "music_videos_pending": 61,
+ "music_videos_checked": 22,
+ "music_videos_pending": 39,
  "music_videos_by_country": {
   "AR": 17,
   "AU": 15,
@@ -542,11 +563,11 @@
   "MX": 13
  },
  "corpora": 21,
- "corpora_checked": 19,
- "corpora_pending": 2,
+ "corpora_checked": 20,
+ "corpora_pending": 1,
  "radio_podcasts": 29,
- "radio_podcasts_checked": 1,
- "radio_podcasts_pending": 28,
+ "radio_podcasts_checked": 9,
+ "radio_podcasts_pending": 20,
  "university_repositories": 19,
  "university_repositories_checked": 19,
  "university_repositories_pending": 0,

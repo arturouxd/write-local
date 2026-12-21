@@ -36,6 +36,11 @@ Out:
   on the wrong audience flags.
 - The tool flags; it does not rewrite. A human (or the calling AI)
   decides the fix.
+- Add-only (v75 preview, 2026-12-20): check output may also carry
+  `capture` — context / cultural_nuance / idiomatic_expressions /
+  specific_terminology, each {state: captured|flagged|
+  insufficient_coverage, evidence, note} — and conserved forms may carry
+  kind/register/contrast_term/source. Existing fields unchanged.
 
 ## The three AI tools (MCP local, MCP remote, HTTP — identical)
 
