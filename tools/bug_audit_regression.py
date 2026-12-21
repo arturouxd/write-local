@@ -1746,5 +1746,5 @@ for _term76 in ("chumal", "abitacharse", "por ahí", "arvo"):
 print("PASS v76 reviewer offers digested candidates, visual identical")
 print("v76 pending-source digestion regression passed")
 
-# Evidence classification regression (Minga inspection fix, v79)
-subprocess.run([sys.executable,str(root/"phase-evidence-fix/test_fix.py")],check=True)
+# Direct-inspection regression v80 (supersedes v79 product reconciliation)
+subprocess.run([sys.executable,str(root/"phase-direct-inspection/test_v80.py")],check=True)

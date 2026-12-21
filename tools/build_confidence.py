@@ -3,7 +3,7 @@
 Deterministic: same input -> identical output (sorted, no timestamps)."""
 import collections, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-recs = json.load(open(ROOT / "phase-evidence-fix/sense-records.json"))["records"]
+recs = json.load(open(ROOT / "phase-direct-inspection/sense-records.json"))["records"]
 counts = collections.Counter(r["tier"] for r in recs)
 slim = []
 for r in sorted(recs, key=lambda x: (x["place"]["country"],
@@ -21,7 +21,7 @@ for r in sorted(recs, key=lambda x: (x["place"]["country"],
         "reviewer_named_yes": (r.get("reviewer") or {}).get("named_yes", 0),
         "rights": "unknown-aggregate-only", "usable_in_production": False,
         "capture": r.get("capture")})
-out = {"version": "v79-preview", "rules_version": "derived-rules-v2+targeted-v4-2026-12-21+inspection-fix-v1+evidence-classification-fix",
+out = {"version": "v80-preview", "rules_version": "v79-inspection-fix+direct-inspection-2026-12-21",
     "benchmark_gate": "not passed", "usable_in_production": 0,
     "total_records": len(slim), "tier_counts": dict(sorted(counts.items())),
     "policy": {"no_percentages": True, "undated_never_recent": True,

@@ -1,0 +1,324 @@
+{
+ "benchmark": {
+  "pure_holdout": 0,
+  "readiness": "not ready to grade; new families used as train, reserve fresh families for holdout",
+  "scoped_cuenca_mendoza": 37
+ },
+ "changes": [
+  {
+   "after": "strongly-corroborated",
+   "before": "insufficient",
+   "dated_natural": true,
+   "expression": "acequia",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 6,
+   "strands_before": 1
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "chiflete",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 3,
+   "strands_before": 1
+  },
+  {
+   "after": "candidate",
+   "before": "insufficient",
+   "dated_natural": true,
+   "expression": "lomito",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 2,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "source-corroborated",
+   "dated_natural": false,
+   "expression": "manso",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 4,
+   "strands_before": 3
+  },
+  {
+   "after": "source-corroborated",
+   "before": "source-corroborated",
+   "dated_natural": false,
+   "expression": "pandito",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 5,
+   "strands_before": 3
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "sopaipilla",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 3,
+   "strands_before": 1
+  },
+  {
+   "after": "strongly-corroborated",
+   "before": "candidate",
+   "dated_natural": true,
+   "expression": "topar",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 6,
+   "strands_before": 2
+  },
+  {
+   "after": "strongly-corroborated",
+   "before": "insufficient",
+   "dated_natural": true,
+   "expression": "zonda",
+   "place": {
+    "city": "Mendoza",
+    "country": "AR",
+    "neighborhood": null
+   },
+   "strands_after": 6,
+   "strands_before": 1
+  },
+  {
+   "after": "candidate",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "achachay",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 2,
+   "strands_before": 1
+  },
+  {
+   "after": "candidate",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "aguanta un cinco",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 2,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "caldoso",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 4,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "chendo",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 4,
+   "strands_before": 0
+  },
+  {
+   "after": "candidate",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "chirisiqui",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 2,
+   "strands_before": 1
+  },
+  {
+   "after": "insufficient",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "chumal",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 1,
+   "strands_before": 0
+  },
+  {
+   "after": "insufficient",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "cushqui",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 1,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": true,
+   "expression": "gara",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 4,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "hacer vaca",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 3,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "la foca",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 3,
+   "strands_before": 1
+  },
+  {
+   "after": "candidate",
+   "before": "insufficient",
+   "dated_natural": true,
+   "expression": "mote pillo",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 2,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "muco",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 3,
+   "strands_before": 0
+  },
+  {
+   "after": "source-corroborated",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "pacheco",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 3,
+   "strands_before": 0
+  },
+  {
+   "after": "candidate",
+   "before": "insufficient",
+   "dated_natural": false,
+   "expression": "trucha",
+   "place": {
+    "city": "Cuenca",
+    "country": "EC",
+    "neighborhood": null
+   },
+   "strands_after": 2,
+   "strands_before": 0
+  }
+ ],
+ "inspected": {
+  "cuenca_pages": 12,
+  "failures": [
+   "2 Mendoza fetch failures",
+   "4 Cuenca social 429 metadata-only"
+  ],
+  "mendoza_pages": 25,
+  "pending_sample": 10
+ },
+ "observations_added": 56,
+ "pending_note": "47 social/video listening, 20 radio/podcast episode+listening, only ASALE direct text country-level",
+ "pending_sources": 74,
+ "records": 438,
+ "rules_version": "v79-inspection-fix+direct-inspection-2026-12-21",
+ "tiers_after": {
+  "candidate": 8,
+  "conflicting": 3,
+  "insufficient": 413,
+  "source-corroborated": 11,
+  "strongly-corroborated": 3
+ },
+ "tiers_before": {
+  "candidate": 3,
+  "conflicting": 3,
+  "insufficient": 430,
+  "source-corroborated": 2
+ },
+ "usable_in_production": 0,
+ "worklist_count": 32
+}

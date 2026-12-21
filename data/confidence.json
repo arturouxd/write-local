@@ -737,8 +737,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -1035,8 +1035,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -1291,8 +1291,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -1505,8 +1505,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -1845,8 +1845,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -1975,8 +1975,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -2105,8 +2105,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -2151,8 +2151,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -2281,8 +2281,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -2327,8 +2327,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -2583,11 +2583,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "6 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "6 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -2595,27 +2595,34 @@
    "counter_evidence_count": 0,
    "dated_recent": true,
    "expression": "acequia",
-   "list_only": true,
-   "natural_talk": false,
-   "natural_use": false,
+   "list_only": false,
+   "natural_talk": true,
+   "natural_use": true,
    "place": {
     "city": "Mendoza",
     "country": "AR",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 1,
+   "provisional": true,
+   "qualifying_strands": 6,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": "general Spanish, Mendoza salience cultural",
    "sense": "irrigation channel",
    "source_types": [
-    "living-video"
+    "living",
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
-    "creator:pilo-mendozia"
+    "creator:pilo-mendozia",
+    "family:617.news",
+    "family:mendozapost.com",
+    "family:mendozatravel.com",
+    "family:mendozaviva.com",
+    "family:ruta7digital.com.ar"
    ],
-   "tier": "insufficient",
+   "tier": "strongly-corroborated",
    "usable_in_production": false
   },
   {
@@ -2629,11 +2636,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -2649,19 +2656,22 @@
     "country": "AR",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 1,
+   "provisional": true,
+   "qualifying_strands": 3,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": "Ar/Ur general per ASALE/RAE",
    "sense": "cold draft",
    "source_types": [
-    "living-video"
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
-    "creator:pilo-mendozia"
+    "creator:pilo-mendozia",
+    "family:elnueve",
+    "family:winetourfun.com"
    ],
-   "tier": "insufficient",
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -2885,35 +2895,40 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "lomito",
    "list_only": false,
-   "natural_talk": false,
-   "natural_use": false,
+   "natural_talk": true,
+   "natural_use": true,
    "place": {
     "city": "Mendoza",
     "country": "AR",
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 0,
+   "qualifying_strands": 2,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "loaded steak sandwich (Mendoza food usage)",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "living"
+   ],
+   "strand_keys": [
+    "family:3copas.com.ar",
+    "family:inmendoza.com"
+   ],
+   "tier": "candidate",
    "usable_in_production": false
   },
   {
@@ -2927,11 +2942,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "4 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "4 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -2948,18 +2963,20 @@
     "neighborhood": null
    },
    "provisional": true,
-   "qualifying_strands": 3,
+   "qualifying_strands": 4,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "huge, impressive, excessive",
    "source_types": [
-    "living-video"
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
     "creator:pilo-mendozia",
     "creator:turismo-mendoza",
-    "family:elnueve"
+    "family:elnueve",
+    "family:mendozatravel.com"
    ],
    "tier": "source-corroborated",
    "usable_in_production": false
@@ -3017,11 +3034,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "5 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "5 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -3038,18 +3055,22 @@
     "neighborhood": null
    },
    "provisional": true,
-   "qualifying_strands": 3,
+   "qualifying_strands": 5,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "shallow",
    "source_types": [
-    "living-video"
+    "living",
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
     "creator:pilo-mendozia",
     "creator:turismo-mendoza",
-    "family:elnueve"
+    "family:elnueve",
+    "family:mendozatravel.com",
+    "family:sanrafaeldigital.com"
    ],
    "tier": "source-corroborated",
    "usable_in_production": false
@@ -3149,11 +3170,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -3169,19 +3190,22 @@
     "country": "AR",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 1,
+   "provisional": true,
+   "qualifying_strands": 3,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "fried dough pastry",
    "source_types": [
-    "living-video"
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
-    "creator:pilo-mendozia"
+    "creator:gisel.dimarco",
+    "creator:pilo-mendozia",
+    "family:strega.com.ar"
    ],
-   "tier": "insufficient",
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -3195,11 +3219,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "6 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "2 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "6 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -3207,28 +3231,34 @@
    "counter_evidence_count": 0,
    "dated_recent": true,
    "expression": "topar",
-   "list_only": true,
-   "natural_talk": false,
-   "natural_use": false,
+   "list_only": false,
+   "natural_talk": true,
+   "natural_use": true,
    "place": {
     "city": "Mendoza",
     "country": "AR",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 2,
+   "provisional": true,
+   "qualifying_strands": 6,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "street meets or ends against another",
    "source_types": [
-    "living-video"
+    "living",
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
     "creator:pilo-mendozia",
-    "creator:turismo-mendoza"
+    "creator:turismo-mendoza",
+    "family:cdguaymallen.gob.ar",
+    "family:elmedio.com",
+    "family:mendozatravel.com",
+    "family:winetourfun.com"
    ],
-   "tier": "candidate",
+   "tier": "strongly-corroborated",
    "usable_in_production": false
   },
   {
@@ -3242,11 +3272,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "6 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "6 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -3254,27 +3284,34 @@
    "counter_evidence_count": 0,
    "dated_recent": true,
    "expression": "zonda",
-   "list_only": true,
-   "natural_talk": false,
-   "natural_use": false,
+   "list_only": false,
+   "natural_talk": true,
+   "natural_use": true,
    "place": {
     "city": "Mendoza",
     "country": "AR",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 1,
+   "provisional": true,
+   "qualifying_strands": 6,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": "province/Cuyo scope, alerts often outside Gran Mendoza",
    "sense": "hot dry Andean wind",
    "source_types": [
-    "living-video"
+    "living",
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
-    "creator:pilo-mendozia"
+    "creator:pilo-mendozia",
+    "family:eleditormendoza.com.ar",
+    "family:elnueve",
+    "family:mendoza.gov.ar",
+    "family:mendozatimes.com.ar",
+    "family:mendozatravel.com"
    ],
-   "tier": "insufficient",
+   "tier": "strongly-corroborated",
    "usable_in_production": false
   },
   {
@@ -3288,8 +3325,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3334,8 +3371,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3380,8 +3417,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3468,8 +3505,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3514,8 +3551,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3560,7 +3597,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -3606,8 +3643,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3652,8 +3689,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3740,8 +3777,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -3786,8 +3823,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -6520,7 +6557,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -6608,7 +6645,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -6990,8 +7027,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -7372,7 +7409,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -7418,8 +7455,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -7464,7 +7501,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -7510,8 +7547,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -7556,7 +7593,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -7602,8 +7639,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -7648,8 +7685,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -7694,7 +7731,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -7992,7 +8029,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -8290,7 +8327,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -8504,7 +8541,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -8634,7 +8671,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -8806,7 +8843,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -8852,8 +8889,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -8898,8 +8935,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -8986,8 +9023,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -9032,8 +9069,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -9120,8 +9157,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -9460,8 +9497,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -9506,8 +9543,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -9888,7 +9925,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -9934,8 +9971,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10064,8 +10101,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10110,8 +10147,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10198,17 +10235,17 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "2 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "achachay",
    "list_only": true,
    "natural_talk": false,
@@ -10219,18 +10256,20 @@
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 1,
+   "qualifying_strands": 2,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": "Sierra/inter-Andean wide",
    "sense": "cold (exclamation)",
    "source_types": [
-    "living-video"
+    "living-video",
+    "reference"
    ],
    "strand_keys": [
+    "family:ecuadorec",
     "unknown-creator"
    ],
-   "tier": "insufficient",
+   "tier": "candidate",
    "usable_in_production": false
   },
   {
@@ -10244,19 +10283,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no qualifying observation after inspection fix",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "aguanta un cinco",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10265,14 +10304,19 @@
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 0,
+   "qualifying_strands": 2,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "wait a moment",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:encalada-derived",
+    "family:notimercio.ec"
+   ],
+   "tier": "candidate",
    "usable_in_production": false
   },
   {
@@ -10286,19 +10330,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "4 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "4 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "caldoso",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10306,15 +10350,22 @@
     "country": "EC",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 0,
+   "provisional": true,
+   "qualifying_strands": 4,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "unfunny; joke falls flat",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:ecuador.travel",
+    "family:ecuasurfmradio.com",
+    "family:matadornetwork",
+    "family:notimercio.ec"
+   ],
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -10328,8 +10379,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10374,19 +10425,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no qualifying observation after inspection fix",
-     "state": "insufficient"
+     "evidence": "4 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "4 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "chendo",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10394,15 +10445,22 @@
     "country": "EC",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 0,
+   "provisional": true,
+   "qualifying_strands": 4,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "joke/lie reveal — '¡chendo!' = just kidding, what I said was a joke",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:ecuasurfmradio.com",
+    "family:encalada-derived",
+    "family:matadornetwork",
+    "family:notimercio.ec"
+   ],
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -10416,11 +10474,11 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "2 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
@@ -10437,18 +10495,20 @@
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 1,
+   "qualifying_strands": 2,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "naked or scantily dressed",
    "source_types": [
-    "living"
+    "living",
+    "reference"
    ],
    "strand_keys": [
+    "family:encalada-derived",
     "unknown-creator"
    ],
-   "tier": "insufficient",
+   "tier": "candidate",
    "usable_in_production": false
   },
   {
@@ -10462,19 +10522,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
    "dated_recent": false,
    "expression": "chumal",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10483,13 +10543,17 @@
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 0,
+   "qualifying_strands": 1,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "Cuenca word for humita",
-   "source_types": [],
-   "strand_keys": [],
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:encalada-derived"
+   ],
    "tier": "insufficient",
    "usable_in_production": false
   },
@@ -10504,19 +10568,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
    "dated_recent": false,
    "expression": "cushqui",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10525,13 +10589,17 @@
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 0,
+   "qualifying_strands": 1,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "money",
-   "source_types": [],
-   "strand_keys": [],
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:encalada-derived"
+   ],
    "tier": "insufficient",
    "usable_in_production": false
   },
@@ -10546,35 +10614,43 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "4 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "4 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "gara",
    "list_only": false,
-   "natural_talk": false,
-   "natural_use": false,
+   "natural_talk": true,
+   "natural_use": true,
    "place": {
     "city": "Cuenca",
     "country": "EC",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 0,
+   "provisional": true,
+   "qualifying_strands": 4,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "good, nice, great",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "living",
+    "reference"
+   ],
+   "strand_keys": [
+    "family:ecuador.travel",
+    "family:encalada-derived",
+    "family:matadornetwork",
+    "family:notimercio.ec"
+   ],
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -10588,8 +10664,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10634,19 +10710,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no qualifying observation after inspection fix",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "hacer vaca",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10654,15 +10730,21 @@
     "country": "EC",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 0,
+   "provisional": true,
+   "qualifying_strands": 3,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": "pan-Latin-American",
    "sense": "pool money together",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:ecuador.travel",
+    "family:encalada-derived",
+    "family:notimercio.ec"
+   ],
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -10676,8 +10758,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10722,17 +10804,17 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "3 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "1 qualifying strand(s); provisional, benchmark closed",
+     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
      "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "la foca",
    "list_only": true,
    "natural_talk": false,
@@ -10742,19 +10824,22 @@
     "country": "EC",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 1,
+   "provisional": true,
+   "qualifying_strands": 3,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "embarrassment, shame",
    "source_types": [
-    "living"
+    "living",
+    "reference"
    ],
    "strand_keys": [
+    "family:ecuador.travel",
+    "family:encalada-derived",
     "unknown-creator"
    ],
-   "tier": "insufficient",
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -10768,8 +10853,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10814,35 +10899,40 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no qualifying observation after inspection fix",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "mote pillo",
    "list_only": false,
-   "natural_talk": false,
-   "natural_use": false,
+   "natural_talk": true,
+   "natural_use": true,
    "place": {
     "city": "Cuenca",
     "country": "EC",
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 0,
+   "qualifying_strands": 2,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "Cuenca mote dish",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "living"
+   ],
+   "strand_keys": [
+    "family:ecuador.travel",
+    "family:visitcuenca.com.ec"
+   ],
+   "tier": "candidate",
    "usable_in_production": false
   },
   {
@@ -10856,19 +10946,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "muco",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10876,15 +10966,21 @@
     "country": "EC",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 0,
+   "provisional": true,
+   "qualifying_strands": 3,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "selfish, won't share",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:ecuador.travel",
+    "family:encalada-derived",
+    "family:notimercio.ec"
+   ],
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -10898,8 +10994,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -10944,19 +11040,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "3 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "pacheco",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -10964,15 +11060,21 @@
     "country": "EC",
     "neighborhood": null
    },
-   "provisional": false,
-   "qualifying_strands": 0,
+   "provisional": true,
+   "qualifying_strands": 3,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": "Ecuador/Venezuela/Costa Rica wide, Cuenca-specificity weak",
    "sense": "cold (weather)",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:ecuador.travel",
+    "family:encalada-derived",
+    "family:notimercio.ec"
+   ],
+   "tier": "source-corroborated",
    "usable_in_production": false
   },
   {
@@ -11028,19 +11130,19 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
-     "evidence": "0 qualifying strand(s); provisional, benchmark closed",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s); provisional, benchmark closed",
+     "state": "captured"
     }
    },
    "conflict_gate": false,
    "counter_evidence_count": 0,
-   "dated_recent": false,
+   "dated_recent": true,
    "expression": "trucha",
-   "list_only": false,
+   "list_only": true,
    "natural_talk": false,
    "natural_use": false,
    "place": {
@@ -11049,14 +11151,19 @@
     "neighborhood": null
    },
    "provisional": false,
-   "qualifying_strands": 0,
+   "qualifying_strands": 2,
    "reviewer_named_yes": 0,
    "rights": "unknown-aggregate-only",
    "scope_flag": null,
    "sense": "sharp, alert",
-   "source_types": [],
-   "strand_keys": [],
-   "tier": "insufficient",
+   "source_types": [
+    "reference"
+   ],
+   "strand_keys": [
+    "family:ecuador.travel",
+    "family:encalada-derived"
+   ],
+   "tier": "candidate",
    "usable_in_production": false
   },
   {
@@ -11322,8 +11429,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -11578,7 +11685,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -11624,7 +11731,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -11670,8 +11777,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -11800,8 +11907,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -11846,7 +11953,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -11892,7 +11999,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -11938,8 +12045,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -11984,7 +12091,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -12030,8 +12137,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12202,7 +12309,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -12374,8 +12481,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12420,7 +12527,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -12466,7 +12573,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -12512,8 +12619,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12558,8 +12665,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12604,8 +12711,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12776,8 +12883,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12906,8 +13013,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12952,8 +13059,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -12998,8 +13105,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -13086,7 +13193,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -13216,7 +13323,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -13430,8 +13537,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -13476,8 +13583,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -13522,7 +13629,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -13610,8 +13717,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -13740,8 +13847,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14500,8 +14607,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14546,8 +14653,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14592,8 +14699,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14638,8 +14745,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14684,8 +14791,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14814,8 +14921,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14860,8 +14967,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14906,8 +15013,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -14952,8 +15059,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -15334,8 +15441,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -15464,8 +15571,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -15636,7 +15743,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -15808,8 +15915,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -15980,7 +16087,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -16026,7 +16133,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -16156,8 +16263,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -16370,8 +16477,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -16626,8 +16733,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -16672,8 +16779,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -16760,8 +16867,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -16806,8 +16913,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -16894,8 +17001,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -16982,7 +17089,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -17028,7 +17135,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -17368,8 +17475,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -17834,8 +17941,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -17880,7 +17987,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -17926,8 +18033,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -17972,8 +18079,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -18018,8 +18125,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -18232,7 +18339,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -18278,8 +18385,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "2 qualifying strand(s); provisional, benchmark closed",
@@ -18326,8 +18433,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "2 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "2 qualifying strand(s); provisional, benchmark closed",
@@ -18374,8 +18481,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -18420,7 +18527,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -18466,8 +18573,8 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "no idiom evidence",
-     "state": "insufficient"
+     "evidence": "1 qualifying strand(s) direct-inspected",
+     "state": "captured"
     },
     "specific_terminology": {
      "evidence": "1 qualifying strand(s); provisional, benchmark closed",
@@ -18512,7 +18619,7 @@
      "state": "insufficient"
     },
     "idiomatic_expressions": {
-     "evidence": "multiword/idiom sense with source",
+     "evidence": "1 qualifying strand(s) direct-inspected",
      "state": "captured"
     },
     "specific_terminology": {
@@ -18926,14 +19033,15 @@
    "usable_in_production": false
   }
  ],
- "rules_version": "derived-rules-v2+targeted-v4-2026-12-21+inspection-fix-v1+evidence-classification-fix",
+ "rules_version": "v79-inspection-fix+direct-inspection-2026-12-21",
  "tier_counts": {
-  "candidate": 3,
+  "candidate": 8,
   "conflicting": 3,
-  "insufficient": 430,
-  "source-corroborated": 2
+  "insufficient": 413,
+  "source-corroborated": 11,
+  "strongly-corroborated": 3
  },
  "total_records": 438,
  "usable_in_production": 0,
- "version": "v79-preview"
+ "version": "v80-preview"
 }
