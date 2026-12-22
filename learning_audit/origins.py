@@ -15,6 +15,10 @@ def token(x):
 
 def gate(meta):
     # Only metadata is passed before the gate. No default approval or default split.
+    # AI output can never corroborate itself (strategy exclusion guard).
+    if meta.get('ai_output') is True or meta.get('origin_type') in (
+            'ai_output','ai-generated','synthetic_speech'):
+        return 'ai_output_not_evidence'
     if meta.get('split')!='research' or meta.get('holdout') is not False:
         return 'not_cleared_for_research'
     if meta.get('rights')!='aggregate-only' or meta.get('rights_status')!='cleared':

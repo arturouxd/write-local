@@ -32,3 +32,18 @@ mapping between speakers, guest appearances, publisher aliases and reposts
 on disjoint source samples. Keep provenance changes versioned. Retain the
 old evidence and add decisions separately. Rollback: remove
 `learning_audit/` and its workflow test step.
+
+## v88 checklist continuation (22 December 2026)
+
+Offline/private mechanism layer added after v87 was pushed (f3d5d20):
+`rights.py` (task 08-10 rights/coverage audit, configured-input gate
+mapping, AV/everyday coverage gaps, verification queue — permission is
+never inferred; 246/335 sources still lack an access note and 16/16
+configured inputs remain not cleared), `challenges.py` (task 21
+adversarial probes, run by the workflow tests every cycle; includes the
+AI-output exclusion regression), and `learning.py` (task 19 benchmark
+reserve audit, 23 reviewer sampling/disagreement, 24 correction ledger,
+26 proof-card data, 27 weekly scorecard, 28 unattended-ledger validator,
+30 privacy/retention model). Generated outputs stay private/outside the
+public repo. No site, data, tier, schedule or claim change; benchmark
+closed, usable 0. Rollback: remove the three modules and test_v88.py.

@@ -34,3 +34,18 @@ Pass --feedback private-file.json to plan.py for a list of authorized aggregate 
 Field validation still required for media access, caption quality, original speakers, relationships, sarcasm, shifts in meaning, cost, generalization and strategy decisions. The context flags are Spanish cues and supplied metadata. The comparison test uses matched exposure and synthetic records. No continuous service, independent score or customer recommendation is claimed.
 
 Rollback by removing `learning_audit/` and its workflow test step while retaining the evidence archive and checklist record. Content and release rules stay with the approved Constitution and protocol.
+
+## v88 additions
+
+    python3 -B learning_audit/rights.py
+    python3 -B learning_audit/challenges.py
+
+Both print private JSON. `rights.py` classifies every registry source and
+configured input without clearing any of them: a licensing note, public
+URL or prior inspection is not permission. Actual licence/consent
+verification (task 08) remains open. `learning.py` mechanisms are
+synthetic/preview-tested only; reviewer sampling, correction ledgers,
+proof cards, scorecard, benchmark reserve, unattended proof and privacy
+retention still need field evidence before any accuracy, autonomy or
+public claim. The intake gate now also rejects AI-generated/synthetic
+speech as evidence before any file is opened.
