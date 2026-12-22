@@ -18,10 +18,10 @@ jobs:
         run: |
           mkdir -p automation/state
           if git fetch origin automation-state 2>/dev/null; then
-            git show origin/automation-state:state.json > automation/state/state.json || true
+            git show origin/automation-state:state.json > automation/state/state.json.tmp && python3 -c "import json;json.load(open('automation/state/state.json.tmp'))" && mv automation/state/state.json.tmp automation/state/state.json || echo "state restore skipped: missing/corrupt, engine will fail closed if present"
           fi
       - name: Test automation + transcript pipeline
-        run: cd automation && python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes
+        run: cd automation && python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes test_v85_bugs
       - name: Run one staged cycle (no canonical writes, no promotions)
         run: python3 automation/engine.py --max-targets 4
       - name: Persist state to automation-state branch

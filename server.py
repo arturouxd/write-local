@@ -240,6 +240,16 @@ def submit_review(args, ip="unknown"):
     # silent duplicate or a silently dropped edit.
     if not isinstance(args, dict):
         return 400, {"error": "submission must be an object"}
+    # Privacy (Minga v84): without public consent, identity/free-text
+    # never enter hash, record, or receipts — normalize before anything.
+    if args.get("public_consent") is not True:
+        args = dict(args)
+        args["name"] = ""; args["age"] = ""; args["neighborhood"] = ""
+        if not (args.get("academic") is True and args.get("publish_material") is True):
+            args["extra"] = ""; args["notes"] = ""; args["sources"] = ""
+            if isinstance(args.get("answers"), dict):
+                args["answers"] = {t: a for t, a in args["answers"].items()
+                    if not (str(t).endswith("::note") or str(t).startswith("grade-comment:"))}
     idem = _clean(args.get("idempotency_key"), 120)
     if not idem:
         # BUG-031: no key = no dedupe possible; retries would duplicate

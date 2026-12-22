@@ -935,14 +935,14 @@ code, payload = srv_mod.submit_review({
     "idempotency_key": "v66-039-b"}, ip="v66-ip-b")
 assert code == 201 and "public extra" not in calls[-1]["body"]
 print("PASS v66 BUG-039 redacted-first stores answers only")
-# BUG-039 abuse guard: consent_withdrawn with free text still present is
-# a changed payload, not a redaction -> 409.
+# v85 privacy: consent_withdrawn with free text present is normalized
+# (stripped before hash) -> safe duplicate, extra never stored/published.
 code, _ = srv_mod.submit_review({
     "country": "Ecuador", "city": "Cuenca", "name": "", "public_consent": False,
     "consent_withdrawn": True, "answers": {"abombe": "Yes, we say it"},
     "extra": "sneaky extra", "idempotency_key": "v66-039-a"}, ip="v66-ip-a")
-assert code == 409 and len(calls) == _before + 1
-print("PASS v66 BUG-039 non-redacted changed payload still 409")
+assert code == 201 and len(calls) == _before + 1 and "sneaky extra" not in str(calls)
+print("PASS v85 privacy stripped free-text retry safe duplicate")
 # BUG-040 server: reviewer_id stored; malformed id dropped.
 code, _ = srv_mod.submit_review({
     "country": "Ecuador", "city": "Cuenca", "public_consent": False,

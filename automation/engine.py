@@ -14,7 +14,7 @@ import argparse, hashlib, html, json, os, re, sys, urllib.request, uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from policy import blind_reserved, classify_context, family_key, norm, vet
+from policy import blind_reserved, classify_context, contains_expression, family_key, norm, vet
 from transcript import inspect_transcript
 from discovery import plan as discovery_plan
 from fetch_routes import inspect_route, load_routes
@@ -27,13 +27,39 @@ def now():
 
 def load(p, default):
     try: return json.loads(Path(p).read_text())
+    except FileNotFoundError: return default
     except Exception: return default
 
+def load_state(p):
+    """State is never silently reset: a truncated/corrupt state file must
+    not overwrite the last good state. Missing file = fresh state;
+    corrupt file = raise, leaving the file untouched for recovery."""
+    p = Path(p)
+    if not p.exists(): return {"jobs": {}, "observations": [], "runs": []}
+    data = json.loads(p.read_text())  # raises on truncated/corrupt JSON
+    if not isinstance(data, dict) or not isinstance(data.get("observations", []), list):
+        raise ValueError("state file malformed: refusing to overwrite")
+    data.setdefault("jobs", {}); data.setdefault("observations", []); data.setdefault("runs", [])
+    return data
+
 def save(p, data):
+    """Atomic save: write temp in same dir, fsync, validate round-trip,
+    keep .bak of previous good state, then replace."""
     p = Path(p); p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True))
-    os.chmod(tmp, 0o600); tmp.replace(p)
+    text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
+    json.loads(text)  # validate before touching disk state
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text); f.flush(); os.fsync(f.fileno())
+    os.chmod(tmp, 0o600)
+    if p.exists():
+        try:
+            json.loads(p.read_text())
+            bak = p.with_suffix(p.suffix + ".bak")
+            bak.write_bytes(p.read_bytes()); os.chmod(bak, 0o600)
+        except Exception:
+            pass  # previous state already corrupt; do not block recovery save
+    tmp.replace(p)
 
 def fetch(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -61,7 +87,7 @@ def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
         if job.get("retry_after") and job["retry_after"] > now(): continue
         pending.append(t)
     for t in pending[:max_targets]:
-        cand = dict(t, rights="aggregate-only", split="research")
+        cand = dict(t); cand.setdefault("rights", "aggregate-only"); cand.setdefault("split", "research")
         ok, reason = vet(cand, seen)
         fam = family_key(t.get("creator_family", ""), t.get("url", ""))
         if not ok:
@@ -74,7 +100,7 @@ def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
             log.append({"target": t["id"], "result": "blocked_retry_24h"}); continue
         hits = 0
         for i, block in enumerate(text_blocks(page)):
-            if norm(t["expression"]) not in norm(block): continue
+            if not contains_expression(block, t["expression"]): continue
             ctx = classify_context(block, t["expression"])
             oid = hashlib.sha256(f"{t['id']}|{i}|{norm(block)[:200]}".encode()).hexdigest()[:16]
             if any(o["id"] == oid for o in state["observations"]): continue
@@ -100,12 +126,17 @@ def main():
     ap.add_argument("--max-targets", type=int, default=4)
     ap.add_argument("--transcript-targets", default=str(HERE / "transcript-targets.json"))
     a = ap.parse_args()
-    targets = load(a.targets, [])
-    state = load(a.state, {"jobs": {}, "observations": [], "runs": []})
+    targets = json.loads(Path(a.targets).read_text()) if Path(a.targets).exists() else []
+    state = load_state(a.state)
     run_id, log = run_cycle(targets, state, max_targets=a.max_targets)
     # Transcript pipeline: only public caption_url fetched; access gaps logged staged.
     seen={(norm(o["expression"]),norm(o["city"]),o["family"]) for o in state.get("observations",[])}
-    for t in load(a.transcript_targets,[]):
+    for t in (json.loads(Path(a.transcript_targets).read_text()) if Path(a.transcript_targets).exists() else []):
+        _ok,_why = vet(dict(t, expression=t.get("expression",""), city=t.get("city",""),
+                            creator_family=t.get("creator_family",""), url=t.get("caption_url") or t.get("url","https://x"),
+                            rights=t.get("rights","aggregate-only"), split=t.get("split","research")), set())
+        if not _ok and _why.split(":")[0] in ("holdout_restricted","rights_pending_or_restricted","rights_not_aggregate_only","not_research_split"):
+            log.append({"target":t["id"],"result":"restricted:"+_why});continue
         if not t.get("caption_url"):
             log.append({"target":t["id"],"result":"transcript_access_gap:"+str(t.get("access","no_caption_url"))});continue
         try: text=fetch(t["caption_url"])
@@ -126,10 +157,13 @@ def main():
     log.append({"target":"discovery_plan","result":f"staged_{len(dp['items'])}_expressions"})
     # Direct-fetch routes (v84): known local RSS/sitemaps/feeds, robots-respecting,
     # rate-limited, staged candidates only. Expressions from this cycle's plan.
-    exprs=[i["expression"] for i in dp["items"]]
+    exprs=dp["items"]  # items carry expression+city+country+neighborhood
     seen={(norm(o["expression"]),norm(o["city"]),o["family"]) for o in state.get("observations",[])}
     for route in load_routes():
-        obs,reason=inspect_route(route,exprs,seen)
+        try:
+            obs,reason=inspect_route(route,exprs,seen)
+        except Exception as e:
+            log.append({"target":route.get("id","?"),"result":"route_error:"+type(e).__name__});continue
         for o in obs:
             if not any(x["id"]==o["id"] for x in state["observations"]):
                 o["run_id"]=run_id;state["observations"].append(o)

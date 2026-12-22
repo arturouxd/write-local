@@ -36,17 +36,39 @@ def blind_reserved(family):
     """Deterministic ~20% reserve, decided before discovery sees content."""
     return int(hashlib.sha256(("blind-v1:" + family).encode()).hexdigest(), 16) % 5 == 0
 
+def _fold(s):
+    return "".join(c for c in unicodedata.normalize("NFD", norm(s).replace("-", " ").replace("_", " "))
+                   if unicodedata.category(c) != "Mn")
+
+def contains_expression(text, expression):
+    """Whole-expression match only: gara must not match garaje/gara_pana.
+    Accent/hyphen folded for matching (chendo == chéndo, la plena == la-plena)."""
+    t, e = _fold(text), _fold(expression)
+    if not e: return False
+    return re.search(r"(?<![a-z0-9])" + re.escape(e) + r"(?![a-z0-9])", t) is not None
+
 def classify_context(text, expression):
-    t, e = norm(text), norm(expression)
-    if e not in t: return "no_match"
-    if any(c in t for c in COUNTER_CUES): return "counter_evidence"
-    if any(c in t for c in MENTION_CUES): return "mention_or_list"
+    if not contains_expression(text, expression): return "no_match"
+    # Cues only count in the sentence containing the expression.
+    for sent in re.split(r"[.!?;\n]", text or ""):
+        if not contains_expression(sent, expression): continue
+        if any(contains_expression(sent, c) for c in COUNTER_CUES): return "counter_evidence"
+        if any(contains_expression(sent, c) for c in MENTION_CUES): return "mention_or_list"
     return "possible_natural_use_needs_review"
 
 def vet(candidate, seen_families):
     """Return (accepted, reason). candidate: dict with expression, city,
     creator_family, url, rights, split."""
     fam = family_key(candidate.get("creator_family", ""), candidate.get("url", ""))
+    # Restrictions travel with the candidate: holdout / pending-rights /
+    # restricted sources are never inspected, whatever the caller staged.
+    _n = lambda v: norm(str(v or "")).replace("_", "-").replace(" ", "-")
+    if candidate.get("holdout") in (True, 1, "true", "True", "yes") \
+            or _n(candidate.get("split")) in ("holdout", "blind", "blind-holdout"):
+        return False, "holdout_restricted"
+    if _n(candidate.get("rights_status")) in ("pending", "pending-rights", "unknown", "restricted") \
+            or _n(candidate.get("rights")) in ("pending", "pending-rights", "unknown", "restricted"):
+        return False, "rights_pending_or_restricted"
     if candidate.get("rights") != "aggregate-only":
         return False, "rights_not_aggregate_only"
     if candidate.get("split") != "research":

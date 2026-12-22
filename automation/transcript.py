@@ -9,7 +9,7 @@ in targets; no login, no circumvention, no bulk scraping, rate = 6h cycle.
 import hashlib, html, json, re, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from policy import classify_context, family_key, norm, vet
+from policy import classify_context, contains_expression, family_key, norm, vet
 
 def ts(s):
     s=s.strip().replace(",",".")
@@ -63,14 +63,14 @@ def discovery_queries(city,expression):
 def inspect_transcript(target,text,seen):
     """Return staged observations. Qualifying only possible-natural + dated +
     creator family + place + locator; mention/counter never qualify."""
-    cand=dict(target,rights="aggregate-only",split="research")
+    cand=dict(target); cand.setdefault("rights","aggregate-only"); cand.setdefault("split","research")
     ok,reason=vet(cand,seen)
     if not ok: return [],reason
     fam=family_key(target.get("creator_family",""),target.get("url",""))
     variants=VARIANTS.get(norm(target["expression"]),[target["expression"]])
     out=[]
     for start,cue in parse_cues(text):
-        if not any(norm(v) in norm(cue) for v in variants): continue
+        if not any(contains_expression(cue, v) for v in variants): continue
         ctx=classify_context(cue,target["expression"])
         natural = ctx=="possible_natural_use_needs_review"
         qualifying = bool(natural and target.get("date") and target.get("city")

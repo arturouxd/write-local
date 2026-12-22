@@ -101,10 +101,10 @@ def priority(record):
     city_rank = PRIORITY_CITIES.index(city) if city in PRIORITY_CITIES else 2
     return (city_rank, tier_rank, record.get("expression",""))
 
-def queries_for(record):
+def queries_for(record, rotate=0):
     expr = record["expression"]; city = (record.get("place") or {}).get("city") or ""
-    neigh = NEIGHBORHOODS.get(city, [""])[0]
-    tag = HASHTAGS.get(city, [""])[0]
+    _n = NEIGHBORHOODS.get(city, [""]); neigh = _n[rotate % len(_n)] if _n else ""
+    _t = HASHTAGS.get(city, [""]); tag = _t[rotate % len(_t)] if _t else ""
     qs = []
     for v in variants(expr):
         for t in QUERY_TEMPLATES:
@@ -112,17 +112,27 @@ def queries_for(record):
             if q not in qs: qs.append(q)
     return qs
 
+def _restricted(r):
+    n = lambda v: str(v or "").strip().lower().replace("_", "-")
+    return (r.get("holdout") in (True, 1, "true", "yes")
+            or n(r.get("split")) in ("holdout", "blind", "blind-holdout")
+            or n(r.get("rights_status")) in ("pending", "pending-rights", "unknown", "restricted")
+            or n(r.get("rights")) in ("pending", "pending-rights", "unknown", "restricted"))
+
 def plan(records=None, offset=0, limit=24):
-    """One cycle slice: rotating expressions, queries staged as plan only."""
-    records = sorted(records if records is not None else load_records(), key=priority)
-    if not records: return {"offset":0,"items":[],"total_records":0}
+    """One cycle slice: rotating expressions, queries staged as plan only.
+    Holdout/pending-rights records never generate discovery queries."""
+    records = sorted([r for r in (records if records is not None else load_records())
+                      if not _restricted(r)], key=priority)
+    if not records: return {"offset":0,"next_offset":0,"items":[],"total_records":0}
     offset %= len(records)
     items = []
     for r in (records[offset:]+records[:offset])[:limit]:
         items.append({"expression":r["expression"],
                       "city":(r.get("place") or {}).get("city"),
                       "country":(r.get("place") or {}).get("country"),
-                      "tier":r.get("tier"),"queries":queries_for(r)[:8],
+                      "neighborhood":(r.get("place") or {}).get("neighborhood"),
+                      "tier":r.get("tier"),"queries":queries_for(r, rotate=offset)[:8],
                       "qualifying_for_tier":False,"production_use":False})
     return {"offset":offset,"next_offset":(offset+limit)%len(records),
             "total_records":len(records),"items":items}
@@ -151,6 +161,7 @@ def integration_ready(candidate):
     need = ["url","creator_family","city","expression","date","locator"]
     missing = [k for k in need if not candidate.get(k)]
     if candidate.get("rights") != "aggregate-only": missing.append("rights")
+    if _restricted(candidate): missing.append("restricted")
     if candidate.get("explicit_natural") is not True: missing.append("explicit_natural")
     if candidate.get("context") != "possible_natural_use_needs_review": missing.append("context")
     return (not missing, missing)

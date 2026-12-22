@@ -269,8 +269,21 @@ function countryChanged(){const c=document.getElementById("country").value;
  document.getElementById("hood").value=saved.hood||"";
  document.getElementById("countryOther").value=saved.countryOther||state.countryOther||"";
  syncCountryOther();
+ if(typeof _lastPlaceCity!=="undefined")_lastPlaceCity=curCountry()+"|"+curCity();
  save();restoreDrafts();showBatch();showGrade();}
-function placeChanged(){save();syncCountryOther();
+let _lastPlaceCity=null;
+function placeChanged(){
+ // Stale neighborhood guard: hood belongs to one city; changing city
+ // clears it (saved per exact country+city, restored on return).
+ const _c=curCountry(),_cty=curCity(),_hoodEl=document.getElementById("hood");
+ state.hoodByPlace=state.hoodByPlace||{};
+ if(_lastPlaceCity&&_lastPlaceCity!==_c+"|"+_cty){
+  const _prev=_lastPlaceCity.split("|");
+  state.hoodByPlace[_lastPlaceCity]=_hoodEl.value;
+  _hoodEl.value=state.hoodByPlace[_c+"|"+_cty]||"";
+ }
+ _lastPlaceCity=_c+"|"+_cty;
+ save();syncCountryOther();
  rememberPlaceOriginal(curCountry(),curCity(),document.getElementById("hood").value);
  save();restoreDrafts();showBatch();showGrade();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -525,8 +538,8 @@ async function reconcileOutstanding(){
   // copy (answers only, same key); the server confirms the original
   // if it already stored, or stores only the redacted version.
   let payload=out.payload,ackOut=out;
-  if(!state.publicConsent&&payload.public_consent
-     &&(payload.extra||payload.sources||payload.notes||payload.name
+  if(!state.publicConsent
+     &&(payload.extra||payload.sources||payload.notes||payload.name||payload.age||payload.neighborhood
         ||Object.keys(payload.answers||{}).some(t=>t.endsWith("::note")||t.startsWith("grade-comment:")))){
    const answers={};for(const [t,a] of Object.entries(payload.answers||{}))
     if(!t.endsWith("::note")&&!t.startsWith("grade-comment:"))answers[t]=a;
@@ -651,8 +664,9 @@ async function send(){
     if(!state.anonIds[g.key]){state.anonIds[g.key]="wl-anon-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);save();}
     const payload={country:g.country,country_original:g.country,city:g.city,
       city_original:g.cityOriginals.find(o=>o!==g.city)||g.cityOriginals[0]||g.city,
-      city_originals:g.cityOriginals.slice(0,10),place_id:g.placeId,neighborhood:g.neighborhood,
-      name:snapName,age:snapAge,public_consent:consent,reviewer_id:state.anonIds[g.key],
+      city_originals:g.cityOriginals.slice(0,10),place_id:g.placeId,
+      neighborhood:consent?g.neighborhood:"",
+      name:consent?snapName:"",age:consent?snapAge:"",public_consent:consent,reviewer_id:state.anonIds[g.key],
       answers:chunkAnswers,extra:ci===0?g.extra:"",sources:ci===0?g.sources:"",
       notes:ci===0?g.notes:"",website:document.getElementById("website").value};
     // Idempotency key is bound to the exact payload fingerprint:

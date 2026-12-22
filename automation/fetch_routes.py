@@ -9,10 +9,10 @@ is inspected. Matches are staged candidates only: production_use False,
 qualifying_for_tier False until direct-inspection integration batch.
 No lyrics/scripts/transcripts copied; hash + locator + metadata only.
 """
-import hashlib, json, re, time, urllib.request, urllib.robotparser
+import gzip, hashlib, io, json, re, time, unicodedata, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from policy import classify_context, family_key, norm, vet
+from policy import classify_context, contains_expression, family_key, norm, vet
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -29,6 +29,9 @@ def _fetch(url, timeout=25, fetch_fn=None):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         body = r.read(MAX_BYTES)
     _last_fetch[host] = time.time()
+    if body[:2] == b"\x1f\x8b":
+        try: body = gzip.decompress(body)
+        except Exception: pass
     return body.decode("utf-8", "ignore")
 
 def robots_allows(url, fetch_fn=None):
@@ -52,6 +55,25 @@ def _text(el, *names):
                 return child.text.strip()
     return ""
 
+def _salvage(xml_text):
+    t = re.sub(r"&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)", "&amp;", xml_text)
+    return t.replace("&nbsp;", " ")
+
+def parse_feed_status(xml_text):
+    """(items, error_or_None): malformed reported, bare-& salvaged, HTML rejected."""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as e:
+        try:
+            root = ET.fromstring(_salvage(xml_text))
+            items = parse_feed(_salvage(xml_text))
+            return items, ("malformed_feed_salvaged_" + str(len(items))) if items else "malformed_feed:" + str(e)[:80]
+        except ET.ParseError:
+            return [], "malformed_feed:" + str(e)[:80]
+    if root.tag.rsplit("}", 1)[-1] not in ("rss", "feed", "RDF"):
+        return [], "not_a_feed:" + root.tag.rsplit("}", 1)[-1]
+    return parse_feed(xml_text), None
+
 def parse_feed(xml_text):
     """RSS/Atom/podcast/YouTube channel feed -> items dicts."""
     items = []
@@ -61,17 +83,30 @@ def parse_feed(xml_text):
         tag = el.tag.rsplit("}", 1)[-1]
         if tag not in ("item", "entry"): continue
         link = _text(el, "link", "guid", "id")
-        if not link.startswith("http"):
-            for child in el.iter():
-                if child.tag.rsplit("}", 1)[-1] == "link" and child.get("href"):
-                    link = child.get("href"); break
+        hrefs = [(c.get("rel"), c.get("href")) for c in el.iter()
+                 if c.tag.rsplit("}", 1)[-1] == "link" and c.get("href")]
+        alt = [h for rel, h in hrefs if rel in (None, "alternate")]
+        if alt: link = alt[0]
+        elif not link.startswith("http") and hrefs: link = hrefs[0][1]
         items.append({
             "title": _text(el, "title"), "link": link,
             "date": _text(el, "pubDate", "published", "updated", "date"),
-            "summary": _text(el, "description", "summary", "content")[:2000],
+            "summary": _text(el, "description", "summary", "content", "encoded")[:2000],
             "author": _text(el, "author", "creator", "name"),
         })
     return items
+
+def parse_sitemap_status(xml_text):
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as e:
+        try:
+            root = ET.fromstring(_salvage(xml_text)); xml_text = _salvage(xml_text)
+        except ET.ParseError:
+            return [], "malformed_sitemap:" + str(e)[:80]
+    if root.tag.rsplit("}", 1)[-1] not in ("urlset", "sitemapindex"):
+        return [], "not_a_sitemap:" + root.tag.rsplit("}", 1)[-1]
+    return parse_sitemap(xml_text), None
 
 def parse_sitemap(xml_text):
     """Sitemap or sitemap index -> [(loc, lastmod)]."""
@@ -87,9 +122,23 @@ def parse_sitemap(xml_text):
 def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
     """One route -> (staged_observations, result_reason).
     Gates before content: rights/blind/family via vet, then robots."""
-    cand = {"expression": expressions[0] if expressions else "", "city": route["city"],
+    # expressions may be plan items (dicts with city/country/neighborhood)
+    # or plain strings. Geography is never lost: an item only matches a
+    # route for its own city (plain strings keep legacy route-city scope).
+    items_in = [e if isinstance(e, dict) else {"expression": e, "city": route["city"]}
+                for e in (expressions or [])]
+    _fold = lambda v: "".join(c for c in unicodedata.normalize("NFD", norm(v or ""))
+                              if unicodedata.category(c) != "Mn")
+    scoped = [i for i in items_in if _fold(i.get("city")) == _fold(route["city"])
+              and (not i.get("country") or not route.get("country")
+                   or _fold(i.get("country")) == _fold(route.get("country")))]
+    if items_in and not scoped:
+        return [], "no_scoped_targets"
+    cand = {"expression": scoped[0]["expression"] if scoped else "", "city": route["city"],
             "creator_family": route["creator_family"], "url": route["url"],
-            "rights": "aggregate-only", "split": "research"}
+            "rights": route.get("rights", "aggregate-only"),
+            "rights_status": route.get("rights_status"),
+            "holdout": route.get("holdout"), "split": route.get("split", "research")}
     fam = family_key(route["creator_family"], route["url"])
     # blind/rights gate is expression-independent: check with a probe key
     ok, reason = vet(cand, set())
@@ -102,11 +151,14 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
         return [], "fetch_blocked:" + type(e).__name__
     staged = []
     if route["kind"] in ("rss", "podcast_feed", "youtube_channel_feed"):
-        items = parse_feed(body)[:max_items]
+        items, ferr = parse_feed_status(body)
+        if ferr and not ferr.startswith("malformed_feed_salvaged"): return [], ferr
+        total_items = len(items); items = items[:max_items]
         for it in items:
             blob = norm(it["title"] + " " + it["summary"])
-            for expr in expressions:
-                if norm(expr) not in blob: continue
+            for _item in scoped:
+                expr = _item["expression"]
+                if not contains_expression(blob, expr): continue
                 key = (norm(expr), norm(route["city"]), fam)
                 if key in seen: continue
                 ctx = classify_context(it["title"] + " " + it["summary"], expr)
@@ -116,26 +168,47 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                     "family": fam, "url": it["link"] or route["url"],
                     "locator": "feed_item:" + (it["link"] or it["title"][:80]),
                     "date": it["date"], "creator": it["author"] or route["creator_family"],
-                    "place": route["city"], "route": route["kind"],
+                    "place": route["city"], "country": _item.get("country"),
+                    "neighborhood": None, "target_neighborhood": _item.get("neighborhood"), "route": route["kind"],
                     "context": ctx, "status": "staged_candidate",
                     "qualifying_for_tier": False, "production_use": False,
                     "rights": "aggregate-only",
                     "excerpt_hash": hashlib.sha256(blob.encode()).hexdigest()[:16]})
                 seen.add(key)
-        return staged, f"feed_items_{len(items)}_staged_{len(staged)}"
+        return staged, f"feed_items_{total_items}_scanned_{len(items)}_staged_{len(staged)}" + (("_capped" if total_items > len(items) else "") + (("_" + ferr) if ferr else ""))
     if route["kind"] == "sitemap":
-        urls = parse_sitemap(body)
-        sub = [u for u, _ in urls if u.endswith(".xml")][:3]
-        pages = [(u, d) for u, d in urls if not u.endswith(".xml")]
-        for s in sub:  # one index level, robots-checked, rate-limited
-            allowed, _ = robots_allows(s, fetch_fn=fetch_fn)
-            if not allowed: continue
-            try: pages += parse_sitemap(_fetch(s, fetch_fn=fetch_fn))
-            except Exception: pass
-        for url, lastmod in pages[:max_items * 10]:
+        urls, serr = parse_sitemap_status(body)
+        if serr: return [], serr
+        _is_sub = lambda u: re.search(r"\.xml(\.gz)?(\?.*)?$", u, re.I) is not None
+        pages, visited, sub_errors = [], set(), []
+        queue = [(u, 0) for u, _ in urls]
+        sub_total = sub_scanned = 0
+        while queue and sub_total < 100:  # budget: max 100 sub-sitemap docs
+            u, depth = queue.pop(0)
+            if u in visited: continue
+            visited.add(u)
+            if not _is_sub(u):
+                pages.append((u, dict(urls).get(u, ""))); continue
+            if depth >= 3: continue
+            sub_total += 1
+            allowed, _ = robots_allows(u, fetch_fn=fetch_fn)
+            if not allowed: sub_errors.append("robots"); continue
+            try:
+                sub_urls, sub_err = parse_sitemap_status(_fetch(u, fetch_fn=fetch_fn))
+                if sub_err: sub_errors.append(sub_err.split(":")[0]); continue
+                sub_scanned += 1
+                queue += [(x, depth + 1) for x, _ in sub_urls]
+                urls = sub_urls
+            except Exception as e:
+                sub_errors.append(type(e).__name__)
+        sub = [1] * sub_total
+        scanned = 0
+        for url, lastmod in pages:  # scan all, stage cap only
+            scanned += 1
             slug = norm(url.replace("-", " ").replace("_", " ").replace("/", " "))
-            for expr in expressions:
-                if norm(expr) not in slug: continue
+            for _item in scoped:
+                expr = _item["expression"]
+                if not contains_expression(slug, expr): continue
                 key = (norm(expr), norm(route["city"]), fam)
                 if key in seen: continue
                 oid = hashlib.sha256(f"{route['id']}|{url}|{norm(expr)}".encode()).hexdigest()[:16]
@@ -143,13 +216,14 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                     "id": oid, "expression": expr, "city": route["city"],
                     "family": fam, "url": url, "locator": "sitemap_url",
                     "date": lastmod, "creator": route["creator_family"],
-                    "place": route["city"], "route": "sitemap",
+                    "place": route["city"], "country": _item.get("country"),
+                    "neighborhood": None, "target_neighborhood": _item.get("neighborhood"), "route": "sitemap",
                     "context": "mention_or_list", "status": "staged_candidate",
                     "qualifying_for_tier": False, "production_use": False,
                     "rights": "aggregate-only",
                     "excerpt_hash": hashlib.sha256(slug.encode()).hexdigest()[:16]})
                 seen.add(key)
-        return staged, f"sitemap_urls_{len(pages)}_staged_{len(staged)}"
+        return staged, f"sitemap_urls_{len(pages)}_scanned_{scanned}_sub_{sub_scanned}/{sub_total}_staged_{len(staged)}" + (("_errors_" + ",".join(sorted(set(sub_errors)))) if sub_errors else "")
     return [], "unknown_route_kind"
 
 def load_routes():
