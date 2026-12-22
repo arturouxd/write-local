@@ -1,0 +1,30 @@
+{
+  "tool": "write-local",
+  "term_slug": "cheers",
+  "found": 1,
+  "entries": [
+    {
+      "term": "cheers",
+      "meaning": "thanks; also goodbye in casual use",
+      "place": {
+        "country": "AU"
+      },
+      "register": "informal",
+      "example": "Cheers for that.",
+      "classification_if_mismatched": "STYLE",
+      "source": {
+        "type": "dictionary",
+        "name": "Australian National Dictionary scope",
+        "date": "2026-12-15"
+      },
+      "status": "draft",
+      "confidence": "high",
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

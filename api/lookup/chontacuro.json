@@ -37,7 +37,12 @@
         "validated_on": "2026-12-14",
         "notes": "Secondary Amazonian larva; mentioned in DAE maito example, no own entry.",
         "sources": []
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

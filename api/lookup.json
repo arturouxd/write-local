@@ -1,6 +1,6 @@
 {
   "tool": "write-local",
-  "generated": "2026-12-14",
+  "generated": "2026-12-22",
   "terms": {
     "achachai": {
       "found": 1,
@@ -39,7 +39,12 @@
             "validated_on": "2026-12-14",
             "notes": "Added during conflict review; compare DAE rarrai / ASALE achachay spellings.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -82,7 +87,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/achachay"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -125,7 +135,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/acolitar/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -169,7 +184,12 @@
               "ASALE https://www.asale.org/damer/ahorita",
               "UNAM Global https://unamglobal.unam.mx/global_revista/por-que-mexicanos-decimos-ahorita-diminutivos/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -212,7 +232,12 @@
             "sources": [
               "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -256,7 +281,12 @@
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -299,7 +329,12 @@
             "sources": [
               "https://www.scribd.com/doc/18649748/Diccionario-de-Mexicanismos"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -342,7 +377,12 @@
             "sources": [
               "DLE https://dle.rae.es/ani%C3%B1ado"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -385,7 +425,12 @@
             "sources": [
               "DLE https://dle.rae.es/ani%C3%B1ado"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -429,7 +474,39 @@
               "ASALE https://www.asale.org/damer/¡arrarray!",
               "DAE https://recursos.educacion.gob.ec/diccionario/arrarrary/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "arvo": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "arvo",
+          "meaning": "afternoon",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "See you this arvo.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -470,7 +547,12 @@
             "validated_on": "2026-12-14",
             "notes": "Added during conflict review; compare DAE rarrai / ASALE achachay spellings.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -513,7 +595,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/ayampaco"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -560,7 +647,12 @@
               "DAE https://recursos.educacion.gob.ec/diccionario/bacan/",
               "ASALE https://www.asale.org/damer/%C2%A1bac%C3%A1n!"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -603,7 +695,12 @@
             "sources": [
               "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -647,7 +744,39 @@
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
               "https://www.barbieviajes.com/argentino"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "barbie": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "barbie",
+          "meaning": "barbecue",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Barbie at ours Saturday.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -693,7 +822,39 @@
             "sources": [
               "ASALE https://www.asale.org/damer/bochinche"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "bogan": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "bogan",
+          "meaning": "derogatory stereotype label; warning only, never recommend",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Warning term only.",
+          "classification_if_mismatched": "CULTURAL RISK",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -736,7 +897,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/bolon/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -781,7 +947,12 @@
               "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
               "ASALE https://www.asale.org/damer/ser"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -826,7 +997,12 @@
               "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
               "ASALE https://www.asale.org/damer/ser"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -869,7 +1045,12 @@
             "sources": [
               "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -913,7 +1094,66 @@
               "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary",
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "bottle-o": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "bottle-o",
+          "meaning": "bottle shop, liquor store",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Grab drinks from the bottle-o.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "brekkie": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "brekkie",
+          "meaning": "breakfast",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Brekkie at eight?",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -957,7 +1197,12 @@
             "validated_on": "2026-12-14",
             "notes": "Estoy cabrero angry Esmeraldas media only; cabrearse broader.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1003,7 +1248,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/caleta/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1046,7 +1296,12 @@
             "sources": [
               "DLE https://dle.rae.es/camello"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1089,7 +1344,12 @@
             "sources": [
               "DLE https://dle.rae.es/camello"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1132,7 +1392,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/camión"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1176,7 +1441,12 @@
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1220,7 +1490,12 @@
               "https://conceptualia.es/castellano/lengua/variedades-linguisticas/",
               "http://www.elembrion.com/2016/08/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1264,7 +1539,12 @@
               "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/",
               "https://www.hectorgonzalez.ar/2025/05/el-mate-argentino-un-ritual-con-acento.html"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1308,7 +1588,12 @@
               "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/",
               "https://www.hectorgonzalez.ar/2025/05/el-mate-argentino-un-ritual-con-acento.html"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1351,7 +1636,12 @@
             "sources": [
               "DEM https://dem.colmex.mx/ver/celular"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1394,7 +1684,12 @@
             "sources": [
               "https://www.puroraza.com/diccionario/c"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1440,7 +1735,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/chapa/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1484,7 +1784,39 @@
               "DLE https://dle.rae.es/ches",
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "cheers": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "cheers",
+          "meaning": "thanks; also goodbye in casual use",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Cheers for that.",
+          "classification_if_mismatched": "STYLE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1527,7 +1859,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/chicha"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1571,7 +1908,12 @@
               "ASALE https://www.asale.org/damer/chido",
               "DEM https://dem.colmex.mx/Ver/chido"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1615,7 +1957,12 @@
               "ASALE https://www.asale.org/damer/chido",
               "DEM https://dem.colmex.mx/Ver/chido"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1659,7 +2006,12 @@
               "ASALE https://www.asale.org/damer/shilango",
               "ASALE https://www.asale.org/damer/Chilangolandia"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1703,7 +2055,12 @@
               "ASALE https://www.asale.org/damer/shilango",
               "ASALE https://www.asale.org/damer/Chilangolandia"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1746,7 +2103,12 @@
             "sources": [
               "DEM https://dem.colmex.mx/Ver/chingar"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1789,7 +2151,12 @@
             "sources": [
               "DEM https://dem.colmex.mx/Ver/chingar"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1830,7 +2197,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary EC confirms broke; ASALE entry not opened. Homonyms: cool MX, rag CO; EC los chiros=clothes.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1874,7 +2246,12 @@
               "DLE https://dle.rae.es/choclo",
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1915,7 +2292,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary Amazonian larva; mentioned in DAE maito example, no own entry.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -1961,7 +2343,12 @@
             "sources": [
               "UDEP citing ASALE https://www.udep.edu.pe/castellanoactual/chapa-tu-choro-dos-peruanismos-al-paso/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2005,7 +2392,12 @@
             "validated_on": "2026-12-14",
             "notes": "ASALE Ec. hangover cited secondarily, entry not directly surfaced — downgraded from validated. National EC, not Sierra-only.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2048,7 +2440,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/chulla/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2091,7 +2488,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/chuta/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2135,7 +2537,12 @@
               "https://conceptualia.es/castellano/lengua/variedades-linguisticas/",
               "http://www.elembrion.com/2016/08/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2178,7 +2585,12 @@
             "sources": [
               "DLE https://dle.rae.es/coger"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2219,7 +2631,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary: innocent transport sense EC; one curriculum source contrasts Costa coger el bus vs Sierra tomar el bus.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2263,7 +2680,12 @@
               "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico",
               "Hostelworld, Frases argentinas https://www.hostelworld.com/blog/es/expresiones-argentinas/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2306,7 +2728,12 @@
             "sources": [
               "Academia https://www.academiaecuatorianadelalengua.org/estrategias-de-ocultamiento-colada-morada-y-pan-de-finados-por-don-julio-pazos-barrera/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2350,7 +2777,12 @@
               "DLE http://dle.rae.es/colectivo",
               "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2393,7 +2825,12 @@
             "sources": [
               "https://conceptualia.es/ejemplos/ejemplos-de-mexicanismos/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2436,7 +2873,12 @@
             "sources": [
               "RAE legal https://dej.rae.es/lema/cooperativa-de-transporte"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2477,7 +2919,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary Manabí/Costa only; no DAE-online/ASALE entry.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2520,7 +2967,12 @@
             "sources": [
               "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2564,7 +3016,12 @@
               "https://correctisimo.blogspot.com/2012/06/un-tape-con-moncholos-que-se-cubre-del.html",
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2608,7 +3065,12 @@
               "Kornfeld, Dale: misterios y revelaciones, Filología (UBA) https://revistascientificas.filo.uba.ar/index.php/filologia/article/download/2456/2107/",
               "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2649,7 +3111,12 @@
             "validated_on": "2026-12-14",
             "notes": "Academic linguistics confirms dar+gerund softened request Andean EC/Sierra, Quichua contact; also Andean CO.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2692,7 +3159,12 @@
             "sources": [
               "Academia Ecuatoriana https://www.instagram.com/p/DgnBO8SCSvH/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2736,7 +3208,12 @@
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
               "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2777,7 +3254,12 @@
             "validated_on": "2026-12-14",
             "notes": "Academic linguistics confirms dar+gerund softened request Andean EC/Sierra, Quichua contact; also Andean CO.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2820,7 +3302,12 @@
             "sources": [
               "https://conceptualia.es/ejemplos/ejemplos-de-lexico-regional-y-lexico-generacional/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2863,7 +3350,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/encebollado"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2906,7 +3398,39 @@
             "sources": [
               "ASALE https://www.asale.org/damer/encocado"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "esky": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "esky",
+          "meaning": "portable cooler box",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Put drinks in the esky.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2950,7 +3474,12 @@
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
               "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -2996,7 +3525,66 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/pilas/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "fair-dinkum": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "fair dinkum",
+          "meaning": "genuine, true, really?",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Fair dinkum?",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "medium",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "favourite": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "favourite",
+          "meaning": "Australian spelling with u",
+          "place": {
+            "country": "AU"
+          },
+          "register": "formal+informal",
+          "example": "My favourite cafe.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Macquarie Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3039,7 +3627,12 @@
             "sources": [
               "https://www.puroraza.com/diccionario/f"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3085,7 +3678,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/foquearse/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3131,7 +3729,39 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/foquearse/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "footy": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "footy",
+          "meaning": "football, code depends state: AFL or rugby league",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Footy on Saturday?",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3174,7 +3804,12 @@
             "sources": [
               "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3218,7 +3853,12 @@
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3261,7 +3901,39 @@
             "sources": [
               "ASALE https://www.asale.org/damer/leche"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "g-day": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "g'day",
+          "meaning": "hello greeting",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "G'day, how are you?",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3307,7 +3979,12 @@
             "sources": [
               "RAE DHLE https://www.rae.es/dhle/gil"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3351,7 +4028,12 @@
               "DAE https://recursos.educacion.gob.ec/diccionario/guagua/",
               "ASALE https://www.asale.org/damer/guagua"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3394,7 +4076,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/guambra/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3435,7 +4122,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary demonym Guayaquil; DLE guayasense=Guayas province ambiguity city vs province.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3476,7 +4168,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary demonym Guayaquil; DLE guayasense=Guayas province ambiguity city vs province.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3519,7 +4216,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/guayusa/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3562,7 +4264,12 @@
             "sources": [
               "AML https://academia.org.mx/poema-del-dia/item/gueey-de-donde-viene-una-de-las-palabras-mas-mexicanas"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3606,7 +4313,39 @@
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
               "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "hard-yakka": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "hard yakka",
+          "meaning": "hard work",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "That's hard yakka.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "medium",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3649,7 +4388,12 @@
             "sources": [
               "https://uta.pressbooks.pub/espanolpractico/chapter/capitulo-5-variacion-en-espanol/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3692,7 +4436,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/hornado"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3738,7 +4487,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/hueca/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3781,7 +4535,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/humita"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3822,7 +4581,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary Costa/Guayaquil food slang; DRAE jama=food mainly CU/NI, EC marking unconfirmed.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3866,7 +4630,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary truth/really; broader than Costa, also Cuenca/Quito.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3912,7 +4681,12 @@
             "sources": [
               "Min Turismo https://vivecuador.com/html2/esp/diccionario.htm"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -3956,7 +4730,12 @@
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4000,7 +4779,12 @@
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4046,7 +4830,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/lamparoso-a/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4089,7 +4878,12 @@
             "sources": [
               "https://bookeduphq.com/mx/desarrollos-a-la-medida"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4132,7 +4926,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/llapingacho"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4176,7 +4975,12 @@
               "DAE https://recursos.educacion.gob.ec/diccionario/locro/",
               "ASALE https://www.asale.org/damer/locro"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4219,7 +5023,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/maito/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4260,7 +5069,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary Guayaquil guy + esa man gender-flexible — claimed gloss narrower; likely broader LatAm.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4303,7 +5117,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/mande/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         },
         {
           "term": "mande",
@@ -4341,7 +5160,12 @@
             "sources": [
               "DEM https://dem.colmex.mx/Ver/mande"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4384,7 +5208,12 @@
             "sources": [
               "https://cvc.cervantes.es/ENSENANZA/biblioteca_ele/asele/pdf/13/13_0740.pdf"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4428,12 +5257,17 @@
               "https://descubro.mx/frases-de-yucatecos-palabras/",
               "https://yucatanacontece.com/2024/08/influencia-de-la-cultura-maya-en-las-expresiones-yucatecas/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
     "mate": {
-      "found": 1,
+      "found": 2,
       "entries": [
         {
           "term": "mate",
@@ -4471,7 +5305,34 @@
             "sources": [
               "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        },
+        {
+          "term": "mate",
+          "meaning": "friend, friendly address; also neutral-to-warm vocative, register depends tone",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "G'day mate, how's it going?",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary / Macquarie Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4514,7 +5375,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/merienda"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4555,7 +5421,12 @@
             "validated_on": "2026-12-14",
             "notes": "Official Guayaquil BRT proper name 2006; no dictionary primary.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4599,7 +5470,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary affectionate friend Cuenca+Quito/Sierra; DAE mijo/a not mijín.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4642,7 +5518,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/minga/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4686,7 +5567,12 @@
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
               "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4729,7 +5615,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/morlaquía"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4772,7 +5663,12 @@
             "sources": [
               "ASALE https://www.asale.org/damer/morlaquía"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4816,7 +5712,12 @@
               "https://www.tripletrad.com.mx/regionalismos-de-mexico/",
               "https://www.redalyc.org/journal/442/44253203004/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4860,7 +5761,12 @@
               "https://www.tripletrad.com.mx/regionalismos-de-mexico/",
               "https://www.redalyc.org/journal/442/44253203004/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4904,7 +5810,12 @@
               "DAE index https://recursos.educacion.gob.ec/diccionario/",
               "Academia DAE presentation https://www.academiaecuatorianadelalengua.org/la-ael-presenta-su-diccionario-academico-de-ecuatorianismos/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4948,7 +5859,12 @@
               "DAE index https://recursos.educacion.gob.ec/diccionario/",
               "Academia DAE presentation https://www.academiaecuatorianadelalengua.org/la-ael-presenta-su-diccionario-academico-de-ecuatorianismos/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -4991,7 +5907,12 @@
             "sources": [
               "https://culturacolectiva.com/arte/letras/que-significa-no-manches/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5034,7 +5955,39 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/malito/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "no-worries": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "no worries",
+          "meaning": "no problem, you're welcome, all good",
+          "place": {
+            "country": "AU"
+          },
+          "register": "formal+informal",
+          "example": "No worries, happy to help.",
+          "classification_if_mismatched": "STYLE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5078,7 +6031,39 @@
               "https://www.culturagenial.com/es/palabras-mexicanas/",
               "https://conceptualia.es/ejemplos/ejemplos-de-mexicanismos/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "organise": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "organise",
+          "meaning": "Australian spelling with s, not organize",
+          "place": {
+            "country": "AU"
+          },
+          "register": "formal+informal",
+          "example": "We organise events.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Macquarie Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5122,7 +6107,12 @@
               "DLE https://dle.rae.es/padre",
               "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5166,7 +6156,12 @@
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5209,7 +6204,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/pana/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5255,7 +6255,12 @@
             "sources": [
               "DLE https://dle.rae.es/patalear"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5298,7 +6303,12 @@
             "sources": [
               "DLE https://dle.rae.es/pelado"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5341,7 +6351,12 @@
             "sources": [
               "DLE https://dle.rae.es/pelado"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5384,7 +6399,12 @@
             "sources": [
               "https://sipse.com/opinion/voces-groseras-ofensivas-columna-miguel-guemez-pineda-129017.html"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5428,7 +6448,12 @@
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5472,7 +6497,12 @@
               "https://eluniversal-eluniversal-prod.web.arc-cdn.net/cultura/letras/que-significa-pendejo-y-mierda-para-la-rae/",
               "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5516,7 +6546,12 @@
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
               "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5559,7 +6594,12 @@
             "sources": [
               "DEM https://dem.colmex.mx/Ver/platicar"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5603,7 +6643,12 @@
             "validated_on": "2026-12-14",
             "notes": "WARNINGS-ONLY. Plata o plomo / correrle plomo secondary; broader LatAm crime slang.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5647,7 +6692,12 @@
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
               "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5691,7 +6741,12 @@
               "Español rioplatense https://es.wikipedia.org/wiki/Castellano_rioplatense",
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5735,7 +6790,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary Guayaquil youth all-good only.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5776,7 +6836,12 @@
             "validated_on": "2026-12-14",
             "notes": "Academic Quito study confirms ve discourse marker + greeting; reports no CORPES cases (secondary). Oral/recent.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5819,7 +6884,12 @@
             "sources": [
               "DEM https://dem.colmex.mx/ver/onda"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5865,7 +6935,12 @@
             "sources": [
               "DLE https://dle.rae.es/quebrar"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5909,7 +6984,12 @@
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
               "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5954,7 +7034,39 @@
               "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
               "ASALE https://www.asale.org/damer/bolonqui"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "reckon": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "reckon",
+          "meaning": "think, suppose; 'I reckon' softens opinion",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "I reckon it'll rain.",
+          "classification_if_mismatched": "STYLE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -5997,7 +7109,12 @@
             "sources": [
               "https://elcaminodelpaquete.com/mexico/entregas/fedex-o-paquetexpress-diferencias-para-recibir-un-paquete-en-mexico"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6040,7 +7157,12 @@
             "sources": [
               "DLE https://dle.rae.es/regalar"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6083,7 +7205,12 @@
             "sources": [
               "https://culturacolectiva.com/arte/letras/que-significa-regio-monterrey/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6126,7 +7253,12 @@
             "sources": [
               "https://culturacolectiva.com/arte/letras/que-significa-regio-monterrey/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6170,7 +7302,12 @@
               "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6211,7 +7348,12 @@
             "validated_on": "2026-12-14",
             "notes": "EC courier usage exists but looks like general Spanish logistics, not distinct Ecuadorianism. Arturo: keep in collection?",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6255,7 +7397,12 @@
               "Español rioplatense https://es.wikipedia.org/wiki/Castellano_rioplatense",
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6299,7 +7446,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary Guayaquil pretentious/show-off only.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6342,7 +7494,39 @@
             "sources": [
               "https://culturacolectiva.com/arte/letras/que-significa-sale-y-vale/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "servo": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "servo",
+          "meaning": "service station, petrol station",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Stop at the servo.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6386,7 +7570,12 @@
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
               "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6430,7 +7619,39 @@
               "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
               "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "sunnies": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "sunnies",
+          "meaning": "sunglasses",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Don't forget your sunnies.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6474,7 +7695,12 @@
               "https://www.ejemplode.com/espanol/mexicanismos/",
               "https://uta.pressbooks.pub/espanolpractico/chapter/capitulo-5-variacion-en-espanol/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6515,7 +7741,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary only; also Sierra commerce, Costa-only may be too narrow.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6559,7 +7790,39 @@
             "validated_on": "2026-12-14",
             "notes": "Tener/estar con la leona very hungry media; one list narrows to cannabis munchies.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "thongs": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "thongs",
+          "meaning": "flip-flops footwear in Australia; underwear meaning elsewhere is cultural risk",
+          "place": {
+            "country": "AU"
+          },
+          "register": "informal",
+          "example": "Wear thongs to the beach.",
+          "classification_if_mismatched": "CULTURAL RISK",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6603,7 +7866,12 @@
               "ASALE https://www.asale.org/damer/tigrillo",
               "INPC https://www.patrimoniocultural.gob.ec/el-tigrillo-de-zaruma-fue-incluido-en-el-patrimonio-cultural-inmaterial-del-ecuador/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6647,7 +7915,12 @@
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
               "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6690,7 +7963,12 @@
             "sources": [
               "https://edujuega.com/preguntas-y-respuestas/palabras-de-latinoamerica/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6733,7 +8011,12 @@
             "sources": [
               "ASALE troli https://www.asale.org/damer/troli"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6777,7 +8060,12 @@
               "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
               "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6818,7 +8106,12 @@
             "validated_on": "2026-12-14",
             "notes": "Secondary: innocent transport sense EC; one curriculum source contrasts Costa coger el bus vs Sierra tomar el bus.",
             "sources": []
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6862,7 +8155,12 @@
               "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6905,7 +8203,39 @@
             "sources": [
               "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
+        }
+      ]
+    },
+    "ute": {
+      "found": 1,
+      "entries": [
+        {
+          "term": "ute",
+          "meaning": "utility vehicle, pickup truck",
+          "place": {
+            "country": "AU"
+          },
+          "register": "formal+informal",
+          "example": "Throw it in the ute.",
+          "classification_if_mismatched": "LOCALE",
+          "source": {
+            "type": "dictionary",
+            "name": "Australian National Dictionary scope",
+            "date": "2026-12-15"
+          },
+          "status": "draft",
+          "confidence": "high",
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6951,7 +8281,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/vacile/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -6997,7 +8332,12 @@
             "sources": [
               "RAE DHLE https://www.rae.es/dhle/vacuna"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7043,7 +8383,12 @@
             "sources": [
               "RAE DHLE https://www.rae.es/dhle/vacuna"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7087,7 +8432,12 @@
               "Español rioplatense https://es.wikipedia.org/wiki/Castellano_rioplatense",
               "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7130,7 +8480,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/veci/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7174,7 +8529,12 @@
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
               "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7217,7 +8577,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/viche/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7262,7 +8627,12 @@
               "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
               "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7306,7 +8676,12 @@
               "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
               "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7352,7 +8727,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/wp-json/wp/v2/glossary/47821"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "city",
+          "city_claim": "city_evidence_recorded",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7395,7 +8775,12 @@
             "sources": [
               "DAE https://recursos.educacion.gob.ec/diccionario/napa/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     },
@@ -7438,7 +8823,12 @@
             "sources": [
               "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
             ]
-          }
+          },
+          "required_scope": "city",
+          "evidence_scope": "country",
+          "city_claim": "insufficient_coverage_no_claim",
+          "neighborhood_required": false,
+          "neighborhood_claim": "insufficient_coverage_no_claim"
         }
       ]
     }

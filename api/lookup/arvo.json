@@ -1,0 +1,30 @@
+{
+  "tool": "write-local",
+  "term_slug": "arvo",
+  "found": 1,
+  "entries": [
+    {
+      "term": "arvo",
+      "meaning": "afternoon",
+      "place": {
+        "country": "AU"
+      },
+      "register": "informal",
+      "example": "See you this arvo.",
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Australian National Dictionary scope",
+        "date": "2026-12-15"
+      },
+      "status": "draft",
+      "confidence": "high",
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

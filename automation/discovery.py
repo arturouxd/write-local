@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Discovery/access parameter expansion (v83). Staged only.
+"""Discovery/access parameters (v83; city-scope decision v86). Staged only.
 
-Generates targeted search queries + access routes for every confidence
-record, Cuenca+Mendoza depth first, then MX/AR/EC/AU worklist.
+City is the smallest required proof scope (Arturo, 2026-12-22).
+Neighborhood is optional context/bonus only when a record itself carries
+real neighborhood evidence; it is never required, never a gate, and its
+absence is honest insufficient neighborhood coverage -- not a city failure.
 Queries are plans, not evidence. Nothing here fetches, promotes, or
 writes canonical data. Blind/family/rights/context gates in policy.py
 apply before any candidate content is inspected.
@@ -56,7 +58,7 @@ QUERY_TEMPLATES = [
  '"{v}" {city} youtube captions','"{v}" {city} podcast transcript',
  '"{v}" {city} radio entrevista','"{v}" {city} noticia',
  '"{v}" {city} foro','"{v}" {city} universidad tesis',
- '"{v}" {city} corpus','"{v}" {neighborhood} {city}',
+ '"{v}" {city} corpus',
  '"{v}" {hashtag}','"{v}" {city} vox pop',
  '"{v}" {city} calle entrevista','"{v}" {city} libro cuento',
  '"{v}" {city} diario','"{v}" {city} podcast',
@@ -102,13 +104,23 @@ def priority(record):
     return (city_rank, tier_rank, record.get("expression",""))
 
 def queries_for(record, rotate=0):
-    expr = record["expression"]; city = (record.get("place") or {}).get("city") or ""
-    _n = NEIGHBORHOODS.get(city, [""]); neigh = _n[rotate % len(_n)] if _n else ""
+    """City-scoped queries by default.
+
+    A neighborhood query is a bonus only if this record already carries a
+    real neighborhood value. The NEIGHBORHOODS catalogue is never used to
+    invent a required neighborhood target.
+    """
+    expr = record["expression"]; place = record.get("place") or {}
+    city = place.get("city") or ""
+    neigh = str(place.get("neighborhood") or "").strip()
     _t = HASHTAGS.get(city, [""]); tag = _t[rotate % len(_t)] if _t else ""
     qs = []
     for v in variants(expr):
         for t in QUERY_TEMPLATES:
-            q = t.format(v=v, city=city, neighborhood=neigh, hashtag=tag).strip()
+            q = t.format(v=v, city=city, hashtag=tag).strip()
+            if q not in qs: qs.append(q)
+        if neigh:
+            q = f'"{v}" {neigh} {city}'.strip()
             if q not in qs: qs.append(q)
     return qs
 
@@ -132,6 +144,14 @@ def plan(records=None, offset=0, limit=24):
                       "city":(r.get("place") or {}).get("city"),
                       "country":(r.get("place") or {}).get("country"),
                       "neighborhood":(r.get("place") or {}).get("neighborhood"),
+                      "required_scope":"city",
+                      "neighborhood_required":False,
+                      "neighborhood_status":("optional_bonus_evidence_present"
+                          if (r.get("place") or {}).get("neighborhood")
+                          and r.get("qualifying_strands", 0) > 0
+                          and not r.get("conflict_gate")
+                          and r.get("tier") not in ("insufficient", "candidate", "conflicting")
+                          else "optional_insufficient_coverage"),
                       "tier":r.get("tier"),"queries":queries_for(r, rotate=offset)[:8],
                       "qualifying_for_tier":False,"production_use":False})
     return {"offset":offset,"next_offset":(offset+limit)%len(records),
@@ -141,8 +161,11 @@ def parameters():
     records = load_records()
     cities = Counter((r.get("place") or {}).get("city") for r in records)
     return {"expressions":len(records),"cities":len([c for c in cities if c]),
-            "neighborhoods":sum(len(v) for v in NEIGHBORHOODS.values()),
-            "neighborhood_cities":len(NEIGHBORHOODS),
+            "smallest_required_scope":"city",
+            "neighborhood_required":False,
+            "neighborhood_role":"optional_bonus_only_with_real_evidence",
+            "neighborhood_catalogue_optional":sum(len(v) for v in NEIGHBORHOODS.values()),
+            "neighborhood_catalogue_cities_optional":len(NEIGHBORHOODS),
             "hashtags":sum(len(v) for v in HASHTAGS.values()),
             "source_types":len(SOURCE_TYPES),"access_routes":len(ACCESS_ROUTES),
             "query_templates":len(QUERY_TEMPLATES),
@@ -154,6 +177,7 @@ INTEGRATION_CRITERIA = [
  "explicit natural use true for natural-talk strand; mention/list supporting only",
  "independent family not already counted for that expression+city",
  "counter-evidence checked; unresolved conflict gates promotion",
+ "city is smallest required scope; neighborhood optional bonus only, never a gate",
  "batch integration only: registry count rises by accepted sources, never staged",
  "Arturo release before canonical merge/push; benchmark gate unchanged",
 ]

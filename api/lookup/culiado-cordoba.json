@@ -40,7 +40,12 @@
           "https://correctisimo.blogspot.com/2012/06/un-tape-con-moncholos-que-se-cubre-del.html",
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

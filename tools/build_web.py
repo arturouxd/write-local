@@ -19,6 +19,7 @@ for cc, names in FILES.items():
     data[cc] = entries
 
 # APPROVED DESIGN: design-prototype.html is visual source of truth (Arturo 2026-12-16).
+# City is smallest required proof scope; neighborhood optional context only.
 # index.html is generated from preview.html (prototype + real engine). Do not
 # reintroduce simplified markup here; edit preview.html/design, keep engine wiring.
 import shutil as _sh

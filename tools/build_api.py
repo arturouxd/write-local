@@ -29,6 +29,14 @@ def slug(term):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+def _scope(e):
+    place = e.get("place") or {}
+    return {**e, "required_scope": "city",
+            "evidence_scope": "city" if place.get("city") else "country",
+            "city_claim": "city_evidence_recorded" if place.get("city") else "insufficient_coverage_no_claim",
+            "neighborhood_required": False,
+            "neighborhood_claim": "insufficient_coverage_no_claim"}
+
 def load_entries():
     entries = []
     for name in sorted(os.listdir(DATA)):
@@ -36,7 +44,7 @@ def load_entries():
             continue
         data = json.load(open(os.path.join(DATA, name), encoding="utf-8"))
         if isinstance(data, list):
-            entries.extend(e for e in data
+            entries.extend(_scope(e) for e in data
                            if isinstance(e, dict) and "term" in e and "place" in e)
     return entries
 
@@ -53,6 +61,8 @@ def main():
         rows = [e for e in entries if (e.get("place") or {}).get("country") == cc]
         by_country[cc] = rows
         doc = {"tool": "write-local", "country": cc, "country_name": label,
+               "place_scope": {"required_scope": "city", "neighborhood_required": False,
+                               "neighborhood_role": "optional_bonus_only_with_exact_evidence"},
                "count": len(rows), "generated": date.today().isoformat(),
                "note": "Local forms are identity to conserve, not errors to fix. "
                        "Entries carry source, status, and confidence; draft means draft.",
@@ -81,6 +91,8 @@ def main():
     index = {
         "tool": "write-local",
         "tagline": "AI writing that sounds like home, not like a translation.",
+        "place_scope": {"required_scope": "city", "neighborhood_required": False,
+                        "neighborhood_role": "optional_bonus_only_with_exact_evidence"},
         "generated": date.today().isoformat(),
         "read_only_static_api": True,
         "base": BASE + "/api",

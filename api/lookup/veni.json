@@ -40,7 +40,12 @@
           "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
           "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

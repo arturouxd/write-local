@@ -2,8 +2,13 @@
   "tool": "write-local",
   "country": "MX",
   "country_name": "Mexico",
+  "place_scope": {
+    "required_scope": "city",
+    "neighborhood_required": false,
+    "neighborhood_role": "optional_bonus_only_with_exact_evidence"
+  },
   "count": 36,
-  "generated": "2026-12-14",
+  "generated": "2026-12-22",
   "note": "Local forms are identity to conserve, not errors to fix. Entries carry source, status, and confidence; draft means draft.",
   "entries": [
     {
@@ -43,7 +48,12 @@
           "ASALE https://www.asale.org/damer/ahorita",
           "UNAM Global https://unamglobal.unam.mx/global_revista/por-que-mexicanos-decimos-ahorita-diminutivos/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "mande",
@@ -81,7 +91,12 @@
         "sources": [
           "DEM https://dem.colmex.mx/Ver/mande"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "¿qué onda?",
@@ -119,7 +134,12 @@
         "sources": [
           "DEM https://dem.colmex.mx/ver/onda"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "chido / chida",
@@ -158,7 +178,12 @@
           "ASALE https://www.asale.org/damer/chido",
           "DEM https://dem.colmex.mx/Ver/chido"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "padre (qué padre)",
@@ -197,7 +222,12 @@
           "DLE https://dle.rae.es/padre",
           "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "no manches",
@@ -235,7 +265,12 @@
         "sources": [
           "https://culturacolectiva.com/arte/letras/que-significa-no-manches/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "órale",
@@ -274,7 +309,12 @@
           "https://www.culturagenial.com/es/palabras-mexicanas/",
           "https://conceptualia.es/ejemplos/ejemplos-de-mexicanismos/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "sale (sale y vale)",
@@ -312,7 +352,12 @@
         "sources": [
           "https://culturacolectiva.com/arte/letras/que-significa-sale-y-vale/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "ándale",
@@ -350,7 +395,12 @@
         "sources": [
           "https://www.scribd.com/doc/18649748/Diccionario-de-Mexicanismos"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "híjole",
@@ -388,7 +438,12 @@
         "sources": [
           "https://uta.pressbooks.pub/espanolpractico/chapter/capitulo-5-variacion-en-espanol/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "tantito",
@@ -427,7 +482,12 @@
           "https://www.ejemplode.com/espanol/mexicanismos/",
           "https://uta.pressbooks.pub/espanolpractico/chapter/capitulo-5-variacion-en-espanol/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "platicar",
@@ -465,7 +525,12 @@
         "sources": [
           "DEM https://dem.colmex.mx/Ver/platicar"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "computadora",
@@ -503,7 +568,12 @@
         "sources": [
           "https://conceptualia.es/ejemplos/ejemplos-de-mexicanismos/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "celular",
@@ -541,7 +611,12 @@
         "sources": [
           "DEM https://dem.colmex.mx/ver/celular"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "¿le queda bien?",
@@ -579,7 +654,12 @@
         "sources": [
           "https://bookeduphq.com/mx/desarrollos-a-la-medida"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "recoger",
@@ -617,7 +697,12 @@
         "sources": [
           "https://elcaminodelpaquete.com/mexico/entregas/fedex-o-paquetexpress-diferencias-para-recibir-un-paquete-en-mexico"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "camión",
@@ -655,7 +740,12 @@
         "sources": [
           "ASALE https://www.asale.org/damer/camión"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "banqueta",
@@ -693,7 +783,12 @@
         "sources": [
           "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "alberca",
@@ -731,7 +826,12 @@
         "sources": [
           "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "departamento",
@@ -769,7 +869,12 @@
         "sources": [
           "https://conceptualia.es/ejemplos/ejemplos-de-lexico-regional-y-lexico-generacional/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "manejar",
@@ -807,7 +912,12 @@
         "sources": [
           "https://cvc.cervantes.es/ENSENANZA/biblioteca_ele/asele/pdf/13/13_0740.pdf"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "carro / coche",
@@ -846,7 +956,12 @@
           "https://conceptualia.es/castellano/lengua/variedades-linguisticas/",
           "http://www.elembrion.com/2016/08/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "chamba",
@@ -884,7 +999,12 @@
         "sources": [
           "https://www.puroraza.com/diccionario/c"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "feria",
@@ -922,7 +1042,12 @@
         "sources": [
           "https://www.puroraza.com/diccionario/f"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "torta",
@@ -960,7 +1085,12 @@
         "sources": [
           "https://edujuega.com/preguntas-y-respuestas/palabras-de-latinoamerica/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "cuate",
@@ -998,7 +1128,12 @@
         "sources": [
           "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "fresa",
@@ -1036,7 +1171,12 @@
         "sources": [
           "https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-mexico/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "chilango / chilanga",
@@ -1075,7 +1215,12 @@
           "ASALE https://www.asale.org/damer/shilango",
           "ASALE https://www.asale.org/damer/Chilangolandia"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "regio / regia",
@@ -1113,7 +1258,12 @@
         "sources": [
           "https://culturacolectiva.com/arte/letras/que-significa-regio-monterrey/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "morro / morra",
@@ -1152,7 +1302,12 @@
           "https://www.tripletrad.com.mx/regionalismos-de-mexico/",
           "https://www.redalyc.org/journal/442/44253203004/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "mare (máre)",
@@ -1191,7 +1346,12 @@
           "https://descubro.mx/frases-de-yucatecos-palabras/",
           "https://yucatanacontece.com/2024/08/influencia-de-la-cultura-maya-en-las-expresiones-yucatecas/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "coger",
@@ -1229,7 +1389,12 @@
         "sources": [
           "DLE https://dle.rae.es/coger"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "pinche",
@@ -1268,7 +1433,12 @@
           "https://eluniversal-eluniversal-prod.web.arc-cdn.net/cultura/letras/que-significa-pendejo-y-mierda-para-la-rae/",
           "CVC https://cvc.cervantes.es/lengua/voces_hispanicas/mexico/mexicodf.htm"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "güey (wey)",
@@ -1306,7 +1476,12 @@
         "sources": [
           "AML https://academia.org.mx/poema-del-dia/item/gueey-de-donde-viene-una-de-las-palabras-mas-mexicanas"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "chingar / chingón",
@@ -1344,7 +1519,12 @@
         "sources": [
           "DEM https://dem.colmex.mx/Ver/chingar"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "pelaná",
@@ -1382,7 +1562,12 @@
         "sources": [
           "https://sipse.com/opinion/voces-groseras-ofensivas-columna-miguel-guemez-pineda-129017.html"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ]
 }

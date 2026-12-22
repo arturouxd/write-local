@@ -40,7 +40,12 @@
           "Kornfeld, Dale: misterios y revelaciones, Filología (UBA) https://revistascientificas.filo.uba.ar/index.php/filologia/article/download/2456/2107/",
           "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

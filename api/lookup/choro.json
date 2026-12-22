@@ -42,7 +42,12 @@
         "sources": [
           "UDEP citing ASALE https://www.udep.edu.pe/castellanoactual/chapa-tu-choro-dos-peruanismos-al-paso/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

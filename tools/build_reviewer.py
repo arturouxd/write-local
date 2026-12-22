@@ -6,6 +6,7 @@ if _src.exists():
     shutil.copy(_src, _src.parent/"reviewer.html")
     print("reviewer.html from approved visual reviewer-visual-v47.html")
     raise SystemExit(0)
+raise SystemExit("approved reviewer visual missing; legacy fallback disabled (consent/city-scope unsafe)")
 #!/usr/bin/env python3
 """Generate reviewer.html — Become a Reviewer, own page/tab."""
 import json, os
@@ -53,7 +54,7 @@ button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 <section class="review-section" id="s1"><div class="eyebrow">01</div><h2 style="margin:6px 0 4px;font-size:28px;letter-spacing:-.8px">Your community</h2><p class="sub">Where you live and who you are — reviewers judge only their own place.</p><div class="row">
 <div><label>Country</label><select id="country" onchange="save();showBatch();showGrade()"><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Australia</option><option>Other</option></select></div>
 <div><label>City</label><input id="city" placeholder="Cuenca"></div>
-<div><label>Neighborhood</label><input id="hood" placeholder="Centro"></div>
+<div><label>Neighborhood (optional)</label><input id="hood" placeholder="Centro"></div>
 </div>
 <div class="row" style="grid-template-columns:1fr 1fr">
 <div><label>Age group</label><select id="age"><option value="">Prefer not to say</option><option>Under 18</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>

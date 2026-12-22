@@ -46,7 +46,7 @@ Missing / next thinking:
 
 ## North Star v0.2 — operating decisions preserved (2026-12-17)
 - NORTH.md is now v0.2 (Arturo-approved stronger version, from Drive NORTH-v0.2.md); previous NORTH.md preserved as NORTH-v0.1.md. TRUTH-STANDARD.md now present (copy of TRUTH-STANDARD-v0.1.md, which stays as history); BACKBONE.md and this TODO.md keep implementation/priorities. No website or technical change authorized by this revision; nothing deployed.
-- Product core stays: best localize tool AI and humans can use; AI writing sounds like home, not translation; correct ≠ locally natural ≠ socially appropriate; local is identity to conserve, never an error to fix; place country→city→neighborhood (detail in VISION.md, TRUTH-STANDARD.md, BACKBONE.md).
+- Product core stays: best localize tool AI and humans can use; AI writing sounds like home, not translation; correct ≠ locally natural ≠ socially appropriate; local is identity to conserve, never an error to fix; required proof place country→city; neighborhood optional bonus only with exact evidence, never a gate (Arturo 2026-12-22; detail in DECISIONS.md/VISION.md).
 - Evidence/counting stays: dictionaries + living use + reviewers cross-referenced, disagreement kept as data, insufficient ≠ not local, 3 named yes = corroborated / 10 named yes + yes ahead = validated, honest counts (detail in TRUTH-STANDARD.md and BACKBONE.md).
 - Privacy/credit/cost stays: attribution private by default, consent before publishing contributions, credit Arturo, free as long as possible, Write Local never uses El Nomad domain/hosting.
 - Design/process stays: approved design implemented exactly (DESIGN.md), preview before site changes, never present demo data as real, every bug becomes a regression test.

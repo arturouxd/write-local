@@ -1,0 +1,30 @@
+{
+  "tool": "write-local",
+  "term_slug": "hard-yakka",
+  "found": 1,
+  "entries": [
+    {
+      "term": "hard yakka",
+      "meaning": "hard work",
+      "place": {
+        "country": "AU"
+      },
+      "register": "informal",
+      "example": "That's hard yakka.",
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Australian National Dictionary scope",
+        "date": "2026-12-15"
+      },
+      "status": "draft",
+      "confidence": "medium",
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

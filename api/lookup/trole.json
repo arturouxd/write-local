@@ -39,7 +39,12 @@
         "sources": [
           "ASALE troli https://www.asale.org/damer/troli"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

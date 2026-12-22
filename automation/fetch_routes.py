@@ -132,8 +132,6 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
     scoped = [i for i in items_in if _fold(i.get("city")) == _fold(route["city"])
               and (not i.get("country") or not route.get("country")
                    or _fold(i.get("country")) == _fold(route.get("country")))]
-    if items_in and not scoped:
-        return [], "no_scoped_targets"
     cand = {"expression": scoped[0]["expression"] if scoped else "", "city": route["city"],
             "creator_family": route["creator_family"], "url": route["url"],
             "rights": route.get("rights", "aggregate-only"),
@@ -143,13 +141,16 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
     # blind/rights gate is expression-independent: check with a probe key
     ok, reason = vet(cand, set())
     if not ok: return [], reason
+    if items_in and not scoped:
+        # Geography mismatch is flagged, never staged under the route city.
+        return [], f"no_scoped_targets_geography_mismatch_{len(items_in)}" 
     allowed, rreason = robots_allows(route["url"], fetch_fn=fetch_fn)
     if not allowed: return [], "robots_disallow:" + rreason
     try:
         body = _fetch(route["url"], fetch_fn=fetch_fn)
     except Exception as e:
         return [], "fetch_blocked:" + type(e).__name__
-    staged = []
+    staged = []; staged_keys = set()  # local dedupe; mention never blocks genuine
     if route["kind"] in ("rss", "podcast_feed", "youtube_channel_feed"):
         items, ferr = parse_feed_status(body)
         if ferr and not ferr.startswith("malformed_feed_salvaged"): return [], ferr
@@ -162,6 +163,7 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                 key = (norm(expr), norm(route["city"]), fam)
                 if key in seen: continue
                 ctx = classify_context(it["title"] + " " + it["summary"], expr)
+                if (key, ctx) in staged_keys: continue
                 oid = hashlib.sha256(f"{route['id']}|{it['link']}|{norm(expr)}".encode()).hexdigest()[:16]
                 staged.append({
                     "id": oid, "expression": expr, "city": route["city"],
@@ -169,26 +171,27 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                     "locator": "feed_item:" + (it["link"] or it["title"][:80]),
                     "date": it["date"], "creator": it["author"] or route["creator_family"],
                     "place": route["city"], "country": _item.get("country"),
-                    "neighborhood": None, "target_neighborhood": _item.get("neighborhood"), "route": route["kind"],
+                    "neighborhood": None, "target_neighborhood": _item.get("neighborhood"), "required_scope": "city", "neighborhood_required": False, "neighborhood_claim": "insufficient_coverage_no_claim", "route": route["kind"],
                     "context": ctx, "status": "staged_candidate",
                     "qualifying_for_tier": False, "production_use": False,
                     "rights": "aggregate-only",
                     "excerpt_hash": hashlib.sha256(blob.encode()).hexdigest()[:16]})
-                seen.add(key)
+                staged_keys.add((key, ctx))
+                if ctx == "possible_natural_use_needs_review": seen.add(key)
         return staged, f"feed_items_{total_items}_scanned_{len(items)}_staged_{len(staged)}" + (("_capped" if total_items > len(items) else "") + (("_" + ferr) if ferr else ""))
     if route["kind"] == "sitemap":
         urls, serr = parse_sitemap_status(body)
         if serr: return [], serr
         _is_sub = lambda u: re.search(r"\.xml(\.gz)?(\?.*)?$", u, re.I) is not None
         pages, visited, sub_errors = [], set(), []
-        queue = [(u, 0) for u, _ in urls]
+        queue = [(u, d, 0) for u, d in urls]
         sub_total = sub_scanned = 0
         while queue and sub_total < 100:  # budget: max 100 sub-sitemap docs
-            u, depth = queue.pop(0)
+            u, lastmod_u, depth = queue.pop(0)
             if u in visited: continue
             visited.add(u)
             if not _is_sub(u):
-                pages.append((u, dict(urls).get(u, ""))); continue
+                pages.append((u, lastmod_u)); continue
             if depth >= 3: continue
             sub_total += 1
             allowed, _ = robots_allows(u, fetch_fn=fetch_fn)
@@ -197,8 +200,7 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                 sub_urls, sub_err = parse_sitemap_status(_fetch(u, fetch_fn=fetch_fn))
                 if sub_err: sub_errors.append(sub_err.split(":")[0]); continue
                 sub_scanned += 1
-                queue += [(x, depth + 1) for x, _ in sub_urls]
-                urls = sub_urls
+                queue += [(x, d, depth + 1) for x, d in sub_urls]
             except Exception as e:
                 sub_errors.append(type(e).__name__)
         sub = [1] * sub_total
@@ -210,20 +212,20 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                 expr = _item["expression"]
                 if not contains_expression(slug, expr): continue
                 key = (norm(expr), norm(route["city"]), fam)
-                if key in seen: continue
+                if key in seen or (key, "mention_or_list") in staged_keys: continue
                 oid = hashlib.sha256(f"{route['id']}|{url}|{norm(expr)}".encode()).hexdigest()[:16]
                 staged.append({
                     "id": oid, "expression": expr, "city": route["city"],
                     "family": fam, "url": url, "locator": "sitemap_url",
                     "date": lastmod, "creator": route["creator_family"],
                     "place": route["city"], "country": _item.get("country"),
-                    "neighborhood": None, "target_neighborhood": _item.get("neighborhood"), "route": "sitemap",
+                    "neighborhood": None, "target_neighborhood": _item.get("neighborhood"), "required_scope": "city", "neighborhood_required": False, "neighborhood_claim": "insufficient_coverage_no_claim", "route": "sitemap",
                     "context": "mention_or_list", "status": "staged_candidate",
                     "qualifying_for_tier": False, "production_use": False,
                     "rights": "aggregate-only",
                     "excerpt_hash": hashlib.sha256(slug.encode()).hexdigest()[:16]})
-                seen.add(key)
-        return staged, f"sitemap_urls_{len(pages)}_scanned_{scanned}_sub_{sub_scanned}/{sub_total}_staged_{len(staged)}" + (("_errors_" + ",".join(sorted(set(sub_errors)))) if sub_errors else "")
+                staged_keys.add((key, "mention_or_list"))  # slug=mention, never blocks genuine
+        return staged, f"sitemap_urls_{len(pages)}_scanned_{scanned}_sub_{sub_scanned}/{sub_total}_queued_unscanned_{len(queue)}_staged_{len(staged)}" + (("_errors_" + ",".join(sorted(set(sub_errors)))) if sub_errors else "")
     return [], "unknown_route_kind"
 
 def load_routes():

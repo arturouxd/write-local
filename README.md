@@ -13,7 +13,7 @@ Write Local is built to capture exactly those four — and every result
 shows the evidence per dimension, or says insufficient coverage honestly.
 No invented scores. Idioms kept when natural, never stuffed.
 
-Global mission, local proof: conserve cultural lingo at country, region, and neighborhood level, instead of flattening languages into platform boxes. First collection: Spanish, Ecuador first (Suena a Casa).
+Global mission, local proof: conserve cultural lingo at country, region, and city level, instead of flattening languages into platform boxes. City is the smallest required proof scope; neighborhood is optional bonus only with exact evidence, never a gate. First collection: Spanish, Ecuador first (Suena a Casa).
 
 A checker for customer-facing Spanish. Built Dec 2026.
 
@@ -44,7 +44,8 @@ says *vos*. Grammar checks pass. Trust still breaks.
   Diccionario académico de ecuatorianismos is descriptive, not
   prescriptive — it documents how Ecuadorians actually speak.
 - `VISION.md` — where this goes: conserve cultural lingo at country,
-  region, and neighborhood level, not Spain-vs-Latin-America boxes.
+  region, and city level, not Spain-vs-Latin-America boxes.
+  Neighborhood detail is optional bonus only with exact evidence.
 
 **Run it.**
 ```bash

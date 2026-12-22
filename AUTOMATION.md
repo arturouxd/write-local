@@ -29,7 +29,7 @@ QUORUM VIDEO RULE (Arturo): word used in 3+ independent videos from same region/
 videos teaching slang prove recognition; natural-use videos weigh more.
 
 ## Layer 3 — Human (contributors)
-Website Become a Reviewer: start where are you from (country/city/neighborhood),
+Website Become a Reviewer: start where are you from (country/city; neighborhood optional),
 then friendly form in batches of five, like Arturo's first review:
 word, meaning, example -> Yes we say it / No / Old people / Young people / Offensive.
 Only own place. Exceptions + cultural risk always human.
@@ -77,3 +77,11 @@ Types: `linguistic-corpus`, `living-radio-podcast`, `university-repository`, res
 Critical rule: registration is not value. Add only place-tagged, independent, licensable-for-aggregate-analysis sources that fill a gap; gateways, recycled lists, same-corpus derivative papers, historical-only and licence-blocked items are deferred/rejected in SOURCE-ECOSYSTEM-2026-12-17.md, not inflated into counts. Derivative analysis of a corpus is the SAME evidence strand, never corroboration. Radio/podcast = pending until listened/transcribed aggregate; corpora = query aggregates only unless licence clearly allows more; dated layers never prove current use alone.
 Everyday visual dimension (menus, signage, markets, local ads): design recorded, collection NOT started. Future contributor photo needs explicit consent, place/date/context, no faces/plates/private data, business copyright respected, aggregate words only, reviewer confirmation. Type reserved so dashboard shows honest zero.
 Weekly queries include corpus/radio/podcast/university/everyday-visual per city.
+
+## City proof scope (Arturo, 2026-12-22)
+Discovery and cross-reference target city as the smallest required scope.
+Neighborhood queries/evidence are optional bonus only when a record or
+reviewer supplies exact real neighborhood evidence. The system must not
+invent neighborhood targets, require neighborhood material, or gate city
+tiers/benchmark/localize claims on neighborhood coverage. Without exact
+evidence: neighborhood coverage insufficient, no neighborhood claim.

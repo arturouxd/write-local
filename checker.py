@@ -80,7 +80,12 @@ FORMAL_GREETING_MISSING = ["hola!", "hola,", "hey", "qué onda", "qué tal"]
 def find(text_low, phrase):
     return re.search(r"(?<![a-záéíóúñ])" + re.escape(phrase) + r"(?![a-záéíóúñ])", text_low) is not None
 
-def check(text, country="MX", register="formal"):
+def _fold_place(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", str(s or "").lower().strip())
+                   if not unicodedata.combining(c))
+
+def check(text, country="MX", register="formal", city=None, neighborhood=None):
     country = country.upper(); t = " " + text.lower() + " "; flags = []
     CLASS = {"register_tu_in_formal": ("REGISTER","high"), "register_vos_in_formal": ("REGISTER","high"),
              "register_mixed": ("REGISTER","high"), "tone_too_casual": ("REGISTER","high"),
@@ -150,7 +155,7 @@ def check(text, country="MX", register="formal"):
     if has_tu and has_usted:
         add("register_mixed", "tú + usted", "Message mixes tú and usted. Pick one and stay with it.", "danger")
     # Local forms are identity to conserve: recognize them, never flag them.
-    conserved=[]
+    conserved=[]; other_city_forms=[]
     def variants(term):
         out=[]
         for v in [x.strip().lower() for x in term.split("/")]:
@@ -173,12 +178,22 @@ def check(text, country="MX", register="formal"):
                     _kind = "specific_terminology"
                 else:
                     _kind = "local_term"
-                conserved.append({"term": variant, "meaning": e["meaning"],
+                _entry_city = (e.get("place") or {}).get("city")
+                _item = {"term": variant, "meaning": e["meaning"],
                                   "place": e["place"], "status": e["status"],
                                   "kind": _kind,
                                   "register": e.get("register"),
                                   "contrast_term": (e.get("contrast") or {}).get("term"),
-                                  "source": (e.get("source") or {}).get("name")})
+                                  "source": (e.get("source") or {}).get("name"),
+                                  "required_scope": "city",
+                                  "evidence_scope": "city" if _entry_city else "country",
+                                  "city_claim": ("city_evidence_recorded" if city and _entry_city and _fold_place(_entry_city)==_fold_place(city) else "insufficient_coverage_no_claim"),
+                                  "neighborhood_required": False,
+                                  "neighborhood_claim": "insufficient_coverage_no_claim"}
+                if city and _entry_city and _fold_place(_entry_city) != _fold_place(city):
+                    other_city_forms.append(_item)  # never city proof for another city
+                else:
+                    conserved.append(_item)
                 break
     # A local form from another country is a LOCALE flag for this audience:
     # conserved at home, foreign away. (Arturo caught ñaños -> Spain formal PASS.)
@@ -198,23 +213,31 @@ def check(text, country="MX", register="formal"):
                     break
     try:
         from confidence import summary as _conf_summary
-        _conf = _conf_summary(text, country)
+        _conf = _conf_summary(text, country, city=city, neighborhood=neighborhood)
     except Exception:
         _conf = {"benchmark_gate": "not passed", "usable_in_production": 0,
                  "matched": [], "note": "confidence data unavailable; abstain"}
-    _cap = _capture(country, register, flags, conserved)
+    _cap = _capture(country, register, flags, conserved, city=city, neighborhood=neighborhood)
     for _m in _conf.get("matched", []):
         _cap["specific_terminology"]["evidence"].append(
             f"{_m['expression']}: {_m['tier']}"
             f"{' (provisional)' if _m.get('provisional') else ''}, "
             f"{_m['qualifying_strands']} qualifying strand(s), "
             f"provenance {', '.join(_m['strand_keys']) or 'none'}; {_m['policy']}")
-    return {"country": country, "register": register, "ok": len(flags) == 0,
+    return {"country": country, "city": city or None,
+            "neighborhood": neighborhood or None, "register": register,
+            "place_scope": {"required_scope": "city",
+                            "evidence_scope": "city" if city else "country",
+                            "city_claim": "city_context" if city else "insufficient_coverage_no_claim",
+                            "neighborhood_required": False,
+                            "neighborhood_claim": "insufficient_coverage_no_claim"},
+            "ok": len(flags) == 0,
             "flags": flags, "conserved_local_forms": conserved,
+            "other_city_local_forms": other_city_forms,
             "confidence": _conf, "capture": _cap}
 
 
-def _capture(country, register, flags, conserved):
+def _capture(country, register, flags, conserved, city=None, neighborhood=None):
     """v75: four-dimension capture (Arturo, 2026-12-20, UNESCO contrast).
 
     Generic translation tools warn they may not capture context, cultural
@@ -271,10 +294,12 @@ def _capture(country, register, flags, conserved):
                           "No specific local terminology matched yet; "
                           "generic wording was not dressed up as local.")
     return {
-        "context": dim("captured",
-                       [f"audience country {country}", f"register {register}"],
-                       "Place and audience register checked. City, "
-                       "neighborhood, tone and purpose are added by the "
+        "context": dim("captured" if city else "insufficient_coverage",
+                       [f"audience country {country}"] + ([f"city {city}"] if city else ["city not specified; country scope only, insufficient city proof"]) + [f"register {register}"],
+                       "Place and audience register checked. City is the "
+                       "smallest required proof scope; neighborhood is "
+                       "optional context/bonus only with exact evidence, "
+                       "never a gate. Tone and purpose are added by the "
                        "localize door when given."),
         "cultural_nuance": nuance,
         "idiomatic_expressions": idiom,
@@ -285,10 +310,11 @@ def main():
     p = argparse.ArgumentParser(description="Write Local Spanish checker v1")
     p.add_argument("--country", default="MX", help="ISO country of audience, e.g. MX CO AR ES EC US")
     p.add_argument("--register", choices=["formal", "informal"], default="formal")
+    p.add_argument("--city"); p.add_argument("--neighborhood")
     p.add_argument("--text"); p.add_argument("--file"); p.add_argument("--json", action="store_true")
     a = p.parse_args()
     text = a.text or (open(a.file, encoding="utf-8").read() if a.file else sys.stdin.read())
-    r = check(text, a.country, a.register)
+    r = check(text, a.country, a.register, city=a.city, neighborhood=a.neighborhood)
     if a.json: print(json.dumps(r, ensure_ascii=False, indent=2)); return
     print(f"Audience: {r['country']} / {r['register']}")
     for c in r.get("conserved_local_forms",[]):

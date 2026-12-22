@@ -40,7 +40,12 @@
           "DLE http://dle.rae.es/colectivo",
           "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

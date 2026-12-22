@@ -41,7 +41,12 @@
           "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
           "ASALE https://www.asale.org/damer/bolonqui"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

@@ -20,8 +20,18 @@ for r in sorted(recs, key=lambda x: (x["place"]["country"],
         "counter_evidence_count": len(r.get("counter_evidence_records", [])),
         "reviewer_named_yes": (r.get("reviewer") or {}).get("named_yes", 0),
         "rights": "unknown-aggregate-only", "usable_in_production": False,
+        "required_scope": "city",
+        "evidence_scope": "city" if r["place"].get("city") else "country",
+        "city_claim": ("city_evidence_recorded" if r["place"].get("city")
+                       else "insufficient_coverage_no_claim"),
+        "neighborhood_required": False,
+        "neighborhood_claim": ("evidence_recorded" if r["place"].get("neighborhood")
+                               and r.get("qualifying_strand_count", 0) > 0
+                               and not r.get("conflict_gate_blocks_use")
+                               and r["tier"] not in ("insufficient", "candidate", "conflicting")
+                               else "insufficient_coverage_no_claim"),
         "capture": r.get("capture")})
-out = {"version": "v80-preview", "rules_version": "v79-inspection-fix+direct-inspection-2026-12-21",
+out = {"version": "v86-preview", "rules_version": "v79-inspection-fix+direct-inspection-2026-12-21+city-scope-2026-12-22",
     "benchmark_gate": "not passed", "usable_in_production": 0,
     "total_records": len(slim), "tier_counts": dict(sorted(counts.items())),
     "policy": {"no_percentages": True, "undated_never_recent": True,
@@ -30,7 +40,11 @@ out = {"version": "v80-preview", "rules_version": "v79-inspection-fix+direct-ins
         "candidate_insufficient_conflicting": "abstain or neutral fallback",
         "corroborated_labels": "provisional until benchmark passes",
         "reviewer_corroborated": "3 named yes",
-        "reviewer_validated": "10 named yes, yes ahead of no"},
+        "reviewer_validated": "10 named yes, yes ahead of no",
+        "smallest_required_scope": "city",
+        "neighborhood_required": False,
+        "neighborhood_role": "optional_bonus_only_with_exact_evidence",
+        "neighborhood_without_exact_evidence": "insufficient_coverage_no_claim"},
     "records": slim}
 (ROOT / "data/confidence.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

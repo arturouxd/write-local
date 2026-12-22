@@ -39,7 +39,12 @@
         "sources": [
           "DAE https://recursos.educacion.gob.ec/diccionario/mande/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "mande",
@@ -77,7 +82,12 @@
         "sources": [
           "DEM https://dem.colmex.mx/Ver/mande"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

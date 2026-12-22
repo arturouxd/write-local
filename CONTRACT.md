@@ -82,3 +82,9 @@ ones stay.
 
 
 - v79 preview: confidence response shape unchanged; tier/strand/natural values derive from inspection-aware qualification. Benchmark gate closed, review/consent contract unchanged.
+
+- v86 preview add-only: place/confidence outputs may carry
+  `required_scope: "city"`, `neighborhood_required: false`, and
+  neighborhood status/claim fields. Neighborhood input remains optional;
+  without exact evidence the claim is `insufficient_coverage_no_claim`.
+  Existing fields and meanings unchanged.

@@ -14,7 +14,7 @@ import argparse, hashlib, html, json, os, re, sys, urllib.request, uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from policy import blind_reserved, classify_context, contains_expression, family_key, norm, vet
+from policy import blind_reserved, classify_context, contains_expression, family_key, norm, seen_keys, vet
 from transcript import inspect_transcript
 from discovery import plan as discovery_plan
 from fetch_routes import inspect_route, load_routes
@@ -37,7 +37,10 @@ def load_state(p):
     p = Path(p)
     if not p.exists(): return {"jobs": {}, "observations": [], "runs": []}
     data = json.loads(p.read_text())  # raises on truncated/corrupt JSON
-    if not isinstance(data, dict) or not isinstance(data.get("observations", []), list):
+    if not isinstance(data, dict) or not data \
+            or not isinstance(data.get("observations", []), list) \
+            or not isinstance(data.get("jobs", {}), dict) \
+            or not isinstance(data.get("runs", []), list):
         raise ValueError("state file malformed: refusing to overwrite")
     data.setdefault("jobs", {}); data.setdefault("observations", []); data.setdefault("runs", [])
     return data
@@ -78,8 +81,7 @@ def text_blocks(page):
 
 def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
     run_id = uuid.uuid4().hex[:8]
-    seen = {(norm(o["expression"]), norm(o["city"]), o["family"])
-            for o in state.get("observations", [])}
+    seen = seen_keys(state.get("observations", []))
     pending, log = [], []
     for t in targets:
         job = state.setdefault("jobs", {}).get(t["id"], {})
@@ -98,7 +100,7 @@ def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
             state["jobs"][t["id"]] = {"status": "blocked", "error": type(e).__name__,
                 "retry_after": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()}
             log.append({"target": t["id"], "result": "blocked_retry_24h"}); continue
-        hits = 0
+        hits = 0; natural_hits = 0
         for i, block in enumerate(text_blocks(page)):
             if not contains_expression(block, t["expression"]): continue
             ctx = classify_context(block, t["expression"])
@@ -112,8 +114,9 @@ def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
                 "rights": "aggregate-only", "observed_at": now(),
                 "excerpt_hash": hashlib.sha256(norm(block).encode()).hexdigest()[:16]})
             hits += 1
+            if ctx == "possible_natural_use_needs_review": natural_hits += 1
         state["jobs"][t["id"]] = {"status": "done", "hits": hits, "at": now()}
-        seen.add((norm(t["expression"]), norm(t["city"]), fam))
+        if natural_hits: seen.add((norm(t["expression"]), norm(t["city"]), fam))
         log.append({"target": t["id"], "result": f"done_hits_{hits}"})
     state.setdefault("runs", []).append({"run_id": run_id, "at": now(), "log": log,
         "promotions": 0, "production_use": False})
@@ -130,7 +133,7 @@ def main():
     state = load_state(a.state)
     run_id, log = run_cycle(targets, state, max_targets=a.max_targets)
     # Transcript pipeline: only public caption_url fetched; access gaps logged staged.
-    seen={(norm(o["expression"]),norm(o["city"]),o["family"]) for o in state.get("observations",[])}
+    seen=seen_keys(state.get('observations',[]))
     for t in (json.loads(Path(a.transcript_targets).read_text()) if Path(a.transcript_targets).exists() else []):
         _ok,_why = vet(dict(t, expression=t.get("expression",""), city=t.get("city",""),
                             creator_family=t.get("creator_family",""), url=t.get("caption_url") or t.get("url","https://x"),
@@ -158,7 +161,7 @@ def main():
     # Direct-fetch routes (v84): known local RSS/sitemaps/feeds, robots-respecting,
     # rate-limited, staged candidates only. Expressions from this cycle's plan.
     exprs=dp["items"]  # items carry expression+city+country+neighborhood
-    seen={(norm(o["expression"]),norm(o["city"]),o["family"]) for o in state.get("observations",[])}
+    seen=seen_keys(state.get('observations',[]))
     for route in load_routes():
         try:
             obs,reason=inspect_route(route,exprs,seen)

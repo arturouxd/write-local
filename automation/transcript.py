@@ -51,12 +51,16 @@ NEIGHBORHOODS={"Cuenca":["Centro Histórico","El Ejido","Totoracocha","Monay","S
 "Mendoza":["Centro","Godoy Cruz","Guaymallén","Las Heras","Maipú","Luján de Cuyo","San Rafael","Tunuyán"]}
 HASHTAGS={"Cuenca":["#Cuenca","#HablaMorlaca","#Cuencano","#Azuay"],"Mendoza":["#Mendoza","#Mendocino","#HablaMendocina","#Cuyo"]}
 
-def discovery_queries(city,expression):
+def discovery_queries(city,expression,neighborhood=None):
+    """City-scoped by default (v86). Neighborhood query only as optional
+    bonus when exact neighborhood evidence/context is supplied; the
+    NEIGHBORHOODS catalogue never creates a required target."""
     qs=[]
     for v in VARIANTS.get(norm(expression),[expression]):
         qs += [f'"{v}" {city} youtube captions',f'"{v}" {city} podcast transcript',
                f'"{v}" {city} radio entrevista']
-        qs += [f'"{v}" {n} {city}' for n in NEIGHBORHOODS.get(city,[])[:3]]
+        if neighborhood:
+            qs += [f'"{v}" {neighborhood} {city}']
         qs += [f'"{v}" {h}' for h in HASHTAGS.get(city,[])[:2]]
     return qs
 
@@ -77,7 +81,10 @@ def inspect_transcript(target,text,seen):
                           and target.get("creator_family"))
         oid=hashlib.sha256(f"{target['id']}|{start}|{norm(cue)[:200]}".encode()).hexdigest()[:16]
         out.append({"id":oid,"expression":target["expression"],"city":target["city"],
-          "neighborhood":target.get("neighborhood"),"family":fam,"url":target["url"],
+          "neighborhood":None,"target_neighborhood":target.get("neighborhood"),
+          "required_scope":"city","neighborhood_required":False,
+          "neighborhood_claim":"insufficient_coverage_no_claim",
+          "family":fam,"url":target["url"],
           "source_type":target.get("source_type","transcript"),
           "locator":f"t={fmt(start)}","timestamp_seconds":start,
           "date":target.get("date"),"register":target.get("register","unknown"),

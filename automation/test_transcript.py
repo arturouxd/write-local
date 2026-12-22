@@ -18,7 +18,8 @@ class Tst(unittest.TestCase):
  def test_blind_or_duplicate_rejected(self):
   o,r=inspect_transcript(T,"[00:03] eso es chendo",{("chendo","cuenca","radio-test")})
   self.assertEqual(o,[])
- def test_queries_variants_neighborhood_hashtag(self):
-  q=discovery_queries("Mendoza","pandito");self.assertTrue(any("pandita" in x for x in q));self.assertTrue(any("#Mendoza" in x for x in q))
+ def test_queries_variants_city_scope_hashtag(self):
+  q=discovery_queries("Mendoza","pandito");self.assertTrue(any("pandita" in x for x in q));self.assertTrue(any("#Mendoza" in x for x in q));self.assertFalse(any("Godoy Cruz" in x for x in q))
+  q2=discovery_queries("Mendoza","pandito",neighborhood="Godoy Cruz");self.assertTrue(any("Godoy Cruz" in x for x in q2))
  def test_parse_srt(self): self.assertEqual(parse_cues("00:00:01,500 --> 00:00:02,000\nhola")[0][0],1.5)
 if __name__=="__main__":unittest.main()

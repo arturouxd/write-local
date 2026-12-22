@@ -1,7 +1,7 @@
 {
   "tool": "write-local",
   "term_slug": "mate",
-  "found": 1,
+  "found": 2,
   "entries": [
     {
       "term": "mate",
@@ -39,7 +39,34 @@
         "sources": [
           "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
+    },
+    {
+      "term": "mate",
+      "meaning": "friend, friendly address; also neutral-to-warm vocative, register depends tone",
+      "place": {
+        "country": "AU"
+      },
+      "register": "informal",
+      "example": "G'day mate, how's it going?",
+      "classification_if_mismatched": "LOCALE",
+      "source": {
+        "type": "dictionary",
+        "name": "Australian National Dictionary / Macquarie Dictionary scope",
+        "date": "2026-12-15"
+      },
+      "status": "draft",
+      "confidence": "high",
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

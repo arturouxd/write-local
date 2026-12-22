@@ -42,7 +42,12 @@
         "sources": [
           "DAE https://recursos.educacion.gob.ec/wp-json/wp/v2/glossary/47821"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

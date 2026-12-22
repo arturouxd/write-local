@@ -23,7 +23,7 @@ const ai=await r.json().catch(()=>({}));
 if(seq!==localizeSeq)return;
 if(r.ok===false||ai.error){get('inputnote').textContent='The localization server returned an error'+(r.status?' ('+r.status+')':'')+' for your '+[req.countryLabel,req.city].filter(Boolean).join(' / ')+' request. Nothing was localized or relabeled — try again in a minute.';return}
 if(ai.localized){get('original').textContent=req.text;get('localized').textContent=ai.localized;
-get('resultcontext').textContent=[req.countryLabel,req.city,req.neighborhood].filter(Boolean).join(' / ')+' · '+req.audienceLabel+' · '+req.toneLabel+' · '+req.purpose;
+get('resultcontext').textContent=[req.countryLabel,req.city||'Whole country (city proof insufficient)'].join(' / ')+(req.neighborhood?' · optional neighborhood context: '+req.neighborhood+' (coverage insufficient, no claim)':'')+' · '+req.audienceLabel+' · '+req.toneLabel+' · '+req.purpose;
 const escH=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 // BUG-047: explanations are anchored in the displayed text. A choice whose
 // term does not appear in the localized result is never shown as a local
@@ -89,5 +89,10 @@ if(seq===localizeSeq)get('inputnote').textContent='The localization server sent 
 }catch(err){if(seq===localizeSeq)get('inputnote').textContent='Could not reach the localization server for your '+[req.countryLabel,req.city].filter(Boolean).join(' / ')+' request. Nothing was localized or relabeled — check your connection and try again.'}};
 const CITIES={EC:['Cuenca','Quito','Guayaquil'],MX:['Mexico City','Monterrey'],AR:['Buenos Aires','Córdoba'],CO:['Bogotá','Medellín'],ES:['Madrid','Barcelona'],UY:['Montevideo'],US:['Seattle','Texas']};
 function fillCities(){const c=get('country').value;get('city').innerHTML='<option value="">Whole country</option>'+(CITIES[c]||[]).map(x=>'<option>'+x+'</option>').join('')}
-get('country').addEventListener('change',fillCities);fillCities();
+// BUG-058: neighborhood belongs to one city — clear it on country/city
+// change so a stale hood (El Vergel, Cuenca) never rides a Mexico City
+// request/result.
+function clearNeighborhood(){get('neighborhood').value=''}
+get('country').addEventListener('change',()=>{fillCities();clearNeighborhood()});
+get('city').addEventListener('change',clearNeighborhood);fillCities();
 get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(get('localized').textContent);get('copystatus').textContent=' Copied.'}catch{get('copystatus').textContent=' Select and copy the text manually.'}};const words=[['Una yapa','A little extra given with a purchase.'],['Achachay','An expression associated with feeling cold.'],['Chuta','An expression of surprise or frustration.']];let i=0;function renderWord(){get('completed').hidden=i<words.length;get('question').hidden=i>=words.length;get('progress').style.width=Math.min(100,(i+1)/words.length*100)+'%';get('wordcount').textContent=i>=words.length?'Complete':`Word ${i+1} of ${words.length}`;if(i<words.length){get('word').textContent=words[i][0];get('definition').textContent=words[i][1];get('reviewform').reset()}}get('reviewform').onsubmit=e=>{e.preventDefault();i++;renderWord()};get('skip').onclick=()=>{i++;renderWord()};get('restart').onclick=()=>{i=0;renderWord()};</script></body></html>

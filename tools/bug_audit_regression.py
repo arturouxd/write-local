@@ -27,10 +27,10 @@ print("bug audit regression passed")
 # else mirror-check the key logic in python against both key eras.
 import json, shutil, subprocess
 assert "function isDone" in rev and "function isSettled" in rev and "isSettled(c,curCity(),e.term)" in rev and 'isSettled(c,cty,"grade:"+e.id)' in rev
-state={"done":{"Ecuador|Cuenca|Centro|abombe":"Yes, we say it","Ecuador:alaja":"No",
+state={"done":{"Ecuador|Cuenca||abombe":"Yes, we say it","Ecuador:alaja":"No",
                "Ecuador|Cuenca||grade:ec-1":"Sounds local, publish it"},
        "answers":{"Mexico|Mexico City||chido":"Yes, we say it"},
-       "sent":{"Ecuador|Cuenca|Centro|abombe":True}}
+       "sent":{"Ecuador|Cuenca||abombe":True}}
 LEGACY={"Ecuador":"Cuenca","Mexico":"Mexico City"}
 def key_parts(k):
     p=k.split("|")
@@ -143,13 +143,13 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  mk("country").value="Ecuador";countryChanged();
  assert(mk("city").value==="Cuenca"&&mk("hood").value==="Centro","Ecuador city restored");
  // C blocked storage: save/answer never crash (localStorage.setItem throws)
- answer("abombe","Yes, we say it");assert(state.answers["Ecuador|Cuenca|Centro|abombe"],"answer kept in memory");
+ answer("abombe","Yes, we say it");assert(state.answers["Ecuador|Cuenca||abombe"],"answer kept in memory");
  // D SEND validation 400: error shown, GitHub NOT opened, not marked sent
  fetchPlan=[{status:400,body:{error:"country and city are required"}}];
  await send();
  assert(opened.length===0,"400 does not open GitHub fallback");
  assert(mk("note").textContent.includes("Not sent"),"400 error shown to reviewer");
- assert(!state.sent["Ecuador|Cuenca|Centro|abombe"],"400 answer not marked sent");
+ assert(!state.sent["Ecuador|Cuenca||abombe"],"400 answer not marked sent");
  // E multi-place partial failure: EC stored, MX fails -> fallback only MX,
  //   extra sent once, fallback body has no name/neighborhood (private)
  mk("name").value="Secret Name";mk("extra").value="new word here";save();
@@ -158,7 +158,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  await send();
  assert(requests.at(-2).extra===""&&requests.at(-1).extra==="","free text held private without consent");
  assert(requests.at(-2).public_consent===false,"consent false by default");
- assert(state.sent["Ecuador|Cuenca|Centro|abombe"],"stored place marked sent");
+ assert(state.sent["Ecuador|Cuenca||abombe"],"stored place marked sent");
  assert(!state.sent["Mexico|Guadalajara||chido"],"failed place not marked sent");
  assert(opened.length===0,"no public GitHub fallback on failure");
  assert(mk("note").textContent.includes("saved here as a draft"),"failure keeps drafts for retry");
@@ -209,8 +209,8 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  assert(!Object.keys(state.answers).some(k=>k.includes("abombe")),"4 no orphan draft");
  // legacy orphan repaired by entering city
  state.done["Ecuador||Centro|alaja"]="No";setPlace("Ecuador","Cuenca","Centro");
- assert(repairOrphans()===1&&state.done["Ecuador|Cuenca|Centro|alaja"],"4 orphan repaired to entered city");
- delete state.done["Ecuador|Cuenca|Centro|alaja"];
+ assert(repairOrphans()===1&&state.done["Ecuador|Cuenca||alaja"],"4 orphan repaired to entered city");
+ delete state.done["Ecuador|Cuenca||alaja"];
  // 10 progress immediate + 7 city-specific done
  answer("abombe","Yes, we say it");
  assert(mk("progress").textContent.includes("1 of"),"10 progress updates on answer");
@@ -233,11 +233,11 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  assert(opened.length===0,"2 no public fallback on 503");
  assert(requests.at(-1).extra===""&&state.drafts["Mexico|Mexico City|"],"8 free text held private, draft kept");
  const idem1=requests.at(-1).idempotency_key;
- assert(!state.sent["Ecuador|Cuenca|Centro|abombe"],"failed group not marked sent");
+ assert(!state.sent["Ecuador|Cuenca||abombe"],"failed group not marked sent");
  // 9 false success 200 {ok:false} must not mark sent
  fetchPlan=[{status:200,body:{ok:false}}];
  await send();
- assert(!state.sent["Ecuador|Cuenca|Centro|abombe"],"9 ok:false not stored");
+ assert(!state.sent["Ecuador|Cuenca||abombe"],"9 ok:false not stored");
  assert(requests.at(-1).idempotency_key===idem1,"3 retry reuses idempotency key");
  // consent on: each place group carries only its own extra; partial retry
  mk("publicConsent").checked=true;save();
@@ -247,7 +247,7 @@ async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req
  const mxReq=requests.find(r=>r.city==="Mexico City");
  assert(ecReq&&ecReq.extra==="","1 Ecuador group has no Mexico extra");
  assert(mxReq&&mxReq.extra==="palabra mexicana","1 Mexico extra with Mexico group");
- assert(state.sent["Ecuador|Cuenca|Centro|abombe"],"3 stored place marked sent");
+ assert(state.sent["Ecuador|Cuenca||abombe"],"3 stored place marked sent");
  const before=requests.length;
  fetchPlan=[{status:201,body:{ok:true,stored:0,issue:11}}];
  await send();
@@ -507,7 +507,7 @@ code, _ = srv_mod.submit_review({
 assert code == 400
 print("PASS v63 BUG-022 invalid values/domains rejected")
 # >200 keys accepted server-side (client chunks at 120)
-_terms = sorted(srv_mod.REVIEW_TERMS["Ecuador"])
+_terms = sorted(t for t, cities in srv_mod.REVIEW_TERM_CITIES["Ecuador"].items() if None in cities or "Cuenca" in cities)  # v86 city inventory
 _big = {t: "Yes, we say it" for t in _terms}
 _big.update({t + "::who": "Both" for t in _terms[:250 - len(_terms)]})
 code, payload = srv_mod.submit_review({
@@ -1166,7 +1166,7 @@ print("PASS v72 BUG-045 counting merges aliases, keeps countries separate")
 code, _ = srv_mod.submit_review({
     "country": "Argentina", "city": "Córdoba", "city_original": "Cordoba",
     "city_originals": ["Cordoba", "Córdoba"], "place_id": "forged-id",
-    "public_consent": False, "answers": {"manso": "Yes, we say it"},
+    "public_consent": False, "answers": {"che": "Yes, we say it"},  # country-scope term; manso is Mendoza-only v86
     "idempotency_key": "v72-045-a"}, ip="v72-ip-a")
 assert code == 201, code
 assert '"city": "Córdoba"' in calls[-1]["body"]
@@ -1218,7 +1218,7 @@ function respond(i,payload){pending[i].resolve({json:async()=>payload});}
    check:{flags:[],conserved_local_forms:[]},meaning_guard:passGuard,
    evidence:{local_forms_considered:1,local_forms_total:2}});
  await p;
- assert(mk("resultcontext").textContent.startsWith("Ecuador / Cuenca / Centro"),
+ assert(mk("resultcontext").textContent.startsWith("Ecuador / Cuenca · optional neighborhood context: Centro (coverage insufficient, no claim)"),
    "043 delayed result keeps request place: "+mk("resultcontext").textContent);
  assert(mk("resultcontext").textContent.includes("Customers"),"043 delayed result keeps request audience");
  assert(mk("assess-appropriate").textContent.includes("Customers"),"043 register assessment from snapshot");
@@ -1644,7 +1644,7 @@ print("v74 bigger grade exam regression passed")
 # idioms never stuffed, contract v1 add-only.
 sys.path.insert(0, str(root))
 from checker import check as _check75
-_r75 = _check75("Es la chulla vida, pana. ¿Me das una yapa, veci?", "EC", "informal")
+_r75 = _check75("Es la chulla vida, pana. ¿Me das una yapa, veci?", "EC", "informal", city="Cuenca")
 _cap75 = _r75["capture"]
 assert set(_cap75) == {"context", "cultural_nuance",
                        "idiomatic_expressions", "specific_terminology"}, _cap75
@@ -1748,3 +1748,57 @@ print("v76 pending-source digestion regression passed")
 
 # Direct-inspection regression v80 (supersedes v79 product reconciliation)
 subprocess.run([sys.executable,str(root/"phase-direct-inspection/test_v80.py")],check=True)
+
+# v85 Minga bugs (client): privacy payload + stale neighborhood.
+_rev85 = (root / "reviewer.html").read_text(encoding="utf-8")
+assert _rev85 == (root / "reviewer-visual-v47.html").read_text(encoding="utf-8")
+for _n85 in ('name:consent?snapName:""', 'age:consent?snapAge:""',
+             'neighborhood:consent?g.neighborhood:""', "hoodByPlace",
+             "_lastPlaceCity=curCountry()"):
+    assert _n85 in _rev85, _n85
+_home85 = (root / "index.html").read_text(encoding="utf-8")
+assert _home85 == (root / "preview.html").read_text(encoding="utf-8")
+assert "clearNeighborhood" in _home85
+assert "get('city').addEventListener('change',clearNeighborhood)" in _home85
+print("PASS v85 client privacy + stale-hood guards present, visual identical")
+if shutil.which("node"):
+    _main85 = re.search(r"<script>\n(const PLACES=.*?)</script><script>", _rev85, re.S).group(1)
+    _harness85 = r"""
+const fields={};
+function mk(id){return fields[id]||(fields[id]={id,value:"",checked:false,innerHTML:"",
+  textContent:"",style:{},disabled:false,scrollIntoView(){},focus(){},addEventListener(){}});}
+let requests=[],fetchPlan=[];
+const document={getElementById:mk,querySelectorAll:()=>[],createElement:()=>({style:{},setAttribute(){}})};
+const localStorage={getItem:()=>null,setItem:()=>{}};
+const window={open:()=>{}};
+async function fetch(url,opts){const req=JSON.parse(opts.body);requests.push(req);
+  const body={ok:true,issue:1,stored:Object.keys(req.answers||{}).length,
+    accepted_ids:Object.keys(req.answers||{}).sort(),
+    free_text_stored:!!(req.extra||req.sources||req.notes)};
+  return {ok:true,status:201,json:async()=>body};}
+"""
+    _tests85 = r"""
+(async()=>{
+ const assert=(c,m)=>{if(!c){console.error("FAIL v85",m);process.exit(1)}console.log("PASS v85",m)};
+ // Restored Cuenca/El Vergel, first city change clears stale hood.
+ mk("country").value="Ecuador";mk("city").value="Cuenca";mk("hood").value="El Vergel";save();
+ _lastPlaceCity="Ecuador|Cuenca";
+ mk("city").value="Quito";placeChanged();
+ assert(mk("hood").value==="","hood cleared on first city change after load");
+ mk("city").value="Cuenca";placeChanged();
+ assert(mk("hood").value==="El Vergel","hood restored for its own city");
+ // Consent unchecked: name/age/hood never leave the device; pseudonymous
+ // reviewer_id still sent so counting stays one-reviewer-latest-wins.
+ mk("name").value="Private Name";mk("age").value="35-44";
+ mk("publicConsent").checked=false;save();
+ answer("abombe","Yes, we say it");
+ await send();
+ const req=requests.at(-1);
+ assert(req&&req.public_consent===false,"consent false sent");
+ assert(req.name===""&&req.age===""&&req.neighborhood==="","name/age/hood omitted without consent");
+ assert(/^wl-anon-/.test(req.reviewer_id||""),"pseudonymous reviewer_id preserved for counting");
+ console.log("node v85 client simulation passed");
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+    run_node(_harness85 + _main85 + _tests85)
+print("v85 client regression passed")

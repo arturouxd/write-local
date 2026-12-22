@@ -9,6 +9,7 @@
 3. Advertiser targeting many locations: API/MCP door, campaign text + place
    per version, localized text + explanations + risk flags per place.
 
-Lessons: core job is localize, check is a step inside it. Place goes
-country > city > neighborhood. Output = local text + explained choices +
+Lessons: core job is localize, check is a step inside it. Required place
+proof goes country > city. Neighborhood is optional context/bonus only
+with exact evidence, never required or a gate. Output = local text + explained choices +
 risk flags. Input can be English or Spanish from another place.

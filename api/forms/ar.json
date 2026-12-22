@@ -2,8 +2,13 @@
   "tool": "write-local",
   "country": "AR",
   "country_name": "Argentina",
+  "place_scope": {
+    "required_scope": "city",
+    "neighborhood_required": false,
+    "neighborhood_role": "optional_bonus_only_with_exact_evidence"
+  },
   "count": 32,
-  "generated": "2026-12-14",
+  "generated": "2026-12-22",
   "note": "Local forms are identity to conserve, not errors to fix. Entries carry source, status, and confidence; draft means draft.",
   "entries": [
     {
@@ -44,7 +49,12 @@
           "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
           "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "vos tenés / querés / podés / sos",
@@ -83,7 +93,12 @@
           "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
           "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "mirá / vení / decime",
@@ -122,7 +137,12 @@
           "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo",
           "Conceptualia, Ejemplos de voseo (citing RAE/ASALE Nueva gramática) https://conceptualia.es/ejemplos/ejemplos-de-voseo/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "usted (vos vs usted)",
@@ -161,7 +181,12 @@
           "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
           "RAE-ASALE Diccionario panhispánico de dudas, voseo https://unvis.it/www.rae.es/dpd/voseo"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "tú (en Argentina)",
@@ -200,7 +225,12 @@
           "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina",
           "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "ustedes (sin vosotros)",
@@ -238,7 +268,12 @@
         "sources": [
           "Mansana, Vos vs Tú vs Usted in Argentina https://mansana.com.ar/guides/vos-tu-usted-in-argentina"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "che",
@@ -277,7 +312,12 @@
           "DLE https://dle.rae.es/ches",
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "boludo / boluda",
@@ -317,7 +357,12 @@
           "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
           "ASALE https://www.asale.org/damer/ser"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "laburo / laburar",
@@ -356,7 +401,12 @@
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "guita / plata",
@@ -395,7 +445,12 @@
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
           "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "bondi",
@@ -434,7 +489,12 @@
           "BePorteño, Lunfardo y jerga argentina glosario https://www.beporteno.com/es/explore/porteno-slang-glossary",
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "colectivo",
@@ -473,7 +533,12 @@
           "DLE http://dle.rae.es/colectivo",
           "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "subte",
@@ -512,7 +577,12 @@
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
           "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "pileta",
@@ -551,7 +621,12 @@
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "remera",
@@ -590,7 +665,12 @@
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "campera",
@@ -629,7 +709,12 @@
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "frutilla",
@@ -668,7 +753,12 @@
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "ananá",
@@ -707,7 +797,12 @@
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "palta",
@@ -746,7 +841,12 @@
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/",
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "choclo",
@@ -785,7 +885,12 @@
           "DLE https://dle.rae.es/choclo",
           "Conceptualia, Palabras argentinas (states checked against ASALE Diccionario de americanismos 2010) https://conceptualia.es/lenguaje/palabras-argentinas/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "mate",
@@ -823,7 +928,12 @@
         "sources": [
           "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "cebar mate / cebador",
@@ -862,7 +972,12 @@
           "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/",
           "https://www.hectorgonzalez.ar/2025/05/el-mate-argentino-un-ritual-con-acento.html"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "bombilla / yerba mate",
@@ -900,7 +1015,12 @@
         "sources": [
           "Martín Fierro, mate y cultura gauchesca (citing Secretaría de Cultura) https://www.martinfierro.org/cultura-gauchesca/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "dale",
@@ -939,7 +1059,12 @@
           "Kornfeld, Dale: misterios y revelaciones, Filología (UBA) https://revistascientificas.filo.uba.ar/index.php/filologia/article/download/2456/2107/",
           "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "bárbaro",
@@ -978,7 +1103,12 @@
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
           "https://www.barbieviajes.com/argentino"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "quilombo",
@@ -1018,7 +1148,12 @@
           "Babbel, 10 expresiones argentinas https://es.babbel.com/es/magazine/expresiones-argentinas",
           "ASALE https://www.asale.org/damer/bolonqui"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "coger (evitar en Argentina)",
@@ -1057,7 +1192,12 @@
           "Mansana, Argentine Spanish vs Spain vs Mexico https://mansana.com.ar/guides/argentine-spanish-vs-spain-vs-mexico",
           "Hostelworld, Frases argentinas https://www.hostelworld.com/blog/es/expresiones-argentinas/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "tonada cordobesa",
@@ -1096,7 +1236,12 @@
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
           "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "porteño / rioplatense (sheísmo)",
@@ -1135,7 +1280,12 @@
           "Español rioplatense https://es.wikipedia.org/wiki/Castellano_rioplatense",
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "español de Cuyo (Mendoza)",
@@ -1174,7 +1324,12 @@
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/",
           "El paisaje lingüístico de Argentina se conjuga con vos https://ilab.academy/es/el-paisaje-linguistico-de-argentina"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "variante patagónica",
@@ -1213,7 +1368,12 @@
           "Español rioplatense https://es.wikipedia.org/wiki/Castellano_rioplatense",
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     },
     {
       "term": "culiado (Córdoba)",
@@ -1252,7 +1412,12 @@
           "https://correctisimo.blogspot.com/2012/06/un-tape-con-moncholos-que-se-cubre-del.html",
           "El español coloquial en Argentina (citing Academia Argentina de Letras, Diccionario del habla de los argentinos) https://hlrnet.com/sites/alt164/el-espanol-coloquial-en-argentina/"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ]
 }

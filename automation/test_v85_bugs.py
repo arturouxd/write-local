@@ -90,3 +90,44 @@ class V85Bugs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class V85GapRegressions(unittest.TestCase):
+    def test_workflow_fail_closed_no_force_push(self):
+        wf = (ROOT / ".github/workflows/write-local-automation.yml").read_text()
+        self.assertNotIn("push -f", wf); self.assertNotIn("|| true", wf)
+        self.assertIn("ls-remote --exit-code", wf)
+        self.assertIn("git push origin automation-state", wf)
+
+    def test_homepage_neighborhood_cleared_on_place_change(self):
+        for name in ("index.html", "preview.html"):
+            home = (ROOT / name).read_text()
+            self.assertIn("clearNeighborhood", home, name)
+            self.assertIn("get('city').addEventListener('change',clearNeighborhood)", home, name)
+        rev = (ROOT / "reviewer.html").read_text()
+        self.assertIn("_lastPlaceCity=curCountry()", rev)  # seeded at load
+
+    def test_mention_does_not_suppress_genuine(self):
+        feed = ("<rss><channel>"
+          "<item><title>gara significa algo</title><link>https://notimercio.ec/m</link>"
+          "<description>la palabra gara en la jerga</description></item>"
+          "<item><title>Que gara vecino</title><link>https://notimercio.ec/g</link>"
+          "<description>eso es gara pues</description></item></channel></rss>")
+        seen = set()
+        obs, _ = inspect_route(ROUTE, [{"expression": "gara", "city": "Cuenca"}],
+            seen, fetch_fn=lambda u: (_ for _ in ()).throw(
+                type("E", (Exception,), {"code": 404})())
+                if u.endswith("robots.txt") else feed)
+        self.assertEqual([o["context"] for o in obs],
+                         ["mention_or_list", "possible_natural_use_needs_review"])
+
+    def test_geography_mismatch_flagged_not_staged(self):
+        obs, reason = inspect_route(ROUTE, [{"expression": "achachay", "city": "Quito"}],
+                                    set(), fetch_fn=fake_fetch)
+        self.assertEqual(obs, []); self.assertIn("geography_mismatch_1", reason)
+
+    def test_empty_state_object_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "state.json"; p.write_text("{}")
+            with self.assertRaises(Exception):
+                load_state(p)
+            self.assertEqual(p.read_text(), "{}")

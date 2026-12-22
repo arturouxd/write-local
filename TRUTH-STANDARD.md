@@ -18,3 +18,5 @@ Arturo + Dot + Takeshi review before schema/collection changes.
 4. Keep evidence; delete personal name on request.
 5. Offensive/cultural-risk final judge: later discussion.
 6. Explanation short first, deep on expand.
+
+Place proof scope (Arturo, 2026-12-22): city is the smallest required scope. Neighborhood fields/signals are optional bonus only with exact evidence, never required or a gate; without exact evidence, neighborhood coverage is insufficient and no claim is made.

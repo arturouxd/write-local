@@ -18,3 +18,10 @@ Reconciled Minga patch (based v77) + derived-v3-evidence-fix1 onto v78 targeted 
 ## v80 preview — direct-inspection digestion (2026-12-21, unpushed)
 
 37 pages directly inspected (Mendoza 25, Cuenca 12) + 10 pending sample. 56 qualifying observations with locator/date/family/speech mode/explicit natural flag. Tiers: insufficient 413, candidate 8, source-corroborated 11, strongly-corroborated 3 provisional (acequia, topar, zonda — Mendoza, dated natural), conflicting 3, usable 0. Manso/pandito/chiflete still no dated natural use. Benchmark pure holdout 0, not ready to grade. Pending 74 mostly listening.
+
+## v86 preview — city proof scope (2026-12-22, unpushed)
+City is the smallest required proof scope for evidence and tiers.
+Neighborhood is optional bonus only with exact evidence; otherwise
+`insufficient_coverage_no_claim`. Missing neighborhood never blocks a
+city tier, benchmark, dashboard claim, or localize result. Tier counts and
+benchmark gate are unchanged by this scope clarification.

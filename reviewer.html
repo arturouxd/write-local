@@ -17,7 +17,7 @@ button{font-weight:650;background:var(--accent);color:white;border:0;border-radi
 <div><label for="country">Country</label><select id="country" onchange="countryChanged()"><option value="">Choose your country</option><option>Ecuador</option><option>Mexico</option><option>Argentina</option><option>Australia</option><option>Other</option></select></div>
 <div id="countryOtherWrap" hidden><label for="countryOther">Country name</label><input id="countryOther" placeholder="France" oninput="save();syncCountryOther()" onchange="placeChanged()"></div>
 <div><label for="city">City</label><input id="city" placeholder="Cuenca" oninput="save()" onchange="placeChanged()"></div>
-<div><label for="hood">Neighborhood</label><input id="hood" placeholder="Centro" oninput="save()" onchange="placeChanged()"></div>
+<div><label for="hood">Neighborhood (optional)</label><input id="hood" placeholder="Centro" oninput="save()" onchange="placeChanged()"></div>
 </div>
 <div class="row" style="grid-template-columns:1fr 1fr">
 <div><label for="age">Age group</label><select id="age" onchange="save()"><option value="">Prefer not to say</option><option>Under 18</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
@@ -164,7 +164,7 @@ function canonicalPlace(country,city){
  return {id:"unknown:"+placeFold(country)+":"+original.toLowerCase(),city:original,original:original,known:false};}
 function samePlace(country,a,b){return canonicalPlace(country,a).id===canonicalPlace(country,b).id;}
 function canonicalCity(country,city){return canonicalPlace(country,city).city;}
-function placeGroupKey(country,city,hood){return [country,canonicalCity(country,city),String(hood||"").trim()].join("|");}
+function placeGroupKey(country,city,hood){return [country,canonicalCity(country,city),""].join("|");} // v86 city proof: hood never splits identity/drafts/groups
 function rememberPlaceOriginal(country,city,hood){
  if(!country||!String(city||"").trim())return;
  if(!state.placeOriginals||typeof state.placeOriginals!=="object"||Array.isArray(state.placeOriginals))state.placeOriginals={};
@@ -291,11 +291,10 @@ let gradeMore=false;
 function savedAnswer(term){
  const direct=state.answers[placeKey(term)]||state.done[placeKey(term)];
  if(direct)return direct;
- const c=curCountry(),cty=curCity(),
-       hood=document.getElementById("hood").value.trim();
+ const c=curCountry(),cty=curCity();
  for(const bag of [state.answers,state.done])for(const k in bag){
   const p=keyParts(k);
-  if(p.country===c&&p.term===term&&p.hood===hood&&samePlace(c,p.city,cty))return bag[k];}
+  if(p.country===c&&p.term===term&&samePlace(c,p.city,cty))return bag[k];}
  return "";}
 function gradeForPlace(e,c,cty){return e.country===c&&!!cty&&samePlace(c,e.city,cty);}
 function showGrade(more){gradeMore=!!more;const c=curCountry(),cty=curCity();
@@ -356,7 +355,7 @@ function showBatch(){
    :"<p>All words reviewed for this city. Thank you — you built this place.</p>";
 }
 function addSource(){const i=document.createElement("input");i.className="sourceLink";i.type="url";i.inputMode="url";i.setAttribute("aria-label","Source or video link");i.placeholder="https://...";i.style.marginBottom="8px";i.oninput=saveDraft;document.getElementById("sourceList").appendChild(i);i.focus();}
-function placeKey(term){const c=curCountry();return [c,canonicalCity(c,curCity()),document.getElementById("hood").value.trim(),term].join("|");}
+function placeKey(term){const c=curCountry();return [c,canonicalCity(c,curCity()),"",term].join("|");} // v86 city-scoped answer/skip key
 function answer(term,val){const c=curCountry();
  // Dot V59 #4: never create an empty-city orphan draft. BUG-048: never
  // store an answer under a bare "Other" country either.
@@ -419,7 +418,7 @@ function showNote(msg){const note=document.getElementById("note");note.style.dis
 function repairOrphans(){const c=curCountry(),cty=curCity();if(!c||!cty)return 0;
  let n=0;for(const bag of [state.answers,state.done])for(const k of Object.keys(bag)){
   const p=keyParts(k);if(k.includes("|")&&p.country===c&&!p.city){
-   const nk=[c,canonicalCity(c,cty),p.hood,p.term].join("|");if(!(nk in bag))bag[nk]=bag[k];delete bag[k];n++;}}
+   const nk=[c,canonicalCity(c,cty),"",p.term].join("|");if(!(nk in bag))bag[nk]=bag[k];delete bag[k];n++;}}
  if(n)save();return n;}
 function newIdem(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():
  "wl-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);}
@@ -594,9 +593,10 @@ async function send(){
     return consent||!(p.term.startsWith("grade-comment:")||p.term.endsWith("::note"));});
   const groups={};
   const groupFor=(ctry,cty,hd,originalCity)=>{
-   const cp=canonicalPlace(ctry,cty),k=[ctry,cp.city,hd].join("|");
+   const cp=canonicalPlace(ctry,cty),k=[ctry,cp.city,""].join("|");
    const g=groups[k]=groups[k]||{key:k,country:ctry,city:cp.city,placeId:cp.id,
-    neighborhood:hd,answers:{},extra:"",sources:"",notes:"",keys:[],cityOriginals:[]};
+    neighborhood:"",answers:{},extra:"",sources:"",notes:"",keys:[],cityOriginals:[]};
+   if(hd&&!g.neighborhood)g.neighborhood=hd; // optional metadata only
    for(const o of [...((state.placeOriginals||{})[k]||[]),originalCity,cty])
     if(o&&samePlace(ctry,o,cp.city)&&!g.cityOriginals.includes(String(o).trim()))
      g.cityOriginals.push(String(o).trim());
@@ -726,6 +726,7 @@ async function send(){
   note.scrollIntoView({behavior:"smooth"});
 }
 restoreDrafts();showBatch();showGrade();renderHeld();
+_lastPlaceCity=curCountry()+"|"+curCity(); // BUG-058 seed: first change clears stale hood
 </script><script>
 // scrollspy: light up sidebar section where you are
 const links=[...document.querySelectorAll('.review-sidebar a')];

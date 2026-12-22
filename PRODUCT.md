@@ -28,6 +28,13 @@ approval. People review only new words, conflicts, cultural risk — never
 every message. No feeling that someone reviews each text.
 
 ## Become a reviewer
-Reviewers state country/city/neighborhood and submit words/phrases with
+Reviewers state country/city and may optionally add neighborhood; they submit words/phrases with
 meanings from their own place. Reviewer input enters as candidate evidence;
 quorum + exception review decides. Reviewers judge only their own place.
+
+## Place proof scope (Arturo, 2026-12-22)
+City is the smallest required proof scope for discovery, evidence, tiers,
+benchmark, dashboard, and localize claims. Neighborhood is optional input
+and optional bonus evidence only when exact real evidence exists. Missing
+neighborhood evidence is honest insufficient neighborhood coverage; it
+never blocks city proof and never supports a neighborhood claim.

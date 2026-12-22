@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "maturity": {
   "discovery_sources_registered": 335,
   "investigation_checked": 261,
@@ -489,7 +489,11 @@
   "basis_not_recorded": 78,
   "disagreement_flagged_sources": 7,
   "excluded_sources": 0,
-  "neighbourhood_coverage": "not yet recorded"
+  "neighbourhood_exact_evidence_records": 0,
+  "neighbourhood_coverage_denominator": 438,
+  "neighbourhood_coverage": "0/438 exact-evidence records; optional bonus only; insufficient/no claim otherwise",
+  "smallest_required_scope": "city",
+  "neighbourhood_required": false
  },
  "sources": 335,
  "checked": 261,

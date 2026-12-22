@@ -14,7 +14,9 @@ Spanish, and which register.
 
 ## Inputs you must have (ask if missing)
 1. The draft text.
-2. Audience country (e.g. MX, CO, AR, EC, ES, US Spanish speakers).
+2. Audience country and, when known, city (e.g. MX/Mexico City, EC/Cuenca).
+   City is the smallest required proof scope. Neighborhood is optional
+   context only; never require it or claim it without exact evidence.
 3. Relationship: executive / customer / parent / student / partner / friend.
    Map it: executive, customer, parent, partner = formal (usted) unless the
    user says the relationship is already informal. Student/friend = informal.

@@ -1,7 +1,12 @@
 {
   "tool": "write-local",
   "tagline": "AI writing that sounds like home, not like a translation.",
-  "generated": "2026-12-14",
+  "place_scope": {
+    "required_scope": "city",
+    "neighborhood_required": false,
+    "neighborhood_role": "optional_bonus_only_with_exact_evidence"
+  },
+  "generated": "2026-12-22",
   "read_only_static_api": true,
   "base": "https://arturouxd.github.io/write-local/api",
   "endpoints": {
@@ -19,7 +24,7 @@
     "MX": 36,
     "AR": 32
   },
-  "lookup_terms": 170,
+  "lookup_terms": 189,
   "check": "POST /check is not static. Use the web app, MCP server, CLI, or deploy server.py (see DOORS.md and openapi.yaml).",
   "web": "https://arturouxd.github.io/write-local/",
   "repo": "https://github.com/arturouxd/write-local"

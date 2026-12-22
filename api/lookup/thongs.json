@@ -1,0 +1,30 @@
+{
+  "tool": "write-local",
+  "term_slug": "thongs",
+  "found": 1,
+  "entries": [
+    {
+      "term": "thongs",
+      "meaning": "flip-flops footwear in Australia; underwear meaning elsewhere is cultural risk",
+      "place": {
+        "country": "AU"
+      },
+      "register": "informal",
+      "example": "Wear thongs to the beach.",
+      "classification_if_mismatched": "CULTURAL RISK",
+      "source": {
+        "type": "dictionary",
+        "name": "Australian National Dictionary scope",
+        "date": "2026-12-15"
+      },
+      "status": "draft",
+      "confidence": "high",
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
+    }
+  ],
+  "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."
+}

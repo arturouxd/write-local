@@ -6,8 +6,9 @@ class Discovery(unittest.TestCase):
     def test_parameters_expanded(self):
         p = parameters()
         self.assertEqual(p["expressions"], 438)
-        self.assertGreaterEqual(p["neighborhoods"], 70)
-        self.assertGreaterEqual(p["query_templates"], 20)
+        self.assertEqual(p["smallest_required_scope"], "city")
+        self.assertFalse(p["neighborhood_required"])
+        self.assertEqual(p["query_templates"], 19)  # neighborhood template removed v86
         self.assertGreater(p["generated_queries_total"], 5000)
     def test_cuenca_mendoza_first(self):
         items = plan(limit=10)["items"]

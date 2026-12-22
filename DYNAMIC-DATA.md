@@ -178,3 +178,5 @@ Below quorum: candidate, more local evidence needed. No evidence: unmeasured,
 never invented. Cultural-risk and source conflicts always go to a human.
 `tools/quorum.py` applies this judgment to entry evidence. Thresholds are
 tunable; the principle is not: use by enough locals is the justification.
+
+Place proof scope (Arturo, 2026-12-22): city is the smallest required scope. Neighborhood fields/signals are optional bonus only with exact evidence, never required or a gate; without exact evidence, neighborhood coverage is insufficient and no claim is made.

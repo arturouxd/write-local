@@ -135,3 +135,5 @@ All three: candidate discovery layer. Terms found here enter as draft,
 with source + date + place, and need validation (dictionary/corpus/
 native reviewer) before published. Slang from crónica roja is evidence
 people say it — not proof it belongs in a customer message.
+
+Place proof scope (Arturo, 2026-12-22): city is the smallest required scope. Neighborhood fields/signals are optional bonus only with exact evidence, never required or a gate; without exact evidence, neighborhood coverage is insufficient and no claim is made.

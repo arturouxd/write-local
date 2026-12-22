@@ -191,7 +191,15 @@ def summarise(registry, queue, evidence, trust):
             "basis_not_recorded": bases.get("not-recorded", 0) + bases.get("unknown", 0),
             "disagreement_flagged_sources": len(disagreement),
             "excluded_sources": states.get("excluded", 0),
-            "neighbourhood_coverage": "not yet recorded",
+            "neighbourhood_exact_evidence_records": sum(
+                1 for c in queue if (c.get("place") or {}).get("neighborhood")
+                and len(c.get("sources") or []) >= 3),
+            "neighbourhood_coverage_denominator": len(queue),
+            "neighbourhood_coverage": (
+                f"{sum(1 for c in queue if (c.get('place') or {}).get('neighborhood') and len(c.get('sources') or []) >= 3)}/{len(queue)} exact-evidence records; "
+                "optional bonus only; insufficient/no claim otherwise"),
+            "smallest_required_scope": "city",
+            "neighbourhood_required": False,
         },
         # Legacy keys kept for existing consumers (backbone_audit).
         "sources": len(registry),
@@ -303,8 +311,6 @@ def render(summary, registry):
         "(disputed/challenged terms) — kept visible, never silently merged.</li>"
         f"<li><b>Excluded sources: {pri['excluded_sources']}</b> recorded as excluded; "
         "pending and excluded are different conditions and stay separate.</li>"
-        f"<li><b>Neighbourhood-level coverage: {esc(pri['neighbourhood_coverage'])}</b> — "
-        "we claim country and city depth only where evidence supports it.</li>"
         f"<li><b>Source ecosystem:</b> {summary.get('corpora_checked',0)}/{summary.get('corpora',0)} corpora checked, "
         f"{summary.get('radio_podcasts_checked',0)}/{summary.get('radio_podcasts',0)} radio/podcasts checked (rest pending listening), "
         f"{summary.get('university_repositories_checked',0)}/{summary.get('university_repositories',0)} university repositories checked, "
@@ -365,9 +371,9 @@ They are not a funnel</strong> — a source, a candidate record, a corroborated 
 validated expression are different things, and the numbers do not convert into each other.</p>
 <div class=stages>{stage_html}</div>
 <h2>Where do we know it? Country → city</h2>
-<p class=sub>Depth is claimed only where evidence supports it. “City not specified” means the
-record is national or unplaced — it is shown, not hidden or guessed. Neighbourhood depth is
-{esc(pri['neighbourhood_coverage'])}.</p>
+<p class=sub>City is the smallest required proof scope. Depth is claimed only where evidence
+supports it. “City not specified” means the record is national or unplaced — it is shown, not
+hidden or guessed. Neighbourhood depth is {esc(pri['neighbourhood_coverage'])}.</p>
 <div class=grid>{geo_rows}</div>
 {priorities}
 <div class=grid>{counter_table(summary['by_format'], 'Sources by format')}
@@ -396,13 +402,15 @@ def main():
     try:
         _conf = load("confidence.json")
         _tc = ", ".join(f"{k} {v}" for k, v in sorted(_conf["tier_counts"].items()))
-        _sec = (f"<section><h2>Confidence tiers (v79 preview, provisional)</h2>"
+        _sec = (f"<section><h2>Confidence tiers (v86 preview, provisional, city-scope)</h2>"
                 f"<p>{_conf['total_records']} sense records: {_tc}. "
                 f"Benchmark gate: {_conf['benchmark_gate']}; usable in production "
                 f"{_conf['usable_in_production']}. Counts and provenance only, no "
                 f"percentages. Candidate/insufficient/conflicting abstain or neutral "
                 f"fallback; conflict gates use; undated never recent; unknown rights "
-                f"aggregate-only; AI output never evidence.</p></section>")
+                f"aggregate-only; AI output never evidence. City is the smallest "
+                f"required proof scope; neighbourhood is optional bonus only "
+                f"with exact evidence and never a gate.</p></section>")
         _html = _html.replace("</body>", _sec + "</body>") if "</body>" in _html else _html + _sec
     except Exception:
         pass

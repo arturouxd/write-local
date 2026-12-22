@@ -90,9 +90,11 @@ def localize(args):
     city_original, city = city, _place["city"]
     hood, purpose = args.get("neighborhood") or "", args.get("purpose") or ""
     tone = args.get("tone") if args.get("tone") in ("casual", "formal") else "casual"
-    forms = tool_list_local_forms({"country": country, "limit": 30})
-    prompt = (f"Localize this text for {country} {city} {hood}, audience register {register}, tone {tone} "
-              f"({'like chatting with a friend' if tone == 'casual' else 'formal content standards'}), writing type {purpose}. "
+    forms = tool_list_local_forms({"country": country, "city": city, "limit": 30})
+    prompt = (f"Localize this text for {country} {city}, audience register {register}, tone {tone} "
+              f"City is the smallest required proof scope. "
+              + (f"Optional neighborhood context given by the user: {hood}. Treat it as context only; do not claim neighborhood-specific wording or evidence. " if hood else "No neighborhood is required. ")
+              + f"({'like chatting with a friend' if tone == 'casual' else 'formal content standards'}), writing type {purpose}. "
               f"Sound from the place, not translated. Capture context, cultural nuance, idiomatic expressions and specific local terminology where they naturally belong; never force slang or stuff idioms to sound local. "
               f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
               "Return JSON only with keys localized, choices, meaning_preview. choices explain ONLY local words that appear exactly in localized; each choice term must be copied from localized, and its explanation must not claim or quote any phrase that is not in localized. Never attribute wording to local ads, reviewers or sources unless that wording is in localized. If no local word was used, return choices as an empty list. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
@@ -107,7 +109,7 @@ def localize(args):
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Groq {e.code}: {e.read().decode()[:250]}")
     result = _anchor_choices(json.loads(out))
-    result["check"] = check(result.get("localized", ""), country, register)
+    result["check"] = check(result.get("localized", ""), country, register, city=city or None, neighborhood=hood or None)
     result["confidence"] = result["check"].get("confidence")
     # v75 capture: enrich the context dimension with the full request
     # context (place/audience/tone/purpose). Other dimensions come from
@@ -117,11 +119,11 @@ def localize(args):
         _cap["context"] = {
             "state": "captured",
             "evidence": [x for x in [
-                f"place {country}" + (f" / {city}" if city else "")
-                + (f" / {hood}" if hood else ""),
+                f"place {country}" + (f" / {city}" if city else ""),
+                f"optional neighborhood context {hood} (not neighborhood proof)" if hood else "",
                 f"audience register {register}", f"tone {tone}",
                 f"purpose {purpose}" if purpose else ""] if x],
-            "note": "Localized for this place, audience, tone and purpose."}
+            "note": ("Localized for this city, audience, tone and purpose. " if city else "Localized at country scope only; city proof is insufficient. ") + "Neighborhood, if given, is optional context only; without exact evidence, neighborhood coverage is insufficient and no neighborhood claim is made."}
         result["check"]["capture"] = _cap
     import re as _re
     _nums = lambda t: sorted(_re.findall(r"\d+(?:[.,]\d+)?", t or ""))
@@ -132,6 +134,11 @@ def localize(args):
         "note": "deterministic guard only; meaning preview is same-AI back-translation, not independent verification"}
     result["place"] = {"country": country, "city": city, "city_original": city_original,
                        "place_id": _place["id"], "neighborhood": hood,
+                       "required_scope": "city",
+                       "evidence_scope": "city" if city else "country",
+                       "city_claim": "city_context" if city else "insufficient_coverage_no_claim",
+                       "neighborhood_required": False,
+                       "neighborhood_status": ("optional_context_insufficient_evidence_no_claim" if hood else "optional_not_provided"),
                        "purpose": purpose, "tone": tone, "register": register}
     result["evidence"] = {"local_forms_considered": forms.get("returned", 0) if isinstance(forms, dict) else 0, "local_forms_total": forms.get("total", 0) if isinstance(forms, dict) else 0, "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
     return result
@@ -170,27 +177,33 @@ def _load_inventory():
     uses. Unknown ids are rejected, never stored as votes."""
     import pathlib as _pl
     base = _pl.Path(__file__).resolve().parent / "data"
-    terms, grades = {}, {}
+    terms, grades, term_cities = {}, {}, {}
+    def _add(country, term, city):
+        terms.setdefault(country, set()).add(term)
+        term_cities.setdefault(country, {}).setdefault(term, set()).add(city or None)
     try:
         morlaco = json.loads((base / "cuenca-morlaco-candidates.json").read_text(encoding="utf-8"))
-        terms["Ecuador"] = {e["term"] for e in morlaco["entries"] if e.get("status") == "candidate"}
+        for e in morlaco["entries"]:
+            if e.get("status") == "candidate":
+                _add("Ecuador", e["term"], (e.get("place") or {}).get("city"))
         for country, fname in (("Mexico", "mexico-seed.json"),
                                ("Argentina", "argentina-seed.json"),
                                ("Australia", "australia-seed.json")):
             seed = json.loads((base / fname).read_text(encoding="utf-8"))
-            terms[country] = {e["term"] for e in seed
-                              if e.get("classification_if_mismatched") != "CULTURAL RISK"}
+            for e in seed:
+                if e.get("classification_if_mismatched") != "CULTURAL RISK":
+                    _add(country, e["term"], (e.get("place") or {}).get("city"))
         queue = json.loads((base / "candidate-queue.json").read_text(encoding="utf-8"))
         _names = {"EC": "Ecuador", "MX": "Mexico", "AR": "Argentina", "AU": "Australia"}
         for e in queue.get("candidates", []):
-            terms.setdefault(_names[e["place"]["country"]], set()).add(e["term"])
+            _add(_names[e["place"]["country"]], e["term"], e["place"].get("city"))
         exam = json.loads((base / "grade-exam.json").read_text(encoding="utf-8"))
         grades = {e["id"]: {"country": e["country"], "city": e.get("city","")} for e in exam["items"]}
     except Exception:
-        terms, grades = {}, {}
-    return terms, grades
+        terms, grades, term_cities = {}, {}, {}
+    return terms, grades, term_cities
 
-REVIEW_TERMS, REVIEW_GRADES = _load_inventory()
+REVIEW_TERMS, REVIEW_GRADES, REVIEW_TERM_CITIES = _load_inventory()
 
 
 def _clean(value, limit):
@@ -377,6 +390,16 @@ def _submit_review_inner(args, ip="unknown", phash=None):
     # Dependent fields (::who/::note/grade-comment) need their parent in
     # the same record (BUG-028 chunking keeps records whole).
     _known = REVIEW_TERMS.get(country, set())
+    def _term_city_ok(term):
+        cities = (REVIEW_TERM_CITIES.get(country) or {}).get(term, set())
+        if not cities or None in cities:
+            return True  # explicitly country-scope inventory entry
+        return any(c and canonical_place(country, c)["id"] == canonical_place(country, city)["id"]
+                   for c in cities)
+    for _t in list(clean_answers):
+        _base = _t[:-5] if _t.endswith("::who") else _t[:-6] if _t.endswith("::note") else _t
+        if not _t.startswith("grade") and _base in _known and not _term_city_ok(_base):
+            return 400, {"error": f"word is for another city, not {city} — reviewers judge only their own city; nothing was stored"}
     for _t in list(clean_answers):
         if _t.endswith("::who"):
             if _t[:-5] not in _known:
@@ -641,7 +664,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if args.get("register") not in ("formal", "informal"):
                 raise ValueError("register must be formal or informal")
-            self._send(200, check(args["text"], args["country"], args["register"]))
+            self._send(200, check(args["text"], args["country"], args["register"], city=args.get("city"), neighborhood=args.get("neighborhood")))
         except (KeyError, ValueError) as exc:
             self._send(400, {"error": str(exc)})
         except Exception as exc:

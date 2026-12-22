@@ -17,3 +17,9 @@ coverage abstains <=1/5 corroborated, probes >=18/20 each, grader kappa
 No pass claimed; production usable stays 0 until a real blind run passes.
 Next: resolve unknown-creator families, gather holdout evidence to
 denominators, lock split with seed commitment, then grade.
+
+## City proof scope (Arturo, 2026-12-22)
+Benchmark proof is city-level (Cuenca and Mendoza). Neighborhood is not a
+benchmark denominator, requirement, or gate. Exact neighborhood evidence
+may be recorded as optional bonus; without it, neighborhood coverage is
+insufficient and no neighborhood claim is made.

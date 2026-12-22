@@ -29,6 +29,8 @@ paths:
                 text: {type: string}
                 country: {type: string, example: MX}
                 register: {type: string, enum: [formal, informal]}
+                city: {type: string, description: Optional audience city; smallest required proof scope}
+                neighborhood: {type: string, description: Optional context only; never required or claimed without exact evidence}
       responses:
         '200':
           description: PASS or flags, plus conserved local forms
@@ -56,6 +58,7 @@ paths:
       parameters:
         - {name: country, in: query, required: true, schema: {type: string}}
         - {name: region, in: query, required: false, schema: {type: string}}
+        - {name: city, in: query, required: false, schema: {type: string}}
         - {name: limit, in: query, required: false, schema: {type: integer}}
       responses:
         '200': {description: Local forms with meaning, place, status}

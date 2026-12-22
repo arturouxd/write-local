@@ -43,7 +43,12 @@
           "DAE https://recursos.educacion.gob.ec/diccionario/bacan/",
           "ASALE https://www.asale.org/damer/%C2%A1bac%C3%A1n!"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "country",
+      "city_claim": "insufficient_coverage_no_claim",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

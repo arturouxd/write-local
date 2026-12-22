@@ -56,3 +56,10 @@ honestly. No invented scores or percentages. Reviewers grading texts can
 tag misses [context] [nuance] [idiom] [terminology] so the four
 dimensions improve from native evidence. (Quote as provided by Arturo;
 no other claim about that tool.)
+
+## Place proof scope update (Arturo, 2026-12-22)
+The neighborhood ambition above is optional bonus, not the proof target.
+City is the smallest required scope because neighborhood-tagged material
+is too scarce to cross-reference reliably. Exact neighborhood evidence is
+kept when real; without it, coverage is insufficient and no neighborhood
+claim is made. Missing neighborhood never blocks city proof.

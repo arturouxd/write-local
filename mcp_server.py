@@ -36,6 +36,8 @@ TOOLS = [
                 "country": {"type": "string", "description": "ISO country of the audience, e.g. MX, EC, AR, ES, CO, US."},
                 "register": {"type": "string", "enum": ["formal", "informal"],
                              "description": "Relationship register. Executives/customers/parents = formal unless already informal."},
+                "city": {"type": "string", "description": "Optional audience city; city is smallest required proof scope."},
+                "neighborhood": {"type": "string", "description": "Optional context only; never required or claimed without exact evidence."},
             },
             "required": ["text", "country", "register"],
         },
@@ -70,6 +72,7 @@ TOOLS = [
             "properties": {
                 "country": {"type": "string", "description": "ISO country, e.g. EC."},
                 "region": {"type": "string", "description": "Optional region filter, e.g. Sierra, Costa, Amazonía."},
+                "city": {"type": "string", "description": "Optional exact city filter; country-scope entries are labeled, other-city entries excluded."},
                 "limit": {"type": "integer", "description": "Max entries to return (default 50)."},
             },
             "required": ["country"],
@@ -103,7 +106,8 @@ def load_entries(country=None):
 
 
 def tool_check_writing(args):
-    return check(args["text"], args["country"], args["register"])
+    return check(args["text"], args["country"], args["register"],
+                 city=args.get("city"), neighborhood=args.get("neighborhood"))
 
 
 def tool_lookup_local_form(args):
@@ -124,7 +128,19 @@ def tool_list_local_forms(args):
     entries = load_entries(country)
     if region:
         entries = [e for e in entries if _norm((e.get("place") or {}).get("region") or "") == _norm(region)]
-    return {"country": country, "region": region, "total": len(entries),
+    city = args.get("city")
+    if city:
+        entries = [e for e in entries
+                   if not (e.get("place") or {}).get("city")
+                   or _norm((e.get("place") or {}).get("city")) == _norm(city)]
+    entries = [{**e, "required_scope": "city",
+                "evidence_scope": "city" if (e.get("place") or {}).get("city") else "country",
+                "city_claim": ("city_evidence_recorded" if city and (e.get("place") or {}).get("city") else "insufficient_coverage_no_claim"),
+                "neighborhood_required": False,
+                "neighborhood_claim": "insufficient_coverage_no_claim"} for e in entries]
+    return {"country": country, "region": region, "city": city,
+            "place_scope": {"required_scope": "city", "neighborhood_required": False},
+            "total": len(entries),
             "returned": min(len(entries), limit), "entries": entries[:limit]}
 
 

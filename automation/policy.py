@@ -56,6 +56,14 @@ def classify_context(text, expression):
         if any(contains_expression(sent, c) for c in MENTION_CUES): return "mention_or_list"
     return "possible_natural_use_needs_review"
 
+def seen_keys(observations):
+    """Family-dedupe keys: only possible-natural observations occupy the
+    family slot. A mention/list or counter lead must never suppress a
+    later genuine natural use from the same family (BUG-053)."""
+    return {(norm(o.get('expression')), norm(o.get('city')), o.get('family'))
+            for o in observations or []
+            if o.get('context') == 'possible_natural_use_needs_review'}
+
 def vet(candidate, seen_families):
     """Return (accepted, reason). candidate: dict with expression, city,
     creator_family, url, rights, split."""

@@ -40,7 +40,12 @@
           "España en Argentina, Palabras argentinas glosario https://espanaenargentina.com/glosario",
           "Mansana https://mansana.com.ar/guides/argentine-slang-for-travelers"
         ]
-      }
+      },
+      "required_scope": "city",
+      "evidence_scope": "city",
+      "city_claim": "city_evidence_recorded",
+      "neighborhood_required": false,
+      "neighborhood_claim": "insufficient_coverage_no_claim"
     }
   ],
   "note": "Accent-folded slug. No file for a term means no sourced entry — do not invent a regional norm."

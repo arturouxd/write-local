@@ -192,3 +192,50 @@ cases and physical-device behavior remain unverified.
 
 ## Evidence classification fix integrated v79 preview (2026-12-21)
 - Type/genre cannot prove natural use; explicit false/unknown is not natural; metadata/unknown inspection cannot qualify strands. Fixed in phase-evidence-fix, regression test_fix.py 28 checks in bug audit. Tiers drop honestly to 430/3/2/0/3. No live claim until Arturo release + benchmark.
+
+## Minga v84 bug hunt — BUG-050..058 (v85 preview, 2026-12-21)
+
+All nine reproduced against v84 before fixing; regressions in
+automation/test_v85_bugs.py + tools/bug_audit_regression.py v85 section.
+Preview only, no push, no emails.
+
+- BUG-050 HIGH privacy: reviewer name/age/neighborhood were sent even
+  with public consent unchecked (server stripped them, but they left
+  the device). Client payload now omits all three unless consent;
+  legacy outstanding snapshots scrub on retry; server normalizes
+  before hash/record. Pseudonymous reviewer_id still sent, so
+  counting (one reviewer, latest wins) is unchanged.
+- BUG-051 HIGH state loss: truncated automation state loaded silently
+  as empty; workflow restore tolerated failure and persist force-pushed
+  over the last good state. load_state fail-closed (corrupt/empty
+  raises, file untouched), atomic fsync save + .bak, workflow restore
+  fails the job on corrupt/missing state on an existing branch, and
+  persist is fast-forward only (no force-push).
+- BUG-052 HIGH restrictions ignored: split=holdout / rights=pending
+  were overwritten to research/aggregate-only in run_cycle,
+  inspect_route and transcript. vet() now gates holdout/blind/
+  pending/unknown/restricted before any fetch; callers preserve
+  restrictions (setdefault); discovery plan/integration exclude them.
+- BUG-053 MEDIUM false substring: "gara" matched garantizan/garantias
+  and the false hit occupied the family dedupe slot, suppressing a
+  genuine use. Whole-expression word-boundary matching everywhere;
+  mention/counter leads never occupy the family slot.
+- BUG-054 HIGH geography lost: discovery expressions reached routes
+  without their city, so achachay (Cuenca) could stage as Mexico City.
+  Plan items carry city/country/neighborhood; routes match only
+  own-city items; mismatches flagged (geography_mismatch_N), staged
+  observations retain target geography.
+- BUG-055 MEDIUM sitemap coverage: 601 URLs logged, 600 scanned, the
+  601st match missed silently. Full index/pages scanned within a
+  stated sub-sitemap budget; log reports scanned/total, sub x/y and
+  queued-unscanned honestly.
+- BUG-056 MEDIUM malformed RSS: parse error returned empty feed
+  (feed_items_0). Now reported as malformed_feed/malformed_sitemap/
+  not_a_feed, distinct from a valid empty feed.
+- BUG-057 LOW empty queue: discovery.plan([]) omitted next_offset
+  (KeyError in engine). Returns next_offset=0.
+- BUG-058 MEDIUM stale neighborhood: El Vergel (Cuenca) rode along
+  after country/city switch on the homepage request/result, and on
+  the reviewer's first city change after load. Homepage clears hood
+  on country+city change; reviewer clears/restores per exact
+  country+city, seeded at load.
