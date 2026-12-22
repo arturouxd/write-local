@@ -1,0 +1,34 @@
+name: Write Local automation (shadow)
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: write-local-automation
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore durable state from automation-state branch
+        run: |
+          mkdir -p automation/state
+          if git fetch origin automation-state 2>/dev/null; then
+            git show origin/automation-state:state.json > automation/state/state.json || true
+          fi
+      - name: Run one staged cycle (no canonical writes, no promotions)
+        run: python3 automation/engine.py --max-targets 4
+      - name: Persist state to automation-state branch
+        run: |
+          git config user.name "write-local-automation"
+          git config user.email "automation@write-local.invalid"
+          git checkout --orphan automation-state-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          cp automation/state/state.json state.json
+          git add state.json
+          git commit -m "automation state $(date -u +%FT%TZ)" || exit 0
+          git push -f origin automation-state-tmp:automation-state

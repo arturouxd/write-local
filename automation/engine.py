@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Write Local independent automation engine. Stdlib only, no AI, no secrets.
+
+Repo-owned: runs anywhere Python 3.10+ runs (GitHub Actions, Render cron,
+any server, a laptop). Staged only: never writes canonical data, never
+promotes claims. State is one JSON file; every write is idempotent by
+content hash, blocked jobs retry after a date, replay adds no duplicates.
+
+Principle (Arturo, 2026-12-21): Write Local must possess the ability to
+operate, learn and evolve independently of the individuals, AI assistants
+and development platforms that created it.
+"""
+import argparse, hashlib, html, json, os, re, sys, urllib.request, uuid
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from policy import blind_reserved, classify_context, family_key, norm, vet
+
+HERE = Path(__file__).resolve().parent
+UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def load(p, default):
+    try: return json.loads(Path(p).read_text())
+    except Exception: return default
+
+def save(p, data):
+    p = Path(p); p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True))
+    os.chmod(tmp, 0o600); tmp.replace(p)
+
+def fetch(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(2_000_000).decode("utf-8", "ignore")
+
+def text_blocks(page):
+    page = re.sub(r"(?is)<(script|style|nav|footer)[^>]*>.*?</\1>", " ", page)
+    blocks = re.split(r"(?i)</(p|li|h[1-6]|div|article|section)>", page)
+    out = []
+    for b in blocks:
+        t = html.unescape(re.sub(r"<[^>]+>", " ", b))
+        t = " ".join(t.split())
+        if 20 <= len(t) <= 2000: out.append(t)
+    return out
+
+def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
+    run_id = uuid.uuid4().hex[:8]
+    seen = {(norm(o["expression"]), norm(o["city"]), o["family"])
+            for o in state.get("observations", [])}
+    pending, log = [], []
+    for t in targets:
+        job = state.setdefault("jobs", {}).get(t["id"], {})
+        if job.get("status") == "done": continue
+        if job.get("retry_after") and job["retry_after"] > now(): continue
+        pending.append(t)
+    for t in pending[:max_targets]:
+        cand = dict(t, rights="aggregate-only", split="research")
+        ok, reason = vet(cand, seen)
+        fam = family_key(t.get("creator_family", ""), t.get("url", ""))
+        if not ok:
+            log.append({"target": t["id"], "result": reason}); continue
+        try:
+            page = fetch_fn(t["url"])
+        except Exception as e:  # blocked: retry in 24h, never crash cycle
+            state["jobs"][t["id"]] = {"status": "blocked", "error": type(e).__name__,
+                "retry_after": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()}
+            log.append({"target": t["id"], "result": "blocked_retry_24h"}); continue
+        hits = 0
+        for i, block in enumerate(text_blocks(page)):
+            if norm(t["expression"]) not in norm(block): continue
+            ctx = classify_context(block, t["expression"])
+            oid = hashlib.sha256(f"{t['id']}|{i}|{norm(block)[:200]}".encode()).hexdigest()[:16]
+            if any(o["id"] == oid for o in state["observations"]): continue
+            state["observations"].append({
+                "id": oid, "run_id": run_id, "expression": t["expression"],
+                "city": t["city"], "family": fam, "url": t["url"],
+                "locator": f"block:{i}", "context": ctx,
+                "status": "context_needed", "production_use": False,
+                "rights": "aggregate-only", "observed_at": now(),
+                "excerpt_hash": hashlib.sha256(norm(block).encode()).hexdigest()[:16]})
+            hits += 1
+        state["jobs"][t["id"]] = {"status": "done", "hits": hits, "at": now()}
+        seen.add((norm(t["expression"]), norm(t["city"]), fam))
+        log.append({"target": t["id"], "result": f"done_hits_{hits}"})
+    state.setdefault("runs", []).append({"run_id": run_id, "at": now(), "log": log,
+        "promotions": 0, "production_use": False})
+    return run_id, log
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--targets", default=str(HERE / "targets.json"))
+    ap.add_argument("--state", default=str(HERE / "state" / "state.json"))
+    ap.add_argument("--max-targets", type=int, default=4)
+    a = ap.parse_args()
+    targets = load(a.targets, [])
+    state = load(a.state, {"jobs": {}, "observations": [], "runs": []})
+    run_id, log = run_cycle(targets, state, max_targets=a.max_targets)
+    save(a.state, state)
+    print(json.dumps({"run_id": run_id, "log": log, "promotions": 0,
+                      "production_use": False}, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()
