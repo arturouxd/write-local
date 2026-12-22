@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from policy import blind_reserved, classify_context, family_key, norm, vet
 from transcript import inspect_transcript
+from discovery import plan as discovery_plan
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -114,6 +115,14 @@ def main():
             if not any(x["id"]==o["id"] for x in state["observations"]):
                 o["run_id"]=run_id;state["observations"].append(o)
         log.append({"target":t["id"],"result":reason})
+    # Discovery plan rotation (v83): staged queries only, no fetch/promotion.
+    dp = discovery_plan(offset=state.get("discovery_offset",0), limit=24)
+    state["discovery_offset"]=dp["next_offset"]
+    state.setdefault("discovery_plans",[]).append({"run_id":run_id,"offset":dp["offset"],
+        "expressions":[i["expression"] for i in dp["items"]],
+        "queries":sum(len(i["queries"]) for i in dp["items"]),"production_use":False})
+    state["discovery_plans"]=state["discovery_plans"][-50:]
+    log.append({"target":"discovery_plan","result":f"staged_{len(dp['items'])}_expressions"})
     if state.get("runs"): state["runs"][-1]["log"]=log
     save(a.state, state)
     print(json.dumps({"run_id": run_id, "log": log, "promotions": 0,

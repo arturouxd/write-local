@@ -55,3 +55,14 @@ blind reserve + family dedupe before inspection. Targets without a public
 `caption_url` log an access gap — no login, no circumvention, platform TOS
 bind. Discovery queries: variants + neighborhoods + hashtags per city.
 Staged only, production_use false, usable 0 until benchmark.
+
+## Discovery/access expansion (v83 preview)
+`automation/discovery.py`: parameters for all 438 records — 41 cities,
+77 neighborhoods (12 cities), 36 hashtags, 14 source types, 10 access
+routes, 20 query templates, 15,701 generated queries. Cuenca+Mendoza
+depth first, then MX/AR/EC/AU worklist. Each 6h cycle stages a rotating
+plan of 24 expressions (queries are plans, not evidence; no fetch, no
+promotion). Access registry derived from 335 registered sources by type/
+domain. Staged integration criteria: gates + direct inspection + explicit
+natural + independent family + conflict check; registry count rises only
+by accepted batch sources, never staged. Arturo release before merge.
