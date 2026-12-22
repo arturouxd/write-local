@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from policy import blind_reserved, classify_context, family_key, norm, vet
 from transcript import inspect_transcript
 from discovery import plan as discovery_plan
+from fetch_routes import inspect_route, load_routes
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -123,6 +124,16 @@ def main():
         "queries":sum(len(i["queries"]) for i in dp["items"]),"production_use":False})
     state["discovery_plans"]=state["discovery_plans"][-50:]
     log.append({"target":"discovery_plan","result":f"staged_{len(dp['items'])}_expressions"})
+    # Direct-fetch routes (v84): known local RSS/sitemaps/feeds, robots-respecting,
+    # rate-limited, staged candidates only. Expressions from this cycle's plan.
+    exprs=[i["expression"] for i in dp["items"]]
+    seen={(norm(o["expression"]),norm(o["city"]),o["family"]) for o in state.get("observations",[])}
+    for route in load_routes():
+        obs,reason=inspect_route(route,exprs,seen)
+        for o in obs:
+            if not any(x["id"]==o["id"] for x in state["observations"]):
+                o["run_id"]=run_id;state["observations"].append(o)
+        log.append({"target":route["id"],"result":reason})
     if state.get("runs"): state["runs"][-1]["log"]=log
     save(a.state, state)
     print(json.dumps({"run_id": run_id, "log": log, "promotions": 0,
