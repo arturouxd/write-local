@@ -1,0 +1,34 @@
+# Write Local by Arturo Gárate
+## Evidence audit • v87 integrated research code • 22 December 2026
+
+Minga's learning_audit preview was independently reviewed and integrated in
+v87 after Arturo approved it. Code, tests and synthetic fixtures live in the
+repo; generated reports and private snapshot outputs
+(`v86-baseline.json`, `source_inventory.json`, `forecasts.json`) are not
+committed or published on the site and remain in the shared Drive package.
+Base v86 archive SHA-256 is
+505c6b4a0dea3c81f84c9945dd95981d17ddaf3c93fc7c79175483339158971d.
+Python 3.10+ standard library only. Run from write-local/.
+
+    python3 -B -m unittest discover -s learning_audit
+    python3 -B learning_audit/review.py
+    python3 -B learning_audit/review.py --previous /path/to/earlier/sense-records.json
+
+The command prints a private JSON report. Keep the original snapshots to reproduce changes. Do not publish this report, run against hidden benchmark data or import the counts as new tiers. The first audit baseline is retained privately in Drive. No longitudinal score exists yet.
+
+### Read the output
+
+The audit groups only explicit previous derivative links within each sense. Distinct recorded keys may still share an origin. Missing identity fields are uncertain. Group counts are a sensitivity check, never proof of independent people. Check the original passages, timing, bylines and source citations before resolving the four flags. Direct inspection of the same derivative text does not independently corroborate its origin.
+
+The pilot queue suggests counterexamples first, then provenance, then dated natural speech, unresolved identity and continued testing. A dated observation is not necessarily recent. The matrix compares available meanings for exact normalized forms. Empty city cells are unknown. It cannot estimate relative frequency. Weekly comparison uses identical sense IDs, reports additions and removals separately and refuses silent scope changes. It compares audit fields, not every unrelated metadata field.
+
+### Integration boundary
+
+Offline read-only research. No scheduler, site link, live tier or benchmark
+change; every decision abstains and `production_use` is false. City is the
+smallest required proof scope; neighborhood is optional bonus only with
+exact evidence. Next review the flagged family links and test an explicit
+mapping between speakers, guest appearances, publisher aliases and reposts
+on disjoint source samples. Keep provenance changes versioned. Retain the
+old evidence and add decisions separately. Rollback: remove
+`learning_audit/` and its workflow test step.

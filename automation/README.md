@@ -76,3 +76,13 @@ targets. A neighborhood query is generated only as bonus when the record
 itself carries real neighborhood evidence. Plan items carry
 `required_scope: "city"`, `neighborhood_required: false`, and honest
 neighborhood status. Missing neighborhood never gates city proof.
+
+## Learning audit (v87, 2026-12-22)
+Minga's `learning_audit/` research code is integrated after independent
+review and Arturo approval: shared-origin flags, city comparison, research
+priority queue, weekly snapshot delta, speaker/origin lineage, rights/
+consent/holdout intake gate, phrase-mining fixtures, abstaining decision
+cards and 30/60/90-day recheck forecasts. Offline/read-only, no scheduler
+run, no site link, no canonical/tier/benchmark change, `production_use:
+false`, usable 0. Generated reports/private snapshots stay in Drive, not
+the public repo. Workflow runs learning-audit tests only.

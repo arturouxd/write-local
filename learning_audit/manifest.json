@@ -1,0 +1,33 @@
+{
+  "version": "v87-integrated-2026-12-22",
+  "original_package_sha256": "580422ed041d3c075355d0c944428f53d57a14b163d4aba7df589113e78d788b",
+  "base_v86_zip_sha256": "505c6b4a0dea3c81f84c9945dd95981d17ddaf3c93fc7c79175483339158971d",
+  "integrated_files": {
+    "learning_audit/README.md": "676fe55c4c8fffa9b5e5f1828c98431d161a2cf61d7299527b4dc37deafc872a",
+    "learning_audit/IMPLEMENTATION.md": "bb2d14973f1f3b5634e8f585a7dc0da769516f0b170a6025a0c82948e8fb8b2c",
+    "learning_audit/origins.py": "3ecf7e92204d34a83e8b4fee45d6687ff87fd31fdb4ff2896e6844167e88ed93",
+    "learning_audit/plan.py": "7b751aaa226ad429a0f2a78cf052540a1f5bbca50f828471e64cb8138be6cadf",
+    "learning_audit/review.py": "d1018782f51bc45a589410180dcaf1eb0648ac82231c57e732a3eda6a5834a6c",
+    "learning_audit/test_plan.py": "4f17f29a7a7ae22602732dd74cfd443692a0309f3191c5ede3947329a611c208",
+    "learning_audit/test_review.py": "0d040b56c17b6c206ea6550bf3d888adb038ccb44abddabe9b53fc8684253798",
+    "learning_audit/fixtures/demo.json": "280ba6888751f64ce85e3fee8a31e9e7c69aa45870498d302cddafb204693d28",
+    "learning_audit/fixtures/example.txt": "c2440b0d2c0a8b0b1ac80314e5141b50a99cc953fc00310f81852ede45eab289"
+  },
+  "private_outputs_not_in_public_repo": {
+    "learning_audit/v86-baseline.json": "39a2e4ea9777addde58fabc7aaaee85086c16f8dfd6d1bc44ef360a9741738f9",
+    "learning_audit/source_inventory.json": "f3915bbfe2b9d2a28550daa7f85323aad8fd0e617e263ffda1a74284fc9b5161",
+    "learning_audit/forecasts.json": "f8863a6452501ab86d9217dda0233c08af5d59d11f72f978aa31b249da23a1f0"
+  },
+  "base_files_checked": {
+    "automation/policy.py": "f6491e8042176cc7709b0cf1e37f142ee9bd150398af1110c2747b715e810b0b",
+    "automation/transcript.py": "39b0a9051a51aff4a1650beb3d3b484e2856e17399944451b32e6ceec660d3a4",
+    "phase-direct-inspection/sense-records.json": "af3163137694c1f0106ede95b06558343e3c595e407565cc382ae76ce3fa0935",
+    "data/sources-registry.json": "5d364da92c040f818204eed44111135fd3646ddef13ce088c735194f9a5cd076",
+    "automation/routes.json": "5b926ca5699a29c37f92e7f6f0fb21fe8527f4e2f48292543679024ee21873a8",
+    "automation/targets.json": "8414e612450bb660f1f554aa45197ddaca735cd2cae1eba399a3889e452e59ce",
+    "automation/transcript-targets.json": "bd6383e6c75116652f77b411360863bb41d8b6c49aead4baeda581b150be9c24"
+  },
+  "production_use": false,
+  "benchmark": "closed",
+  "usable_in_production": 0
+}
