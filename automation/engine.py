@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from policy import blind_reserved, classify_context, family_key, norm, vet
+from transcript import inspect_transcript
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -95,10 +96,25 @@ def main():
     ap.add_argument("--targets", default=str(HERE / "targets.json"))
     ap.add_argument("--state", default=str(HERE / "state" / "state.json"))
     ap.add_argument("--max-targets", type=int, default=4)
+    ap.add_argument("--transcript-targets", default=str(HERE / "transcript-targets.json"))
     a = ap.parse_args()
     targets = load(a.targets, [])
     state = load(a.state, {"jobs": {}, "observations": [], "runs": []})
     run_id, log = run_cycle(targets, state, max_targets=a.max_targets)
+    # Transcript pipeline: only public caption_url fetched; access gaps logged staged.
+    seen={(norm(o["expression"]),norm(o["city"]),o["family"]) for o in state.get("observations",[])}
+    for t in load(a.transcript_targets,[]):
+        if not t.get("caption_url"):
+            log.append({"target":t["id"],"result":"transcript_access_gap:"+str(t.get("access","no_caption_url"))});continue
+        try: text=fetch(t["caption_url"])
+        except Exception as e:
+            log.append({"target":t["id"],"result":"transcript_blocked:"+type(e).__name__});continue
+        obs,reason=inspect_transcript(t,text,seen)
+        for o in obs:
+            if not any(x["id"]==o["id"] for x in state["observations"]):
+                o["run_id"]=run_id;state["observations"].append(o)
+        log.append({"target":t["id"],"result":reason})
+    if state.get("runs"): state["runs"][-1]["log"]=log
     save(a.state, state)
     print(json.dumps({"run_id": run_id, "log": log, "promotions": 0,
                       "production_use": False}, ensure_ascii=False))

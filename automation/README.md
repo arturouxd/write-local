@@ -44,3 +44,14 @@ promotion path opens. Benchmark gate still closed: usable production 0.
 - Meaning/context judgment is heuristic; semantic layer not connected.
 - Constitution amendment for the independence principle needs Arturo's
   explicit approval separately; this README records it, North is unchanged.
+
+
+## Transcript pipeline (v82 preview)
+Public captions/transcripts only (WebVTT/SRT/YouTube timedtext XML/podcast
+transcript HTML). Exact `t=hh:mm:ss` locator, date/creator-family/place/
+register/speech-mode, explicit natural flag. Mention/list/counter-evidence
+never qualify. No transcript text stored (hash only), rights aggregate-only,
+blind reserve + family dedupe before inspection. Targets without a public
+`caption_url` log an access gap — no login, no circumvention, platform TOS
+bind. Discovery queries: variants + neighborhoods + hashtags per city.
+Staged only, production_use false, usable 0 until benchmark.

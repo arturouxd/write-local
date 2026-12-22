@@ -20,6 +20,8 @@ jobs:
           if git fetch origin automation-state 2>/dev/null; then
             git show origin/automation-state:state.json > automation/state/state.json || true
           fi
+      - name: Test automation + transcript pipeline
+        run: cd automation && python3 -m unittest test_engine test_transcript
       - name: Run one staged cycle (no canonical writes, no promotions)
         run: python3 automation/engine.py --max-targets 4
       - name: Persist state to automation-state branch
