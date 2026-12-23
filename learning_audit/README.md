@@ -61,3 +61,17 @@ city comparison with Wilson intervals (task 15), unattended status with
 named gaps (task 28: restart/blocked recovery still unproven). No site,
 data, tier or claim change; usable 0. Rollback: remove v89/v90 modules
 and their tests.
+
+## v93 checklist batch (23 December 2026)
+
+`v93.py`: task 16 language-change audit (emerging/declining/rising/
+falling, meaning and sensitivity shift candidates, migration pairing —
+matched medium/register/audience strata only; source-mix shift returns
+inconclusive, never a change claim), task 29 six-month autonomy
+demonstration record (simulation distinguished from real elapsed
+operation; real record needs >=180 days, distinct scheduled successful
+runs, cost at both ends; public claims still gated by task 32), and
+task 25 strategy trial guard (equal budget/cohort, predeclared quality
+and coverage margins, rollback on loss, never auto-activates). Offline
+only; no site, data, tier or claim change; usable 0. Rollback: remove
+`v93.py` and `test_v93.py`.
