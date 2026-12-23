@@ -106,3 +106,17 @@ threshold, false claim, unnecessary abstention counted separately on
 a fixed denominator; correct abstention is not an error; zero
 denominator rates are null). Offline only; no site, data, tier or
 claim change; usable 0. Rollback: remove `v95.py` and `test_v95.py`.
+
+## v96 checklist batch (23 December 2026)
+
+`v96.py`: task 18 threshold-rule comparison (competing 3/5-strand
+rules compared only on protected blind-holdout cases with predeclared
+minimum cases and false-claim ceiling; thin/unprotected data not
+evaluable, ties no winner, never auto-activates), task 19 benchmark
+freeze manifest (Cuenca+Mendoza distinct pure-holdout quotas, train
+overlap rejected, slices/grading rules/pass criteria hashed before
+grading; freezing never passes), and task 22 frozen predictions
+(hash-verified, 30/60/90-day revisits judgeable only with fresh
+unseen rights-cleared natural evidence matched to sense/country/
+city). Offline only; no site, data, tier or claim change; usable 0.
+Rollback: remove `v96.py` and `test_v96.py`.
