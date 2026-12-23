@@ -90,3 +90,19 @@ appropriateness unknown unless audience, relationship and reception
 are evidenced, unresolved when risk is flagged). Offline only; no
 site, data, tier or claim change; usable 0. Rollback: remove `v94.py`
 and `test_v94.py`.
+
+## v95 checklist batch (23 December 2026)
+
+`v95.py`: task 14 real use vs explanation (only spontaneous explicit
+natural use with city/family/locator/date qualifies; teaching,
+quotation, fiction, advertising, names, lyrics, explanation are
+supporting-only; AI output blocked; counterevidence preserved as
+opposing), task 17 independent claim assessment (meaning, naturalness,
+frequency, currency, scope, appropriateness, independence,
+contradiction each evidenced/unknown/contradicted with locator; any
+unknown or contradiction abstains, no blended score), and task 20
+error/abstention scoring (extraction, wrong sense, locality,
+threshold, false claim, unnecessary abstention counted separately on
+a fixed denominator; correct abstention is not an error; zero
+denominator rates are null). Offline only; no site, data, tier or
+claim change; usable 0. Rollback: remove `v95.py` and `test_v95.py`.
