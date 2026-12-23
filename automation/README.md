@@ -107,3 +107,12 @@ counted every cycle. Staged only, promotions 0, usable 0 until benchmark.
 Local dry run 2026-12-23 (not scheduled proof): scanned 67, blocked 16,
 AV gaps 4, candidates 0, new 0, replay no duplicates. Deployed-live proof
 requires Arturo push + manual/scheduled Actions run.
+
+## v100 pipeline health + intake
+Every cycle runs `pipeline_health.py`: whole-pipeline traffic lights,
+earliest RED first, downstream progress not counted past it, snapshot
+history in automation-state, health table in Actions summary. Canary
+(7 days) needs >=1 new source accepted + >=1 observation integrated +
+>=1 tier/dashboard delta + 0 duplicates, else FAIL plainly.
+Integration batches (`integration.py` + `data/integration-ledger.json`)
+move registry/queue/tier/dashboard numbers only by accepted counts.

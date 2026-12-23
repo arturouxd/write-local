@@ -22,6 +22,7 @@ from fetch_routes import inspect_route, load_routes
 from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
     gate_observations, load_records, priority_queue, speaker_tracing,
     weekly_delta, weekly_snapshot)
+import pipeline_health
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -224,8 +225,22 @@ def main():
             "counts": counts, "weekly_delta_status": delta["status"],
             "speaker_tracing": tracing, "cultural_assessed": cultural["assessed"],
             "matched_expressions": comparisons["matched_expressions"]}
+    # v100 whole-pipeline health gate: earliest RED blocks downstream
+    # progress counting; snapshot history persists in automation-state.
+    health = pipeline_health.evaluate(
+        pipeline_health.snapshot(state=state))
+    history = state.setdefault("pipeline_health_history", [])
+    history.append(pipeline_health.history_entry(health))
+    state["pipeline_health_history"] = history[-200:]
+    loop["pipeline_health"] = {
+        "level": health["level"], "earliest_red": health["earliest_red"],
+        "canary_ok": health["canary_ok"],
+        "stages": {s["name"]: s["status"] for s in health["snapshot"]["stages"]},
+        "registered": health["snapshot"]["registered"],
+        "staged": health["snapshot"]["staged"],
+        "accepted_this_week": health["snapshot"]["accepted_this_week"]}
     record(state["runs"][-1], before, len(state["observations"]),
-           counts=counts, delta=delta)
+           counts=counts, delta=delta, health=health)
     save(a.state, state)
     print(json.dumps({"run_id": run_id, "log": log, "counts": counts,
                       "weekly_delta": delta, "promotions": 0,

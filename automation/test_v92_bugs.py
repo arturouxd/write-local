@@ -31,8 +31,8 @@ class V92(unittest.TestCase):
             for route in fr.load_routes():
                 _,status=fr.inspect_route(route,p["items"],set(),fetch_fn=stub_factory(calls)); counts[status.split(":")[0]]+=1
             off=p["next_offset"]
-        self.assertTrue(calls); self.assertTrue(all("ucacue.edu.ec" in c for c in calls),calls)
-        self.assertEqual(sum(counts.values()),803)
+        self.assertTrue(calls); self.assertTrue(all(any(h in c for h in ("ucacue.edu.ec","uazuay.edu.ec","ciudaddemendoza.gob.ar")) for c in calls),calls)
+        self.assertEqual(sum(counts.values()),1095)
     def test02_permission_controls_intake(self):
         calls=[]; obs,reason=fr.inspect_route(self.route(rights_decision=None),["gara"],set(),fetch_fn=stub_factory(calls))
         self.assertEqual((obs,calls),([],[])); self.assertIn("rights_decision",reason)

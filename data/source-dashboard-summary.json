@@ -1,14 +1,19 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
+ "pipeline_flow": {
+  "registered": 339,
+  "staged": 0,
+  "accepted_this_week": 4
+ },
  "maturity": {
-  "discovery_sources_registered": 335,
-  "investigation_checked": 261,
+  "discovery_sources_registered": 339,
+  "investigation_checked": 265,
   "investigation_pending": 74,
   "investigation_excluded": 0,
   "investigation_unknown_state": 0,
   "inspection_basis_of_checked": {
    "not-recorded": 78,
-   "summary": 148,
+   "summary": 152,
    "fragment": 1,
    "transcript": 9,
    "catalogue": 4,
@@ -35,8 +40,8 @@
  "geography": {
   "AR": {
    "name": "Argentina",
-   "sources": 77,
-   "checked": 70,
+   "sources": 78,
+   "checked": 71,
    "pending": 7,
    "excluded": 0,
    "candidate_records": 91,
@@ -90,8 +95,8 @@
      "candidates": 1
     },
     "Mendoza": {
-     "sources": 13,
-     "checked": 12,
+     "sources": 14,
+     "checked": 13,
      "pending": 1,
      "candidates": 16
     },
@@ -244,8 +249,8 @@
   },
   "EC": {
    "name": "Ecuador",
-   "sources": 89,
-   "checked": 67,
+   "sources": 92,
+   "checked": 70,
    "pending": 22,
    "excluded": 0,
    "candidate_records": 90,
@@ -266,8 +271,8 @@
      "candidates": 0
     },
     "Cuenca": {
-     "sources": 27,
-     "checked": 19,
+     "sources": 30,
+     "checked": 22,
      "pending": 8,
      "candidates": 21
     },
@@ -485,7 +490,7 @@
    "text-access-required": 1
   },
   "single_source_candidates": 365,
-  "weak_basis_checked": 174,
+  "weak_basis_checked": 178,
   "basis_not_recorded": 78,
   "disagreement_flagged_sources": 7,
   "excluded_sources": 0,
@@ -495,8 +500,8 @@
   "smallest_required_scope": "city",
   "neighbourhood_required": false
  },
- "sources": 335,
- "checked": 261,
+ "sources": 339,
+ "checked": 265,
  "pending": 74,
  "queue": 438,
  "quorum_words": 47,
@@ -507,14 +512,14 @@
   "MX": 116
  },
  "by_country": {
-  "AR": 77,
+  "AR": 78,
   "AU": 80,
-  "EC": 89,
+  "EC": 92,
   "MX": 91
  },
  "by_format": {
   "pdf": 18,
-  "doc": 78,
+  "doc": 82,
   "video": 90,
   "carousel": 5,
   "music-video": 61,
@@ -553,7 +558,9 @@
   "university-newspaper": 4,
   "living-oral-history": 3,
   "living-ads": 1,
-  "forum": 1
+  "forum": 1,
+  "university": 3,
+  "corpus": 1
  },
  "videos": 151,
  "videos_checked": 104,
@@ -579,5 +586,5 @@
  "everyday_visual_checked": 0,
  "everyday_visual_pending": 0,
  "pdfs": 18,
- "docs_pdfs": 96
+ "docs_pdfs": 100
 }

@@ -112,7 +112,7 @@ def validation_summary(trust):
     }
 
 
-def summarise(registry, queue, evidence, trust):
+def summarise(registry, queue, evidence, trust, ledger=None, staged=0):
     states = collections.Counter(state_of(s) for s in registry)
     bases = collections.Counter(basis_of(s) for s in registry if state_of(s) == "checked")
     pairs = corroborated_pairs(evidence)
@@ -157,8 +157,17 @@ def summarise(registry, queue, evidence, trust):
 
     disagreement = [s for s in registry if any(k in str(s.get("status", "")).lower()
                     for k in ("disput", "disagree", "challenged"))]
+    _today = datetime.date.today()
+    _accepted_week = 0
+    for _b in (ledger or {}).get("batches", []):
+        try: _d = datetime.date.fromisoformat(str(_b.get("date"))[:10])
+        except Exception: continue
+        if 0 <= (_today - _d).days <= 7:
+            _accepted_week += int(_b.get("new_sources_accepted", 0)) + int(_b.get("observations_integrated", 0))
     summary = {
-        "generated": datetime.date.today().isoformat(),
+        "generated": _today.isoformat(),
+        "pipeline_flow": {"registered": len(registry), "staged": staged,
+                          "accepted_this_week": _accepted_week},
         "maturity": {
             "discovery_sources_registered": len(registry),
             "investigation_checked": states.get("checked", 0),
@@ -370,6 +379,11 @@ below are source-hunt records, not totals for the entire knowledge base.</p>
 They are not a funnel</strong> — a source, a candidate record, a corroborated expression and a
 validated expression are different things, and the numbers do not convert into each other.</p>
 <div class=stages>{stage_html}</div>
+<section><h2>Pipeline flow — registered / staged / accepted</h2>
+<p><b>Registered {summary.get('pipeline_flow',{}).get('registered',0)}</b> sources in registry ·
+<b>Staged {summary.get('pipeline_flow',{}).get('staged',0)}</b> observations waiting integration ·
+<b>Accepted this week {summary.get('pipeline_flow',{}).get('accepted_this_week',0)}</b> from integration ledger.
+Staged is not knowledge; only accepted batches move registry/queue/tier numbers.</p></section>
 <h2>Where do we know it? Country → city</h2>
 <p class=sub>City is the smallest required proof scope. Depth is claimed only where evidence
 supports it. “City not specified” means the record is national or unplaced — it is shown, not
@@ -397,7 +411,9 @@ def main():
         trust = load("trust.json")
     except FileNotFoundError:
         trust = None
-    summary = summarise(registry, queue, evidence, trust)
+    try: ledger = load("integration-ledger.json")
+    except Exception: ledger = {"batches": []}
+    summary = summarise(registry, queue, evidence, trust, ledger=ledger)
     _html = render(summary, registry)
     try:
         _conf = load("confidence.json")

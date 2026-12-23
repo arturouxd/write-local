@@ -1754,12 +1754,12 @@ print("v75 UNESCO four-dimension capture regression passed")
 # candidates extracted aggregate-only, nothing auto-validated,
 # corroboration unchanged (manso/pandito only).
 _reg76 = json.loads((root / "data/sources-registry.json").read_text(encoding="utf-8"))["sources"]
-assert len(_reg76) == 335
-assert sum(s["evidence_state"] == "checked" for s in _reg76) == 261
+assert len(_reg76) == 339
+assert sum(s["evidence_state"] == "checked" for s in _reg76) == 265
 assert sum(s["evidence_state"] == "pending" for s in _reg76) == 74
 assert all(s.get("pending_reason") for s in _reg76 if s["evidence_state"] == "pending")
 assert all(not s.get("pending_reason") for s in _reg76 if s["evidence_state"] == "checked")
-print("PASS v76 digestion 261 checked / 74 pending, every pending reason recorded")
+print("PASS v76 digestion 265 checked / 74 pending, every pending reason recorded")
 _q76 = json.loads((root / "data/candidate-queue.json").read_text(encoding="utf-8"))["candidates"]
 assert len(_q76) == 438, len(_q76)
 _new76 = [c for c in _q76 if any(s.get("type") == "digestion-2026-12-21" for s in c.get("sources", []))]
@@ -1770,7 +1770,7 @@ _qe76 = json.loads((root / "data/quorum-evidence.json").read_text(encoding="utf-
 assert sorted(e["word"] for e in _qe76 if e["living_use"] == "corroborated") == ["manso", "pandito"]
 print("PASS v76 corroboration unchanged manso/pandito, nothing auto-validated")
 _dash76 = json.loads((root / "data/source-dashboard-summary.json").read_text(encoding="utf-8"))
-assert _dash76["checked"] == 261 and _dash76["pending"] == 74 and _dash76["queue"] == 438
+assert _dash76["checked"] == 265 and _dash76["pending"] == 74 and _dash76["queue"] == 438
 assert sum(_dash76["priorities"]["pending_by_reason"].values()) == 74
 assert sum(_dash76["priorities"]["pending_by_type"].values()) == 74
 assert "Why still pending" in (root / "sources-dashboard.html").read_text(encoding="utf-8")

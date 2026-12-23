@@ -23,9 +23,9 @@ class Discovery(unittest.TestCase):
         qs = queries_for({"expression":"chendo","place":{"city":"Cuenca"}})
         self.assertTrue(any("podcast transcript" in q for q in qs))
         self.assertTrue(any("#" in q for q in qs))
-    def test_access_registry_335(self):
+    def test_access_registry_339(self):
         a = access_registry()
-        self.assertEqual(a["registered_sources"], 335)
+        self.assertEqual(a["registered_sources"], 339)
         self.assertGreaterEqual(len(a["routes"]), 10)
     def test_integration_criteria(self):
         ok, missing = integration_ready({"url":"https://x","creator_family":"f",

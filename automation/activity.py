@@ -42,7 +42,7 @@ def activity(log, before, after):
                 new_observations=after-before, cost_usd=None, production_use=False)
 
 
-def record(run, before, after, counts=None, delta=None):
+def record(run, before, after, counts=None, delta=None, health=None):
     data = activity(run["log"], before, after)
     run.update(activity=data, scheduled=os.getenv("GITHUB_EVENT_NAME") == "schedule",
                workflow_run_id=os.getenv("GITHUB_RUN_ID"))
@@ -60,6 +60,9 @@ def record(run, before, after, counts=None, delta=None):
                 print(f"Weekly delta: {delta['status']} "
                       f"(period_days={delta.get('period_days')}, "
                       f"staged_delta={delta.get('staged_observations_delta')}).", file=report)
+            if health:
+                import pipeline_health
+                print(pipeline_health.render_markdown(health), file=report)
             for name, n in sorted(data["counts"].items()):
                 print("-", name, n, file=report)
             if data["counts"].get("permissions_blocked"):

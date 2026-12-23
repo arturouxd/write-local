@@ -58,7 +58,7 @@ class Tests(unittest.TestCase):
             self.assertIn(cue,signals(text,form))
     def test_access(self):
         a=inventory()
-        self.assertEqual((a['total'],a['missing_access_notes']),(335,246))
+        self.assertEqual((a['total'],a['missing_access_notes']),(339,250))
     def test_exposure(self):
         a=dict(sense='one',register='casual',window='2026',audience='friend',medium='oral',
                exposure_unit='turns',place='Cuenca',exposure=10000,hits=100)

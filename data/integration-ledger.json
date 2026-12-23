@@ -1,0 +1,26 @@
+{
+  "batches": [
+    {
+      "batch_id": "v100-2026-12-23-intake-sources",
+      "date": "2026-12-23",
+      "new_sources_accepted": 4,
+      "observations_integrated": 0,
+      "tier_or_dashboard_delta": 1,
+      "duplicates": 0,
+      "rejected_by_reason": {
+        "staged_no_locator_no_explicit_natural_no_cleared_rights": 20,
+        "pending_no_direct_inspection": 74
+      },
+      "accepted_observation_ids": [],
+      "accepted_source_urls": [
+        "https://oactiva.ucacue.edu.ec/index.php/oactiva/gateway/plugin/WebFeedGatewayPlugin/rss2",
+        "https://dayajournal.uazuay.edu.ec/index.php/daya/es/gateway/plugin/WebFeedGatewayPlugin/atom",
+        "https://revistas.uazuay.edu.ec/index.php/ccv/es/gateway/plugin/WebFeedGatewayPlugin/atom",
+        "https://datos.ciudaddemendoza.gob.ar/feeds/dataset.atom"
+      ],
+      "production_use": false,
+      "note": "Source families accepted only. Zero evidence observations passed direct/locator/date/family/place/explicit-natural gates, so canary FAIL honestly."
+    }
+  ],
+  "note": "Accepted integration batches only."
+}

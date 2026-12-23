@@ -17,8 +17,8 @@ class RightsCoverage(unittest.TestCase):
 
     def test_registry_never_clears(self):
         reg = self.rights["registry"]
-        self.assertEqual(reg["total"], 335)
-        self.assertEqual(reg["missing_access_notes"], 246)
+        self.assertEqual(reg["total"], 339)
+        self.assertEqual(reg["missing_access_notes"], 250)
         self.assertEqual(reg["cleared_for_inspection"], 0)
         self.assertTrue(all(not r["cleared_for_inspection"]
                             for r in reg["rows"]))
@@ -26,20 +26,22 @@ class RightsCoverage(unittest.TestCase):
 
     def test_city_scope_and_blocked(self):
         reg = self.rights["registry"]
-        self.assertEqual(reg["city_scoped"] + reg["city_scope_missing"], 335)
+        self.assertEqual(reg["city_scoped"] + reg["city_scope_missing"], 339)
         self.assertEqual(reg["city_scope_missing"], 41)
         self.assertEqual(reg["blocked_reason_counts"]["url_not_https"], 8)
         self.assertEqual(reg["blocked_reason_counts"]["no_url_recorded"], 2)
 
     def test_configured_inputs_mapped_not_cleared(self):
-        # v98: three UCACUE Cuenca routes cleared by documented CC BY-NC-SA
+        # v100: seven routes cleared by documented CC BY-NC-SA
         # licences (same family); every other input uncleared, none inferred.
         cfg = self.rights["configured_inputs"]
-        self.assertEqual((cfg["total"], cfg["cleared"]), (19, 3))
+        self.assertEqual((cfg["total"], cfg["cleared"]), (25, 7))
         cleared = [i for i in cfg["items"] if i["cleared_for_inspection"]]
         self.assertEqual([i["id"] for i in cleared],
                          ["r-ucacue-oactiva-feed", "r-ucacue-killkana-feed",
-                          "r-ucacue-decisiongerencial-feed"])
+                          "r-ucacue-decisiongerencial-feed", "r-daya-uazuay-feed",
+                          "r-udalaw-uazuay-feed", "r-cuenca-como-vamos-feed",
+                          "r-mendoza-ciudad-ckan-feed"])
         self.assertTrue(all(i["missing_gate_fields"] == [] for i in cleared))
         for item in cfg["items"]:
             if item["cleared_for_inspection"]:
