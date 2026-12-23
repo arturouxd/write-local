@@ -80,8 +80,8 @@ def snap(as_of, **over):
     return base
 
 
-LEDGER = [{"run_id": "r1", "scheduled": True, "success": True},
-          {"run_id": "r2", "scheduled": True, "success": True}]
+LEDGER = [{"run_id": "r1", "at":"2026-01-01T10:00:00Z", "scheduled": True, "success": True},
+          {"run_id": "r2", "at":"2026-02-01T10:00:00Z", "scheduled": True, "success": True}]
 
 
 class AutonomyRecordTest(unittest.TestCase):
@@ -92,10 +92,17 @@ class AutonomyRecordTest(unittest.TestCase):
         self.assertEqual(out["status"], "simulation_only_not_real_operation")
         self.assertEqual(out["diff"]["discoveries"]["new"], ["n1"])
 
-    def test_real_record_needs_180_days(self):
-        out = autonomy_demonstration(snap("2026-01-01"),
-                                     snap("2026-03-01"), LEDGER, "real")
-        self.assertEqual(out["status"], "insufficient_elapsed_time")
+    def test_first_day_record(self):
+        out = autonomy_demonstration(snap("2026-01-01"), snap("2026-01-01"), LEDGER, "real")
+        self.assertEqual(out["status"], "auditable_record_ready_claim_still_gated")
+        self.assertEqual(out["distinct_scheduled_successful_runs"], 1)
+        self.assertFalse(out["production_use"])
+
+    def test_outside_period_or_missing_clock(self):
+        for at in (None, "2025-01-01T10:00:00Z", "2027-01-01T10:00:00Z", "2026-01-01"):
+            out = autonomy_demonstration(snap("2026-01-01"), snap("2026-07-01"),
+                                         [dict(r, at=at) for r in LEDGER], "real")
+            self.assertEqual(out["status"], "incomplete_record")
 
     def test_real_record_ready_but_claim_gated(self):
         out = autonomy_demonstration(

@@ -75,6 +75,37 @@ def _anchor_choices(result):
     return result
 
 
+def _recurrence_preserved(source, localized):
+    """One named day must not become every such day, or the reverse.
+    Deterministic weekday check only (EN source -> ES localized, plus
+    ES->ES). No weekday on either side = nothing to contradict."""
+    import re as _re, unicodedata as _ud
+    def fold(t):
+        return _ud.normalize("NFKD", str(t or "").lower()).encode("ascii", "ignore").decode()
+    days = [("monday", "lunes", "lunes"), ("tuesday", "martes", "martes"),
+            ("wednesday", "miercoles", "miercoles"), ("thursday", "jueves", "jueves"),
+            ("friday", "viernes", "viernes"), ("saturday", "sabado", "sabados"),
+            ("sunday", "domingo", "domingos")]
+    src, loc = fold(source), fold(localized)
+    for en, es_s, es_p in days:
+        src_rec = bool(_re.search(r"\b(every|each)\s+" + en + r"\b", src)
+                       or _re.search(r"\b" + en + r"s\b", src)
+                       or _re.search(r"\b(cada|todos los|todas las)\s+" + es_s + r"\b", src)
+                       or _re.search(r"\blos\s+" + es_p + r"\b", src))
+        src_one = bool(_re.search(r"\b(on|this|next)\s+" + en + r"\b", src)
+                       or _re.search(r"\b(el|este|esta|proximo|proxima)\s+" + es_s + r"\b", src)) and not src_rec
+        loc_rec = bool(_re.search(r"\b(cada|todos los|todas las)\s+" + es_s + r"\b", loc)
+                       or _re.search(r"\b(los|las)\s+" + es_p + r"\b", loc)
+                       or _re.search(r"\b(every|each)\s+" + en + r"\b", loc))
+        loc_one = bool(_re.search(r"\b(el|este|esta|proximo|proxima)\s+" + es_s + r"\b", loc)
+                       or _re.search(r"\b(on|this|next)\s+" + en + r"\b", loc)) and not loc_rec
+        if src_one and loc_rec:
+            return False
+        if src_rec and loc_one:
+            return False
+    return True
+
+
 def localize(args):
     """AI localize via Groq free tier. Key from env only, never in code."""
     key = os.environ.get("GROQ_API_KEY")
@@ -97,7 +128,7 @@ def localize(args):
               + f"({'like chatting with a friend' if tone == 'casual' else 'formal content standards'}), writing type {purpose}. "
               f"Sound from the place, not translated. Capture context, cultural nuance, idiomatic expressions and specific local terminology where they naturally belong; never force slang or stuff idioms to sound local. "
               f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
-              "Return JSON only with keys localized, choices, meaning_preview. choices explain ONLY local words that appear exactly in localized; each choice term must be copied from localized, and its explanation must not claim or quote any phrase that is not in localized. Never attribute wording to local ads, reviewers or sources unless that wording is in localized. If no local word was used, return choices as an empty list. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
+              "Preserve recurrence exactly: one named day (on Saturday) is not every such day (los sabados), and the reverse. " "Return JSON only with keys localized, choices, meaning_preview. choices explain ONLY local words that appear exactly in localized; each choice term must be copied from localized, and its explanation must not claim or quote any phrase that is not in localized. Never attribute wording to local ads, reviewers or sources unless that wording is in localized. If no local word was used, return choices as an empty list. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps({"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
             "messages": [{"role": "user", "content": prompt}],
@@ -131,6 +162,7 @@ def localize(args):
     result["meaning_guard"] = {
         "numbers_preserved": _nums(text) == _nums(result.get("localized", "")),
         "negation_source": _neg(text), "negation_localized": _neg(result.get("localized", "")),
+        "recurrence_preserved": _recurrence_preserved(text, result.get("localized", "")),
         "note": "deterministic guard only; meaning preview is same-AI back-translation, not independent verification"}
     result["place"] = {"country": country, "city": city, "city_original": city_original,
                        "place_id": _place["id"], "neighborhood": hood,

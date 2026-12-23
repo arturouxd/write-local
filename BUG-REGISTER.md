@@ -239,3 +239,12 @@ Preview only, no push, no emails.
   the reviewer's first city change after load. Homepage clears hood
   on country+city change; reviewer clears/restores per exact
   country+city, seeded at load.
+- BUG-059 HIGH (Minga live replay 2026-12-23) required REGISTER flag
+  hidden: checker flags carry `classification`, homepage read `cls`, so
+  a high-severity required flag rendered "undefined" under "✓ Correct"
+  and "No register flag." Fixed v97 (Minga register.patch, both pages
+  identical): classification normalized, required/high or check.ok=false
+  shows "⚠ Review wording before use", register panel points to flag.
+  Regression replays the exact Cuenca case. Same release: recurrence
+  guard — "on Saturday" localized as "los sábados" now fails the
+  deterministic meaning guard instead of passing silently.

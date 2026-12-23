@@ -35,7 +35,9 @@ const anchoredChoices=(ai.choices||[]).map(c=>typeof c==='string'?{term:c,explan
  const badQuote=quoted.some(q=>foldW(q)&&!hayW.includes(' '+foldW(q)+' '));
  return {term:c.term,explanation:badQuote?'This word appears in the localized text above. The AI explanation mentioned wording that is not in the result, so it is not shown as evidence.':(c.explanation||'')}});
 document.querySelector('#result details p').innerHTML=anchoredChoices.length?anchoredChoices.map(c=>'<b>'+escH(c.term)+'</b>'+(c.explanation?' — '+escH(c.explanation):'')).join('<br>'):'No local-word explanation is anchored in the text above — the AI did not name a word that actually appears in this result, so no local choice is claimed.';
-const flags=(ai.check&&ai.check.flags)||[];const cons=(ai.check&&ai.check.conserved_local_forms)||[];
+const flags=((ai.check&&ai.check.flags)||[]).map(f=>({...f,cls:f.classification||f.cls||'CHECK'}));
+const needsReview=ai.check?.ok===false||flags.some(f=>f.action==='required'||f.severity==='high');
+const cons=(ai.check&&ai.check.conserved_local_forms)||[];
 // BUG-044: the deterministic meaning guard is part of correctness. A
 // failure — or missing guard data — must never sit under a reassuring
 // "no flags" result. Original and localized text stay visible to compare.
@@ -44,28 +46,29 @@ const guardFailures=[];
 if(guard){
 if(guard.numbers_preserved===false)guardFailures.push('the numbers changed');
 if(guard.negation_source===true&&guard.negation_localized===false)guardFailures.push('a negation in your original is missing');
-if(guard.negation_source===false&&guard.negation_localized===true)guardFailures.push('a negation was added');}
-const guardComplete=!!guard&&typeof guard.numbers_preserved==='boolean'&&typeof guard.negation_source==='boolean'&&typeof guard.negation_localized==='boolean';
+if(guard.negation_source===false&&guard.negation_localized===true)guardFailures.push('a negation was added');
+if(guard.recurrence_preserved===false)guardFailures.push('a one-time day became recurring, or the reverse');}
+const guardComplete=!!guard&&typeof guard.numbers_preserved==='boolean'&&typeof guard.negation_source==='boolean'&&typeof guard.negation_localized==='boolean'&&typeof guard.recurrence_preserved==='boolean';
 const guardState=guardFailures.length?'failed':guardComplete?'passed':'unavailable';
 const guardWarning=get('meaning-guard-warning');
 guardWarning.hidden=guardState==='passed';
 guardWarning.textContent=guardState==='failed'
 ?'Meaning check failed — do not use this version yet: '+guardFailures.join(' and ')+'. Compare the original and localized text below. This deterministic guard is not independent verification.'
 :guardState==='unavailable'
-?'Meaning guard unavailable — numbers and negation were not verified. Compare the original and localized text below before using it. The meaning preview is a same-system back-translation, not independent verification.':'';
+?'Meaning guard unavailable — numbers, negation and recurrence were not verified. Compare the original and localized text below before using it. The meaning preview is a same-system back-translation, not independent verification.':'';
 get('result-eyebrow').textContent=guardState==='failed'?'Localized by Write Local · meaning check failed':guardState==='unavailable'?'Localized by Write Local · meaning not verified':'Localized by Write Local · checked inside';
-get('assess-correct-title').textContent=guardState==='failed'?'⚠ Correct — check meaning':guardState==='unavailable'?'◇ Correct — meaning not verified':'✓ Correct';
+get('assess-correct-title').textContent=guardState==='failed'?'⚠ Correct — check meaning':guardState==='unavailable'?'◇ Correct — meaning not verified':needsReview?'⚠ Review wording before use':'✓ Correct';
 const flagText=flags.length?flags.map(f=>f.cls+': '+f.term+' — '+f.why).join(' '):'No flags from checker inside.';
 get('assess-correct').textContent=guardState==='failed'
 ?'Meaning guard failed: '+guardFailures.join(' and ')+'. '+(flags.length?flagText:'The wording checker found no flags, but that does not make this result safe.')
 :guardState==='unavailable'
-?'Meaning guard unavailable, so numbers and negation were not verified. '+flagText
-:'Deterministic meaning guard passed for numbers and negation. '+flagText;
+?'Meaning guard unavailable, so numbers, negation and recurrence were not verified. '+flagText
+:'Deterministic meaning guard passed for numbers, negation and recurrence. '+flagText;
 get('assess-warning').textContent=guardState==='failed'
 ?'Evidence counts shown below. No confidence score invented. The deterministic meaning guard failed; it is not independent verification.'
 :guardState==='unavailable'
-?'Evidence counts shown below. No confidence score invented. Meaning guard data was unavailable, so this result is not verified for numbers or negation.'
-:'Deterministic meaning guard passed for numbers and negation only; that is not independent verification, and the meaning preview is a same-system back-translation. Evidence counts shown below. No confidence score invented.';
+?'Evidence counts shown below. No confidence score invented. Meaning guard data was unavailable, so this result is not verified for numbers, negation or recurrence.'
+:'Deterministic meaning guard passed for numbers, negation and recurrence only; that is not independent verification, and the meaning preview is a same-system back-translation. Evidence counts shown below. No confidence score invented.';
 get('meaning-details').open=guardState!=='passed';
 get('assess-local').textContent=cons.length?'Conserved local forms: '+cons.map(c=>c.term).join(', '):'No conserved local form matched yet — coverage growing.';
 get('assess-appropriate').textContent='Register checked: '+req.audienceLabel+'; tone: '+req.toneLabel+'. '+(flags.some(f=>f.cls==='REGISTER')?'Register flag above.':'No register flag.');

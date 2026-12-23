@@ -14,6 +14,7 @@ import argparse, hashlib, html, json, os, re, sys, urllib.request, uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from activity import record
 from policy import blind_reserved, classify_context, contains_expression, family_key, norm, seen_keys, vet
 from transcript import inspect_transcript
 from discovery import plan as discovery_plan
@@ -136,6 +137,7 @@ def main():
     a = ap.parse_args()
     targets = json.loads(Path(a.targets).read_text()) if Path(a.targets).exists() else []
     state = load_state(a.state)
+    before = len(state["observations"])
     run_id, log = run_cycle(targets, state, max_targets=a.max_targets)
     # Transcript pipeline: only public caption_url fetched; access gaps logged staged.
     seen=seen_keys(state.get('observations',[]))
@@ -175,6 +177,7 @@ def main():
                 o["run_id"]=run_id;state["observations"].append(o)
         log.append({"target":route["id"],"result":reason})
     if state.get("runs"): state["runs"][-1]["log"]=log
+    record(state["runs"][-1], before, len(state["observations"]))
     save(a.state, state)
     print(json.dumps({"run_id": run_id, "log": log, "promotions": 0,
                       "production_use": False}, ensure_ascii=False))

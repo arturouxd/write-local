@@ -70,5 +70,44 @@
   "url": "https://www.chilango.com/feed/",
   "note": "robots disallows /feed/* - fetcher must refuse, kept as regression route",
   "country": "Mexico"
+ },
+ {
+  "id": "r-ucacue-oactiva-feed",
+  "kind": "rss",
+  "city": "Cuenca",
+  "country": "Ecuador",
+  "creator_family": "Universidad Catolica de Cuenca",
+  "url": "https://oactiva.ucacue.edu.ec/index.php/oactiva/gateway/plugin/WebFeedGatewayPlugin/rss2",
+  "note": "Odontologia Activa, Universidad Catolica de Cuenca (Cuenca, Ecuador); OJS RSS; robots disallows only /cache/",
+  "rights": "aggregate-only",
+  "split": "research",
+  "rights_decision": {
+   "status": "cleared_for_inspection",
+   "aggregate_research_use": true,
+   "rights_ref": "https://oactiva.ucacue.edu.ec/index.php/oactiva/about/editorialTeam",
+   "licence": "CC BY-NC-SA 4.0",
+   "consent_basis": "publisher licence page: all articles open access CC BY-NC-SA 4.0, copy/distribute/adapt with attribution, noncommercial, share-alike",
+   "checked_on": "2026-12-23",
+   "checked_by": "Takeshi",
+   "expires_on": "2027-06-23",
+   "revoked": false,
+   "restrictions": [
+    "attribution_required",
+    "noncommercial_only",
+    "share_alike",
+    "aggregate_metadata_only",
+    "no_text_or_transcript_storage",
+    "production_use_false_until_commercial_scope_decision"
+   ],
+   "commercial_use": false,
+   "production_use": false
+  },
+  "holdout": false,
+  "rights_status": "cleared",
+  "rights_ref": "https://oactiva.ucacue.edu.ec/index.php/oactiva/about/editorialTeam",
+  "visibility": "public",
+  "access_ok": true,
+  "consent": "not_required",
+  "platform": "OJS RSS"
  }
 ]

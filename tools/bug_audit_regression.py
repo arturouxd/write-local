@@ -110,6 +110,17 @@ for n, ok in srv_checks:
     print(("PASS " if ok else "FAIL ") + n); assert ok
 
 if shutil.which("node"):
+    import importlib.util as _ilu, sys as _sys
+    _sys.path.insert(0, str(root))
+    _spec = _ilu.spec_from_file_location("wl_server_v97", root / "server.py")
+    _srv = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_srv)
+    assert _srv._recurrence_preserved("We open on Saturday.", "Abrimos el sábado.") is True
+    assert _srv._recurrence_preserved("We open on Saturday.", "Abrimos los sábados.") is False
+    assert _srv._recurrence_preserved("We open every Saturday.", "Abrimos los sábados.") is True
+    assert _srv._recurrence_preserved("We open every Saturday.", "Abrimos el sábado.") is False
+    assert _srv._recurrence_preserved("Open at 8.", "Abrimos a las 8.") is True
+    print("PASS v97 recurrence guard Saturday vs los sabados")
+
     main_js = re.search(r"<script>\n(const PLACES=.*?)</script><script>", rev, re.S).group(1)
     harness = r"""
 const fields={};
@@ -1206,7 +1217,7 @@ function respond(i,payload){pending[i].resolve({json:async()=>payload});}
    mk("source").value=text;mk("country").value=country;mk("city").value=city;
    mk("neighborhood").value=hood;mk("audience").value=audience;
    mk("tone").value=tone;mk("purpose").value=purpose;};
- const passGuard={numbers_preserved:true,negation_source:false,negation_localized:false};
+ const passGuard={numbers_preserved:true,negation_source:false,negation_localized:false,recurrence_preserved:true};
  // BUG-043 delayed response: form changes while pending; result must
  // still describe the EC/Cuenca request that was actually sent.
  setForm("We will deliver 12 packages tomorrow.","EC","Cuenca","formal","formal","Advertisement","Centro");
@@ -1273,13 +1284,38 @@ function respond(i,payload){pending[i].resolve({json:async()=>payload});}
  p=submit();
  respond(pending.length-1,{localized:"Pague $100",meaning_preview:"Pay $100",
    choices:[],check:{flags:[],conserved_local_forms:[]},
-   meaning_guard:{numbers_preserved:true,negation_source:false,negation_localized:false},
+   meaning_guard:{numbers_preserved:true,negation_source:false,negation_localized:false,recurrence_preserved:true},
    evidence:{}});
  await p;
  assert(mk("meaning-guard-warning").hidden===true
    &&mk("assess-correct").textContent.includes("Deterministic meaning guard passed")
    &&mk("assess-warning").textContent.includes("not independent verification"),
    "044 guard pass labelled deterministic only");
+ // v97 Minga live case: required REGISTER flag must show, never undefined/Correct.
+ setForm("We open at 8 a.m. on Saturday. No reservations needed.","EC","Cuenca","formal","casual","Advertisement");
+ p=submit();
+ respond(pending.length-1,{localized:"Abrimos a las 8 a.m. el sabado. No necesitas reserva.",
+   meaning_preview:"We open at 8 a.m. on Saturday. No reservations needed.",choices:[],
+   check:{ok:false,flags:[{classification:"REGISTER",severity:"high",action:"required",term:"necesitas",why:"Informal tu form, but audience needs usted."}],conserved_local_forms:[]},
+   meaning_guard:passGuard,evidence:{}});
+ await p;
+ assert(mk("assess-correct-title").textContent.includes("Review wording")
+   &&mk("assess-correct").textContent.includes("REGISTER: necesitas")
+   &&!mk("assess-correct").textContent.includes("undefined")
+   &&mk("assess-appropriate").textContent.includes("Register flag above"),
+   "v97 required REGISTER flag displayed");
+ // v97 recurrence: on Saturday -> los sabados must warn.
+ setForm("We open at 8 a.m. on Saturday.","EC","Cuenca","formal","formal","Advertisement");
+ p=submit();
+ respond(pending.length-1,{localized:"Abrimos a las 8 a.m. los sabados.",
+   meaning_preview:"We open at 8 a.m. on Saturdays.",choices:[],
+   check:{flags:[],conserved_local_forms:[]},
+   meaning_guard:{numbers_preserved:true,negation_source:false,negation_localized:false,recurrence_preserved:false},
+   evidence:{}});
+ await p;
+ assert(mk("meaning-guard-warning").hidden===false
+   &&mk("meaning-guard-warning").textContent.includes("one-time day became recurring"),
+   "v97 recurrence change warned");
  console.log("node v72 homepage passed");
 })().catch(e=>{console.error(e);process.exit(1)});
 """

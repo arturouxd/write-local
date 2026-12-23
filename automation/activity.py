@@ -1,0 +1,57 @@
+"""Count work in the actual research cycle. No claims or inferred costs."""
+from collections import Counter
+import os
+import re
+
+
+def activity(log, before, after):
+    counts = Counter()
+    for row in log:
+        result = row["result"]
+        if row["target"] == "discovery_plan":
+            continue
+        if result.startswith(("rights_", "restricted:rights_")):
+            counts["permissions_blocked"] += 1
+        elif result.startswith("done_hits_"):
+            counts["pages_processed"] += 1
+        elif result.startswith("accepted:"):
+            counts["transcript_jobs_processed"] += 1
+        elif result.startswith(("feed_items_", "sitemap_urls_")):
+            key = "feed_items_scanned" if result.startswith("feed") else "urls_scanned"
+            match = re.search(r"_scanned_(\d+)", result)
+            if match:
+                counts[key] += int(match[1])
+            if not match or "_errors_" in result:
+                counts["errors"] += 1
+        elif result.startswith(("blocked_retry", "fetch_blocked", "transcript_blocked",
+                                "route_error", "malformed_", "not_a_")):
+            counts["errors"] += 1
+        else:
+            counts["other_skips"] += 1
+    if after > before:
+        status = "observations_staged"
+    elif counts["pages_processed"] or counts["transcript_jobs_processed"] or counts["feed_items_scanned"]:
+        status = "processed_no_new_observations"
+    elif counts["urls_scanned"]:
+        status = "urls_only"
+    elif counts["permissions_blocked"] or counts["errors"]:
+        status = "blocked"
+    else:
+        status = "no_processing_recorded"
+    return dict(status=status, counts=dict(counts), before=before, after=after,
+                new_observations=after-before, cost_usd=None, production_use=False)
+
+
+def record(run, before, after):
+    data = activity(run["log"], before, after)
+    run.update(activity=data, scheduled=os.getenv("GITHUB_EVENT_NAME") == "schedule",
+               workflow_run_id=os.getenv("GITHUB_RUN_ID"))
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf8") as report:
+            print("### Write Local research •", data["status"], file=report)
+            print(f"Staged observations {before} → {after}. Cost unmeasured. No claims promoted.", file=report)
+            for name, n in sorted(data["counts"].items()):
+                print("-", name, n, file=report)
+            if data["counts"].get("permissions_blocked"):
+                print("\nCheck current permission decisions before retrying those sources.", file=report)

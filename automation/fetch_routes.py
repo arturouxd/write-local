@@ -175,6 +175,8 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                     "context": ctx, "status": "staged_candidate",
                     "qualifying_for_tier": False, "production_use": False,
                     "rights": "aggregate-only",
+                    "rights_decision": route.get("rights_decision"),
+                    "commercial_use": (route.get("rights_decision") or {}).get("commercial_use", False),
                     "excerpt_hash": hashlib.sha256(blob.encode()).hexdigest()[:16]})
                 staged_keys.add((key, ctx))
                 if ctx == "possible_natural_use_needs_review": seen.add(key)
@@ -223,6 +225,8 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                     "context": "mention_or_list", "status": "staged_candidate",
                     "qualifying_for_tier": False, "production_use": False,
                     "rights": "aggregate-only",
+                    "rights_decision": route.get("rights_decision"),
+                    "commercial_use": (route.get("rights_decision") or {}).get("commercial_use", False),
                     "excerpt_hash": hashlib.sha256(slug.encode()).hexdigest()[:16]})
                 staged_keys.add((key, "mention_or_list"))  # slug=mention, never blocks genuine
         return staged, f"sitemap_urls_{len(pages)}_scanned_{scanned}_sub_{sub_scanned}/{sub_total}_queued_unscanned_{len(queue)}_staged_{len(staged)}" + (("_errors_" + ",".join(sorted(set(sub_errors)))) if sub_errors else "")

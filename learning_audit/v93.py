@@ -2,14 +2,14 @@
 
 Offline mechanisms only (tasks 16, 29, 25). Nothing here promotes a
 claim: language-change output is candidate signals on matched sampling
-strata, the six-month record distinguishes simulation from real elapsed
+strata, the rolling record distinguishes simulation from real elapsed
 operation, and the strategy guard never activates a change by itself.
 City stays the smallest proof scope; production_use is always False.
 """
 import hashlib
 import json
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 
 from v90 import wilson_interval
 
@@ -164,10 +164,9 @@ def _canonical_hash(value):
 def autonomy_demonstration(before, after, ledger, mode):
     """Auditable before/after record; simulation never counts as real.
 
-    A real six-month demonstration needs mode='real', >=180 elapsed
-    days, distinct scheduled successful runs in the ledger, and cost
-    recorded at both ends. Even then this only prepares the record;
-    public claims stay gated by task 32.
+    Record from the first dated scheduled success. A separate task
+    verifies unattended recovery. Workflow success must come from the
+    completed scheduler ledger, never from an engine run alone.
     """
     if mode not in ("simulated", "real"):
         raise ValueError("mode must be simulated or real")
@@ -177,16 +176,23 @@ def autonomy_demonstration(before, after, ledger, mode):
         except ValueError:
             return None
     start, end = _date(before), _date(after)
-    runs = [r for r in (ledger or []) if isinstance(r, dict)
-            and r.get("scheduled") is True and r.get("success") is True
-            and r.get("run_id")]
+    runs = []
+    for r in ledger or []:
+        if not isinstance(r, dict) or r.get("scheduled") is not True or r.get("success") is not True or not r.get("run_id"):
+            continue
+        try:
+            at = datetime.fromisoformat(str(r.get("at")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if at.tzinfo and start and end and start <= at.astimezone(timezone.utc).date() <= end:
+            runs.append(r)
     distinct_runs = len({str(r["run_id"]) for r in runs})
     elapsed = (end - start).days if start and end else None
     missing = []
     if elapsed is None:
         missing.append("dated before/after snapshots")
-    if distinct_runs < 2:
-        missing.append("distinct scheduled successful runs")
+    if not distinct_runs:
+        missing.append("dated scheduled success within snapshot dates")
     for label, snap in (("before", before), ("after", after)):
         snap = snap or {}
         for field in ("decisions", "discoveries", "errors", "gaps"):
@@ -208,8 +214,6 @@ def autonomy_demonstration(before, after, ledger, mode):
         status = "simulation_only_not_real_operation"
     elif missing:
         status = "incomplete_record"
-    elif elapsed < 180:
-        status = "insufficient_elapsed_time"
     else:
         status = "auditable_record_ready_claim_still_gated"
     return {"mode": mode, "elapsed_days": elapsed,

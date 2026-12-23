@@ -32,9 +32,16 @@ class RightsCoverage(unittest.TestCase):
         self.assertEqual(reg["blocked_reason_counts"]["no_url_recorded"], 2)
 
     def test_configured_inputs_mapped_not_cleared(self):
+        # v97: one Cuenca route cleared by documented CC BY-NC-SA licence;
+        # every other configured input stays uncleared, nothing inferred.
         cfg = self.rights["configured_inputs"]
-        self.assertEqual((cfg["total"], cfg["cleared"]), (16, 0))
+        self.assertEqual((cfg["total"], cfg["cleared"]), (17, 1))
+        cleared = [i for i in cfg["items"] if i["cleared_for_inspection"]]
+        self.assertEqual([i["id"] for i in cleared], ["r-ucacue-oactiva-feed"])
+        self.assertEqual(cleared[0]["missing_gate_fields"], [])
         for item in cfg["items"]:
+            if item["id"] == "r-ucacue-oactiva-feed":
+                continue
             self.assertEqual(item["gate"], "not_cleared_for_research")
             self.assertIn("rights_ref", item["missing_gate_fields"])
             self.assertIn("consent", item["missing_gate_fields"])
