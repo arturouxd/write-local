@@ -26,7 +26,7 @@ class RightsReferenceTest(unittest.TestCase):
                    rights_ref="https://example.org/terms",
                    licence_or_terms="explicit_aggregate_research_allowed",
                    aggregate_research_use=True,
-                   consent_basis="publisher_terms")
+                   consent_basis="publisher_terms", expires_on="2027-12-23", revoked=False)
         audit = v90.rights_reference_audit([row])
         self.assertEqual(audit["cleared_for_inspection"], 1)
 
@@ -41,8 +41,8 @@ class BenchmarkOverlapTest(unittest.TestCase):
 
 
 class ForecastRevisitTest(unittest.TestCase):
-    FC = [{"id": "a", "due": "2027-01-21"},
-          {"id": "b", "due": "2027-03-22"}]
+    FC = [{"id": "a", "sense_id":"a", "city":"Cuenca", "country":"EC", "due": "2027-01-21"},
+          {"id": "b", "sense_id":"b", "city":"Mendoza", "country":"AR", "due": "2027-03-22"}]
 
     def test_due_without_fresh_evidence_not_judgeable(self):
         out = v90.forecast_revisits(self.FC, "2027-02-01")
@@ -51,7 +51,7 @@ class ForecastRevisitTest(unittest.TestCase):
         self.assertEqual(out["correct_claimed"], 0)
 
     def test_due_with_fresh_families_judgeable(self):
-        out = v90.forecast_revisits(self.FC, "2027-04-01", ["fam-x"])
+        out = v90.forecast_revisits(self.FC, "2027-04-01", [{"sense_id":"a","city":"Cuenca","country":"EC","family_id":"fam-x","observed_on":"2027-02-01","independent":True,"unseen":True},{"sense_id":"b","city":"Mendoza","country":"AR","family_id":"fam-y","observed_on":"2027-03-01","independent":True,"unseen":True}])
         self.assertEqual(out["judgeable"], 2)
 
 
@@ -85,8 +85,7 @@ class MatchedComparisonTest(unittest.TestCase):
 
 class UnattendedStatusTest(unittest.TestCase):
     def test_gaps_named(self):
-        log = ("run_id=aaaaaaaaaaaaaaaa replay_run_id=bbbbbbbbbbbbbbbb "
-               "no duplicates blind_family_reserved family_duplicate")
+        log = '{"run_id":"aaaaaaaa","trigger":"schedule","outcome":"success","chat_intervention":false,"replay_no_duplicates":true}' 
         out = v90.unattended_status(log)
         self.assertFalse(out["proof_complete"])
         self.assertIn("two_automatic_runs", out["missing"])

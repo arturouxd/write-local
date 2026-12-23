@@ -1,6 +1,6 @@
 import unittest
 from transcript import parse_cues,inspect_transcript,discovery_queries
-T={"id":"x","expression":"chendo","city":"Cuenca","creator_family":"Radio Test","url":"https://example.org/cap.vtt","date":"2026-01-01","source_type":"radio_transcript","register":"informal"}
+T={"id":"x","expression":"chendo","city":"Cuenca","creator_family":"Radio Test","url":"https://example.org/cap.vtt","date":"2026-01-01","source_type":"radio_transcript","register":"informal","rights":"aggregate-only","split":"research","rights_decision":{"status":"cleared","aggregate_research_use":True,"rights_ref":"https://example.org/terms","consent_basis":"synthetic_test","checked_on":"2026-12-23","checked_by":"test","expires_on":"2027-12-23","revoked":False}}
 class Tst(unittest.TestCase):
  def test_vtt_natural_qualifying(self):
   o,r=inspect_transcript(T,"WEBVTT\n\n00:01:02.000 --> 00:01:05.000\nOye, eso es chendo, no te creo.\n",set())

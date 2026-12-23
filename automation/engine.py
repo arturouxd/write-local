@@ -35,20 +35,25 @@ def load_state(p):
     not overwrite the last good state. Missing file = fresh state;
     corrupt file = raise, leaving the file untouched for recovery."""
     p = Path(p)
-    if not p.exists(): return {"jobs": {}, "observations": [], "runs": []}
+    if not p.exists(): return {"schema_version":1,"jobs": {}, "observations": [], "runs": []}
     data = json.loads(p.read_text())  # raises on truncated/corrupt JSON
-    if not isinstance(data, dict) or not data \
-            or not isinstance(data.get("observations", []), list) \
-            or not isinstance(data.get("jobs", {}), dict) \
-            or not isinstance(data.get("runs", []), list):
-        raise ValueError("state file malformed: refusing to overwrite")
-    data.setdefault("jobs", {}); data.setdefault("observations", []); data.setdefault("runs", [])
+    validate_state(data)
+    return data
+
+STATE_SCHEMA_VERSION=1
+def validate_state(data):
+    if not isinstance(data,dict) or not data: raise ValueError("state file malformed: refusing to overwrite")
+    if data.get("schema_version") not in (None,STATE_SCHEMA_VERSION): raise ValueError("state schema version unsupported")
+    if not isinstance(data.get("jobs"),dict) or not isinstance(data.get("observations"),list) or not isinstance(data.get("runs"),list): raise ValueError("state partial: mandatory jobs/observations/runs missing")
+    if any(not isinstance(x,dict) for x in data["observations"]+data["runs"]): raise ValueError("state records malformed")
+    data["schema_version"]=STATE_SCHEMA_VERSION
     return data
 
 def save(p, data):
     """Atomic save: write temp in same dir, fsync, validate round-trip,
     keep .bak of previous good state, then replace."""
     p = Path(p); p.parent.mkdir(parents=True, exist_ok=True)
+    validate_state(data)
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
     json.loads(text)  # validate before touching disk state
     tmp = p.with_suffix(p.suffix + ".tmp")
@@ -89,7 +94,7 @@ def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
         if job.get("retry_after") and job["retry_after"] > now(): continue
         pending.append(t)
     for t in pending[:max_targets]:
-        cand = dict(t); cand.setdefault("rights", "aggregate-only"); cand.setdefault("split", "research")
+        cand = dict(t)
         ok, reason = vet(cand, seen)
         fam = family_key(t.get("creator_family", ""), t.get("url", ""))
         if not ok:
@@ -135,10 +140,8 @@ def main():
     # Transcript pipeline: only public caption_url fetched; access gaps logged staged.
     seen=seen_keys(state.get('observations',[]))
     for t in (json.loads(Path(a.transcript_targets).read_text()) if Path(a.transcript_targets).exists() else []):
-        _ok,_why = vet(dict(t, expression=t.get("expression",""), city=t.get("city",""),
-                            creator_family=t.get("creator_family",""), url=t.get("caption_url") or t.get("url","https://x"),
-                            rights=t.get("rights","aggregate-only"), split=t.get("split","research")), set())
-        if not _ok and _why.split(":")[0] in ("holdout_restricted","rights_pending_or_restricted","rights_not_aggregate_only","not_research_split"):
+        _ok,_why = vet(dict(t, url=t.get("caption_url") or t.get("url","")), set())
+        if not _ok:
             log.append({"target":t["id"],"result":"restricted:"+_why});continue
         if not t.get("caption_url"):
             log.append({"target":t["id"],"result":"transcript_access_gap:"+str(t.get("access","no_caption_url"))});continue

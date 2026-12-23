@@ -132,30 +132,31 @@ def benchmark_overlap_audit(pack=None):
 
 
 # --------------------------------------------------------- forecast revisit
-def forecast_revisits(forecasts, as_of, fresh_family_ids=()):
-    """Which frozen predictions are due, and can they be judged (task 22)?
+def forecast_revisits(forecasts, as_of, fresh_evidence=()):
+    """Due forecasts judgeable only with matched fresh evidence.
 
-    A due forecast is judgeable only with fresh unseen-family evidence;
-    without it the outcome stays unknown, never counted correct.
+    Evidence rows need sense_id, city, country, family_id, observed_on,
+    independent=True, unseen=True. Bare family IDs never unlock a sense.
     """
-    if isinstance(as_of, str):
-        as_of = date.fromisoformat(as_of)
-    fresh = set(fresh_family_ids)
-    due, upcoming = [], []
+    if isinstance(as_of, str): as_of=date.fromisoformat(as_of)
+    evidence=[e for e in (fresh_evidence or ()) if isinstance(e,dict)]
+    due,upcoming=[],[]
     for fc in forecasts:
-        due_date = date.fromisoformat(fc["due"])
-        row = dict(fc, judgeable=bool(fresh),
-                   outcome="awaiting_fresh_unseen_evidence")
-        (due if due_date <= as_of else upcoming).append(row)
-    return {
-        "as_of": as_of.isoformat(),
-        "due": len(due), "upcoming": len(upcoming),
-        "judgeable": sum(r["judgeable"] for r in due),
-        "correct_claimed": 0,
-        "rows": due,
-        "production_use": False,
-    }
-
+        matched=[]
+        for e in evidence:
+            try: observed=date.fromisoformat(str(e.get("observed_on")))
+            except Exception: continue
+            if (e.get("sense_id")==fc.get("sense_id") or e.get("sense_id")==fc.get("id")) \
+               and e.get("city")==fc.get("city") and str(e.get("country","")).upper()==str(fc.get("country","")).upper() \
+               and e.get("family_id") and e.get("independent") is True and e.get("unseen") is True \
+               and observed<=as_of and e.get("family_id") not in (fc.get("known_family_ids") or ()):
+                matched.append(e)
+        row=dict(fc,judgeable=bool(matched),matched_evidence=len(matched),
+                 outcome="judgeable_with_matched_fresh_evidence" if matched else "awaiting_fresh_unseen_evidence")
+        (due if date.fromisoformat(fc["due"])<=as_of else upcoming).append(row)
+    return {"as_of":as_of.isoformat(),"due":len(due),"upcoming":len(upcoming),
+            "judgeable":sum(r["judgeable"] for r in due),"correct_claimed":0,
+            "rows":due,"production_use":False}
 
 # ------------------------------------------------- matched comparison (15)
 def wilson_interval(hits, exposure, z=1.96):
@@ -203,7 +204,7 @@ def unattended_status(log_text):
     """Task 28 status from a real run log; proof gaps named, not hidden."""
     proof = unattended_proof_from_log(log_text)
     missing = []
-    if proof["unique_run_ids"] < 2:
+    if proof.get("scheduled_successful_runs",0) < 2:
         missing.append("two_automatic_runs")
     if not proof["replay_no_duplicates"]:
         missing.append("replay_no_duplicates")

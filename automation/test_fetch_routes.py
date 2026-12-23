@@ -22,7 +22,7 @@ def fake(pages):
 
 class FetchRoutes(unittest.TestCase):
     def route(self, kind="rss", url="https://example.ec/feed/"):
-        return {"id":"r1","kind":kind,"city":"Cuenca","creator_family":"Example EC","url":url}
+        return {"id":"r1","kind":kind,"city":"Cuenca","creator_family":"Example EC","url":url,"rights":"aggregate-only","split":"research","rights_decision":{"status":"cleared","aggregate_research_use":True,"rights_ref":"https://example.org/terms","consent_basis":"synthetic_test","checked_on":"2026-12-23","checked_by":"test","expires_on":"2027-12-23","revoked":False}}
     def test_parse_feed(self):
         items = parse_feed(RSS); self.assertEqual(len(items), 2)
         self.assertEqual(items[0]["date"][:3], "Mon")
@@ -39,8 +39,7 @@ class FetchRoutes(unittest.TestCase):
             fetch_fn=fake({"robots": ROBOTS_NO_FEED, "https://example.ec/feed/": RSS}))
         self.assertEqual(obs, []); self.assertTrue(reason.startswith("robots_disallow"))
     def test_sitemap_slug_match_mention_only(self):
-        r = {"id":"r2","kind":"sitemap","city":"Mendoza","creator_family":"Example AR",
-             "url":"https://example.ar/sitemap.xml"}
+        r = {"id":"r2","kind":"sitemap","city":"Mendoza","creator_family":"Example AR","url":"https://example.ar/sitemap.xml","rights":"aggregate-only","split":"research","rights_decision":{"status":"cleared","aggregate_research_use":True,"rights_ref":"https://example.org/terms","consent_basis":"synthetic_test","checked_on":"2026-12-23","checked_by":"test","expires_on":"2027-12-23","revoked":False}}
         obs, reason = inspect_route(r, ["chiflete"], set(),
             fetch_fn=fake({"https://example.ar/sitemap.xml": SITEMAP}))
         self.assertEqual(len(obs), 1); self.assertEqual(obs[0]["context"], "mention_or_list")

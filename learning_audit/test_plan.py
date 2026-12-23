@@ -7,7 +7,7 @@ from review import audit,BASE
 M=dict(id='example',creator_family='demo',rights='aggregate-only',rights_status='cleared',
        holdout=False,split='research',visibility='public',access_ok=True,consent='verified',
        url='https://example.org/demo',platform='example',country='EC',city='Cuenca',
-       medium='short',rights_ref='test-only')
+       medium='short',rights_ref='https://example.org/terms',rights_decision={"status":"cleared","aggregate_research_use":True,"rights_ref":"https://example.org/terms","consent_basis":"synthetic_test","checked_on":"2026-12-23","checked_by":"test","expires_on":"2027-12-23","revoked":False})
 CAP='WEBVTT\n\n00:00:01.200 --> 00:00:02.200\n¡Qué gara, ñaño!\n\n00:00:03.000 --> 00:00:04.000\nDon Chendo\n'
 def event(i,who,work,**extra):
     return dict(id=str(i),speaker_id=who,origin_id=work,origin_checked=True,**extra)

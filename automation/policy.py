@@ -6,6 +6,7 @@ aggregate-only, context classification (mention/list vs natural use).
 Nothing here promotes claims or writes canonical data.
 """
 import hashlib, json, re, unicodedata
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +33,23 @@ def family_key(name, url=""):
     if host in ALIASES: return ALIASES[host]
     return re.sub(r"[^a-z0-9]+", "-", n).strip("-") or host or "unknown"
 
+COUNTRY_IDS={"ec":"EC","ecuador":"EC","ar":"AR","argentina":"AR","mx":"MX","mexico":"MX","au":"AU","australia":"AU"}
+def country_id(v):
+    return COUNTRY_IDS.get(_fold(str(v or "")).strip(), str(v or "").strip().upper() or None)
+def rights_decision_ok(candidate):
+    d=candidate.get("rights_decision") if isinstance(candidate.get("rights_decision"),dict) else candidate
+    if d.get("revoked") is not False: return False,"rights_decision_revoked_or_unstated"
+    if str(d.get("status") or d.get("decision") or "").strip().lower() not in ("cleared","cleared_for_inspection"): return False,"rights_decision_missing_or_uncleared"
+    if d.get("aggregate_research_use") is not True: return False,"rights_decision_aggregate_not_explicit"
+    if not str(d.get("rights_ref") or "").startswith("https://"): return False,"rights_decision_ref_not_https"
+    if not d.get("consent_basis") or not d.get("checked_by"): return False,"rights_decision_incomplete"
+    try:
+        checked=date.fromisoformat(str(d.get("checked_on")))
+        expiry=date.fromisoformat(str(d.get("expires_on") or d.get("review_on")))
+    except Exception: return False,"rights_decision_dates_missing_or_invalid"
+    if checked>date.today(): return False,"rights_decision_checked_in_future"
+    if expiry<date.today(): return False,"rights_decision_expired"
+    return True,"rights_decision_current"
 def blind_reserved(family):
     """Deterministic ~20% reserve, decided before discovery sees content."""
     return int(hashlib.sha256(("blind-v1:" + family).encode()).hexdigest(), 16) % 5 == 0
@@ -86,6 +104,9 @@ def vet(candidate, seen_families):
     key = (norm(candidate.get("expression")), norm(candidate.get("city")), fam)
     if key in seen_families:
         return False, "family_duplicate:" + fam
+    ok_decision, decision_reason = rights_decision_ok(candidate)
+    if not ok_decision:
+        return False, decision_reason
     if not str(candidate.get("url", "")).startswith("https://"):
         return False, "url_not_https"
     return True, "accepted:" + fam

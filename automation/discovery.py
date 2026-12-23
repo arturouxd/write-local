@@ -10,6 +10,7 @@ writes canonical data. Blind/family/rights/context gates in policy.py
 apply before any candidate content is inspected.
 """
 import json, re, unicodedata
+from policy import country_id
 from collections import Counter
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -142,7 +143,7 @@ def plan(records=None, offset=0, limit=24):
     for r in (records[offset:]+records[:offset])[:limit]:
         items.append({"expression":r["expression"],
                       "city":(r.get("place") or {}).get("city"),
-                      "country":(r.get("place") or {}).get("country"),
+                      "country":country_id((r.get("place") or {}).get("country")),
                       "neighborhood":(r.get("place") or {}).get("neighborhood"),
                       "required_scope":"city",
                       "neighborhood_required":False,

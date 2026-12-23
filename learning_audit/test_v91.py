@@ -26,15 +26,15 @@ class PermissionPacketTest(unittest.TestCase):
 
 class BenchmarkQuotaTest(unittest.TestCase):
     def test_shortfall_per_city(self):
-        plan = v91.benchmark_intake_plan(10, {"EC/Cuenca": 1,
-                                              "AR/Mendoza": 1})
+        plan = v91.benchmark_intake_plan(10, pure_family_ids_by_city={"EC/Cuenca": ["a"],
+                                              "AR/Mendoza": ["b"]})
         self.assertEqual(plan["fresh_families_still_needed_total"], 18)
         self.assertFalse(plan["ready_to_grade"])
         self.assertEqual(plan["usable_in_production"], 0)
 
     def test_quota_met_still_no_pass_claimed(self):
-        plan = v91.benchmark_intake_plan(2, {"EC/Cuenca": 2,
-                                             "AR/Mendoza": 2})
+        plan = v91.benchmark_intake_plan(2, pure_family_ids_by_city={"EC/Cuenca": ["a","b"],
+                                             "AR/Mendoza": ["c","d"]})
         self.assertTrue(plan["ready_to_grade"])
         self.assertFalse(plan["pass_claimed"])
 
@@ -53,8 +53,9 @@ class RecoveryDrillTest(unittest.TestCase):
 
 
 class WeeklyDeltaGuardTest(unittest.TestCase):
-    BASE = {"records": 438, "sources": 335, "benchmark_records": 37,
-            "insufficient": 413, "candidate": 8, "usable": 0}
+    BASE = {"cohort_id":"records-438:sources-335","records": 438, "sources": 335, "benchmark_records": 37,
+            "insufficient": 413, "candidate": 8, "source_corroborated":11,
+            "strongly_provisional":3,"conflicting":3,"usable": 0}
 
     def test_fixed_denominator_delta(self):
         after = dict(self.BASE, insufficient=410, candidate=11)

@@ -63,6 +63,17 @@ def validate_rights_reference(record):
         reasons.append("rights_ref_not_https")
     if record.get("aggregate_research_use") is not True:
         reasons.append("aggregate_use_not_explicitly_allowed")
+    if record.get("revoked") is not False:
+        reasons.append("revoked_or_revocation_unstated")
+    expiry = record.get("expires_on") or record.get("review_on")
+    if not expiry:
+        reasons.append("missing:expires_on_or_review_on")
+    else:
+        try:
+            if date.fromisoformat(str(expiry)) < date.today():
+                reasons.append("rights_expired")
+        except ValueError:
+            reasons.append("expiry_not_a_date")
     checked = record.get("checked_on")
     if checked:
         try:
@@ -113,12 +124,13 @@ def reserve_fresh_families(candidates, known_families, seed,
             holdout.append(dict(row, split="holdout_reserved_untouched"))
         else:
             research.append(dict(row, split="research"))
-    per_city = {}
+    per_city = {"EC/Cuenca": 0, "AR/Mendoza": 0}
+    countries={"ecuador":"EC","ec":"EC","argentina":"AR","ar":"AR"}
     for row in holdout:
-        place = f"{row['country']}/{row['city']}"
+        code=countries.get(str(row['country']).strip().casefold(),str(row['country']).strip().upper())
+        place = f"{code}/{row['city']}"
         per_city[place] = per_city.get(place, 0) + 1
-    ready = bool(per_city) and all(
-        n >= min_per_city for n in per_city.values())
+    ready = all(per_city.get(p,0) >= min_per_city for p in ("EC/Cuenca","AR/Mendoza"))
     return {"holdout": holdout, "research": research, "excluded": excluded,
             "holdout_per_city": dict(sorted(per_city.items())),
             "min_per_city": min_per_city,
@@ -129,38 +141,48 @@ def reserve_fresh_families(candidates, known_families, seed,
 
 # ------------------------------------------------------ unattended proof
 
-_RUN_RE = re.compile(r"(?<!replay_)run_id=([0-9a-f]{16,})")
-_REPLAY_RE = re.compile(r"replay_run_id=([0-9a-f]{16,})")
-
+_RUN_RE = re.compile(r"(?<!replay_)run_id=([0-9a-f]{8,})")
+_REPLAY_RE = re.compile(r"replay_run_id=([0-9a-f]{8,})")
 
 def unattended_proof_from_log(text):
-    """Extract proof facts from a real shadow/automation run log (task 28).
+    """Proof only from structured scheduled-run records.
 
-    Counts distinct run IDs, replay IDs with no-duplicate evidence, and
-    blind/family rejections. Restart and blocked recovery are claimed
-    only when the log says so; absence stays unproven.
+    Free-text/manual/failed mentions are diagnostics, never proof.
+    Each positive fact must be an explicit true field on a distinct
+    scheduled, successful run record.
     """
-    runs = _RUN_RE.findall(text)
-    replays = _REPLAY_RE.findall(text)
+    import json as _json
+    records=[]
+    for line in str(text or "").splitlines():
+        line=line.strip()
+        if line.startswith("{"):
+            try:
+                obj=_json.loads(line)
+                if isinstance(obj,dict): records.append(obj)
+            except Exception: pass
+    scheduled=[r for r in records if r.get("trigger") in ("schedule","scheduled")
+               and r.get("outcome") in ("success","succeeded","completed")
+               and r.get("chat_intervention") is False and r.get("run_id")]
+    ids=[str(r["run_id"]) for r in scheduled]
+    distinct=len(set(ids))
+    def positive(field):
+        return any(r.get(field) is True for r in scheduled)
+    replay=positive("replay_no_duplicates")
+    restart=positive("restart_recovered")
+    blocked=positive("blocked_recovered")
+    proof=bool(distinct>=2 and replay and restart and blocked)
+    all_ids=_RUN_RE.findall(str(text or ""))+[str(r["run_id"]) for r in records if r.get("run_id")]
     return {
-        "runs_recorded": len(runs),
-        "unique_run_ids": len(set(runs)),
-        "replay_runs": len(replays),
-        "replay_no_duplicates": "no duplicates" in text,
-        "blind_rejections_logged": text.count("blind_family_reserved"),
-        "family_duplicate_rejections_logged":
-            text.count("family_duplicate"),
-        "restart_recovered": "restart_recovered" in text
-        or "restart recovered" in text,
-        "blocked_recovered": "blocked_recovered" in text
-        or "blocked recovered" in text,
-        "proof_complete": bool(
-            len(set(runs)) >= 2 and replays
-            and "no duplicates" in text
-            and ("restart_recovered" in text
-                 or "restart recovered" in text)
-            and ("blocked_recovered" in text
-                 or "blocked recovered" in text)),
-        "status": "proof_open_until_restart_and_blocked_recovery_logged",
+        "runs_recorded": len(records),
+        "unique_run_ids": len(set(all_ids)),
+        "scheduled_successful_runs": distinct,
+        "replay_runs": len(_REPLAY_RE.findall(str(text or ""))),
+        "replay_no_duplicates": replay,
+        "blind_rejections_logged": str(text or "").count("blind_family_reserved"),
+        "family_duplicate_rejections_logged": str(text or "").count("family_duplicate"),
+        "restart_recovered": restart,
+        "blocked_recovered": blocked,
+        "proof_complete": proof,
+        "status": "proof_complete" if proof else "proof_open_until_structured_scheduled_recovery_logged",
         "production_use": False,
     }

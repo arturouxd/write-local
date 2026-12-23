@@ -7,7 +7,7 @@ GOOD = {"source_id": "x", "city": "Cuenca", "country": "EC",
         "rights_ref": "https://example.org/terms",
         "licence_or_terms": "CC BY 4.0", "aggregate_research_use": True,
         "consent_basis": "public licence", "checked_on": "2026-12-22",
-        "checked_by": "reviewer"}
+        "checked_by": "reviewer", "expires_on": "2027-12-23", "revoked": False}
 
 
 class RightsSampleTest(unittest.TestCase):
@@ -61,10 +61,8 @@ class ReserveTest(unittest.TestCase):
 
 
 class UnattendedProofTest(unittest.TestCase):
-    LOG = ("run_id=aaaaaaaaaaaaaaaa replay_run_id=bbbbbbbbbbbbbbbb "
-           "no duplicates blind_family_reserved family_duplicate\n"
-           "run_id=cccccccccccccccc replay_run_id=dddddddddddddddd "
-           "no duplicates\n")
+    LOG = ('{"run_id":"aaaaaaaa","trigger":"schedule","outcome":"success","chat_intervention":false,"replay_no_duplicates":true}\nblind_family_reserved family_duplicate\n'
+           '{"run_id":"cccccccc","trigger":"schedule","outcome":"success","chat_intervention":false,"replay_no_duplicates":true}\n')
 
     def test_log_facts_extracted_honestly(self):
         proof = unattended_proof_from_log(self.LOG)
@@ -76,7 +74,7 @@ class UnattendedProofTest(unittest.TestCase):
 
     def test_proof_completes_only_with_recovery_evidence(self):
         proof = unattended_proof_from_log(
-            self.LOG + "restart_recovered blocked_recovered\n")
+            self.LOG + '{"run_id":"eeeeeeee","trigger":"schedule","outcome":"success","chat_intervention":false,"restart_recovered":true,"blocked_recovered":true}\n')
         self.assertTrue(proof["proof_complete"])
 
 

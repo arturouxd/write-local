@@ -7,8 +7,8 @@ from engine import load_state, save
 from fetch_routes import inspect_route, parse_feed_status
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ROUTE = {"id": "r-test", "kind": "rss", "city": "Cuenca",
-         "creator_family": "Notimercio", "url": "https://notimercio.ec/feed/"}
+DECISION={"status":"cleared","aggregate_research_use":True,"rights_ref":"https://example.org/terms","consent_basis":"synthetic_test","checked_on":"2026-12-23","checked_by":"test","expires_on":"2027-12-23","revoked":False}
+ROUTE = {"id": "r-test", "kind": "rss", "city": "Cuenca","creator_family": "Notimercio", "url": "https://notimercio.ec/feed/","rights":"aggregate-only","split":"research","rights_decision":DECISION}
 FEED = """<rss><channel><item><title>El garaje municipal</title>
 <link>https://notimercio.ec/garaje</link><description>noticias</description>
 </item><item><title>Que gara, vecino</title>

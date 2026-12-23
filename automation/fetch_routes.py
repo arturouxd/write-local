@@ -12,7 +12,7 @@ No lyrics/scripts/transcripts copied; hash + locator + metadata only.
 import gzip, hashlib, io, json, re, time, unicodedata, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from policy import classify_context, contains_expression, family_key, norm, vet
+from policy import classify_context, contains_expression, country_id, family_key, norm, vet
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -131,12 +131,12 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                               if unicodedata.category(c) != "Mn")
     scoped = [i for i in items_in if _fold(i.get("city")) == _fold(route["city"])
               and (not i.get("country") or not route.get("country")
-                   or _fold(i.get("country")) == _fold(route.get("country")))]
+                   or country_id(i.get("country")) == country_id(route.get("country")))]
     cand = {"expression": scoped[0]["expression"] if scoped else "", "city": route["city"],
             "creator_family": route["creator_family"], "url": route["url"],
-            "rights": route.get("rights", "aggregate-only"),
-            "rights_status": route.get("rights_status"),
-            "holdout": route.get("holdout"), "split": route.get("split", "research")}
+            "rights": route.get("rights"), "rights_status": route.get("rights_status"),
+            "rights_decision": route.get("rights_decision"),
+            "holdout": route.get("holdout"), "split": route.get("split")}
     fam = family_key(route["creator_family"], route["url"])
     # blind/rights gate is expression-independent: check with a probe key
     ok, reason = vet(cand, set())

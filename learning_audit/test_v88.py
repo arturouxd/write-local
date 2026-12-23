@@ -141,7 +141,7 @@ class LearningLoop(unittest.TestCase):
 
     def test_unattended_proof_requires_real_ledger(self):
         self.assertFalse(unattended_audit([])["proof_complete"])
-        runs = [dict(run_id=str(i), trigger="schedule",
+        runs = [dict(run_id=str(i), trigger="schedule", outcome="success",
                      chat_intervention=False, restart_recovered=True,
                      replay_no_duplicates=True, blocked_recovered=True)
                 for i in range(2)]

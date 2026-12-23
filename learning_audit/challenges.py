@@ -15,7 +15,7 @@ BASE_META = dict(
     rights_status="cleared", holdout=False, split="research",
     visibility="public", access_ok=True, consent="verified",
     url="https://example.org/probe", platform="example", country="EC",
-    city="Cuenca", medium="text", rights_ref="synthetic-only")
+    city="Cuenca", medium="text", rights_ref="https://example.org/terms", rights_decision={"status":"cleared","aggregate_research_use":True,"rights_ref":"https://example.org/terms","consent_basis":"synthetic_test","checked_on":"2026-12-23","checked_by":"test","expires_on":"2027-12-23","revoked":False})
 
 
 def run_challenges():

@@ -53,15 +53,17 @@ def permission_packet_audit(rows=RIGHTS_REFERENCE_SAMPLE):
 
 
 # --------------------------------------------------------- benchmark quotas
-def benchmark_intake_plan(min_pure_per_city=10, pure_by_city=None):
+def benchmark_intake_plan(min_pure_per_city=10, pure_by_city=None, pure_family_ids_by_city=None):
     """Fresh-family shortfall per pilot city; reserve before inspection."""
     if min_pure_per_city < 1:
         raise ValueError("min_pure_per_city must be positive")
     audit = benchmark_overlap_audit()
     pure_by_city = pure_by_city or {}
+    ids_by_city = pure_family_ids_by_city or {}
     rows = []
     for place in PILOT_CITIES:
-        pure = int(pure_by_city.get(place, 0))
+        ids = [str(x).casefold() for x in ids_by_city.get(place, ())]
+        pure = len(set(ids)) if ids else 0
         rows.append({
             "place": place,
             "pure_holdout_known": pure,
@@ -75,7 +77,7 @@ def benchmark_intake_plan(min_pure_per_city=10, pure_by_city=None):
         "current_pack_pure_holdout_total": audit["pure_holdout"],
         "per_city": rows,
         "fresh_families_still_needed_total": total_needed,
-        "ready_to_grade": total_needed == 0,
+        "ready_to_grade": total_needed == 0 and bool(ids_by_city),
         "pass_claimed": False,
         "usable_in_production": 0,
         "channels": ["new local creators", "university/radio partners",
@@ -126,16 +128,27 @@ def recovery_drill():
 
 # ----------------------------------------------------- weekly delta guard
 def weekly_delta_guard(before, after):
-    """Compare scorecards only on identical fixed denominators."""
-    keys = ("records", "sources", "benchmark_records")
-    if any(before.get(k) != after.get(k) for k in keys):
-        return {"status": "denominator_changed_no_delta_claim",
-                "learning_claim": None, "production_use": False}
-    delta = {}
-    for key in ("insufficient", "candidate", "source_corroborated",
-                "strongly_provisional", "conflicting", "usable"):
-        if key in before and key in after:
-            delta[key] = after[key] - before[key]
-    return {"status": "comparable_fixed_denominator", "delta": delta,
-            "learning_claim": "tier movement only; accuracy needs benchmark",
-            "production_use": False}
+    """Compare complete scorecards only on identical cohort denominators."""
+    def shape(x):
+        if not isinstance(x,dict): return None
+        rec=x.get("records"); src=x.get("sources")
+        if isinstance(rec,dict) and isinstance(src,dict):
+            tiers=rec.get("tiers") or {}
+            total=rec.get("total"); stotal=src.get("total")
+            cohort=x.get("cohort_id") or (f"records-{total}:sources-{stotal}" if total is not None and stotal is not None else None)
+            vals={k:tiers.get(k) for k in ("insufficient","candidate","source-corroborated","strongly-corroborated","conflicting")}
+            if cohort and isinstance(total,int) and isinstance(stotal,int) and all(isinstance(v,int) for v in vals.values()) and sum(vals.values())==total:
+                vals["usable"]=rec.get("usable_in_production",0)
+                return cohort,total,stotal,vals
+            return None
+        # Legacy flat shape only with explicit cohort + complete tiers.
+        vals={k:x.get(k) for k in ("insufficient","candidate","source_corroborated","strongly_provisional","conflicting","usable")}
+        if x.get("cohort_id") and isinstance(x.get("records"),int) and isinstance(x.get("sources"),int) and all(isinstance(v,int) for v in vals.values()):
+            return x["cohort_id"],x["records"],x["sources"],vals
+        return None
+    b,a=shape(before),shape(after)
+    if not b or not a or b[:3]!=a[:3]:
+        return {"status":"denominator_changed_no_delta_claim","learning_claim":None,"production_use":False}
+    delta={k:a[3][k]-b[3][k] for k in b[3]}
+    return {"status":"comparable_fixed_denominator","cohort_id":b[0],"delta":delta,
+            "learning_claim":"tier movement only; accuracy needs benchmark","production_use":False}

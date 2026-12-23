@@ -67,7 +67,7 @@ def discovery_queries(city,expression,neighborhood=None):
 def inspect_transcript(target,text,seen):
     """Return staged observations. Qualifying only possible-natural + dated +
     creator family + place + locator; mention/counter never qualify."""
-    cand=dict(target); cand.setdefault("rights","aggregate-only"); cand.setdefault("split","research")
+    cand=dict(target)
     ok,reason=vet(cand,seen)
     if not ok: return [],reason
     fam=family_key(target.get("creator_family",""),target.get("url",""))

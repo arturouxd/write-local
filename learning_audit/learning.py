@@ -151,6 +151,7 @@ def scorecard(as_of, checklist_verified, checklist_total=32):
     rights = rights_audit()
     review = review_audit(BASE)
     return {
+        "cohort_id": f"records-{review['total']}:sources-{rights['registry']['total']}",
         "as_of": plan["asof"],
         "production_use": False,
         "checklist": {"verified": checklist_verified,
@@ -217,21 +218,21 @@ def benchmark_reserve_audit():
 def unattended_audit(runs):
     """Validate an unattended-run ledger; absence of proof stays unproven."""
     ids = [r.get("run_id") for r in runs]
-    automatic = [r for r in runs if r.get("trigger") == "schedule"
-                 and r.get("chat_intervention") is False]
+    automatic = [r for r in runs if r.get("trigger") in ("schedule","scheduled")
+                 and r.get("outcome") in ("success","succeeded","completed")
+                 and r.get("chat_intervention") is False and r.get("run_id")]
     return {
         "runs_recorded": len(runs),
         "automatic_runs": len(automatic),
         "unique_run_ids": len(set(ids)) == len(ids) and all(ids),
-        "restart_recovered": any(r.get("restart_recovered") for r in runs),
-        "replay_no_duplicates": any(
-            r.get("replay_no_duplicates") for r in runs),
-        "blocked_recovered": any(r.get("blocked_recovered") for r in runs),
+        "restart_recovered": any(r.get("restart_recovered") is True for r in automatic),
+        "replay_no_duplicates": any(r.get("replay_no_duplicates") is True for r in automatic),
+        "blocked_recovered": any(r.get("blocked_recovered") is True for r in automatic),
         "proof_complete": bool(
-            len(automatic) >= 2 and len(set(ids)) == len(ids)
-            and any(r.get("restart_recovered") for r in runs)
+            len({r["run_id"] for r in automatic}) >= 2
+            and any(r.get("restart_recovered") is True for r in automatic)
             and any(r.get("replay_no_duplicates") for r in runs)
-            and any(r.get("blocked_recovered") for r in runs)),
+            and any(r.get("blocked_recovered") is True for r in automatic)),
         "status": "proof_open_until_real_ledger_supplied",
     }
 
@@ -240,38 +241,46 @@ def unattended_audit(runs):
 def privacy_lifecycle(submissions):
     """Synthetic privacy/retention model (task 30).
 
-    Anonymous by default; attribution only with explicit consent; a
-    withdrawal leaves a tombstone hash and removes content/identity;
-    retries with the same idempotency key create one record; recovery
-    verifies a checksum before restoring a backup snapshot.
+    Withdrawal is an event linked to the original record (same key,
+    explicit target_key, or unique exact content/identity match).
+    It tombstones that record; it never creates a second retained copy.
+    Retry of the same event is idempotent.
     """
-    records, seen_keys = {}, {}
+    records, seen_keys, by_key = {}, {}, {}
     for sub in submissions:
-        key = sub.get("idempotency_key")
-        if not key:
-            raise ValueError("idempotency_key required")
+        key=sub.get("idempotency_key")
+        if not key: raise ValueError("idempotency_key required")
+        is_withdraw=sub.get("withdraw") is True
         if key in seen_keys:
-            if seen_keys[key] != sub:
-                raise ValueError("idempotency key reused with new payload")
-            continue
-        seen_keys[key] = sub
-        record = {
-            "id": token(key),
-            "anonymous": not sub.get("name"),
-            "attribution": sub.get("name") if sub.get(
-                "attribution_consent") is True else None,
-            "content_hash": token(sub.get("content", "")),
-            "content_retained": True,
-            "withdrawn": False,
-        }
-        records[record["id"]] = record
-        if sub.get("withdraw") is True:
-            record.update(attribution=None, content_retained=False,
-                          withdrawn=True, tombstone=record["content_hash"])
-    snapshot = json.dumps(records, sort_keys=True)
-    checksum = hashlib.sha256(snapshot.encode()).hexdigest()
-    recovered = json.loads(snapshot) if hashlib.sha256(
-        snapshot.encode()).hexdigest() == checksum else None
-    return {"records": records, "recovered_ok": recovered == records,
-            "originals_preserved_until_withdrawal": True,
-            "production_use": False}
+            prev=seen_keys[key]
+            if prev==sub: continue
+            if is_withdraw and prev.get("withdraw") is not True:
+                target=by_key[key]
+                target.update(attribution=None,content_retained=False,withdrawn=True,tombstone=target["content_hash"])
+                seen_keys[key]=sub; continue
+            raise ValueError("idempotency key reused with new payload")
+        seen_keys[key]=sub
+        if is_withdraw:
+            target=None
+            target_key=sub.get("target_key") or sub.get("withdraws") or sub.get("original_idempotency_key")
+            if target_key: target=by_key.get(target_key)
+            if target is None:
+                ch=token(sub.get("content",""))
+                matches=[r for r in records.values() if r["content_hash"]==ch and not r["withdrawn"]]
+                if len(matches)==1: target=matches[0]
+            if target is None:
+                record={"id":token(key),"anonymous":not sub.get("name"),"attribution":None,
+                        "content_hash":token(sub.get("content","")),"content_retained":False,
+                        "withdrawn":True,"tombstone":token(sub.get("content",""))}
+                records[record["id"]]=record; by_key[key]=record; continue
+            target.update(attribution=None,content_retained=False,withdrawn=True,tombstone=target["content_hash"])
+            by_key[key]=target; continue
+        record={"id":token(key),"anonymous":not sub.get("name"),
+                "attribution":sub.get("name") if sub.get("attribution_consent") is True else None,
+                "content_hash":token(sub.get("content","")),"content_retained":True,"withdrawn":False}
+        records[record["id"]]=record; by_key[key]=record
+    snapshot=json.dumps(records,sort_keys=True)
+    checksum=hashlib.sha256(snapshot.encode()).hexdigest()
+    recovered=json.loads(snapshot) if hashlib.sha256(snapshot.encode()).hexdigest()==checksum else None
+    return {"records":records,"recovered_ok":recovered==records,
+            "originals_preserved_until_withdrawal":True,"production_use":False}
