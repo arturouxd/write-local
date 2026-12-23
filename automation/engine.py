@@ -19,6 +19,9 @@ from policy import blind_reserved, classify_context, contains_expression, family
 from transcript import inspect_transcript
 from discovery import plan as discovery_plan
 from fetch_routes import inspect_route, load_routes
+from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
+    gate_observations, load_records, priority_queue, speaker_tracing,
+    weekly_delta, weekly_snapshot)
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -106,21 +109,27 @@ def run_cycle(targets, state, fetch_fn=fetch, max_targets=4):
             state["jobs"][t["id"]] = {"status": "blocked", "error": type(e).__name__,
                 "retry_after": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()}
             log.append({"target": t["id"], "result": "blocked_retry_24h"}); continue
-        hits = 0; natural_hits = 0
+        hits = 0; natural_hits = 0; candidates = []
         for i, block in enumerate(text_blocks(page)):
             if not contains_expression(block, t["expression"]): continue
             ctx = classify_context(block, t["expression"])
             oid = hashlib.sha256(f"{t['id']}|{i}|{norm(block)[:200]}".encode()).hexdigest()[:16]
-            if any(o["id"] == oid for o in state["observations"]): continue
-            state["observations"].append({
+            candidates.append({
                 "id": oid, "run_id": run_id, "expression": t["expression"],
-                "city": t["city"], "family": fam, "url": t["url"],
+                "city": t["city"], "country": t.get("country"), "family": fam,
+                "creator_family": t.get("creator_family"), "url": t["url"],
                 "locator": f"block:{i}", "context": ctx,
                 "status": "context_needed", "production_use": False,
-                "rights": "aggregate-only", "observed_at": now(),
+                "rights": "aggregate-only", "split": "research",
+                "rights_decision": t.get("rights_decision"),
+                "observed_at": now(),
                 "excerpt_hash": hashlib.sha256(norm(block).encode()).hexdigest()[:16]})
-            hits += 1
-            if ctx == "possible_natural_use_needs_review": natural_hits += 1
+        accepted, rejected = gate_observations(candidates, state["observations"])
+        state["observations"].extend(accepted)
+        state.setdefault("_gate_rejected", []).append(dict(rejected))
+        hits = len(accepted)
+        natural_hits = sum(1 for o in accepted
+                           if o["context"] == "possible_natural_use_needs_review")
         state["jobs"][t["id"]] = {"status": "done", "hits": hits, "at": now()}
         if natural_hits: seen.add((norm(t["expression"]), norm(t["city"]), fam))
         log.append({"target": t["id"], "result": f"done_hits_{hits}"})
@@ -138,48 +147,88 @@ def main():
     targets = json.loads(Path(a.targets).read_text()) if Path(a.targets).exists() else []
     state = load_state(a.state)
     before = len(state["observations"])
+    records = load_records()
+    # v98: research priority queue chooses this cycle's inspected targets.
+    loop = state.setdefault("evidence_loop", {})
+    queue = priority_queue(records, state["observations"],
+                           cursor=loop.get("queue_cursor", 0), limit=24)
+    loop["queue_cursor"] = queue["next_cursor"]
+    loop["selected_targets"] = queue["selected"]
+    loop["next_targets"] = queue["next_selected"]
+    selected_keys = {(norm(i["expression"]), norm(i["city"]))
+                     for i in queue["selected"]}
     run_id, log = run_cycle(targets, state, max_targets=a.max_targets)
-    # Transcript pipeline: only public caption_url fetched; access gaps logged staged.
-    seen=seen_keys(state.get('observations',[]))
-    for t in (json.loads(Path(a.transcript_targets).read_text()) if Path(a.transcript_targets).exists() else []):
-        _ok,_why = vet(dict(t, url=t.get("caption_url") or t.get("url","")), set())
+    gate_rejected = {}
+    for part in state.pop("_gate_rejected", []):
+        for k, v in part.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
+    accepted_all = []
+    log.append({"target": "priority_queue",
+                "result": f"selected_{len(queue['selected'])}_of_{queue['pool']}"})
+    # Transcript pipeline: only public caption_url fetched; access gaps logged.
+    # Queue-selected expressions first; candidates pass the gate before staging.
+    seen = seen_keys(state.get('observations', []))
+    transcript_targets = (json.loads(Path(a.transcript_targets).read_text())
+                          if Path(a.transcript_targets).exists() else [])
+    transcript_targets.sort(key=lambda t: (norm(t.get("expression")),
+                                           norm(t.get("city"))) not in selected_keys)
+    for t in transcript_targets:
+        _ok, _why = vet(dict(t, url=t.get("caption_url") or t.get("url", "")), set())
         if not _ok:
-            log.append({"target":t["id"],"result":"restricted:"+_why});continue
+            gap = "" if t.get("caption_url") else ":transcript_access_gap"
+            log.append({"target": t["id"], "result": "restricted:" + _why + gap}); continue
         if not t.get("caption_url"):
-            log.append({"target":t["id"],"result":"transcript_access_gap:"+str(t.get("access","no_caption_url"))});continue
-        try: text=fetch(t["caption_url"])
+            log.append({"target": t["id"], "result": "transcript_access_gap:"
+                        + str(t.get("access", "no_caption_url"))}); continue
+        try: text = fetch(t["caption_url"])
         except Exception as e:
-            log.append({"target":t["id"],"result":"transcript_blocked:"+type(e).__name__});continue
-        obs,reason=inspect_transcript(t,text,seen)
-        for o in obs:
-            if not any(x["id"]==o["id"] for x in state["observations"]):
-                o["run_id"]=run_id;state["observations"].append(o)
-        log.append({"target":t["id"],"result":reason})
-    # Discovery plan rotation (v83): staged queries only, no fetch/promotion.
-    dp = discovery_plan(offset=state.get("discovery_offset",0), limit=24)
-    state["discovery_offset"]=dp["next_offset"]
-    state.setdefault("discovery_plans",[]).append({"run_id":run_id,"offset":dp["offset"],
-        "expressions":[i["expression"] for i in dp["items"]],
-        "queries":sum(len(i["queries"]) for i in dp["items"]),"production_use":False})
-    state["discovery_plans"]=state["discovery_plans"][-50:]
-    log.append({"target":"discovery_plan","result":f"staged_{len(dp['items'])}_expressions"})
-    # Direct-fetch routes (v84): known local RSS/sitemaps/feeds, robots-respecting,
-    # rate-limited, staged candidates only. Expressions from this cycle's plan.
-    exprs=dp["items"]  # items carry expression+city+country+neighborhood
-    seen=seen_keys(state.get('observations',[]))
+            log.append({"target": t["id"],
+                        "result": "transcript_blocked:" + type(e).__name__}); continue
+        obs, reason = inspect_transcript(t, text, seen)
+        for o in obs: o["run_id"] = run_id
+        accepted, rejected = gate_observations(obs, state["observations"])
+        state["observations"].extend(accepted); accepted_all += accepted
+        for k, v in rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
+        log.append({"target": t["id"], "result": reason})
+    # Direct-fetch routes inspect the queue-selected expressions (v98);
+    # every staged candidate passes independence+lineage gate first.
+    exprs = queue["selected"]
+    seen = seen_keys(state.get('observations', []))
     for route in load_routes():
         try:
-            obs,reason=inspect_route(route,exprs,seen)
+            obs, reason = inspect_route(route, exprs, seen)
         except Exception as e:
-            log.append({"target":route.get("id","?"),"result":"route_error:"+type(e).__name__});continue
-        for o in obs:
-            if not any(x["id"]==o["id"] for x in state["observations"]):
-                o["run_id"]=run_id;state["observations"].append(o)
-        log.append({"target":route["id"],"result":reason})
-    if state.get("runs"): state["runs"][-1]["log"]=log
-    record(state["runs"][-1], before, len(state["observations"]))
+            log.append({"target": route.get("id", "?"),
+                        "result": "route_error:" + type(e).__name__}); continue
+        for o in obs: o["run_id"] = run_id
+        accepted, rejected = gate_observations(obs, state["observations"])
+        state["observations"].extend(accepted); accepted_all += accepted
+        for k, v in rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
+        log.append({"target": route["id"], "result": reason})
+    # Connected audit skills run on real canonical+staged data each cycle.
+    comparisons = city_comparisons(records, state["observations"])
+    tracing = speaker_tracing(state["observations"])
+    cultural = cultural_assessment(state["observations"])
+    snapshots = loop.setdefault("weekly_snapshots", [])
+    snapshots.append(weekly_snapshot(records, state["observations"], comparisons))
+    loop["weekly_snapshots"] = snapshots[-60:]
+    delta = weekly_delta(loop["weekly_snapshots"])
+    counts = cycle_counts(log, accepted_all, gate_rejected, before,
+                          len(state["observations"]))
+    loop.update({"city_comparisons": comparisons, "speaker_tracing": tracing,
+                 "cultural_assessment": cultural, "weekly_delta": delta,
+                 "last_cycle_counts": counts, "last_run_id": run_id})
+    if state.get("runs"):
+        state["runs"][-1]["log"] = log
+        state["runs"][-1]["evidence_loop"] = {
+            "selected": [f"{i['city']}/{i['expression']}" for i in queue["selected"]],
+            "counts": counts, "weekly_delta_status": delta["status"],
+            "speaker_tracing": tracing, "cultural_assessed": cultural["assessed"],
+            "matched_expressions": comparisons["matched_expressions"]}
+    record(state["runs"][-1], before, len(state["observations"]),
+           counts=counts, delta=delta)
     save(a.state, state)
-    print(json.dumps({"run_id": run_id, "log": log, "promotions": 0,
+    print(json.dumps({"run_id": run_id, "log": log, "counts": counts,
+                      "weekly_delta": delta, "promotions": 0,
                       "production_use": False}, ensure_ascii=False))
 
 if __name__ == "__main__":

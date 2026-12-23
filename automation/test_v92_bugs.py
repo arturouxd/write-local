@@ -24,15 +24,15 @@ class V92(unittest.TestCase):
         calls=[]; obs,reason=fr.inspect_route(self.route(),[{"expression":"gara","city":"Cuenca","country":"AR"}],set(),fetch_fn=stub_factory(calls))
         self.assertEqual(obs,[]); self.assertEqual(calls,[]); self.assertIn("geography_mismatch",reason)
         # Full configured rotation: uncleared routes make zero requests;
-        # v97 the one licence-cleared Cuenca route is the only fetcher.
+        # v98 the three licence-cleared UCACUE Cuenca routes are the only fetchers.
         calls=[]; counts=Counter(); records=discovery.load_records(); offsets=set(); off=0
         while off not in offsets:
             offsets.add(off); p=discovery.plan(records,offset=off,limit=24)
             for route in fr.load_routes():
                 _,status=fr.inspect_route(route,p["items"],set(),fetch_fn=stub_factory(calls)); counts[status.split(":")[0]]+=1
             off=p["next_offset"]
-        self.assertTrue(calls); self.assertTrue(all("oactiva.ucacue.edu.ec" in c for c in calls),calls)
-        self.assertEqual(sum(counts.values()),657)
+        self.assertTrue(calls); self.assertTrue(all("ucacue.edu.ec" in c for c in calls),calls)
+        self.assertEqual(sum(counts.values()),803)
     def test02_permission_controls_intake(self):
         calls=[]; obs,reason=fr.inspect_route(self.route(rights_decision=None),["gara"],set(),fetch_fn=stub_factory(calls))
         self.assertEqual((obs,calls),([],[])); self.assertIn("rights_decision",reason)

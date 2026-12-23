@@ -91,6 +91,10 @@ def inspect_transcript(target,text,seen):
           "speech_mode":target.get("speech_mode","spoken"),
           "explicit_natural":natural,"context":ctx,
           "qualifying_strand":qualifying,"status":"staged_review" if qualifying else "supporting_only",
-          "production_use":False,"rights":"aggregate-only",
+          "production_use":False,"rights":"aggregate-only","split":"research",
+          "rights_decision":target.get("rights_decision"),"creator":target.get("creator_family"),
+          "platform":target.get("platform") or target.get("source_type"),
+          "speaker_id":target.get("speaker_id"),"origin_id":target.get("origin_id"),
+          "origin_checked":target.get("origin_checked"),
           "excerpt_hash":hashlib.sha256(norm(cue).encode()).hexdigest()[:16]})
     return out,f"accepted:{fam}:cues_{len(out)}"

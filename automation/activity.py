@@ -42,7 +42,7 @@ def activity(log, before, after):
                 new_observations=after-before, cost_usd=None, production_use=False)
 
 
-def record(run, before, after):
+def record(run, before, after, counts=None, delta=None):
     data = activity(run["log"], before, after)
     run.update(activity=data, scheduled=os.getenv("GITHUB_EVENT_NAME") == "schedule",
                workflow_run_id=os.getenv("GITHUB_RUN_ID"))
@@ -51,6 +51,15 @@ def record(run, before, after):
         with open(path, "a", encoding="utf8") as report:
             print("### Write Local research •", data["status"], file=report)
             print(f"Staged observations {before} → {after}. Cost unmeasured. No claims promoted.", file=report)
+            if counts:
+                print(f"Evidence loop: scanned {counts['scanned']}, blocked {counts['blocked']}, "
+                      f"AV access gaps {counts['audiovisual_access_gaps']}, candidates {counts['candidates']}, "
+                      f"accepted {counts['accepted']}, rejected {counts['rejected']} "
+                      f"{counts['rejected_by_reason']}, new {counts['new_observations']}.", file=report)
+            if delta:
+                print(f"Weekly delta: {delta['status']} "
+                      f"(period_days={delta.get('period_days')}, "
+                      f"staged_delta={delta.get('staged_observations_delta')}).", file=report)
             for name, n in sorted(data["counts"].items()):
                 print("-", name, n, file=report)
             if data["counts"].get("permissions_blocked"):

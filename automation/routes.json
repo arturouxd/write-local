@@ -109,5 +109,83 @@
   "access_ok": true,
   "consent": "not_required",
   "platform": "OJS RSS"
+ },
+ {
+  "id": "r-ucacue-killkana-feed",
+  "kind": "rss",
+  "city": "Cuenca",
+  "country": "Ecuador",
+  "creator_family": "Universidad Catolica de Cuenca",
+  "url": "https://killkana.ucacue.edu.ec/index.php/killkana_social/gateway/plugin/WebFeedGatewayPlugin/rss2",
+  "note": "Killkana Social, Universidad Catolica de Cuenca (Cuenca, Ecuador); OJS RSS verified 30 items 2026-12-23; same creator family as Odontologia Activa, not independent",
+  "rights": "aggregate-only",
+  "split": "research",
+  "rights_decision": {
+   "status": "cleared_for_inspection",
+   "aggregate_research_use": true,
+   "rights_ref": "https://killkana.ucacue.edu.ec/index.php/killkana_social/article/view/1702",
+   "licence": "CC BY-NC-SA 4.0",
+   "consent_basis": "publisher licence on article pages: CC BY-NC-SA 4.0, copy/distribute/adapt with attribution, noncommercial, share-alike",
+   "checked_on": "2026-12-23",
+   "checked_by": "Takeshi",
+   "expires_on": "2027-06-23",
+   "revoked": false,
+   "restrictions": [
+    "attribution_required",
+    "noncommercial_only",
+    "share_alike",
+    "aggregate_metadata_only",
+    "no_text_or_transcript_storage",
+    "production_use_false_until_commercial_scope_decision"
+   ],
+   "commercial_use": false,
+   "production_use": false
+  },
+  "holdout": false,
+  "rights_status": "cleared",
+  "rights_ref": "https://killkana.ucacue.edu.ec/index.php/killkana_social/article/view/1702",
+  "visibility": "public",
+  "access_ok": true,
+  "consent": "not_required",
+  "platform": "OJS RSS"
+ },
+ {
+  "id": "r-ucacue-decisiongerencial-feed",
+  "kind": "rss",
+  "city": "Cuenca",
+  "country": "Ecuador",
+  "creator_family": "Universidad Catolica de Cuenca",
+  "url": "https://decisiongerencial.ucacue.edu.ec/index.php/decisiongerencial/gateway/plugin/WebFeedGatewayPlugin/rss2",
+  "note": "Revista Decision Gerencial, Universidad Catolica de Cuenca (Cuenca, Ecuador); OJS RSS verified 7 items 2026-12-23; same creator family, not independent",
+  "rights": "aggregate-only",
+  "split": "research",
+  "rights_decision": {
+   "status": "cleared_for_inspection",
+   "aggregate_research_use": true,
+   "rights_ref": "https://decisiongerencial.ucacue.edu.ec/index.php/decisiongerencial/politica_editorial",
+   "licence": "CC BY-NC-SA 4.0",
+   "consent_basis": "editorial policy page: all articles CC BY-NC-SA 4.0, share/copy/distribute/adapt noncommercial with credit, derivatives same licence",
+   "checked_on": "2026-12-23",
+   "checked_by": "Takeshi",
+   "expires_on": "2027-06-23",
+   "revoked": false,
+   "restrictions": [
+    "attribution_required",
+    "noncommercial_only",
+    "share_alike",
+    "aggregate_metadata_only",
+    "no_text_or_transcript_storage",
+    "production_use_false_until_commercial_scope_decision"
+   ],
+   "commercial_use": false,
+   "production_use": false
+  },
+  "holdout": false,
+  "rights_status": "cleared",
+  "rights_ref": "https://decisiongerencial.ucacue.edu.ec/index.php/decisiongerencial/politica_editorial",
+  "visibility": "public",
+  "access_ok": true,
+  "consent": "not_required",
+  "platform": "OJS RSS"
  }
 ]

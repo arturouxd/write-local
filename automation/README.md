@@ -86,3 +86,24 @@ cards and 30/60/90-day recheck forecasts. Offline/read-only, no scheduler
 run, no site link, no canonical/tier/benchmark change, `production_use:
 false`, usable 0. Generated reports/private snapshots stay in Drive, not
 the public repo. Workflow runs learning-audit tests only.
+
+## Evidence loop connector (v98, 2026-12-23)
+Arturo: improvements must be connected/working/deployed live end-to-end,
+not built/tested/offline. `automation/evidence_loop.py` now runs inside
+every 6-hour cycle: research priority queue selects 24 targets (12 Cuenca
++ 12 Mendoza, rotating) that routes actually inspect; every staged
+candidate passes independence + speaker-lineage gate (blind/rights/
+duplicate/syndication/lineage/AI rejected with counts) before acceptance;
+city comparisons, speaker tracing and cultural assessment run on real
+canonical+staged data and write state output; weekly snapshot stored in
+automation-state with honest delta status; per-cycle scanned/blocked/
+AV-gap/candidate/accepted/rejected/new counts in Actions summary.
+Routes: 3 licence-cleared UCACUE Cuenca feeds (CC BY-NC-SA 4.0, same
+family, noncommercial, out of user product). Mendoza cleared route still
+blocked: UNCuyo blind-reserved (not evaded), UMAZA bot wall (not
+circumvented), RIDUM no feed, city open-data feed mixed licences.
+Audiovisual: 4 transcript targets, 0 public caption URLs, access gaps
+counted every cycle. Staged only, promotions 0, usable 0 until benchmark.
+Local dry run 2026-12-23 (not scheduled proof): scanned 67, blocked 16,
+AV gaps 4, candidates 0, new 0, replay no duplicates. Deployed-live proof
+requires Arturo push + manual/scheduled Actions run.
