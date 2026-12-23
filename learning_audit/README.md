@@ -75,3 +75,18 @@ task 25 strategy trial guard (equal budget/cohort, predeclared quality
 and coverage margins, rollback on loss, never auto-activates). Offline
 only; no site, data, tier or claim change; usable 0. Rollback: remove
 `v93.py` and `test_v93.py`.
+
+## v94 checklist batch (23 December 2026)
+
+`v94.py`: task 11 unknown-phrase mining (recurring phrases outside the
+known list stage only with 2+ distinct families in the same city,
+rights-cleared, dated, locator-bearing; single family is a lead),
+task 12 whole-phrase/sense digest (ready for cross-reference only with
+gloss/kind/purpose/register/city/family/locator/date and explicit
+natural use; mentions supporting-only; variants need a parent), and
+task 13 cultural-context assessment (speaker/audience/relationship/
+tone/humor/intent/reception/risk known only with value + locator;
+appropriateness unknown unless audience, relationship and reception
+are evidenced, unresolved when risk is flagged). Offline only; no
+site, data, tier or claim change; usable 0. Rollback: remove `v94.py`
+and `test_v94.py`.
