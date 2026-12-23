@@ -47,3 +47,17 @@ reserve audit, 23 reviewer sampling/disagreement, 24 correction ledger,
 30 privacy/retention model). Generated outputs stay private/outside the
 public repo. No site, data, tier, schedule or claim change; benchmark
 closed, usable 0. Rollback: remove the three modules and test_v88.py.
+
+## v89-v90 checklist batches (22-23 December 2026)
+
+`v89.py`: rights sample worksheet + strict rights-reference validator,
+fresh-family benchmark reserve assignment, unattended proof extraction.
+`v90.py`: actual dated rights-reference check of six configured routes
+(0 cleared: no terms found for Notimercio/Los Andes/Diario Uno,
+item-level unspecified CC at UCuenca, MDZ copyright/all-rights-reserved,
+PRESEEA research-only noncommercial), benchmark overlap audit (pure
+holdout 2, not ready), forecast revisit judgeability (task 22), matched
+city comparison with Wilson intervals (task 15), unattended status with
+named gaps (task 28: restart/blocked recovery still unproven). No site,
+data, tier or claim change; usable 0. Rollback: remove v89/v90 modules
+and their tests.
