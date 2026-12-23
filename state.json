@@ -1,5 +1,5 @@
 {
- "discovery_offset": 48,
+ "discovery_offset": 72,
  "discovery_plans": [
   {
    "expressions": [
@@ -64,6 +64,38 @@
    "production_use": false,
    "queries": 192,
    "run_id": "411db616"
+  },
+  {
+   "expressions": [
+    "Top End",
+    "abitacharse",
+    "achicopalar",
+    "acholarse",
+    "achora",
+    "acolítame",
+    "agachaditos",
+    "agua de sabor",
+    "aguas",
+    "ahí nos wachamos",
+    "al pelo",
+    "al tiro",
+    "al toque",
+    "alhuate",
+    "aliviane",
+    "amarrar el burro",
+    "ambo",
+    "ananay",
+    "apantallar",
+    "apapachar",
+    "aquícito",
+    "argüende",
+    "arvo",
+    "asado"
+   ],
+   "offset": 48,
+   "production_use": false,
+   "queries": 192,
+   "run_id": "5b2c439a"
   }
  ],
  "jobs": {
@@ -312,6 +344,70 @@
    "production_use": false,
    "promotions": 0,
    "run_id": "411db616"
+  },
+  {
+   "at": "2026-12-23T06:05:13.772672+00:00",
+   "log": [
+    {
+     "result": "blind_family_reserved:san-rafael-digital",
+     "target": "t-pandito-mendoza-1"
+    },
+    {
+     "result": "transcript_access_gap:transcript_not_public_in_feed_metadata_only",
+     "target": "tr-lunabierta-chendo"
+    },
+    {
+     "result": "transcript_access_gap:platform_video_no_public_caption_file",
+     "target": "tr-suprema-gara"
+    },
+    {
+     "result": "transcript_access_gap:platform_video_no_public_caption_file",
+     "target": "tr-turismo-mendoza-pandito"
+    },
+    {
+     "result": "transcript_access_gap:timedtext_list_empty_checked_2026-12-21",
+     "target": "tr-youtube-cuenca-turismo"
+    },
+    {
+     "result": "staged_24_expressions",
+     "target": "discovery_plan"
+    },
+    {
+     "result": "no_scoped_targets_geography_mismatch_24",
+     "target": "r-notimercio-feed"
+    },
+    {
+     "result": "no_scoped_targets_geography_mismatch_24",
+     "target": "r-uazuay-sitemap"
+    },
+    {
+     "result": "no_scoped_targets_geography_mismatch_24",
+     "target": "r-losandes-sitemap"
+    },
+    {
+     "result": "blind_family_reserved:mdz-online",
+     "target": "r-mdzol-sitemap"
+    },
+    {
+     "result": "no_scoped_targets_geography_mismatch_24",
+     "target": "r-diariouno-sitemap"
+    },
+    {
+     "result": "no_scoped_targets_geography_mismatch_24",
+     "target": "r-notimercio-sitemap"
+    },
+    {
+     "result": "blind_family_reserved:preseea",
+     "target": "r-preseea-page"
+    },
+    {
+     "result": "no_scoped_targets_geography_mismatch_24",
+     "target": "r-chilango-feed-blocked"
+    }
+   ],
+   "production_use": false,
+   "promotions": 0,
+   "run_id": "5b2c439a"
   }
  ]
 }
