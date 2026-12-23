@@ -11,7 +11,7 @@ and development platforms that created it."
   alias/syndication dedupe, rights aggregate-only, context classification
   (mention/list vs possible natural use vs counter-evidence).
 - `targets.json` — staged investigation targets (Cuenca+Mendoza first).
-- `.github/workflows/write-local-automation.yml` — every 6 hours + manual.
+- `.github/workflows/write-local-automation.yml` — TEMPORARY hourly (momentum, Arturo 2026-12-23; revert to 6-hourly when he says proof is enough) + push to main touching automation/learning/workflow + manual.
   Durable state lives on the `automation-state` branch (one JSON file),
   restored before each cycle and force-pushed after. No database, no card.
 - Idempotent: observation IDs are content hashes; replay adds nothing.
@@ -22,7 +22,7 @@ and development platforms that created it."
 1. GitHub repo → Actions tab → enable workflows if prompted.
 2. Run "Write Local automation (shadow)" manually once (workflow_dispatch).
 3. Verify `automation-state` branch appears with `state.json`, run log clean.
-4. Schedule then fires every 6 hours (UTC; GitHub may delay under load).
+4. Schedule then fires hourly temporarily (UTC; GitHub may delay under load); revert cron to "17 */6 * * *" when Arturo says momentum/proof is enough.
 
 ## Rollback
 Disable the workflow in the Actions tab, or delete the YAML. State branch
