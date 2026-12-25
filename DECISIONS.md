@@ -12,3 +12,5 @@
 2026-12-21 Arturo governing principle (preview record, Constitution amendment pending his explicit approval): "Write Local must possess the ability to operate, learn and evolve independently of the individuals, AI assistants and development platforms that created it." North v0.3 unchanged until amendment approved.
 
 2026-12-22 Arturo decided city is the smallest required proof scope for Write Local discovery, evidence, tiers, benchmark, dashboard, and localize claims because neighborhood material is too hard to cross-reference reliably. Neighborhood remains optional input and optional bonus evidence only when exact real evidence exists; it is never required and never a gate. Without exact evidence, neighborhood coverage is insufficient and no neighborhood claim is made. Reviewer neighborhood field remains optional and consent-gated for public attribution. v86 preview, no push without Arturo.
+
+2026-12-25 Arturo approved Pipeline link on main website to private Start here dashboard (owner sign-in); dashboard/internal records stay off public GitHub Pages. v101 preview, no push without Arturo.
