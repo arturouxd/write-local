@@ -56,6 +56,15 @@ def record(run, before, after, counts=None, delta=None, health=None):
                       f"AV access gaps {counts['audiovisual_access_gaps']}, candidates {counts['candidates']}, "
                       f"accepted {counts['accepted']}, rejected {counts['rejected']} "
                       f"{counts['rejected_by_reason']}, new {counts['new_observations']}.", file=report)
+            if counts and "discovery_searched" in counts:
+                print(f"Discovery executed: searched {counts['discovery_searched']}, "
+                      f"found {counts['discovery_found']}, matched {counts['discovery_matched']}, "
+                      f"staged {counts['discovery_staged']}, accepted {counts['discovery_accepted']}. "
+                      f"Route items unique {counts['route_unique']}, new {counts['route_new']}, "
+                      f"repeat {counts['route_repeat']}. "
+                      f"Schedule gap {counts['schedule_gap_hours']}h"
+                      f"{' ALARM >2h' if counts['schedule_gap_alarm'] else ''}. "
+                      f"Yield alarm: {counts['yield_alarm']}.", file=report)
             if delta:
                 print(f"Weekly delta: {delta['status']} "
                       f"(period_days={delta.get('period_days')}, "

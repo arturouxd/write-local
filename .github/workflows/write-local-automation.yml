@@ -2,11 +2,17 @@ name: Write Local automation (shadow)
 on:
   # TEMPORARY momentum schedule (Arturo 2026-12-23): hourly until Arturo
   # says momentum/proof is enough, then revert to "17 */6 * * *" (6-hourly).
-  # Hourly is safe: uncleared routes make zero requests (rights gate),
-  # cleared feeds are rate-limited, concurrency prevents overlap, and
-  # observation IDs are content hashes so replays add no duplicates.
+  # v102 schedule hardening (2026-12-25): GitHub dropped most hourly
+  # slots (7h17 gap observed), so two cron entries (:07/:37) raise the
+  # chance a slot fires; the engine min-interval guard skips duplicate
+  # scheduled runs <25min apart and alarms on gaps >2h. Safe: uncleared
+  # routes make zero requests (rights gate), cleared feeds and the
+  # GDELT/Common Crawl discovery routes are rate-limited, concurrency
+  # prevents overlap, observation IDs are content hashes so replays
+  # add no duplicates.
   schedule:
-    - cron: "17 * * * *"
+    - cron: "7 * * * *"
+    - cron: "37 * * * *"
   # A push to main touching automation/learning/workflow starts a real
   # evidence-loop run immediately (this is why v98 had no run: pushes
   # never triggered this workflow before). The automation-state branch
@@ -27,7 +33,7 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Restore durable state from automation-state branch
@@ -52,7 +58,7 @@ jobs:
             echo "automation-state branch absent: first run, fresh state"
           fi
       - name: Test automation + transcript pipeline
-        run: cd automation && GITHUB_STEP_SUMMARY="" python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes test_v85_bugs test_city_scope test_v92_bugs test_activity test_v97 test_v98 test_v99 test_v100
+        run: cd automation && GITHUB_STEP_SUMMARY="" WRITE_LOCAL_DISABLE_DISCOVERY=1 python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes test_v85_bugs test_city_scope test_v92_bugs test_activity test_v97 test_v98 test_v99 test_v100 test_v102
       - name: Test learning audit (offline, no outputs published)
         run: python3 -B -m unittest discover -s learning_audit
       - name: Run one staged cycle (no canonical writes, no promotions)

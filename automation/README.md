@@ -116,3 +116,24 @@ history in automation-state, health table in Actions summary. Canary
 >=1 tier/dashboard delta + 0 duplicates, else FAIL plainly.
 Integration batches (`integration.py` + `data/integration-ledger.json`)
 move registry/queue/tier/dashboard numbers only by accepted counts.
+
+## v102 discovery fix (2026-12-25)
+Step 1 Discover executes for real. Every cycle searches the
+queue-selected 24 Cuenca/Mendoza expressions through two no-key APIs:
+GDELT DOC 2.0 ArtList (rolling ~3 months; 4 chunked OR queries max,
+6s spacing, stop route on 429; citation to the GDELT Project required)
+and the Common Crawl CDX index (URL-slug captures on known local-press
+domains, 8 queries max, 2s spacing, stop after 2 index failures;
+Terms of Use apply). Metadata only: no article/page text fetched or
+stored, aggregate research use, blind families skipped before query,
+every candidate through policy.vet + independence gate, failures
+recorded in state/Actions summary, never fatal. Kill switch:
+WRITE_LOCAL_DISABLE_DISCOVERY=1 (used by workflow tests).
+Seen-item ledger (`seen_ledger.py`): per-route item hashes persist in
+automation-state; counts report unique/new/repeat so rescans stop
+inflating scanned totals. Yield alarm after 3 zero-new cycles.
+Schedule hardening: two cron entries (:07/:37, GitHub dropped most
+single hourly slots, 7h17 gap observed) + engine min-interval guard
+(duplicate scheduled run <25min skips) + health alarm on gap >2h.
+Proof bar after push: scheduled run alone searched>0 and stages >=1
+new candidate (staged 5 -> 6+), duplicates 0, next-run readback.

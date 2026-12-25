@@ -119,7 +119,7 @@ def parse_sitemap(xml_text):
             if loc: out.append((loc, _text(el, "lastmod")))
     return out
 
-def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
+def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60, stats=None):
     """One route -> (staged_observations, result_reason).
     Gates before content: rights/blind/family via vet, then robots."""
     # expressions may be plan items (dicts with city/country/neighborhood)
@@ -155,6 +155,11 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
         items, ferr = parse_feed_status(body)
         if ferr and not ferr.startswith("malformed_feed_salvaged"): return [], ferr
         total_items = len(items); items = items[:max_items]
+        if stats is not None:
+            stats["item_ids"] = [hashlib.sha256(
+                f"{route['id']}|{it['link'] or it['title']}".encode()
+            ).hexdigest()[:16] for it in items]
+            stats["scanned"] = len(items)
         for it in items:
             blob = norm(it["title"] + " " + it["summary"])
             for _item in scoped:
@@ -207,6 +212,11 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60):
                 sub_errors.append(type(e).__name__)
         sub = [1] * sub_total
         scanned = 0
+        if stats is not None:
+            stats["item_ids"] = [hashlib.sha256(
+                f"{route['id']}|{u}".encode()).hexdigest()[:16]
+                for u, _d in pages]
+            stats["scanned"] = len(pages)
         for url, lastmod in pages:  # scan all, stage cap only
             scanned += 1
             slug = norm(url.replace("-", " ").replace("_", " ").replace("/", " "))

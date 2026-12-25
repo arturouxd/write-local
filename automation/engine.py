@@ -18,6 +18,8 @@ from activity import record
 from policy import blind_reserved, classify_context, contains_expression, family_key, norm, seen_keys, vet
 from transcript import inspect_transcript
 from discovery import plan as discovery_plan
+from discovery_search import search_discovery
+from seen_ledger import ledger_update, schedule_guard, yield_record
 from fetch_routes import inspect_route, load_routes
 from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
     gate_observations, load_records, priority_queue, speaker_tracing,
@@ -147,6 +149,24 @@ def main():
     a = ap.parse_args()
     targets = json.loads(Path(a.targets).read_text()) if Path(a.targets).exists() else []
     state = load_state(a.state)
+    # v102 schedule hardening: two cron entries raise the chance a slot
+    # fires (GitHub drops hourly slots); duplicate scheduled runs inside
+    # the min interval skip, and a >2h gap is recorded as an alarm.
+    guard = schedule_guard(state, os.getenv("GITHUB_EVENT_NAME"))
+    state.setdefault("evidence_loop", {})["schedule_guard"] = guard
+    if guard["skip"]:
+        state.setdefault("runs", []).append(
+            {"run_id": uuid.uuid4().hex[:8], "at": now(),
+             "log": [{"target": "schedule_guard",
+                      "result": "skipped_duplicate_scheduled_run"}],
+             "promotions": 0, "production_use": False,
+             "scheduled": True,
+             "workflow_run_id": os.getenv("GITHUB_RUN_ID")})
+        save(a.state, state)
+        print(json.dumps({"skipped": True, "schedule_guard": guard,
+                          "promotions": 0, "production_use": False},
+                         ensure_ascii=False))
+        return
     before = len(state["observations"])
     records = load_records()
     # v98: research priority queue chooses this cycle's inspected targets.
@@ -194,9 +214,12 @@ def main():
     # every staged candidate passes independence+lineage gate first.
     exprs = queue["selected"]
     seen = seen_keys(state.get('observations', []))
+    route_yield = {}
     for route in load_routes():
+        route_stats = {}
         try:
-            obs, reason = inspect_route(route, exprs, seen)
+            obs, reason = inspect_route(route, exprs, seen,
+                                        stats=route_stats)
         except Exception as e:
             log.append({"target": route.get("id", "?"),
                         "result": "route_error:" + type(e).__name__}); continue
@@ -205,6 +228,44 @@ def main():
         state["observations"].extend(accepted); accepted_all += accepted
         for k, v in rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
         log.append({"target": route["id"], "result": reason})
+        if route_stats.get("item_ids") is not None:
+            route_yield[route["id"]] = ledger_update(
+                state, route["id"], route_stats["item_ids"])
+    # v102 executed discovery: GDELT DOC + Common Crawl index search the
+    # queue-selected Cuenca/Mendoza expressions for real. Metadata only,
+    # gate before staging, failures recorded in stats, never fatal.
+    seen = seen_keys(state.get('observations', []))
+    cursor = loop.get("discovery_cursor", 0)
+    try:
+        if os.getenv("WRITE_LOCAL_DISABLE_DISCOVERY") == "1":
+            raise RuntimeError("discovery_disabled_by_env")
+        disc_obs, disc_stats = search_discovery(exprs, seen, cursor=cursor)
+    except Exception as e:
+        disc_obs, disc_stats = [], [{"route": "discovery_search",
+            "searched": 0, "found": 0, "matched": 0, "staged": 0,
+            "rejected": {}, "errors": {"crash_" + type(e).__name__: 1},
+            "item_ids": [], "queries": []}]
+    loop["discovery_cursor"] = cursor + 8
+    for o in disc_obs: o["run_id"] = run_id
+    accepted, rejected = gate_observations(disc_obs, state["observations"])
+    state["observations"].extend(accepted); accepted_all += accepted
+    for k, v in rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
+    discovery_yield = {}
+    for st in disc_stats:
+        discovery_yield[st["route"]] = ledger_update(
+            state, st["route"], st.get("item_ids", []))
+        log.append({"target": st["route"],
+                    "result": (f"discovery_searched_{st['searched']}"
+                               f"_found_{st['found']}_matched_{st['matched']}"
+                               f"_staged_{st['staged']}"
+                               f"_errors_{sum(st['errors'].values())}")})
+    loop["discovery"] = {"stats": [{k: v for k, v in st.items()
+                                    if k != "item_ids"}
+                                   for st in disc_stats],
+                         "yield": discovery_yield,
+                         "accepted": len(accepted),
+                         "rejected_by_reason": dict(rejected)}
+    loop["route_yield"] = route_yield
     # Connected audit skills run on real canonical+staged data each cycle.
     comparisons = city_comparisons(records, state["observations"])
     tracing = speaker_tracing(state["observations"])
@@ -215,6 +276,20 @@ def main():
     delta = weekly_delta(loop["weekly_snapshots"])
     counts = cycle_counts(log, accepted_all, gate_rejected, before,
                           len(state["observations"]))
+    counts["discovery_searched"] = sum(st["searched"] for st in disc_stats)
+    counts["discovery_found"] = sum(st["found"] for st in disc_stats)
+    counts["discovery_matched"] = sum(st["matched"] for st in disc_stats)
+    counts["discovery_staged"] = sum(st["staged"] for st in disc_stats)
+    counts["discovery_accepted"] = loop["discovery"]["accepted"]
+    counts["route_unique"] = sum(v["unique"] for v in route_yield.values())
+    counts["route_new"] = sum(v["new"] for v in route_yield.values())
+    counts["route_repeat"] = sum(v["repeat"] for v in route_yield.values())
+    counts["schedule_gap_hours"] = guard["gap_hours"]
+    counts["schedule_gap_alarm"] = guard["gap_alarm"]
+    yld = yield_record(state, now(), counts["new_observations"],
+                       counts["candidates"], counts["discovery_staged"])
+    counts["yield_alarm"] = yld["alarm"]
+    loop["yield"] = yld
     loop.update({"city_comparisons": comparisons, "speaker_tracing": tracing,
                  "cultural_assessment": cultural, "weekly_delta": delta,
                  "last_cycle_counts": counts, "last_run_id": run_id})

@@ -94,15 +94,25 @@ def snapshot(repo=REPO, now=None, state=None):
     corroborated = tiers.get("source-corroborated", 0) + tiers.get("strongly-corroborated", 0)
     loop = (state or {}).get("evidence_loop", {}) if isinstance(state, dict) else {}
     counts = loop.get("last_cycle_counts", {}) if isinstance(loop, dict) else {}
+    disc = loop.get("discovery", {}) if isinstance(loop, dict) else {}
+    disc_searched = sum(st.get("searched", 0) for st in disc.get("stats", []))
+    disc_found = sum(st.get("found", 0) for st in disc.get("stats", []))
+    disc_staged = sum(st.get("staged", 0) for st in disc.get("stats", []))
     staged = len((state or {}).get("observations", [])) if isinstance(state, dict) else 0
     canary = canary_from_ledger(ledger, now)
     integrated = canary["observation_integrated"] + canary["new_source_accepted"]
     last_batch = max((b.get("date") for b in ledger.get("batches", []) if b.get("date")),
                      default=None)
     stages = [
-        stage("1 Discover", 15067, len(loop.get("selected_targets", [])) or 24,
-              "2026-12-23", "15,067 query plans generated; queries never executed (no search API). Queue selects 24/cycle.",
-              "automation/discovery.py; evidence_loop priority_queue"),
+        stage("1 Discover", max(disc_searched, 1) if disc else 15067,
+              disc_staged if disc else (len(loop.get("selected_targets", [])) or 24),
+              "2026-12-25" if disc else "2026-12-23",
+              (f"v102 executed discovery: searched {disc_searched} queries "
+               f"(GDELT+Common Crawl), found {disc_found}, staged {disc_staged}. "
+               f"Queue selects 24/cycle from 15,067 generated plans."
+               if disc else
+               "15,067 query plans generated; queries never executed (pre-v102 state). Queue selects 24/cycle."),
+              "automation/discovery_search.py; evidence_loop priority_queue"),
         stage("2 Rights/access", len(routes), len(cleared), "2026-12-23",
               f"{len(cleared)}/{len(routes)} routes cleared, {cleared_families} families, Mendoza cleared {mendoza_cleared}. Uncleared = zero requests.",
               "automation/routes.json"),
@@ -151,6 +161,11 @@ def snapshot(repo=REPO, now=None, state=None):
             "registered": len(sources),
             "accepted_this_week": accepted_this_week(ledger, now),
             "pure_holdout": pure, "live_state_readable": bool(loop),
+            "discovery": {"searched": disc_searched, "found": disc_found,
+                          "staged": disc_staged},
+            "yield_alarm": bool((loop.get("yield") or {}).get("alarm")),
+            "schedule_gap_hours": (loop.get("schedule_guard") or {}).get("gap_hours"),
+            "schedule_gap_alarm": bool((loop.get("schedule_guard") or {}).get("gap_alarm")),
             "history": history, "stages": stages, "canary": canary}
 
 def evaluate(snap, now=None):
@@ -202,6 +217,10 @@ def evaluate(snap, now=None):
         alarm("RED", "Benchmark", f"Pure holdout {snap.get('pure_holdout')}/20: usable stays 0.")
     if not snap.get("live_state_readable"):
         alarm("YELLOW", "Live proof", "automation-state exact values unread in this check.")
+    if snap.get("yield_alarm"):
+        alarm("RED", "1 Discover", "Yield alarm: zero new staged observations across 3 consecutive cycles.")
+    if snap.get("schedule_gap_alarm"):
+        alarm("RED", "Schedule", f"Schedule gap {snap.get('schedule_gap_hours')}h > 2h: GitHub dropped/delayed slots.")
     if not snap.get("canary", {}).get("ok"):
         alarm("RED", "Canary", "End-to-end canary FAIL (7d): need >=1 new source accepted + >=1 observation integrated + >=1 tier/dashboard delta + 0 duplicates.")
     mapping = {"Rights": "2 Rights/access", "Captions": "4 Inspect/transcript",
