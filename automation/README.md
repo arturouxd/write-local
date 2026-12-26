@@ -173,3 +173,24 @@ Facebook, TikTok, Reddit, movies/TV licensed, restricted corpora,
 ASR — real request code, missing secret/permission = blocked stats,
 zero requests, exact env names in adapter health. Paid budget $0
 guard, automatic spending disabled. Channel metrics in state.
+
+## v106 discovery expansion (2026-12-26)
+Arturo: move on, no proof gate. `automation/discovery_expansion.py`
+wired into every cycle: podcast/radio RSS candidates from 30 registered
+radio/podcast sources (Apple lookup feed discovery, platform pages
+honest blocked, own-domain feed patterns staged, zero requests until
+robots/rights/blind/family gate); cleared-feed transcript-tag scan
+(episode titles, podcast:transcript URLs, guest/author metadata);
+municipal/school-university/sports/local-business permitted-feed
+candidates staged; unknown-phrase mining v2 (uni/bi/trigrams + quoted
+phrases from titles, leads never claimed); source-graph crawl
+radio -> feed/guests/linked media + local source -> feed, staged nodes
+only; reviewer-submitted links/new words intake into discovery queue
+(state `reviewer_submissions` or `automation/reviewer-intake.json`,
+privacy stripped without explicit public consent); ASR status-only
+until authorized media + local model; plain channel yield/failure
+metrics in state + Actions summary. YouTube adapter ready for free
+YOUTUBE_API_KEY later. Free first, $0, automatic spending disabled.
+Live bounded 2026-12-26: podcast candidates 72, local candidates 82,
+cleared feeds scanned 3 found 67 titles, transcript tags 0, staged 0,
+Apple lookup 1 result with feedUrl. Scheduled proof pending push.

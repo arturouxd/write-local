@@ -160,6 +160,7 @@ def inspect_route(route, expressions, seen, fetch_fn=None, max_items=60, stats=N
                 f"{route['id']}|{it['link'] or it['title']}".encode()
             ).hexdigest()[:16] for it in items]
             stats["scanned"] = len(items)
+            stats["titles"] = [it["title"] for it in items if it.get("title")][:60]
         for it in items:
             blob = norm(it["title"] + " " + it["summary"])
             for _item in scoped:

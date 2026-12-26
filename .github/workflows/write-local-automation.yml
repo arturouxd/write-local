@@ -58,10 +58,28 @@ jobs:
             echo "automation-state branch absent: first run, fresh state"
           fi
       - name: Test automation + transcript pipeline
-        run: cd automation && GITHUB_STEP_SUMMARY="" WRITE_LOCAL_DISABLE_DISCOVERY=1 python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes test_v85_bugs test_city_scope test_v92_bugs test_activity test_v97 test_v98 test_v99 test_v100 test_v102 test_v103 test_v104 test_v105
+        run: cd automation && GITHUB_STEP_SUMMARY="" WRITE_LOCAL_DISABLE_DISCOVERY=1 python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes test_v85_bugs test_city_scope test_v92_bugs test_activity test_v97 test_v98 test_v99 test_v100 test_v102 test_v103 test_v104 test_v105 test_v106 test_v107
       - name: Test learning audit (offline, no outputs published)
         run: python3 -B -m unittest discover -s learning_audit
       - name: Run one staged cycle (no canonical writes, no promotions)
+        # v107: adapter secrets wired from GitHub Secrets only; values
+        # never printed. Missing secret = empty env = adapter blocked,
+        # zero requests. Only this step receives them (not test steps).
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+          MOVIES_TV_LICENSED_API_KEY: ${{ secrets.MOVIES_TV_LICENSED_API_KEY }}
+          CORPUS_API_KEY: ${{ secrets.CORPUS_API_KEY }}
+          ASR_MODEL_PATH: ${{ secrets.ASR_MODEL_PATH }}
+          ASR_AUTHORIZED_MEDIA_DIR: ${{ secrets.ASR_AUTHORIZED_MEDIA_DIR }}
         run: python3 automation/engine.py --max-targets 4
       - name: Persist state to automation-state branch
         # No force-push (BUG-051): commit on top of the existing state

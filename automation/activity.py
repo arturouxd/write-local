@@ -65,6 +65,13 @@ def record(run, before, after, counts=None, delta=None, health=None):
                       f"Schedule gap {counts['schedule_gap_hours']}h"
                       f"{' ALARM >2h' if counts['schedule_gap_alarm'] else ''}. "
                       f"Yield alarm: {counts['yield_alarm']}.", file=report)
+            if counts and "expansion_podcast_candidates" in counts:
+                print(f"Discovery expansion: podcast/radio candidates {counts['expansion_podcast_candidates']}, "
+                      f"local feed candidates {counts['expansion_local_candidates']}, "
+                      f"transcript tags {counts['expansion_transcript_tags']}, "
+                      f"unknown leads {counts['expansion_unknown_leads']}, "
+                      f"reviewer queued {counts['expansion_reviewer_queued']}, "
+                      f"graph nodes {counts['expansion_graph_nodes']}. Cost $0.", file=report)
             if delta:
                 print(f"Weekly delta: {delta['status']} "
                       f"(period_days={delta.get('period_days')}, "

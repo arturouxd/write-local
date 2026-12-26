@@ -661,7 +661,8 @@ def search_discovery(selected, seen, cursor=0, fetch_fn=None,
         a_rows, a_stats = search_all_adapters(
             selected, seen,
             fetch_fn=None if fetch_fn is None else (lambda u,h,d: fetch_fn(u)),
-            candidate_fn=_adapter_candidate, vet_fn=_vet_candidate)
+            candidate_fn=_adapter_candidate, vet_fn=_vet_candidate,
+            quota_state=route_health)
         staged += a_rows; all_stats += a_stats
     except Exception as e:
         st=_finish(_new_stats("credential_adapters")); st["errors"]["crash_"+type(e).__name__]=1

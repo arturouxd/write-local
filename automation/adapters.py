@@ -9,7 +9,7 @@ only, blind/family/rights gates downstream, cost cap $0 guard:
 paid channels also require WRITE_LOCAL_PAID_BUDGET_USD > 0 set by
 Arturo, automatic spending stays disabled by default.
 """
-import json, os, urllib.parse, urllib.request
+import datetime, json, os, urllib.parse, urllib.request
 from collections import Counter
 
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -49,6 +49,12 @@ ADAPTERS = [
 ]
 BY_ID = {a["id"]: a for a in ADAPTERS}
 PAID_IDS = {"movies_tv_licensed"}
+# YouTube free quota guard: search.list = 100 units, default project
+# quota 10,000 units/day. Cap ourselves at 8,000 units/day (80
+# searches) and 2 searches/cycle; cost $0, no billing attached.
+YOUTUBE_SEARCH_UNITS = 100
+YOUTUBE_DAILY_UNIT_CAP = 8000
+YOUTUBE_MAX_SEARCHES_PER_CYCLE = 2
 
 def _stats(route):
     return {"route": route, "searched": 0, "found": 0, "matched": 0,
@@ -147,7 +153,7 @@ def _items(adapter_id, data):
             for r in data.get("results") or []]
 
 def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
-                   candidate_fn=None, vet_fn=None):
+                   candidate_fn=None, vet_fn=None, quota_state=None, today=None):
     """Blocked honestly without credential; real metadata search with it.
     candidate_fn/vet_fn injected by discovery_search to reuse gates."""
     env = os.environ if env is None else env
@@ -166,6 +172,22 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
     fetch_fn = fetch_fn or _fetch
     staged = []
     rows = [r for r in selected or [] if r.get("city") in ("Cuenca", "Mendoza")][:2]
+    if adapter_id == "youtube_data_api":
+        rows = rows[:YOUTUBE_MAX_SEARCHES_PER_CYCLE]
+        today = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        qs = quota_state if quota_state is not None else {}
+        if qs.get("youtube_quota_date") != today:
+            qs["youtube_quota_date"] = today; qs["youtube_quota_units"] = 0
+        allowed = max(0, (YOUTUBE_DAILY_UNIT_CAP - int(qs.get("youtube_quota_units") or 0))
+                      // YOUTUBE_SEARCH_UNITS)
+        if allowed < len(rows):
+            stats["errors"]["youtube_daily_quota_guard"] = 1
+            rows = rows[:allowed]
+        stats["quota_units"] = len(rows) * YOUTUBE_SEARCH_UNITS
+        stats["quota_daily_cap_units"] = YOUTUBE_DAILY_UNIT_CAP
+        qs["youtube_quota_units"] = int(qs.get("youtube_quota_units") or 0) + stats["quota_units"]
+        if quota_state is not None:
+            quota_state.update(qs)
     for row in rows:
         url, headers, data = _request(adapter_id, row, env)
         stats["searched"] += 1
@@ -189,11 +211,12 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
     return staged, stats
 
 def search_all_adapters(selected, seen, env=None, fetch_fn=None,
-                        candidate_fn=None, vet_fn=None):
+                        candidate_fn=None, vet_fn=None, quota_state=None):
     staged, all_stats = [], []
     for a in ADAPTERS:
         rows, stats = search_adapter(a["id"], selected, seen, env=env,
                                      fetch_fn=fetch_fn,
-                                     candidate_fn=candidate_fn, vet_fn=vet_fn)
+                                     candidate_fn=candidate_fn, vet_fn=vet_fn,
+                                     quota_state=quota_state)
         staged += rows; all_stats.append(stats)
     return staged, all_stats

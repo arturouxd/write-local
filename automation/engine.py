@@ -24,6 +24,9 @@ from route_yield import allocate as route_allocate, update_scores, zero_yield_al
 from providers import gap_model, metrics as discovery_metrics, registry as provider_registry, source_expansion, unknown_phrases
 from adapters import health as adapter_health
 from source_channels import channel_metrics, connection_map
+from discovery_expansion import (asr_status, local_feed_candidates,
+    plain_channel_metrics, podcast_radio_candidates, reviewer_intake,
+    scan_feed_transcript_tags, source_graph_crawl, unknown_phrase_mining)
 from fetch_routes import inspect_route, load_routes
 from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
     gate_observations, load_records, priority_queue, speaker_tracing,
@@ -219,6 +222,7 @@ def main():
     exprs = queue["selected"]
     seen = seen_keys(state.get('observations', []))
     route_yield = {}
+    feed_titles = []
     for route in load_routes():
         route_stats = {}
         try:
@@ -232,6 +236,7 @@ def main():
         state["observations"].extend(accepted); accepted_all += accepted
         for k, v in rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
         log.append({"target": route["id"], "result": reason})
+        feed_titles += route_stats.get("titles", [])
         if route_stats.get("item_ids") is not None:
             route_yield[route["id"]] = ledger_update(
                 state, route["id"], route_stats["item_ids"])
@@ -268,7 +273,60 @@ def main():
                                f"_found_{st['found']}_matched_{st['matched']}"
                                f"_staged_{st['staged']}"
                                f"_errors_{sum(st['errors'].values())}")})
-    titles = [t for st in disc_stats for t in st.get("titles", [])]
+    # v106 discovery expansion: podcast/radio + local feeds staged,
+    # cleared-feed transcript tags scanned, curiosity mining, graph
+    # crawl, reviewer intake, ASR status, plain channel metrics.
+    routes_all = load_routes()
+    pod_cands = podcast_radio_candidates()
+    local_cands = local_feed_candidates(routes=routes_all)
+    seen = seen_keys(state.get('observations', []))
+    try:
+        if os.getenv("WRITE_LOCAL_DISABLE_DISCOVERY") == "1":
+            raise RuntimeError("discovery_disabled_by_env")
+        pod_obs, pod_stats, pod_graph = scan_feed_transcript_tags(
+            routes_all, exprs, seen)
+    except Exception as e:
+        pod_obs, pod_graph = [], {"edges": [], "guests": {}}
+        pod_stats = {"route": "podcast_radio_transcript_tags", "searched": 0,
+                     "found": 0, "matched": 0, "staged": 0, "rejected": {},
+                     "errors": {"crash_" + type(e).__name__: 1},
+                     "item_ids": [], "queries": [], "titles": []}
+    for o in pod_obs: o["run_id"] = run_id
+    pod_accepted, pod_rejected = gate_observations(pod_obs, state["observations"])
+    state["observations"].extend(pod_accepted); accepted_all += pod_accepted
+    for k, v in pod_rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
+    disc_stats = disc_stats + [pod_stats]
+    titles = [t for st in disc_stats for t in st.get("titles", [])] + feed_titles
+    intake_file = HERE / "reviewer-intake.json"
+    submissions = list(state.get("reviewer_submissions", []))
+    if intake_file.exists():
+        try: submissions += json.loads(intake_file.read_text()) or []
+        except Exception: pass
+    expansion = {
+        "podcast_radio": {k: v for k, v in pod_cands.items() if k != "candidates"},
+        "podcast_radio_candidates": pod_cands["candidates"][:60],
+        "local_feeds": {k: v for k, v in local_cands.items() if k != "candidates"},
+        "local_feed_candidates": local_cands["candidates"][:60],
+        "transcript_tag_scan": {k: v for k, v in pod_stats.items()
+                                if k not in ("item_ids", "titles")},
+        "guests": pod_graph.get("guests", {}),
+        "unknown_phrase_leads": unknown_phrase_mining(
+            titles, [r["expression"] for r in records]),
+        "source_graph": source_graph_crawl(
+            pod_cands, local_cands, feed_edges=pod_graph.get("edges", []),
+            inspected=state.get("inspected_sources", [])),
+        "reviewer_intake": reviewer_intake(
+            submissions, [r["expression"] for r in records]),
+        "asr": asr_status(),
+        "plain_channel_metrics": plain_channel_metrics(disc_stats, adapter_health()),
+    }
+    loop["discovery_expansion"] = expansion
+    log.append({"target": "discovery_expansion",
+                "result": (f"podcast_candidates_{pod_cands['candidate_count']}"
+                           f"_local_candidates_{local_cands['candidate_count']}"
+                           f"_transcript_tags_{pod_stats.get('transcript_tags_found', 0)}"
+                           f"_unknown_leads_{len(expansion['unknown_phrase_leads'])}"
+                           f"_reviewer_queued_{expansion['reviewer_intake']['queued']}")})
     loop["discovery_engine"] = {
         "providers": provider_registry(state.get("route_health", {}),
                                        state.get("route_scores", {})),
@@ -316,6 +374,12 @@ def main():
     counts["discovery_failures"] = dm["provider_failures"]
     counts["discovery_recoveries"] = dm["automatic_recoveries"]
     counts["discovery_cost_per_useful"] = dm["cost_per_useful_discovery"]
+    counts["expansion_podcast_candidates"] = pod_cands["candidate_count"]
+    counts["expansion_local_candidates"] = local_cands["candidate_count"]
+    counts["expansion_transcript_tags"] = pod_stats.get("transcript_tags_found", 0)
+    counts["expansion_unknown_leads"] = len(expansion["unknown_phrase_leads"])
+    counts["expansion_reviewer_queued"] = expansion["reviewer_intake"]["queued"]
+    counts["expansion_graph_nodes"] = expansion["source_graph"]["node_count"]
     counts["route_unique"] = sum(v["unique"] for v in route_yield.values())
     counts["route_new"] = sum(v["new"] for v in route_yield.values())
     counts["route_repeat"] = sum(v["repeat"] for v in route_yield.values())

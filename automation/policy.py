@@ -16,6 +16,9 @@ ALIASES = {
     "turismo mendoza": "turismo-mendoza", "marcelo ginart": "ginart",
     "q'gara": "qgara", "qgara": "qgara", "matador network": "matador",
     "el comercio": "el-comercio", "grupo el comercio": "el-comercio",
+    "uncuyo.edu.ar": "universidad-nacional-de-cuyo",
+    "stream.uncuyo.edu.ar": "universidad-nacional-de-cuyo",
+    "radio u uncuyo mendoza podcasts": "universidad-nacional-de-cuyo",
 }
 MENTION_CUES = ("significa", "quiere decir", "palabra", "expresión", "expresion",
                 "modismo", "diccionario", "vocabulario", "jerga", "slang",
@@ -31,6 +34,10 @@ def family_key(name, url=""):
     if n in ALIASES: return ALIASES[n]
     host = re.sub(r"^www\.", "", (url.split("/")[2] if "://" in url else ""))
     if host in ALIASES: return ALIASES[host]
+    parts = host.split(".")
+    for i in range(1, len(parts)):
+        suffix = ".".join(parts[i:])
+        if suffix in ALIASES: return ALIASES[suffix]
     return re.sub(r"[^a-z0-9]+", "-", n).strip("-") or host or "unknown"
 
 COUNTRY_IDS={"ec":"EC","ecuador":"EC","ar":"AR","argentina":"AR","mx":"MX","mexico":"MX","au":"AU","australia":"AU"}
