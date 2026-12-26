@@ -19,3 +19,5 @@
 
 ## Development principle: Free first. Prove the system. Then invest. (2026-12-26)
 Phase 1: free channels, automate, adaptive, connect product. Phase 2: demonstrate discovery/learning/quality/recovery/limitations. Phase 3: paid only for a demonstrated limitation, expected improvement, measured return. Paid slots designed in, no rebuild. Money accelerates a working system; it never disguises a non-working one. Applies all 12 pipeline stages starting Discovery. Automatic spending disabled; free/paid budgets $0 until Arturo approves.
+
+2026-12-26 Arturo: all sources connected, no reason not. v105: every registered source classified/connected via provider standard; free channels active, credential/permission channels real adapters waiting secret/permission, no fake connection claim, $0 automatic spending disabled.

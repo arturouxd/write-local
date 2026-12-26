@@ -511,6 +511,10 @@ def _provider_rights(ref, basis):
 OPENALEX_RIGHTS=_provider_rights("https://openalex.org/","OpenAlex CC0 metadata; works remain owners'; metadata only.")
 IA_RIGHTS=_provider_rights("https://archive.org/advancedsearch.php","Internet Archive advancedsearch metadata only; no item download; items remain owners'.")
 WIKT_RIGHTS=_provider_rights("https://es.wiktionary.org/","Wikimedia API CC BY-SA; title/metadata only, supporting mention only.")
+APPLE_RIGHTS=_provider_rights("https://podcasts.apple.com/","Apple Podcasts search metadata; feed URLs staged, rights gate before fetch.")
+CROSSREF_RIGHTS=_provider_rights("https://api.crossref.org/","Crossref metadata API; works remain owners'; metadata only.")
+WIKI_RIGHTS=_provider_rights("https://es.wikipedia.org/","Wikimedia API CC BY-SA; title/metadata only, supporting mention only.")
+ADAPTER_RIGHTS=_provider_rights("https://github.com/arturouxd/write-local","Credential adapter metadata only; platform terms; aggregate research.")
 def _pick(selected, max_queries):
     rows=[i for i in selected or [] if i.get("city") in ("Cuenca","Mendoza")]
     rows.sort(key=lambda i:(i["city"],i["expression"]))
@@ -541,10 +545,18 @@ def _generic(route, selected, seen, max_queries, fetch_fn, sleep_fn, spacing, bu
             for d in ((data.get("response") or {}).get("docs") or []):
                 ident=str(d.get("identifier") or "")
                 items.append((str(d.get("title") or ""),f"https://archive.org/details/{ident}" if ident else "",str(d.get("date") or "")[:10] or None,"archive.org"))
+        elif route=="apple_podcasts_search":
+            for d in data.get("results") or []:
+                items.append((str(d.get("collectionName") or d.get("trackName") or ""),str(d.get("feedUrl") or d.get("collectionViewUrl") or ""),str(d.get("releaseDate") or "")[:10] or None,"podcasts.apple.com"))
+        elif route=="crossref_works":
+            for d in ((data.get("message") or {}).get("items") or []):
+                t=(d.get("title") or [""])[0]
+                items.append((str(t),str(d.get("URL") or ""),str(((d.get("issued") or {}).get("date-parts") or [[None]])[0][0] or "") or None,"api.crossref.org"))
         else:
             for d in ((data.get("query") or {}).get("search") or []):
                 title=str(d.get("title") or "")
-                items.append((title,"https://es.wiktionary.org/wiki/"+urllib.parse.quote(title.replace(" ","_")),None,"es.wiktionary.org"))
+                host="es.wikipedia.org" if route=="wikipedia_api" else "es.wiktionary.org"
+                items.append((title,f"https://{host}/wiki/"+urllib.parse.quote(title.replace(" ","_")),None,host))
         stats["found"]+=len(items)
         for title,url,date,domain in items:
             stats["titles"].append(title)
@@ -554,11 +566,11 @@ def _generic(route, selected, seen, max_queries, fetch_fn, sleep_fn, spacing, bu
                 stats["rejected"]["no_title_match"]+=1; continue
             # City proof: title/query scope is lead only unless city in title
             # for IA/OpenAlex; Wiktionary is supporting dictionary mention.
-            if route!="wiktionary_api" and not contains_expression(title,row["city"]):
+            if route not in ("wiktionary_api","wikipedia_api","apple_podcasts_search") and not contains_expression(title,row["city"]):
                 stats["rejected"]["city_not_in_title_lead_only"]+=1; continue
             stats["matched"]+=1
-            rights={"openalex_works":OPENALEX_RIGHTS,"internet_archive_search":IA_RIGHTS,"wiktionary_api":WIKT_RIGHTS}[route]
-            cand=_candidate(route,row["expression"],row["city"],row.get("country"),url,domain,date,f"{route}:title_metadata","mention_or_list",rights,{"supporting_only":route=="wiktionary_api"})
+            rights={"openalex_works":OPENALEX_RIGHTS,"internet_archive_search":IA_RIGHTS,"wiktionary_api":WIKT_RIGHTS,"apple_podcasts_search":APPLE_RIGHTS,"crossref_works":CROSSREF_RIGHTS,"wikipedia_api":WIKI_RIGHTS}[route]
+            cand=_candidate(route,row["expression"],row["city"],row.get("country"),url,domain,date,f"{route}:title_metadata","mention_or_list",rights,{"supporting_only":route in ("wiktionary_api","wikipedia_api")})
             stats["item_ids"].append(cand["id"])
             if _vet_candidate(cand,seen,stats): staged.append(cand); stats["staged"]+=1
     return staged,_finish(stats)
@@ -572,6 +584,26 @@ def search_wiktionary(selected,seen,max_queries=2,fetch_fn=None,sleep_fn=time.sl
     return _generic("wiktionary_api",selected,seen,max_queries,fetch_fn,sleep_fn,2.0,
       lambda r:("https://es.wiktionary.org/w/api.php?"+urllib.parse.urlencode({"action":"query","list":"search","srsearch":f'intitle:"{r["expression"]}"',"format":"json","srlimit":5}),f"{r['city']}:{r['expression']}"))
 
+
+def search_apple_podcasts(selected,seen,max_queries=2,fetch_fn=None,sleep_fn=time.sleep):
+    return _generic("apple_podcasts_search",selected,seen,max_queries,fetch_fn,sleep_fn,2.0,
+      lambda r:("https://itunes.apple.com/search?"+urllib.parse.urlencode({"term":f"{r['expression']} {r['city']}","media":"podcast","limit":5,"country":"EC" if r["city"]=="Cuenca" else "AR"}),f"{r['city']}:{r['expression']}"))
+def search_crossref(selected,seen,max_queries=2,fetch_fn=None,sleep_fn=time.sleep):
+    return _generic("crossref_works",selected,seen,max_queries,fetch_fn,sleep_fn,2.0,
+      lambda r:("https://api.crossref.org/works?"+urllib.parse.urlencode({"query.title":f"{r['expression']} {r['city']}","rows":5,"select":"title,URL,issued"}),f"{r['city']}:{r['expression']}"))
+def search_wikipedia(selected,seen,max_queries=2,fetch_fn=None,sleep_fn=time.sleep):
+    return _generic("wikipedia_api",selected,seen,max_queries,fetch_fn,sleep_fn,2.0,
+      lambda r:("https://es.wikipedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","list":"search","srsearch":f'intitle:"{r["expression"]}"',"format":"json","srlimit":5}),f"{r['city']}:{r['expression']}"))
+
+def _adapter_candidate(route,row,title,url):
+    if not contains_expression(title,row["expression"]):
+        return None
+    domain=url.split("/")[2] if "://" in url else route
+    return _candidate(route,row["expression"],row["city"],row.get("country"),url,domain,None,f"{route}:title_metadata","mention_or_list",ADAPTER_RIGHTS)
+def _adapter_fetch(url,headers,data):
+    req=urllib.request.Request(url,data=data,headers={"User-Agent":UA,**(headers or {})})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        return r.read(1_000_000).decode("utf-8","ignore")
 
 def search_discovery(selected, seen, cursor=0, fetch_fn=None,
                      sleep_fn=time.sleep, route_health=None, allocation=None,
@@ -589,6 +621,9 @@ def search_discovery(selected, seen, cursor=0, fetch_fn=None,
         ("openalex_works", lambda: search_openalex(selected, seen, max_queries=int(allocation.get("openalex_works", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
         ("internet_archive_search", lambda: search_internet_archive(selected, seen, max_queries=int(allocation.get("internet_archive_search", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
         ("wiktionary_api", lambda: search_wiktionary(selected, seen, max_queries=int(allocation.get("wiktionary_api", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
+        ("apple_podcasts_search", lambda: search_apple_podcasts(selected, seen, max_queries=int(allocation.get("apple_podcasts_search", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
+        ("crossref_works", lambda: search_crossref(selected, seen, max_queries=int(allocation.get("crossref_works", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
+        ("wikipedia_api", lambda: search_wikipedia(selected, seen, max_queries=int(allocation.get("wikipedia_api", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
     ]
     # Adaptive order: best yield first; a failure/cooldown switches to the
     # next provider in the same cycle instead of stalling discovery.
@@ -619,4 +654,16 @@ def search_discovery(selected, seen, cursor=0, fetch_fn=None,
         record_route_health(route_health, stats, now=now)
         staged += rows
         all_stats.append(stats)
+    # v105: every credential/permission channel adapter runs each cycle;
+    # missing credential = blocked stats, zero requests, honest reason.
+    try:
+        from adapters import search_all_adapters
+        a_rows, a_stats = search_all_adapters(
+            selected, seen,
+            fetch_fn=None if fetch_fn is None else (lambda u,h,d: fetch_fn(u)),
+            candidate_fn=_adapter_candidate, vet_fn=_vet_candidate)
+        staged += a_rows; all_stats += a_stats
+    except Exception as e:
+        st=_finish(_new_stats("credential_adapters")); st["errors"]["crash_"+type(e).__name__]=1
+        all_stats.append(st)
     return staged, all_stats

@@ -162,3 +162,14 @@ Phase 1: free channels, automate, adaptive, connect product. Phase 2: demonstrat
 
 ## v104 discovery engine (2026-12-26)
 Common provider standard (`automation/providers.py`): every provider declares channel, auth (none/free-key/paid/partnership), rights/TOS, rate/cooldown, query types (known-expression + unknown-curiosity), health/yield/cost. Free active: GDELT, Common Crawl, municipal CKAN, cleared RSS/sitemap, podcast transcript tags, OpenAlex, Internet Archive metadata, Wiktionary, open corpora/institutional/permitted websites slots. Disabled slots with unblock reason: Tavily/Exa, YouTube Data API, Instagram/TikTok/Facebook, Reddit, licensed movies/TV, restricted corpora, open-source ASR (authorized media only). Adaptive: failure recorded, cooldown, switch provider same cycle, return later, yield allocation. Gap model + unknown-phrase mining + contrast cities. Metrics: searches, new independent sources, unseen material, passed digestion, cost/useful ($0 free), failures/recoveries. Self-expanding source graph stages promising sources (radio -> podcast/interviews/guests/local media), never canonical without gate/release; inspected remembered. Spending: free $0, paid $0, automatic spending disabled.
+
+## v105 connect all sources (2026-12-26)
+All 339 registered sources classified by channel/connection
+(`source_channels.py`), unconnected 0; staged RSS/sitemap/podcast
+candidates fetch only after robots/rights/blind/family gate. New free
+active: Apple Podcasts search, Crossref, Wikipedia. Credential
+adapters (`adapters.py`): YouTube Data API, Tavily, Exa, Instagram,
+Facebook, TikTok, Reddit, movies/TV licensed, restricted corpora,
+ASR — real request code, missing secret/permission = blocked stats,
+zero requests, exact env names in adapter health. Paid budget $0
+guard, automatic spending disabled. Channel metrics in state.

@@ -22,6 +22,8 @@ from discovery_search import search_discovery
 from seen_ledger import ledger_update, schedule_guard, yield_record
 from route_yield import allocate as route_allocate, update_scores, zero_yield_alarm
 from providers import gap_model, metrics as discovery_metrics, registry as provider_registry, source_expansion, unknown_phrases
+from adapters import health as adapter_health
+from source_channels import channel_metrics, connection_map
 from fetch_routes import inspect_route, load_routes
 from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
     gate_observations, load_records, priority_queue, speaker_tracing,
@@ -275,7 +277,10 @@ def main():
         "source_expansion": source_expansion(state["observations"], load_routes(),
             inspected=state.setdefault("inspected_sources", [])),
         "metrics": discovery_metrics(disc_stats, len(accepted),
-            families_before, accepted)}
+            families_before, accepted),
+        "adapter_health": adapter_health(),
+        "registry_connection": {k: v for k, v in connection_map().items() if k != "rows"},
+        "channel_metrics": channel_metrics(disc_stats, adapter_health())}
     state["inspected_sources"] = sorted(set(state.get("inspected_sources", [])) |
         {str(o.get("url") or "").split("/")[2] for o in accepted if "://" in str(o.get("url") or "")})[-500:]
     loop["discovery"] = {"stats": [{k: v for k, v in st.items()

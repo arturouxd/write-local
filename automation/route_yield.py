@@ -4,11 +4,13 @@ spend next cycle query budget on best routes, keep exploration floor,
 alarm on zero yield. Deterministic, persisted in automation state."""
 ROUTES = ["gdelt_doc", "common_crawl_index", "municipal_ckan",
           "podcast_transcript_tags", "openalex_works",
-          "internet_archive_search", "wiktionary_api"]
+          "internet_archive_search", "wiktionary_api",
+          "apple_podcasts_search", "crossref_works", "wikipedia_api"]
 BASE_BUDGET = {"gdelt_doc": 2, "common_crawl_index": 3,
                "municipal_ckan": 4, "podcast_transcript_tags": 2,
                "openalex_works": 2, "internet_archive_search": 2,
-               "wiktionary_api": 2}
+               "wiktionary_api": 2, "apple_podcasts_search": 2,
+               "crossref_works": 2, "wikipedia_api": 2}
 ZERO_ALARM_CYCLES = 3
 
 def score_route(stats):
