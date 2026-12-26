@@ -15,3 +15,7 @@
 
 2026-12-25 Arturo approved Pipeline link on main website to private Start here dashboard (owner sign-in); dashboard/internal records stay off public GitHub Pages. v101 preview, no push without Arturo.
 2026-12-25 Arturo approved v102 discovery fix exact 3 tasks: executed GDELT+Common Crawl discovery for queue-selected Cuenca/Mendoza expressions, seen-item ledger + yield alarm, schedule hardening (two crons + min-interval guard + gap alarm). No signup/spend; metadata aggregate only; no push without Arturo.
+2026-12-25 Arturo declined Tavily/search-API signup; Write Local discovery stays free routes only, no signup/spend/key. v103 pacing+cooldown, municipal CKAN, transcript-tag cleared-only, yield learning. No push without Arturo.
+
+## Development principle: Free first. Prove the system. Then invest. (2026-12-26)
+Phase 1: free channels, automate, adaptive, connect product. Phase 2: demonstrate discovery/learning/quality/recovery/limitations. Phase 3: paid only for a demonstrated limitation, expected improvement, measured return. Paid slots designed in, no rebuild. Money accelerates a working system; it never disguises a non-working one. Applies all 12 pipeline stages starting Discovery. Automatic spending disabled; free/paid budgets $0 until Arturo approves.

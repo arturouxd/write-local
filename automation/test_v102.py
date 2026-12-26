@@ -34,7 +34,7 @@ def gdelt_body(articles):
 class TestGdelt(unittest.TestCase):
     def test_queries_chunked_per_city_capped(self):
         qs = ds.gdelt_queries(SELECTED)
-        self.assertEqual(len(qs), 4)  # 2 per city, cap 4
+        self.assertEqual(len(qs), 2)  # v103 pacing: 1 per city, cap 2
         self.assertIn('"chendo"', qs[0]["query"])
         self.assertTrue(qs[0]["query"].endswith("Cuenca"))
 
@@ -49,7 +49,7 @@ class TestGdelt(unittest.TestCase):
             return "{}"
         staged, stats = ds.search_gdelt(SELECTED, set(), fetch_fn=fetch,
                                         sleep_fn=NO_SLEEP)
-        self.assertEqual(stats["searched"], 4)
+        self.assertEqual(stats["searched"], 2)  # v103 pacing
         self.assertEqual(stats["found"], 1)
         self.assertEqual(len(staged), 1)
         o = staged[0]

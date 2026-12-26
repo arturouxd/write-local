@@ -20,6 +20,8 @@ from transcript import inspect_transcript
 from discovery import plan as discovery_plan
 from discovery_search import search_discovery
 from seen_ledger import ledger_update, schedule_guard, yield_record
+from route_yield import allocate as route_allocate, update_scores, zero_yield_alarm
+from providers import gap_model, metrics as discovery_metrics, registry as provider_registry, source_expansion, unknown_phrases
 from fetch_routes import inspect_route, load_routes
 from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
     gate_observations, load_records, priority_queue, speaker_tracing,
@@ -239,14 +241,19 @@ def main():
     try:
         if os.getenv("WRITE_LOCAL_DISABLE_DISCOVERY") == "1":
             raise RuntimeError("discovery_disabled_by_env")
-        disc_obs, disc_stats = search_discovery(exprs, seen, cursor=cursor)
+        route_health = state.setdefault("route_health", {})
+        allocation = route_allocate(state, cycle=cursor)
+        disc_obs, disc_stats = search_discovery(
+            exprs, seen, cursor=cursor, route_health=route_health,
+            allocation=allocation, routes=load_routes())
     except Exception as e:
         disc_obs, disc_stats = [], [{"route": "discovery_search",
             "searched": 0, "found": 0, "matched": 0, "staged": 0,
             "rejected": {}, "errors": {"crash_" + type(e).__name__: 1},
             "item_ids": [], "queries": []}]
-    loop["discovery_cursor"] = cursor + 8
+    loop["discovery_cursor"] = cursor + 1
     for o in disc_obs: o["run_id"] = run_id
+    families_before = {o.get("family") for o in state["observations"]}
     accepted, rejected = gate_observations(disc_obs, state["observations"])
     state["observations"].extend(accepted); accepted_all += accepted
     for k, v in rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
@@ -259,13 +266,31 @@ def main():
                                f"_found_{st['found']}_matched_{st['matched']}"
                                f"_staged_{st['staged']}"
                                f"_errors_{sum(st['errors'].values())}")})
+    titles = [t for st in disc_stats for t in st.get("titles", [])]
+    loop["discovery_engine"] = {
+        "providers": provider_registry(state.get("route_health", {}),
+                                       state.get("route_scores", {})),
+        "gap_model": gap_model(records, state["observations"], exprs),
+        "unknown_leads": unknown_phrases(titles, [r["expression"] for r in records]),
+        "source_expansion": source_expansion(state["observations"], load_routes(),
+            inspected=state.setdefault("inspected_sources", [])),
+        "metrics": discovery_metrics(disc_stats, len(accepted),
+            families_before, accepted)}
+    state["inspected_sources"] = sorted(set(state.get("inspected_sources", [])) |
+        {str(o.get("url") or "").split("/")[2] for o in accepted if "://" in str(o.get("url") or "")})[-500:]
     loop["discovery"] = {"stats": [{k: v for k, v in st.items()
-                                    if k != "item_ids"}
+                                    if k not in ("item_ids", "titles")}
                                    for st in disc_stats],
                          "yield": discovery_yield,
                          "accepted": len(accepted),
                          "rejected_by_reason": dict(rejected)}
     loop["route_yield"] = route_yield
+    # v103 yield learning: score routes, allocate next cycle, alarm zero.
+    update_scores(state, disc_stats, at=now())
+    loop["route_scores"] = state.get("route_scores", {})
+    loop["route_allocation_next"] = route_allocate(state, cycle=cursor + 1)
+    loop["route_health"] = state.get("route_health", {})
+    loop["zero_yield"] = zero_yield_alarm(state)
     # Connected audit skills run on real canonical+staged data each cycle.
     comparisons = city_comparisons(records, state["observations"])
     tracing = speaker_tracing(state["observations"])
@@ -281,6 +306,11 @@ def main():
     counts["discovery_matched"] = sum(st["matched"] for st in disc_stats)
     counts["discovery_staged"] = sum(st["staged"] for st in disc_stats)
     counts["discovery_accepted"] = loop["discovery"]["accepted"]
+    dm = loop["discovery_engine"]["metrics"]
+    counts["discovery_new_sources"] = dm["new_independent_sources"]
+    counts["discovery_failures"] = dm["provider_failures"]
+    counts["discovery_recoveries"] = dm["automatic_recoveries"]
+    counts["discovery_cost_per_useful"] = dm["cost_per_useful_discovery"]
     counts["route_unique"] = sum(v["unique"] for v in route_yield.values())
     counts["route_new"] = sum(v["new"] for v in route_yield.values())
     counts["route_repeat"] = sum(v["repeat"] for v in route_yield.values())
@@ -288,7 +318,7 @@ def main():
     counts["schedule_gap_alarm"] = guard["gap_alarm"]
     yld = yield_record(state, now(), counts["new_observations"],
                        counts["candidates"], counts["discovery_staged"])
-    counts["yield_alarm"] = yld["alarm"]
+    counts["yield_alarm"] = yld["alarm"] or loop["zero_yield"]["alarm"]
     loop["yield"] = yld
     loop.update({"city_comparisons": comparisons, "speaker_tracing": tracing,
                  "cultural_assessment": cultural, "weekly_delta": delta,

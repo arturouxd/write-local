@@ -137,3 +137,28 @@ single hourly slots, 7h17 gap observed) + engine min-interval guard
 (duplicate scheduled run <25min skips) + health alarm on gap >2h.
 Proof bar after push: scheduled run alone searched>0 and stages >=1
 new candidate (staged 5 -> 6+), duplicates 0, next-run readback.
+
+## v103 free-routes yield fix (2026-12-25)
+User declined search-API signup: free routes only, no key/spend.
+Pacing: GDELT 2 queries/cycle 12s spacing, Common Crawl 3 queries 8s,
+1 failure stops CC, primary route rotates by cycle, throttle
+429/503/504 persists cooldown 2h doubling to 24h in automation-state,
+cooled route skipped while others run. Municipal CKAN everyday routes:
+Cuenca en Datos + Ciudad de Mendoza package_search exact expression
+(+plural/feminine variants), metadata only, Mendoza per-dataset open
+licence checked (cc-by/cc-by-4.0 etc), blind skipped. Podcast
+transcript-tag scanner runs only rights-cleared podcast_rss routes;
+none cleared yet = honest gap, zero requests to uncleared feeds.
+Yield learning (`route_yield.py`): score by staged/matched/found minus
+rejected/errors, EMA persisted, next-cycle allocation best +1 worst -1
+exploration floor 1, zero-yield alarm 3 cycles. Real bounded proof
+2026-12-25: CKAN searched 4 found 1; after variant+licence fix acequia
+Mendoza searched 1 found 1 matched 1 staged 1 (cc-by-4.0 dataset);
+GDELT searched 1 http_429; CC searched 1 http_404. Local proof only;
+scheduled staged 5->6+ after push is the milestone.
+
+## Development principle: Free first. Prove the system. Then invest. (2026-12-26)
+Phase 1: free channels, automate, adaptive, connect product. Phase 2: demonstrate discovery/learning/quality/recovery/limitations. Phase 3: paid only for a demonstrated limitation, expected improvement, measured return. Paid slots designed in, no rebuild. Money accelerates a working system; it never disguises a non-working one. Applies all 12 pipeline stages starting Discovery. Automatic spending disabled; free/paid budgets $0 until Arturo approves.
+
+## v104 discovery engine (2026-12-26)
+Common provider standard (`automation/providers.py`): every provider declares channel, auth (none/free-key/paid/partnership), rights/TOS, rate/cooldown, query types (known-expression + unknown-curiosity), health/yield/cost. Free active: GDELT, Common Crawl, municipal CKAN, cleared RSS/sitemap, podcast transcript tags, OpenAlex, Internet Archive metadata, Wiktionary, open corpora/institutional/permitted websites slots. Disabled slots with unblock reason: Tavily/Exa, YouTube Data API, Instagram/TikTok/Facebook, Reddit, licensed movies/TV, restricted corpora, open-source ASR (authorized media only). Adaptive: failure recorded, cooldown, switch provider same cycle, return later, yield allocation. Gap model + unknown-phrase mining + contrast cities. Metrics: searches, new independent sources, unseen material, passed digestion, cost/useful ($0 free), failures/recoveries. Self-expanding source graph stages promising sources (radio -> podcast/interviews/guests/local media), never canonical without gate/release; inspected remembered. Spending: free $0, paid $0, automatic spending disabled.

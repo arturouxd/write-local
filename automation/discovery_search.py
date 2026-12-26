@@ -33,13 +33,13 @@ from policy import blind_reserved, classify_context, contains_expression, \
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
 GDELT_URL = "https://api.gdeltproject.org/api/v2/doc/doc"
 CC_COLLINFO = "https://index.commoncrawl.org/collinfo.json"
-GDELT_MAX_QUERIES = 4
-GDELT_SPACING_S = 6.0
+GDELT_MAX_QUERIES = 2
+GDELT_SPACING_S = 12.0
 GDELT_MAXRECORDS = 25
-CC_MAX_QUERIES = 8
-CC_SPACING_S = 2.0
+CC_MAX_QUERIES = 3
+CC_SPACING_S = 8.0
 CC_LIMIT = 10
-CC_MAX_FAILURES = 2
+CC_MAX_FAILURES = 1
 
 # Known local-press domains per pilot city for CC URL-slug discovery.
 # Blind-reserved families are skipped before any query is sent.
@@ -131,7 +131,7 @@ def _finish(stats):
     return stats
 
 # ---------------------------------------------------------------- GDELT
-def gdelt_queries(selected):
+def gdelt_queries(selected, max_queries=GDELT_MAX_QUERIES):
     """2 chunked OR queries per pilot city (12 expressions -> 2x6)."""
     queries = []
     for city in ("Cuenca", "Mendoza"):
@@ -144,7 +144,7 @@ def gdelt_queries(selected):
             queries.append({"city": city, "country": chunk[0].get("country"),
                             "expressions": [i["expression"] for i in chunk],
                             "query": f"({exprs}) {city}"})
-    return queries[:GDELT_MAX_QUERIES]
+    return queries[:max_queries]
 
 def gdelt_url(query):
     params = {"query": query, "mode": "ArtList",
@@ -158,11 +158,11 @@ def _gdelt_date(seendate):
     except Exception:
         return None
 
-def search_gdelt(selected, seen, fetch_fn=None, sleep_fn=time.sleep):
+def search_gdelt(selected, seen, fetch_fn=None, sleep_fn=time.sleep, max_queries=GDELT_MAX_QUERIES):
     fetch_fn = fetch_fn or _fetch
     stats = _new_stats("gdelt_doc")
     staged = []
-    queries = gdelt_queries(selected)
+    queries = gdelt_queries(selected, max_queries=max_queries)
     for qi, q in enumerate(queries):
         if qi:
             sleep_fn(GDELT_SPACING_S)
@@ -213,7 +213,7 @@ def search_gdelt(selected, seen, fetch_fn=None, sleep_fn=time.sleep):
     return staged, _finish(stats)
 
 # ----------------------------------------------------------- Common Crawl
-def cc_pairs(selected, cursor=0):
+def cc_pairs(selected, cursor=0, max_queries=CC_MAX_QUERIES):
     """Rotating (domain, expression) pairs, blind families excluded
     before any query is sent (untouched means untouched)."""
     pairs = []
@@ -237,7 +237,7 @@ def cc_pairs(selected, cursor=0):
             continue
         picked.append(pair)
         used_domains[pair["domain"]] += 1
-        if len(picked) >= CC_MAX_QUERIES:
+        if len(picked) >= max_queries:
             break
     return picked
 
@@ -255,11 +255,11 @@ def _cc_date(timestamp):
         return None
 
 def search_common_crawl(selected, seen, cursor=0, fetch_fn=None,
-                        sleep_fn=time.sleep):
+                        sleep_fn=time.sleep, max_queries=CC_MAX_QUERIES):
     fetch_fn = fetch_fn or _fetch
     stats = _new_stats("common_crawl_index")
     staged = []
-    pairs = cc_pairs(selected, cursor=cursor)
+    pairs = cc_pairs(selected, cursor=cursor, max_queries=max_queries)
     if not pairs:
         stats["errors"]["no_pairs"] += 1
         return staged, _finish(stats)
@@ -327,18 +327,296 @@ def search_common_crawl(selected, seen, cursor=0, fetch_fn=None,
                 stats["staged"] += 1
     return staged, _finish(stats)
 
-def search_discovery(selected, seen, cursor=0, fetch_fn=None,
-                     sleep_fn=time.sleep):
-    """Both routes; one route failing never blocks the other."""
-    staged, all_stats = [], []
-    for fn, kwargs in ((search_gdelt, {}),
-                       (search_common_crawl, {"cursor": cursor})):
+
+# ------------------------------------------------- v103 pacing / cooldown
+THROTTLE_CODES = {429, 503, 504}
+COOLDOWN_BASE_HOURS = 2.0
+COOLDOWN_CAP_HOURS = 24.0
+
+def _parse_dt(v):
+    try:
+        d = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+def route_cooled(route_health, route, now=None):
+    now = now or datetime.now(timezone.utc)
+    until = _parse_dt((route_health or {}).get(route, {}).get("cooldown_until"))
+    return bool(until and until > now)
+
+def record_route_health(route_health, stats, now=None):
+    """Persist throttle backoff across runs: 2h doubling to 24h cap on
+    429/503/504, reset on a clean searched cycle. Yield kept for scoring."""
+    from datetime import timedelta
+    now = now or datetime.now(timezone.utc)
+    h = route_health.setdefault(stats["route"], {})
+    h["last_at"] = now.isoformat()
+    h["last_searched"] = stats.get("searched", 0)
+    h["last_found"] = stats.get("found", 0)
+    h["last_staged"] = stats.get("staged", 0)
+    throttled = any(k.startswith("http_") and int(k[5:]) in THROTTLE_CODES
+                    for k in (stats.get("errors") or {}))
+    if throttled:
+        h["throttle_streak"] = int(h.get("throttle_streak", 0)) + 1
+        hours = min(COOLDOWN_CAP_HOURS,
+                    COOLDOWN_BASE_HOURS * (2 ** (h["throttle_streak"] - 1)))
+        h["cooldown_until"] = (now + timedelta(hours=hours)).isoformat()
+        h["cooldown_hours"] = hours
+    elif stats.get("searched", 0) > 0:
+        h["throttle_streak"] = 0
+        h["cooldown_until"] = None
+        h["cooldown_hours"] = 0
+    return h
+
+# ------------------------------------------------------ municipal CKAN
+# Permitted everyday free routes: municipal open-data CKAN APIs.
+# Cuenca: GAD open-data guide says reuse without restrictions, cite GAD.
+# Mendoza: per-dataset licence checked in API result; only open licences
+# stage. Metadata only, exact expression in title/notes/tags.
+CKAN_PORTALS = {
+    "Cuenca": {"api": "https://cuencaendatos.cuenca.gob.ec/api/3/action/package_search",
+               "family": "GAD Municipal del canton Cuenca",
+               "domain": "cuencaendatos.cuenca.gob.ec", "country": "Ecuador",
+               "licence_ok": None},  # portal-level reuse guide
+    "Mendoza": {"api": "https://datos.ciudaddemendoza.gov.ar/api/3/action/package_search",
+                "family": "Municipalidad de la Ciudad de Mendoza",
+                "domain": "datos.ciudaddemendoza.gov.ar", "country": "Argentina",
+                "licence_ok": {"cc-by", "cc-by-4.0", "cc-by-sa", "cc-by-sa-4.0", "cc0", "odc-by"}},
+}
+CKAN_MAX_QUERIES = 4
+CKAN_SPACING_S = 3.0
+
+def _ckan_rights(city):
+    ref = ("https://transparencia.cuenca.gob.ec/" if city == "Cuenca"
+           else "https://datos.ciudaddemendoza.gov.ar/")
+    return _rights_decision(ref, f"Municipal open-data CKAN metadata, {city}; "
+                            "aggregate metadata only, cite municipality, "
+                            "per-dataset licence checked where applicable.")
+
+def search_ckan(selected, seen, max_queries=CKAN_MAX_QUERIES,
+                fetch_fn=None, sleep_fn=time.sleep):
+    fetch_fn = fetch_fn or _fetch
+    stats = _new_stats("municipal_ckan")
+    staged = []
+    rows = [i for i in selected or [] if i.get("city") in CKAN_PORTALS]
+    # alternate cities, exact expression only
+    rows.sort(key=lambda i: (i["city"], i["expression"]))
+    picked, per_city = [], Counter()
+    for r in rows:
+        if per_city[r["city"]] >= max(1, max_queries // 2):
+            continue
+        picked.append(r); per_city[r["city"]] += 1
+        if len(picked) >= max_queries:
+            break
+    for qi, row in enumerate(picked):
+        if qi:
+            sleep_fn(CKAN_SPACING_S)
+        portal = CKAN_PORTALS[row["city"]]
+        if blind_reserved(family_key("", "https://" + portal["domain"] + "/")):
+            stats["rejected"]["blind_reserved"] += 1
+            continue
+        stats["searched"] += 1
+        stats["queries"].append(f"{row['city']}:{row['expression']}")
+        url = portal["api"] + "?" + urllib.parse.urlencode(
+            {"q": f'"{row["expression"]}"', "rows": 5})
         try:
-            rows, stats = fn(selected, seen, fetch_fn=fetch_fn,
-                             sleep_fn=sleep_fn, **kwargs)
-        except Exception as e:  # recorded, not fatal
-            rows, stats = [], _finish(_new_stats(fn.__name__))
+            data = json.loads(fetch_fn(url) or "{}")
+            results = ((data.get("result") or {}).get("results") or [])
+        except urllib.error.HTTPError as e:
+            stats["errors"][f"http_{e.code}"] += 1
+            continue
+        except Exception as e:
+            stats["errors"][type(e).__name__] += 1
+            continue
+        stats["found"] += len(results)
+        for pkg in results:
+            title = str(pkg.get("title") or "")
+            notes = str(pkg.get("notes") or "")
+            tags = " ".join(str(t.get("display_name") or t.get("name") or "")
+                            for t in pkg.get("tags") or [])
+            variants = [row["expression"], row["expression"] + "s"]
+            if row["expression"].endswith("o"):
+                variants.append(row["expression"][:-1] + "a")
+            if not any(contains_expression(t, v) for t in (title, tags, notes)
+                       for v in variants):
+                stats["rejected"]["no_exact_match"] += 1
+                continue
+            lic = str(pkg.get("license_id") or "").lower()
+            if portal["licence_ok"] is not None and lic not in portal["licence_ok"]:
+                stats["rejected"]["licence_not_open:" + (lic or "unknown")] += 1
+                continue
+            stats["matched"] += 1
+            pkg_url = f"https://{portal['domain']}/dataset/{pkg.get('name')}"
+            date = str(pkg.get("metadata_modified") or "")[:10] or None
+            cand = _candidate("municipal_ckan", row["expression"], row["city"],
+                              row.get("country") or portal["country"], pkg_url,
+                              portal["domain"], date,
+                              "ckan_package_search:title_notes_tags",
+                              "mention_or_list", _ckan_rights(row["city"]),
+                              {"licence_id": lic or "portal_reuse_guide"})
+            stats["item_ids"].append(cand["id"])
+            if _vet_candidate(cand, seen, stats):
+                staged.append(cand); stats["staged"] += 1
+    return staged, _finish(stats)
+
+# ------------------------------------------- podcast transcript-tag route
+def scan_transcript_tags(routes, selected, seen, fetch_fn=None):
+    """Public RSS podcast:transcript tags, only for rights-cleared routes
+    in routes.json (kind=podcast_rss). No cleared route = honest gap count,
+    zero requests to uncleared feeds. Transcript URL metadata staged only;
+    transcript text itself is inspected by transcript pipeline, not copied."""
+    fetch_fn = fetch_fn or _fetch
+    stats = _new_stats("podcast_transcript_tags")
+    staged = []
+    cleared = [r for r in routes or [] if r.get("kind") == "podcast_rss"
+               and (r.get("rights_decision") or {}).get("status") == "cleared_for_inspection"]
+    if not cleared:
+        stats["errors"]["no_cleared_podcast_rss_route"] = 1
+        return staged, _finish(stats)
+    exprs = {(i["expression"], i["city"]) for i in selected or []}
+    for route in cleared[:2]:
+        stats["searched"] += 1
+        try:
+            body = fetch_fn(route["url"])
+        except Exception as e:
+            stats["errors"][type(e).__name__] += 1
+            continue
+        tags = re.findall(r'<podcast:transcript[^>]+url="([^"]+)"', body or "")
+        stats["found"] += len(tags)
+        for expr, city in sorted(exprs):
+            if city != route.get("city"):
+                continue
+            if not contains_expression(body, expr):
+                continue
+            for turl in tags[:1]:
+                if not turl.startswith("https://"):
+                    stats["rejected"]["url_not_https"] += 1
+                    continue
+                stats["matched"] += 1
+                cand = _candidate("podcast_transcript_tags", expr, city,
+                                  route.get("country"), turl,
+                                  route.get("creator_family"), None,
+                                  "podcast_transcript_tag", "mention_or_list",
+                                  route["rights_decision"],
+                                  {"caption_url": turl})
+                stats["item_ids"].append(cand["id"])
+                if _vet_candidate(cand, seen, stats):
+                    staged.append(cand); stats["staged"] += 1
+    return staged, _finish(stats)
+
+# ------------------------------------------- v104 free providers
+def _provider_rights(ref, basis):
+    return _rights_decision(ref, basis)
+OPENALEX_RIGHTS=_provider_rights("https://openalex.org/","OpenAlex CC0 metadata; works remain owners'; metadata only.")
+IA_RIGHTS=_provider_rights("https://archive.org/advancedsearch.php","Internet Archive advancedsearch metadata only; no item download; items remain owners'.")
+WIKT_RIGHTS=_provider_rights("https://es.wiktionary.org/","Wikimedia API CC BY-SA; title/metadata only, supporting mention only.")
+def _pick(selected, max_queries):
+    rows=[i for i in selected or [] if i.get("city") in ("Cuenca","Mendoza")]
+    rows.sort(key=lambda i:(i["city"],i["expression"]))
+    picked=[]; per=Counter()
+    for r in rows:
+        if per[r["city"]]>=max(1,(max_queries+1)//2): continue
+        picked.append(r); per[r["city"]]+=1
+        if len(picked)>=max_queries: break
+    return picked
+def _generic(route, selected, seen, max_queries, fetch_fn, sleep_fn, spacing, build):
+    fetch_fn=fetch_fn or _fetch; stats=_new_stats(route); staged=[]; stats["titles"]=[]
+    for qi,row in enumerate(_pick(selected,max_queries)):
+        if qi: sleep_fn(spacing)
+        url,query=build(row); stats["searched"]+=1; stats["queries"].append(query)
+        try: data=json.loads(fetch_fn(url) or "{}")
+        except urllib.error.HTTPError as e:
+            stats["errors"][f"http_{e.code}"]+=1
+            if e.code in THROTTLE_CODES: break
+            continue
+        except Exception as e:
+            stats["errors"][type(e).__name__]+=1; continue
+        items=[]
+        if route=="openalex_works":
+            for w in data.get("results") or []:
+                loc=((w.get("primary_location") or {}).get("landing_page_url") or w.get("doi") or w.get("id") or "")
+                items.append((str(w.get("title") or w.get("display_name") or ""),str(loc),str(w.get("publication_year") or "")[:4] or None,"openalex.org"))
+        elif route=="internet_archive_search":
+            for d in ((data.get("response") or {}).get("docs") or []):
+                ident=str(d.get("identifier") or "")
+                items.append((str(d.get("title") or ""),f"https://archive.org/details/{ident}" if ident else "",str(d.get("date") or "")[:10] or None,"archive.org"))
+        else:
+            for d in ((data.get("query") or {}).get("search") or []):
+                title=str(d.get("title") or "")
+                items.append((title,"https://es.wiktionary.org/wiki/"+urllib.parse.quote(title.replace(" ","_")),None,"es.wiktionary.org"))
+        stats["found"]+=len(items)
+        for title,url,date,domain in items:
+            stats["titles"].append(title)
+            if not url.startswith("https://"):
+                stats["rejected"]["url_not_https"]+=1; continue
+            if not contains_expression(title,row["expression"]):
+                stats["rejected"]["no_title_match"]+=1; continue
+            # City proof: title/query scope is lead only unless city in title
+            # for IA/OpenAlex; Wiktionary is supporting dictionary mention.
+            if route!="wiktionary_api" and not contains_expression(title,row["city"]):
+                stats["rejected"]["city_not_in_title_lead_only"]+=1; continue
+            stats["matched"]+=1
+            rights={"openalex_works":OPENALEX_RIGHTS,"internet_archive_search":IA_RIGHTS,"wiktionary_api":WIKT_RIGHTS}[route]
+            cand=_candidate(route,row["expression"],row["city"],row.get("country"),url,domain,date,f"{route}:title_metadata","mention_or_list",rights,{"supporting_only":route=="wiktionary_api"})
+            stats["item_ids"].append(cand["id"])
+            if _vet_candidate(cand,seen,stats): staged.append(cand); stats["staged"]+=1
+    return staged,_finish(stats)
+def search_openalex(selected,seen,max_queries=2,fetch_fn=None,sleep_fn=time.sleep):
+    return _generic("openalex_works",selected,seen,max_queries,fetch_fn,sleep_fn,3.0,
+      lambda r:("https://api.openalex.org/works?"+urllib.parse.urlencode({"search":f"{r['expression']} {r['city']}","per-page":5,"select":"id,title,publication_year,doi,primary_location"}),f"{r['city']}:{r['expression']}"))
+def search_internet_archive(selected,seen,max_queries=2,fetch_fn=None,sleep_fn=time.sleep):
+    return _generic("internet_archive_search",selected,seen,max_queries,fetch_fn,sleep_fn,3.0,
+      lambda r:("https://archive.org/advancedsearch.php?"+urllib.parse.urlencode({"q":f'title:("{r["expression"]}") AND "{r["city"]}"',"fl[]":["identifier","title","date"],"rows":5,"output":"json"},doseq=True),f"{r['city']}:{r['expression']}"))
+def search_wiktionary(selected,seen,max_queries=2,fetch_fn=None,sleep_fn=time.sleep):
+    return _generic("wiktionary_api",selected,seen,max_queries,fetch_fn,sleep_fn,2.0,
+      lambda r:("https://es.wiktionary.org/w/api.php?"+urllib.parse.urlencode({"action":"query","list":"search","srsearch":f'intitle:"{r["expression"]}"',"format":"json","srlimit":5}),f"{r['city']}:{r['expression']}"))
+
+
+def search_discovery(selected, seen, cursor=0, fetch_fn=None,
+                     sleep_fn=time.sleep, route_health=None, allocation=None,
+                     routes=None, now=None):
+    """Free routes only, paced: cooled routes skipped, allocation from
+    yield learning caps queries per route, one failure never blocks rest."""
+    route_health = route_health if route_health is not None else {}
+    allocation = allocation or {}
+    staged, all_stats = [], []
+    plan = [
+        ("gdelt_doc", lambda: search_gdelt(selected, seen, fetch_fn=fetch_fn, sleep_fn=sleep_fn, max_queries=int(allocation.get("gdelt_doc", GDELT_MAX_QUERIES)))),
+        ("common_crawl_index", lambda: search_common_crawl(selected, seen, cursor=cursor, fetch_fn=fetch_fn, sleep_fn=sleep_fn, max_queries=int(allocation.get("common_crawl_index", CC_MAX_QUERIES)))),
+        ("municipal_ckan", lambda: search_ckan(selected, seen, max_queries=int(allocation.get("municipal_ckan", CKAN_MAX_QUERIES)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
+        ("podcast_transcript_tags", lambda: scan_transcript_tags(routes or [], selected, seen, fetch_fn=fetch_fn)),
+        ("openalex_works", lambda: search_openalex(selected, seen, max_queries=int(allocation.get("openalex_works", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
+        ("internet_archive_search", lambda: search_internet_archive(selected, seen, max_queries=int(allocation.get("internet_archive_search", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
+        ("wiktionary_api", lambda: search_wiktionary(selected, seen, max_queries=int(allocation.get("wiktionary_api", 2)), fetch_fn=fetch_fn, sleep_fn=sleep_fn)),
+    ]
+    # Adaptive order: best yield first; a failure/cooldown switches to the
+    # next provider in the same cycle instead of stalling discovery.
+    order = allocation.get("_order") or []
+    if order:
+        rank = {r: i for i, r in enumerate(order)}
+        plan.sort(key=lambda x: rank.get(x[0], 99))
+    # rotate primary search route by cursor: GDELT one cycle, CC next,
+    # so neither free API is hammered every run.
+    if cursor % 2:
+        plan[0], plan[1] = plan[1], plan[0]
+    for route, fn in plan:
+        if route_cooled(route_health, route, now=now):
+            stats = _finish(_new_stats(route))
+            stats["errors"]["cooldown_skip"] = 1
+            all_stats.append(stats)
+            continue
+        if int(allocation.get(route, 1)) <= 0 and route in ("gdelt_doc", "common_crawl_index"):
+            stats = _finish(_new_stats(route))
+            stats["errors"]["allocation_zero_exploration_next"] = 1
+            all_stats.append(stats)
+            continue
+        try:
+            rows, stats = fn()
+        except Exception as e:
+            rows, stats = [], _finish(_new_stats(route))
             stats["errors"]["route_crash_" + type(e).__name__] = 1
+        record_route_health(route_health, stats, now=now)
         staged += rows
         all_stats.append(stats)
     return staged, all_stats
