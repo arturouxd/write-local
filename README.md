@@ -214,6 +214,18 @@ map are in [DOORS.md](DOORS.md). Install pack:
 
 Hosted door live: https://write-local.onrender.com (POST /check, POST /mcp, GET /health). Free tier sleeps when idle.
 
+## Discovery accounts & free-quota guards (v108)
+
+Accounts/access ledger (no secret values): [ACCOUNTS.md](ACCOUNTS.md).
+Free first, automatic spending disabled, cost $0: YouTube cap 8,000
+units/day; Tavily basic search self-cap 900 credits/month (free tier
+1,000, no card, no Pay as you go); Exa lite search self-cap $9/month
+equivalent = 2,250 searches/month (free $10/month, no card, no
+auto-recharge). Guards persist in automation-state route_health; cap
+reached = zero further requests that period. Reddit new public API
+requests closed 2026-10-31: approval/blocked, no workaround. Meta/
+TikTok/ASR approval next; paid/license waits for budget.
+
 ## License & credit
 
 Write Local by **Arturo Gárate** — https://github.com/arturouxd/write-local

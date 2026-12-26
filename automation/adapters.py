@@ -20,10 +20,10 @@ ADAPTERS = [
   "activation":"Google Cloud project + YouTube Data API v3 key in GitHub Secrets; free quota",
   "rights":"YouTube API terms; metadata only; captions only own videos"},
  {"id":"tavily_search","channel":"web_search","env":["TAVILY_API_KEY"],
-  "activation":"Tavily free signup approved by Arturo; 900 credits/mo cap in engine",
+  "activation":"Tavily free Researcher key in GitHub Secrets; 900 credits/mo self-cap in engine; no card, no Pay as you go",
   "rights":"storage allowed per help docs; metadata only"},
  {"id":"exa_search","channel":"web_search","env":["EXA_API_KEY"],
-  "activation":"Exa free key approved by Arturo",
+  "activation":"Exa free key in GitHub Secrets; lite search, $9/mo equivalent self-cap in engine; no card, no auto-recharge",
   "rights":"discover URLs only; inspect source directly"},
  {"id":"instagram_graph","channel":"social","env":["META_ACCESS_TOKEN","INSTAGRAM_USER_ID"],
   "activation":"Meta app + Instagram professional account permission; no TOS scraping",
@@ -35,7 +35,7 @@ ADAPTERS = [
   "activation":"TikTok developer app approval + token; no TOS scraping",
   "rights":"TikTok terms; aggregate metadata only"},
  {"id":"reddit_api","channel":"community","env":["REDDIT_CLIENT_ID","REDDIT_CLIENT_SECRET","REDDIT_USER_AGENT"],
-  "activation":"Reddit API app approval; OAuth client credentials",
+  "activation":"Reddit new public API requests closed 2026-10-31; approval/blocked, no workaround; adapter waits if access ever granted",
   "rights":"Reddit terms; aggregate metadata only, no personal data"},
  {"id":"movies_tv_licensed","channel":"movies_tv","env":["MOVIES_TV_LICENSED_API_KEY"],
   "activation":"licensed dialogue/subtitle provider + paid budget approval",
@@ -55,6 +55,18 @@ PAID_IDS = {"movies_tv_licensed"}
 YOUTUBE_SEARCH_UNITS = 100
 YOUTUBE_DAILY_UNIT_CAP = 8000
 YOUTUBE_MAX_SEARCHES_PER_CYCLE = 2
+# Tavily free Researcher = 1,000 credits/month, basic search = 1
+# credit. Self-cap 900 credits/month (buffer under free tier), basic
+# depth only, cost $0, no card, Pay as you go never enabled by engine.
+TAVILY_CREDITS_PER_SEARCH = 1
+TAVILY_MONTHLY_CREDIT_CAP = 900
+# Exa free = $10 credits/month. Lite search $4/1k = $0.004/search.
+# Self-cap $9/month equivalent = 2,250 lite searches/month, lite type
+# only, cost $0, no card, auto-recharge never enabled by engine.
+EXA_USD_PER_LITE_SEARCH = 0.004
+EXA_MONTHLY_USD_CAP = 9
+EXA_MONTHLY_SEARCH_CAP = int(EXA_MONTHLY_USD_CAP / EXA_USD_PER_LITE_SEARCH)  # 2250
+MAX_SEARCHES_PER_CYCLE = 2
 
 def _stats(route):
     return {"route": route, "searched": 0, "found": 0, "matched": 0,
@@ -99,7 +111,7 @@ def _request(adapter_id, row, env):
     if adapter_id == "exa_search":
         return ("https://api.exa.ai/search",
                 {"x-api-key": env["EXA_API_KEY"], "Content-Type": "application/json"},
-                json.dumps({"query": q, "numResults": 5, "type": "keyword"}).encode())
+                json.dumps({"query": q, "numResults": 5, "type": "lite"}).encode())
     if adapter_id == "instagram_graph":
         return (f"https://graph.facebook.com/v21.0/{env['INSTAGRAM_USER_ID']}/media?"
                 + urllib.parse.urlencode({"fields": "id,caption,permalink,timestamp",
@@ -171,21 +183,42 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
         return [], stats
     fetch_fn = fetch_fn or _fetch
     staged = []
-    rows = [r for r in selected or [] if r.get("city") in ("Cuenca", "Mendoza")][:2]
-    if adapter_id == "youtube_data_api":
-        rows = rows[:YOUTUBE_MAX_SEARCHES_PER_CYCLE]
+    rows = [r for r in selected or [] if r.get("city") in ("Cuenca", "Mendoza")][:MAX_SEARCHES_PER_CYCLE]
+    # Free-quota guards, persisted in route_health (quota_state):
+    # YouTube daily units, Tavily monthly credits, Exa monthly lite
+    # searches ($9 equivalent). Cap reached = zero further requests,
+    # honest guard error, cost stays $0. Period rollover resets.
+    guards = {
+        "youtube_data_api": ("youtube_quota_date", "youtube_quota_units",
+                             YOUTUBE_SEARCH_UNITS, YOUTUBE_DAILY_UNIT_CAP,
+                             "youtube_daily_quota_guard", "quota_units",
+                             "quota_daily_cap_units", "day"),
+        "tavily_search": ("tavily_quota_month", "tavily_quota_credits",
+                          TAVILY_CREDITS_PER_SEARCH, TAVILY_MONTHLY_CREDIT_CAP,
+                          "tavily_monthly_quota_guard", "quota_credits",
+                          "quota_monthly_cap_credits", "month"),
+        "exa_search": ("exa_quota_month", "exa_quota_searches",
+                       1, EXA_MONTHLY_SEARCH_CAP,
+                       "exa_monthly_quota_guard", "quota_searches",
+                       "quota_monthly_cap_searches", "month"),
+    }
+    if adapter_id in guards:
+        period_key, used_key, per, cap, err, stat_used, stat_cap, period = guards[adapter_id]
         today = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        period_value = today if period == "day" else today[:7]
         qs = quota_state if quota_state is not None else {}
-        if qs.get("youtube_quota_date") != today:
-            qs["youtube_quota_date"] = today; qs["youtube_quota_units"] = 0
-        allowed = max(0, (YOUTUBE_DAILY_UNIT_CAP - int(qs.get("youtube_quota_units") or 0))
-                      // YOUTUBE_SEARCH_UNITS)
+        if qs.get(period_key) != period_value:
+            qs[period_key] = period_value; qs[used_key] = 0
+        allowed = max(0, (cap - int(qs.get(used_key) or 0)) // per)
         if allowed < len(rows):
-            stats["errors"]["youtube_daily_quota_guard"] = 1
+            stats["errors"][err] = 1
             rows = rows[:allowed]
-        stats["quota_units"] = len(rows) * YOUTUBE_SEARCH_UNITS
-        stats["quota_daily_cap_units"] = YOUTUBE_DAILY_UNIT_CAP
-        qs["youtube_quota_units"] = int(qs.get("youtube_quota_units") or 0) + stats["quota_units"]
+        stats[stat_used] = len(rows) * per
+        stats[stat_cap] = cap
+        if adapter_id == "exa_search":
+            stats["quota_monthly_cap_usd_equivalent"] = EXA_MONTHLY_USD_CAP
+            stats["quota_usd_equivalent"] = round(len(rows) * EXA_USD_PER_LITE_SEARCH, 4)
+        qs[used_key] = int(qs.get(used_key) or 0) + stats[stat_used]
         if quota_state is not None:
             quota_state.update(qs)
     for row in rows:

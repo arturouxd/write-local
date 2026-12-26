@@ -1,0 +1,37 @@
+# Write Local accounts and access ledger
+
+No secret values in this file. Keys/tokens live only in GitHub Secrets or provider dashboards.
+
+## Active free accounts / keys
+
+| Service | Account / owner | Plan / cost | Secret name | Status | Date |
+|---|---|---|---|---|---|
+| Google Cloud / YouTube Data API v3 | elnomad.com Google ecosystem, project `write-local-discovery` | Free quota, no billing trial | `YOUTUBE_API_KEY` | Key restricted to YouTube Data API v3, added to GitHub Secrets, live run searched 2 found 10 staged 8 | 2026-12-26 |
+| Tavily | Google sign-in, elnomad.com ecosystem | Free Researcher, 1,000 credits/month, no card; engine self-cap 900 credits/month basic search; do not enable Pay as you go | `TAVILY_API_KEY` | Key added to GitHub Secrets, verification pending next scheduled run | 2026-12-26 |
+| Exa | Dashboard account | Free $10 credits/month, $10 onboarding credits added; engine lite search self-cap $9/month equivalent = 2,250 searches/month; do not add card/auto-recharge | `EXA_API_KEY` | Key created and added to GitHub Secrets, verification pending next scheduled run | 2026-12-26 |
+| GitHub | `arturouxd/write-local` | Free | Actions secrets | Automation runs here | existing |
+| Render | `write-local.onrender.com` | Free | `GROQ_API_KEY`, `GITHUB_ISSUES_TOKEN` in Render env | Hosted server | existing |
+| Groq | Write Local | Free tier | Render env only | Localize AI | existing |
+
+## Free next, not opened yet
+
+- Reddit API: new public API requests closed 2026-10-31 per current research; approval/blocked, do not create workaround. Adapter secrets remain `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USER_AGENT` if access ever granted.
+
+## Free, approval may be needed
+
+- Instagram/Facebook: Meta app/token, secrets `META_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`, `FACEBOOK_PAGE_ID`.
+- TikTok: developer app/scopes, secret `TIKTOK_ACCESS_TOKEN`.
+- ASR: free model, authorized audio/video only, `ASR_MODEL_PATH`, `ASR_AUTHORIZED_MEDIA_DIR`.
+
+## Paid/license, wait budget
+
+- Movies/TV dialogue/subtitles: `MOVIES_TV_LICENSED_API_KEY`.
+- Restricted corpora licenses: `CORPUS_API_KEY`.
+- Paid search/social data beyond free quotas.
+
+## Rules
+
+- Free first. Prove system. Then invest.
+- Paid APIs $0, paid subscriptions $0, automatic spending disabled.
+- Never paste keys in chat or screenshots.
+- El Nomad Google ecosystem/Drive is fine for projects/work; do not confuse building Write Local with building El Nomad web.
