@@ -20,7 +20,7 @@ No secret values in this file. Keys/tokens live only in GitHub Secrets or provid
 ## Free, approval may be needed
 
 - Instagram/Facebook: Meta app/token, secrets `META_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`, `FACEBOOK_PAGE_ID`.
-- TikTok: developer app/scopes, secret `TIKTOK_ACCESS_TOKEN`.
+- TikTok: developer organization **Write Local** and app **Write Local** (Other type, Education category) created 2026-12-27. Client key and client secret exist in the TikTok developer portal; values are never recorded here, in chat, or in screenshots. Review pending: Terms URL `https://arturouxd.github.io/write-local/terms.html`, Privacy URL `https://arturouxd.github.io/write-local/privacy.html` (v110, live only after Arturo pushes), Web platform. Scopes planned only if approved: `user.info.basic`, `video.list`, authorized accounts only. Secret name when a token exists: `TIKTOK_ACCESS_TOKEN`. Research API is academic/nonprofit only; commercial users not eligible, no workaround.
 - ASR: free model, authorized audio/video only, `ASR_MODEL_PATH`, `ASR_AUTHORIZED_MEDIA_DIR`.
 
 ## Paid/license, wait budget
