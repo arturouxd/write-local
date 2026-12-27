@@ -10,6 +10,8 @@ Mirrors the MCP tools over HTTP (see openapi.yaml and CONTRACT.md):
   GET  /lookup?term=veci&country=EC        -> sourced entries
   GET  /forms?country=MX&region=&limit=50  -> local forms
   GET  /health                             -> {"ok": true, ...}
+  GET  /tiktok/login                       -> TikTok Login Kit redirect
+  GET  /tiktok/callback                    -> authorized metadata counts
   GET  /                                   -> door map (JSON)
 
 CORS open (read/check only, no state, no accounts). Run locally:
@@ -20,10 +22,10 @@ start command `python3 server.py`. Check/localize text is discarded.
 Reviewer answers are the one exception: pressing SEND stores them as a
 GitHub issue, by design, as evidence for the database.
 """
-import hashlib, json, os, threading, time, urllib.request, urllib.error
+import hashlib, html, json, os, secrets, threading, time, urllib.request, urllib.error
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, urlencode
 
 from checker import check
 from place_identity import canonical_place
@@ -36,10 +38,118 @@ DOORS = {"tool": "write-local",
          "endpoints": ["POST /check", "POST /localize", "POST /reviewer",
                        "POST /mcp (remote MCP)",
                        "GET /lookup?term=&country=",
-                       "GET /forms?country=&region=&limit=", "GET /health"],
+                       "GET /forms?country=&region=&limit=", "GET /health",
+                       "GET /tiktok/login", "GET /tiktok/callback"],
          "static_api": "https://arturouxd.github.io/write-local/api/index.json",
          "web": "https://arturouxd.github.io/write-local/",
          "repo": "https://github.com/arturouxd/write-local"}
+
+
+# --- TikTok Login Kit (v111) -------------------------------------------
+# Authorized-account only. Client key/secret live only in Render env
+# (TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET); values are never rendered,
+# logged, or stored. No posting scope is requested or used.
+TIKTOK_REDIRECT_URI = "https://write-local.onrender.com/tiktok/callback"
+TIKTOK_SCOPES = "user.info.basic,video.list"
+TIKTOK_AUTHORIZE_URL = "https://www.tiktok.com/v2/auth/authorize/"
+TIKTOK_TOKEN_URL = "https://open.tiktokapis.com/v2/oauth/token/"
+TIKTOK_USER_URL = ("https://open.tiktokapis.com/v2/user/info/"
+                   "?fields=open_id,union_id,avatar_url,display_name")
+TIKTOK_VIDEO_URL = ("https://open.tiktokapis.com/v2/video/list/"
+                    "?fields=id,title,video_description,duration,create_time,share_url")
+TIKTOK_STATE_COOKIE = "write_local_tiktok_state"
+
+
+def _tiktok_page(title, message):
+    return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            f"<title>{html.escape(title)} — Write Local</title>"
+            "<style>body{margin:0;background:#f7f5ef;color:#172b25;"
+            "font:16px/1.55 system-ui,-apple-system,sans-serif}"
+            "main{max-width:680px;margin:12vh auto;padding:28px}"
+            "h1{letter-spacing:-.03em}.card{background:#fff;border:1px solid #dcddd5;"
+            "border-radius:16px;padding:28px}a{color:#176b58}</style></head>"
+            f"<body><main><div class=\"card\"><h1>{html.escape(title)}</h1>"
+            f"<p>{message}</p>"
+            "<p><a href=\"https://arturouxd.github.io/write-local/\">Back to Write Local</a></p>"
+            "</div></main></body></html>")
+
+
+def tiktok_login_url(state):
+    client_key = os.environ.get("TIKTOK_CLIENT_KEY")
+    if not client_key:
+        return None
+    query = urlencode({"client_key": client_key,
+                       "response_type": "code",
+                       "scope": TIKTOK_SCOPES,
+                       "redirect_uri": TIKTOK_REDIRECT_URI,
+                       "state": state})
+    return f"{TIKTOK_AUTHORIZE_URL}?{query}"
+
+
+def _tiktok_json(request):
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read() or b"{}")
+
+
+def tiktok_callback(query, cookie_state):
+    """Return (status, html). Token/code/secret never enter the page."""
+    if query.get("error"):
+        return 400, _tiktok_page(
+            "TikTok connection not completed",
+            "TikTok did not complete authorization. Nothing was connected.")
+    state = query.get("state") or ""
+    if not state or not cookie_state or not secrets.compare_digest(state, cookie_state):
+        return 400, _tiktok_page(
+            "TikTok connection not completed",
+            "The security check did not match. Please start again from Write Local.")
+    code = query.get("code") or ""
+    if not code:
+        return 400, _tiktok_page(
+            "TikTok connection not completed",
+            "TikTok did not return an authorization code. Nothing was connected.")
+    client_key = os.environ.get("TIKTOK_CLIENT_KEY")
+    client_secret = os.environ.get("TIKTOK_CLIENT_SECRET")
+    if not client_key or not client_secret:
+        return 503, _tiktok_page(
+            "TikTok is not configured yet",
+            "Write Local still needs its TikTok server settings. Nothing was connected.")
+    try:
+        token_data = _tiktok_json(urllib.request.Request(
+            TIKTOK_TOKEN_URL,
+            data=urlencode({"client_key": client_key,
+                            "client_secret": client_secret,
+                            "code": code,
+                            "grant_type": "authorization_code",
+                            "redirect_uri": TIKTOK_REDIRECT_URI}).encode(),
+            headers={"Content-Type": "application/x-www-form-urlencoded",
+                     "User-Agent": "WriteLocal/1.0"}))
+        access_token = token_data.get("access_token")
+        if not access_token:
+            raise ValueError("missing access token")
+        auth = {"Authorization": f"Bearer {access_token}",
+                "User-Agent": "WriteLocal/1.0"}
+        user_data = _tiktok_json(urllib.request.Request(TIKTOK_USER_URL, headers=auth))
+        video_data = _tiktok_json(urllib.request.Request(
+            TIKTOK_VIDEO_URL,
+            data=json.dumps({"max_count": 20}).encode(),
+            headers={**auth, "Content-Type": "application/json"}))
+    except Exception:
+        return 502, _tiktok_page(
+            "TikTok connection failed",
+            "TikTok could not complete the connection. Nothing was posted or stored.")
+    user = ((user_data.get("data") or {}).get("user") or {})
+    videos = ((video_data.get("data") or {}).get("videos") or [])
+    if not isinstance(videos, list):
+        videos = []
+    name = html.escape(str(user.get("display_name") or "your TikTok account"))
+    return 200, _tiktok_page(
+        "TikTok connected",
+        f"Connected account: <strong>{name}</strong>.<br>"
+        f"Video metadata returned: <strong>{len(videos)}</strong> recent video(s).<br>"
+        "Write Local read authorized profile and video metadata only. "
+        "Nothing was posted, and no token is shown or stored on this page.")
+
 
 
 def _anchor_choices(result):
@@ -637,6 +747,26 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _send_html(self, code, page, clear_tiktok_state=False):
+        body = page.encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        if clear_tiktok_state:
+            self.send_header("Set-Cookie",
+                             f"{TIKTOK_STATE_COOKIE}=; Path=/tiktok; Max-Age=0; "
+                             "HttpOnly; Secure; SameSite=Lax")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _cookie(self, name):
+        for part in (self.headers.get("Cookie") or "").split(";"):
+            key, sep, value = part.strip().partition("=")
+            if sep and key == name:
+                return value
+        return None
+
     def do_OPTIONS(self):
         self._send(204, {})
 
@@ -644,7 +774,26 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
-            if u.path in ("/", "/health"):
+            if u.path == "/tiktok/login":
+                state = secrets.token_urlsafe(32)
+                url = tiktok_login_url(state)
+                if not url:
+                    self._send_html(503, _tiktok_page(
+                        "TikTok is not configured yet",
+                        "Write Local still needs its TikTok server settings."))
+                else:
+                    self.send_response(302)
+                    self.send_header("Location", url)
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("Set-Cookie",
+                                     f"{TIKTOK_STATE_COOKIE}={state}; Path=/tiktok; "
+                                     "Max-Age=600; HttpOnly; Secure; SameSite=Lax")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+            elif u.path == "/tiktok/callback":
+                code, page = tiktok_callback(q, self._cookie(TIKTOK_STATE_COOKIE))
+                self._send_html(code, page, clear_tiktok_state=True)
+            elif u.path in ("/", "/health"):
                 self._send(200, {"ok": True, **DOORS} if u.path == "/health" else DOORS)
             elif u.path == "/lookup":
                 self._send(200, tool_lookup_local_form(

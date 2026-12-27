@@ -27,3 +27,5 @@ Phase 1: free channels, automate, adaptive, connect product. Phase 2: demonstrat
 2026-12-27 Adapter isolation: one credential adapter crash must never stop later adapters; per-adapter honest crash stats, Exa/Tavily/YouTube searched/found/staged/errors always recorded. v109 fixes v108 KeyError (plain-dict rejection increment). No push without Arturo.
 
 2026-12-27 TikTok access is authorized-account only: organization/app Write Local created; if approved, scopes user.info.basic + video.list only, no posting, no sale, no Research API workaround (academic/nonprofit only). Terms/privacy pages v110 state beta/no guarantee, reviewer private-by-default, Groq Localize processing, deletion via GitHub issues. Client key/secret values never recorded. No push without Arturo.
+
+2026-12-27 v111 TikTok Login Kit flow: server login/callback only, state cookie, scopes user.info.basic + video.list, authorized profile/video metadata counts, no posting, token/code/secret never rendered or stored. Render env names TIKTOK_CLIENT_KEY/TIKTOK_CLIENT_SECRET only; URL prefix verified, scopes pending review. No push without Arturo.
