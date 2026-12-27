@@ -7,8 +7,8 @@ No secret values in this file. Keys/tokens live only in GitHub Secrets or provid
 | Service | Account / owner | Plan / cost | Secret name | Status | Date |
 |---|---|---|---|---|---|
 | Google Cloud / YouTube Data API v3 | elnomad.com Google ecosystem, project `write-local-discovery` | Free quota, no billing trial | `YOUTUBE_API_KEY` | Key restricted to YouTube Data API v3, added to GitHub Secrets, live run searched 2 found 10 staged 8 | 2026-12-26 |
-| Tavily | Google sign-in, elnomad.com ecosystem | Free Researcher, 1,000 credits/month, no card; engine self-cap 900 credits/month basic search; do not enable Pay as you go | `TAVILY_API_KEY` | Key added to GitHub Secrets, verification pending next scheduled run | 2026-12-26 |
-| Exa | Dashboard account | Free $10 credits/month, $10 onboarding credits added; engine lite search self-cap $9/month equivalent = 2,250 searches/month; do not add card/auto-recharge | `EXA_API_KEY` | Key created and added to GitHub Secrets, verification pending next scheduled run | 2026-12-26 |
+| Tavily | Google sign-in, elnomad.com ecosystem | Free Researcher, 1,000 credits/month, no card; engine self-cap 900 credits/month basic search; do not enable Pay as you go | `TAVILY_API_KEY` | Key added to GitHub Secrets, live v108 quota 2 credits used | 2026-12-26 |
+| Exa | Dashboard account | Free $10 credits/month, $10 onboarding credits added; engine lite search self-cap $9/month equivalent = 2,250 searches/month; do not add card/auto-recharge | `EXA_API_KEY` | Key created and added to GitHub Secrets; v108 active but not searched due adapter crash before it, fixed v109 pending push/run | 2026-12-26 |
 | GitHub | `arturouxd/write-local` | Free | Actions secrets | Automation runs here | existing |
 | Render | `write-local.onrender.com` | Free | `GROQ_API_KEY`, `GITHUB_ISSUES_TOKEN` in Render env | Hosted server | existing |
 | Groq | Write Local | Free tier | Render env only | Localize AI | existing |

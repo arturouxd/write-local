@@ -222,34 +222,52 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
         if quota_state is not None:
             quota_state.update(qs)
     for row in rows:
-        url, headers, data = _request(adapter_id, row, env)
+        try:
+            url, headers, data = _request(adapter_id, row, env)
+        except Exception as e:
+            stats["errors"]["request_" + type(e).__name__] = stats["errors"].get("request_" + type(e).__name__, 0) + 1
+            continue
         stats["searched"] += 1
-        stats["queries"].append(f"{row['city']}:{row['expression']}")
+        stats["queries"].append(f"{row.get('city')}:{row.get('expression')}")
         try:
             payload = json.loads(fetch_fn(url, headers, data) or "{}")
+            items = _items(adapter_id, payload)
         except Exception as e:
             stats["errors"][type(e).__name__] = stats["errors"].get(type(e).__name__, 0) + 1
             continue
-        items = _items(adapter_id, payload)
         stats["found"] += len(items)
         for title, item_url in items:
             stats["titles"].append(title)
             if candidate_fn and vet_fn and item_url.startswith("https://"):
-                cand = candidate_fn(adapter_id, row, title, item_url)
-                if cand:
-                    stats["matched"] += 1
-                    stats["item_ids"].append(cand["id"])
-                    if vet_fn(cand, seen, stats):
-                        staged.append(cand); stats["staged"] += 1
+                try:
+                    cand = candidate_fn(adapter_id, row, title, item_url)
+                    if cand:
+                        stats["matched"] += 1
+                        stats["item_ids"].append(cand["id"])
+                        if vet_fn(cand, seen, stats):
+                            staged.append(cand); stats["staged"] += 1
+                except Exception as e:
+                    key = "candidate_" + type(e).__name__
+                    stats["errors"][key] = stats["errors"].get(key, 0) + 1
+                    continue
     return staged, stats
 
 def search_all_adapters(selected, seen, env=None, fetch_fn=None,
                         candidate_fn=None, vet_fn=None, quota_state=None):
     staged, all_stats = [], []
     for a in ADAPTERS:
-        rows, stats = search_adapter(a["id"], selected, seen, env=env,
-                                     fetch_fn=fetch_fn,
-                                     candidate_fn=candidate_fn, vet_fn=vet_fn,
-                                     quota_state=quota_state)
+        # Isolate each adapter: one crash never stops later adapters.
+        # v108: Tavily-path KeyError stopped the block before Exa, so
+        # Exa was active with key but never searched.
+        try:
+            rows, stats = search_adapter(a["id"], selected, seen, env=env,
+                                         fetch_fn=fetch_fn,
+                                         candidate_fn=candidate_fn, vet_fn=vet_fn,
+                                         quota_state=quota_state)
+        except Exception as e:
+            rows, stats = [], _stats(a["id"])
+            stats["errors"]["crash_" + type(e).__name__] = 1
+        for field in ("searched", "found", "matched", "staged", "errors", "cost"):
+            stats.setdefault(field, {} if field == "errors" else 0)
         staged += rows; all_stats.append(stats)
     return staged, all_stats

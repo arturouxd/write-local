@@ -116,7 +116,11 @@ def _vet_candidate(cand, seen, stats):
               "rights_decision": cand["rights_decision"]}
     ok, reason = vet(probe, seen)
     if not ok:
-        stats["rejected"][reason.split(":")[0]] += 1
+        # Adapter stats use plain dicts, discovery stats use Counters.
+        # Plain-dict increment raised KeyError on first rejection
+        # (v108 crash_KeyError) and killed later adapters incl. Exa.
+        key = reason.split(":")[0]
+        stats["rejected"][key] = stats["rejected"].get(key, 0) + 1
         return False
     return True
 
