@@ -45,7 +45,7 @@ DOORS = {"tool": "write-local",
          "repo": "https://github.com/arturouxd/write-local"}
 
 
-# --- TikTok Login Kit (v111) -------------------------------------------
+# --- TikTok Login Kit (v111, v114 disable_auto_auth) -------------------
 # Authorized-account only. Client key/secret live only in Render env
 # (TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET); values are never rendered,
 # logged, or stored. No posting scope is requested or used.
@@ -79,11 +79,15 @@ def tiktok_login_url(state):
     client_key = os.environ.get("TIKTOK_CLIENT_KEY")
     if not client_key:
         return None
+    # v114: disable_auto_auth=1 forces TikTok's permission screen on
+    # every login, even for an already-authorized account, so the
+    # reviewer demo shows the complete OAuth flow end to end.
     query = urlencode({"client_key": client_key,
                        "response_type": "code",
                        "scope": TIKTOK_SCOPES,
                        "redirect_uri": TIKTOK_REDIRECT_URI,
-                       "state": state})
+                       "state": state,
+                       "disable_auto_auth": 1})
     return f"{TIKTOK_AUTHORIZE_URL}?{query}"
 
 
