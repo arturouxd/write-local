@@ -71,7 +71,7 @@ def _tiktok_page(title, message):
             "border-radius:16px;padding:28px}a{color:#176b58}</style></head>"
             f"<body><main><div class=\"card\"><h1>{html.escape(title)}</h1>"
             f"<p>{message}</p>"
-            "<p><a href=\"https://arturouxd.github.io/write-local/\">Back to Write Local</a></p>"
+            "<p><a href=\"https://arturouxd.github.io/write-local/\">Return to Write Local homepage</a></p>"
             "</div></main></body></html>")
 
 
@@ -142,13 +142,40 @@ def tiktok_callback(query, cookie_state):
     videos = ((video_data.get("data") or {}).get("videos") or [])
     if not isinstance(videos, list):
         videos = []
+    videos = [v for v in videos if isinstance(v, dict)]
     name = html.escape(str(user.get("display_name") or "your TikTok account"))
+    # v113: show, inside the product UI, exactly what each approved
+    # scope returned — account (user.info.basic) and video metadata
+    # (video.list) — so the end-to-end demo is self-evident.
+    items = []
+    for video in videos[:5]:
+        title = html.escape(str(video.get("title")
+                                or video.get("video_description")
+                                or "Untitled video"))
+        detail = []
+        if video.get("duration") is not None:
+            detail.append(f"{html.escape(str(video['duration']))}s")
+        share = str(video.get("share_url") or "")
+        if share.startswith("https://"):
+            detail.append(f'<a href="{html.escape(share, quote=True)}" '
+                          'target="_blank" rel="noopener noreferrer">'
+                          "View on TikTok</a>")
+        suffix = f" ({' · '.join(detail)})" if detail else ""
+        items.append(f"<li>{title}{suffix}</li>")
+    video_block = (f"<ul>{''.join(items)}</ul>" if items else
+                   "<p>No recent videos were returned for this account.</p>")
     return 200, _tiktok_page(
         "TikTok connected",
-        f"Connected account: <strong>{name}</strong>.<br>"
-        f"Video metadata returned: <strong>{len(videos)}</strong> recent video(s).<br>"
-        "Write Local read authorized profile and video metadata only. "
-        "Nothing was posted, and no token is shown or stored on this page.")
+        "<p><strong>user.info.basic</strong> — connected account: "
+        f"<strong>{name}</strong>.</p>"
+        "<p><strong>video.list</strong> — video metadata returned: "
+        f"<strong>{len(videos)}</strong> recent video(s).</p>"
+        f"{video_block}"
+        "<p>Write Local uses this authorized profile and video metadata "
+        "only to understand local expressions and cultural context with "
+        "the creator's permission. Nothing was posted, edited, or "
+        "deleted, and no token is shown or stored on this page.</p>"
+        "")
 
 
 
