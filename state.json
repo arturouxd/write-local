@@ -137,10 +137,10 @@
      "qualifying_strands_total": 41,
      "records": 21,
      "staged_contexts": {
-      "mention_or_list": 62
+      "mention_or_list": 71
      },
-     "staged_families": 21,
-     "staged_observations": 62,
+     "staged_families": 26,
+     "staged_observations": 71,
      "tiers": {
       "candidate": 5,
       "conflicting": 1,
@@ -172,54 +172,40 @@
   },
   "cultural_assessment": {
    "appropriateness": {
-    "unknown": 68
+    "unknown": 77
    },
-   "assessed": 68,
+   "assessed": 77,
    "calibration": "none_claimed",
    "known_dimensions": {},
    "production_use": false,
    "unknown_dimensions": {
-    "audience": 68,
-    "humor": 68,
-    "intent": 68,
-    "reception": 68,
-    "relationship": 68,
-    "risk": 68,
-    "speaker": 68,
-    "tone": 68
+    "audience": 77,
+    "humor": 77,
+    "intent": 77,
+    "reception": 77,
+    "relationship": 77,
+    "risk": 77,
+    "speaker": 77,
+    "tone": 77
    }
   },
   "discovery": {
-   "accepted": 1,
+   "accepted": 9,
    "rejected_by_reason": {
-    "blind_family_reserved": 1,
-    "duplicate_id": 2
+    "blind_family_reserved": 2,
+    "duplicate_id": 7
    },
    "stats": [
     {
      "errors": {},
-     "found": 2,
-     "matched": 2,
+     "found": 5,
+     "matched": 5,
      "queries": [
-      "Cuenca:caldoso",
-      "Cuenca:chendo",
-      "Mendoza:chiflete"
-     ],
-     "rejected": {},
-     "route": "wiktionary_api",
-     "searched": 3,
-     "staged": 2
-    },
-    {
-     "errors": {},
-     "found": 1,
-     "matched": 1,
-     "queries": [
-      "Cuenca:caldoso",
-      "Mendoza:chiflete"
+      "Cuenca:achachay",
+      "Mendoza:acequia"
      ],
      "rejected": {
-      "blind_family_reserved": 1
+      "blind_family_reserved": 5
      },
      "route": "wikipedia_api",
      "searched": 2,
@@ -227,18 +213,32 @@
     },
     {
      "errors": {},
-     "found": 0,
-     "matched": 0,
+     "found": 3,
+     "matched": 3,
      "queries": [
-      "Cuenca:caldoso",
-      "Cuenca:chendo",
-      "Mendoza:chiflete",
-      "Mendoza:choco"
+      "Cuenca:achachay",
+      "Cuenca:aguanta un cinco",
+      "Mendoza:acequia"
+     ],
+     "rejected": {},
+     "route": "wiktionary_api",
+     "searched": 3,
+     "staged": 3
+    },
+    {
+     "errors": {},
+     "found": 1,
+     "matched": 1,
+     "queries": [
+      "Cuenca:achachay",
+      "Cuenca:aguanta un cinco",
+      "Mendoza:acequia",
+      "Mendoza:chiflete"
      ],
      "rejected": {},
      "route": "municipal_ckan",
      "searched": 4,
-     "staged": 0
+     "staged": 1
     },
     {
      "errors": {
@@ -257,8 +257,8 @@
      "found": 0,
      "matched": 0,
      "queries": [
-      "Cuenca:caldoso",
-      "Mendoza:chiflete"
+      "Cuenca:achachay",
+      "Mendoza:acequia"
      ],
      "rejected": {},
      "route": "internet_archive_search",
@@ -279,15 +279,15 @@
     },
     {
      "errors": {},
-     "found": 7,
+     "found": 10,
      "matched": 0,
      "queries": [
-      "Cuenca:caldoso",
-      "Mendoza:chiflete"
+      "Cuenca:achachay",
+      "Mendoza:acequia"
      ],
      "rejected": {
-      "no_title_match": 5,
-      "url_not_https": 2
+      "no_title_match": 6,
+      "url_not_https": 4
      },
      "route": "openalex_works",
      "searched": 2,
@@ -298,8 +298,8 @@
      "found": 10,
      "matched": 0,
      "queries": [
-      "Cuenca:caldoso",
-      "Mendoza:chiflete"
+      "Cuenca:achachay",
+      "Mendoza:acequia"
      ],
      "rejected": {
       "no_title_match": 10
@@ -313,63 +313,27 @@
      "found": 10,
      "matched": 0,
      "queries": [
-      "Cuenca:caldoso",
-      "Mendoza:chiflete"
+      "Cuenca:achachay",
+      "Mendoza:acequia"
      ],
      "rejected": {
-      "no_title_match": 10
+      "city_not_in_title_lead_only": 6,
+      "no_title_match": 4
      },
      "route": "crossref_works",
      "searched": 2,
      "staged": 0
     },
     {
-     "collection": "CC-MAIN-2026-51",
      "errors": {
-      "http_502": 1
+      "collinfo_URLError": 1
      },
      "found": 0,
      "matched": 0,
-     "queries": [
-      "diariouno.com.ar/*lomito*"
-     ],
+     "queries": [],
      "rejected": {},
      "route": "common_crawl_index",
-     "searched": 1,
-     "staged": 0
-    },
-    {
-     "cost": 0,
-     "errors": {},
-     "found": 10,
-     "matched": 0,
-     "queries": [
-      "Cuenca:hacer vaca",
-      "Cuenca:muco"
-     ],
-     "quota_daily_cap_units": 8000,
-     "quota_units": 200,
-     "rejected": {},
-     "route": "youtube_data_api",
-     "searched": 2,
-     "staged": 0
-    },
-    {
-     "cost": 0,
-     "errors": {},
-     "found": 10,
-     "matched": 1,
-     "queries": [
-      "Cuenca:hacer vaca",
-      "Cuenca:muco"
-     ],
-     "quota_credits": 2,
-     "quota_monthly_cap_credits": 900,
-     "rejected": {
-      "blind_family_reserved": 1
-     },
-     "route": "tavily_search",
-     "searched": 2,
+     "searched": 0,
      "staged": 0
     },
     {
@@ -378,19 +342,53 @@
      "found": 10,
      "matched": 3,
      "queries": [
-      "Cuenca:hacer vaca",
-      "Cuenca:muco"
+      "Cuenca:chazo",
+      "Cuenca:cushqui"
+     ],
+     "quota_daily_cap_units": 8000,
+     "quota_units": 200,
+     "rejected": {},
+     "route": "youtube_data_api",
+     "searched": 2,
+     "staged": 3
+    },
+    {
+     "cost": 0,
+     "errors": {},
+     "found": 10,
+     "matched": 6,
+     "queries": [
+      "Cuenca:chazo",
+      "Cuenca:cushqui"
+     ],
+     "quota_credits": 2,
+     "quota_monthly_cap_credits": 900,
+     "rejected": {
+      "blind_family_reserved": 1
+     },
+     "route": "tavily_search",
+     "searched": 2,
+     "staged": 5
+    },
+    {
+     "cost": 0,
+     "errors": {},
+     "found": 10,
+     "matched": 8,
+     "queries": [
+      "Cuenca:chazo",
+      "Cuenca:cushqui"
      ],
      "quota_monthly_cap_searches": 2250,
      "quota_monthly_cap_usd_equivalent": 9,
      "quota_searches": 2,
      "quota_usd_equivalent": 0.008,
      "rejected": {
-      "blind_family_reserved": 1
+      "blind_family_reserved": 2
      },
      "route": "exa_search",
      "searched": 2,
-     "staged": 2
+     "staged": 6
     },
     {
      "cost": 0,
@@ -530,11 +528,11 @@
      "unique": 0
     },
     "exa_search": {
-     "ledger_total": 20,
-     "new": 3,
-     "repeat": 0,
+     "ledger_total": 24,
+     "new": 4,
+     "repeat": 4,
      "route": "exa_search",
-     "unique": 3
+     "unique": 8
     },
     "facebook_graph": {
      "ledger_total": 0,
@@ -574,9 +572,9 @@
     "municipal_ckan": {
      "ledger_total": 1,
      "new": 0,
-     "repeat": 0,
+     "repeat": 1,
      "route": "municipal_ckan",
-     "unique": 0
+     "unique": 1
     },
     "open_source_asr": {
      "ledger_total": 0,
@@ -607,11 +605,11 @@
      "unique": 0
     },
     "tavily_search": {
-     "ledger_total": 18,
-     "new": 1,
-     "repeat": 0,
+     "ledger_total": 22,
+     "new": 4,
+     "repeat": 2,
      "route": "tavily_search",
-     "unique": 1
+     "unique": 6
     },
     "tiktok_api": {
      "ledger_total": 0,
@@ -623,27 +621,27 @@
     "wikipedia_api": {
      "ledger_total": 6,
      "new": 0,
-     "repeat": 1,
+     "repeat": 5,
      "route": "wikipedia_api",
-     "unique": 1
+     "unique": 5
     },
     "wiktionary_api": {
      "ledger_total": 7,
      "new": 0,
-     "repeat": 2,
+     "repeat": 3,
      "route": "wiktionary_api",
-     "unique": 2
+     "unique": 3
     },
     "youtube_data_api": {
-     "ledger_total": 30,
-     "new": 0,
-     "repeat": 0,
+     "ledger_total": 32,
+     "new": 2,
+     "repeat": 1,
      "route": "youtube_data_api",
-     "unique": 0
+     "unique": 3
     }
    }
   },
-  "discovery_cursor": 73,
+  "discovery_cursor": 74,
   "discovery_engine": {
    "adapter_health": [
     {
@@ -826,13 +824,13 @@
      "common_crawl_index": {
       "cost": 0,
       "errors": {
-       "http_502": 1
+       "collinfo_URLError": 1
       },
       "found": 0,
       "registered_sources": 0,
-      "searched": 1,
+      "searched": 0,
       "staged": 0,
-      "status": "active"
+      "status": "blocked"
      },
      "corpora_restricted": {
       "activation": "CORPES/PRESEEA/CEREAL research terms + commercial-scope decision",
@@ -868,7 +866,7 @@
       "missing_env": [],
       "registered_sources": 0,
       "searched": 2,
-      "staged": 2,
+      "staged": 6,
       "status": "active"
      },
      "facebook_graph": {
@@ -960,10 +958,10 @@
      "municipal_ckan": {
       "cost": 0,
       "errors": {},
-      "found": 0,
+      "found": 1,
       "registered_sources": 0,
       "searched": 4,
-      "staged": 0,
+      "staged": 1,
       "status": "active"
      },
      "open_source_asr": {
@@ -986,7 +984,7 @@
      "openalex_works": {
       "cost": 0,
       "errors": {},
-      "found": 7,
+      "found": 10,
       "registered_sources": 0,
       "searched": 2,
       "staged": 0,
@@ -1055,7 +1053,7 @@
       "missing_env": [],
       "registered_sources": 0,
       "searched": 2,
-      "staged": 0,
+      "staged": 5,
       "status": "active"
      },
      "tiktok_api": {
@@ -1077,7 +1075,7 @@
      "wikipedia_api": {
       "cost": 0,
       "errors": {},
-      "found": 1,
+      "found": 5,
       "registered_sources": 0,
       "searched": 2,
       "staged": 0,
@@ -1086,10 +1084,10 @@
      "wiktionary_api": {
       "cost": 0,
       "errors": {},
-      "found": 2,
+      "found": 3,
       "registered_sources": 0,
       "searched": 3,
-      "staged": 2,
+      "staged": 3,
       "status": "active"
      },
      "youtube": {
@@ -1109,7 +1107,7 @@
       "missing_env": [],
       "registered_sources": 0,
       "searched": 2,
-      "staged": 0,
+      "staged": 3,
       "status": "active"
      }
     },
@@ -1137,6 +1135,51 @@
     "selected": [
      {
       "city": "Cuenca",
+      "expression": "chazo",
+      "tier": "insufficient"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "cushqui",
+      "tier": "insufficient"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "chumal",
+      "tier": "insufficient"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "aguanta un cinco",
+      "tier": "candidate"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "chirisiqui",
+      "tier": "candidate"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "mote pillo",
+      "tier": "candidate"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "achachay",
+      "tier": "candidate"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "trucha",
+      "tier": "candidate"
+     },
+     {
+      "city": "Cuenca",
+      "expression": "guambra",
+      "tier": "conflicting"
+     },
+     {
+      "city": "Cuenca",
       "expression": "hacer vaca",
       "tier": "source-corroborated"
      },
@@ -1151,49 +1194,24 @@
       "tier": "source-corroborated"
      },
      {
-      "city": "Cuenca",
-      "expression": "pacheco",
-      "tier": "source-corroborated"
-     },
-     {
-      "city": "Cuenca",
-      "expression": "caldoso",
-      "tier": "source-corroborated"
-     },
-     {
-      "city": "Cuenca",
-      "expression": "chendo",
-      "tier": "source-corroborated"
-     },
-     {
-      "city": "Cuenca",
-      "expression": "gara",
-      "tier": "source-corroborated"
-     },
-     {
-      "city": "Cuenca",
-      "expression": "yapita",
+      "city": "Mendoza",
+      "expression": "rejunte",
       "tier": "insufficient"
      },
      {
-      "city": "Cuenca",
-      "expression": "solano",
-      "tier": "insufficient"
+      "city": "Mendoza",
+      "expression": "topar",
+      "tier": "strongly-corroborated"
      },
      {
-      "city": "Cuenca",
-      "expression": "irqui",
-      "tier": "insufficient"
+      "city": "Mendoza",
+      "expression": "zonda",
+      "tier": "strongly-corroborated"
      },
      {
-      "city": "Cuenca",
-      "expression": "mijín",
-      "tier": "insufficient"
-     },
-     {
-      "city": "Cuenca",
-      "expression": "oshotas",
-      "tier": "insufficient"
+      "city": "Mendoza",
+      "expression": "acequia",
+      "tier": "strongly-corroborated"
      },
      {
       "city": "Mendoza",
@@ -1234,29 +1252,9 @@
       "city": "Mendoza",
       "expression": "dónde topa",
       "tier": "insufficient"
-     },
-     {
-      "city": "Mendoza",
-      "expression": "hacer el aguante",
-      "tier": "insufficient"
-     },
-     {
-      "city": "Mendoza",
-      "expression": "laburar",
-      "tier": "insufficient"
-     },
-     {
-      "city": "Mendoza",
-      "expression": "movida",
-      "tier": "insufficient"
-     },
-     {
-      "city": "Mendoza",
-      "expression": "pibes",
-      "tier": "insufficient"
      }
     ],
-    "staged_family_slots": 35,
+    "staged_family_slots": 41,
     "tiers": {
      "candidate": 8,
      "conflicting": 3,
@@ -1303,13 +1301,13 @@
      "tiktok_api": "adapter ready; TIKTOK_ACCESS_TOKEN",
      "youtube_data_api": "adapter ready; YOUTUBE_API_KEY; captions only own videos"
     },
-    "material_found": 127,
-    "new_independent_sources": 1,
-    "passed_to_digestion": 1,
-    "previously_unseen_material": 4,
+    "material_found": 136,
+    "new_independent_sources": 5,
+    "passed_to_digestion": 9,
+    "previously_unseen_material": 18,
     "provider_failures": 10,
-    "searches_executed": 27,
-    "staged_candidates": 4
+    "searches_executed": 26,
+    "staged_candidates": 18
    },
    "providers": [
     {
@@ -1334,17 +1332,17 @@
      "rights": "GDELT terms, citation, metadata only",
      "status": "active",
      "yield": {
-      "cycles": 17,
-      "errors": 18,
+      "cycles": 18,
+      "errors": 19,
       "found": 0,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
       "last_score": 0.0,
       "matched": 0,
       "rejected": 0,
-      "score": -0.029,
+      "score": -0.0174,
       "searched": 6,
       "staged": 0,
-      "zero_streak": 17
+      "zero_streak": 18
      }
     },
     {
@@ -1354,9 +1352,9 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:48:08.277135+00:00",
+      "last_at": "2026-12-28T03:17:03.362998+00:00",
       "last_found": 0,
-      "last_searched": 1,
+      "last_searched": 0,
       "last_staged": 0,
       "throttle_streak": 0
      },
@@ -1368,17 +1366,17 @@
      "rights": "Common Crawl terms, index metadata only",
      "status": "active",
      "yield": {
-      "cycles": 17,
-      "errors": 17,
+      "cycles": 18,
+      "errors": 18,
       "found": 0,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
       "last_score": -2.0,
       "matched": 0,
       "rejected": 0,
-      "score": -1.7022,
+      "score": -1.8213,
       "searched": 11,
       "staged": 0,
-      "zero_streak": 17
+      "zero_streak": 18
      }
     },
     {
@@ -1388,10 +1386,10 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:47:12.275522+00:00",
-      "last_found": 0,
+      "last_at": "2026-12-28T03:16:40.142327+00:00",
+      "last_found": 1,
       "last_searched": 4,
-      "last_staged": 0,
+      "last_staged": 1,
       "throttle_streak": 0
      },
      "id": "municipal_ckan",
@@ -1403,17 +1401,17 @@
      "rights": "Municipal open data, per-dataset licence checked Mendoza",
      "status": "active",
      "yield": {
-      "cycles": 17,
+      "cycles": 18,
       "errors": 2,
-      "found": 12,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
-      "last_score": 0.0,
-      "matched": 12,
+      "found": 13,
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
+      "last_score": 1.025,
+      "matched": 13,
       "rejected": 0,
-      "score": 0.5524,
-      "searched": 68,
-      "staged": 12,
-      "zero_streak": 1
+      "score": 0.7414,
+      "searched": 72,
+      "staged": 13,
+      "zero_streak": 0
      }
     },
     {
@@ -1436,7 +1434,7 @@
      "channel": "podcasts_radio",
      "cost_per_query": 0,
      "health": {
-      "last_at": "2026-12-28T02:47:12.275566+00:00",
+      "last_at": "2026-12-28T03:16:40.142369+00:00",
       "last_found": 0,
       "last_searched": 0,
       "last_staged": 0
@@ -1449,17 +1447,17 @@
      "rights": "cleared podcast RSS only; transcript URL metadata only",
      "status": "active",
      "yield": {
-      "cycles": 17,
-      "errors": 17,
+      "cycles": 18,
+      "errors": 18,
       "found": 0,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
       "last_score": 0.0,
       "matched": 0,
       "rejected": 0,
       "score": 0.0,
       "searched": 0,
       "staged": 0,
-      "zero_streak": 17
+      "zero_streak": 18
      }
     },
     {
@@ -1469,8 +1467,8 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:47:19.563980+00:00",
-      "last_found": 7,
+      "last_at": "2026-12-28T03:16:47.426580+00:00",
+      "last_found": 10,
       "last_searched": 2,
       "last_staged": 0,
       "throttle_streak": 0
@@ -1485,17 +1483,17 @@
      "rights": "OpenAlex CC0 metadata; works stay owners'",
      "status": "active",
      "yield": {
-      "cycles": 17,
+      "cycles": 18,
       "errors": 2,
-      "found": 138,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
-      "last_score": -0.525,
+      "found": 148,
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
+      "last_score": -0.75,
       "matched": 0,
-      "rejected": 138,
-      "score": -0.6467,
-      "searched": 31,
+      "rejected": 148,
+      "score": -0.688,
+      "searched": 33,
       "staged": 0,
-      "zero_streak": 17
+      "zero_streak": 18
      }
     },
     {
@@ -1505,7 +1503,7 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:47:16.015716+00:00",
+      "last_at": "2026-12-28T03:16:44.077340+00:00",
       "last_found": 0,
       "last_searched": 2,
       "last_staged": 0,
@@ -1520,17 +1518,17 @@
      "rights": "IA advancedsearch metadata only; items stay owners', no download",
      "status": "active",
      "yield": {
-      "cycles": 17,
+      "cycles": 18,
       "errors": 0,
       "found": 0,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
       "last_score": 0.0,
       "matched": 0,
       "rejected": 0,
       "score": 0.0,
-      "searched": 34,
+      "searched": 36,
       "staged": 0,
-      "zero_streak": 17
+      "zero_streak": 18
      }
     },
     {
@@ -1540,10 +1538,10 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:46:55.368753+00:00",
-      "last_found": 2,
+      "last_at": "2026-12-28T03:16:28.234963+00:00",
+      "last_found": 3,
       "last_searched": 3,
-      "last_staged": 2,
+      "last_staged": 3,
       "throttle_streak": 0
      },
      "id": "wiktionary_api",
@@ -1555,16 +1553,16 @@
      "rights": "Wikimedia API, CC BY-SA titles/metadata only, supporting only",
      "status": "active",
      "yield": {
-      "cycles": 17,
+      "cycles": 18,
       "errors": 0,
-      "found": 53,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
-      "last_score": 2.7333,
-      "matched": 53,
+      "found": 56,
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
+      "last_score": 4.1,
+      "matched": 56,
       "rejected": 0,
-      "score": 3.8092,
-      "searched": 50,
-      "staged": 53,
+      "score": 3.9255,
+      "searched": 53,
+      "staged": 56,
       "zero_streak": 0
      }
     },
@@ -1575,7 +1573,7 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:47:22.046715+00:00",
+      "last_at": "2026-12-28T03:16:49.784504+00:00",
       "last_found": 10,
       "last_searched": 2,
       "last_staged": 0,
@@ -1590,17 +1588,17 @@
      "rights": "Apple Podcasts search metadata; feed gate before fetch",
      "status": "active",
      "yield": {
-      "cycles": 16,
+      "cycles": 17,
       "errors": 0,
-      "found": 160,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
+      "found": 170,
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
       "last_score": -0.75,
       "matched": 0,
-      "rejected": 160,
+      "rejected": 170,
       "score": -0.75,
-      "searched": 32,
+      "searched": 34,
       "staged": 0,
-      "zero_streak": 16
+      "zero_streak": 17
      }
     },
     {
@@ -1610,7 +1608,7 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:47:39.156910+00:00",
+      "last_at": "2026-12-28T03:17:03.358185+00:00",
       "last_found": 10,
       "last_searched": 2,
       "last_staged": 0,
@@ -1625,17 +1623,17 @@
      "rights": "Crossref metadata; works owners'",
      "status": "active",
      "yield": {
-      "cycles": 16,
+      "cycles": 17,
       "errors": 0,
-      "found": 140,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
+      "found": 150,
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
       "last_score": -0.75,
       "matched": 0,
-      "rejected": 140,
+      "rejected": 150,
       "score": -0.75,
-      "searched": 28,
+      "searched": 30,
       "staged": 0,
-      "zero_streak": 16
+      "zero_streak": 17
      }
     },
     {
@@ -1645,8 +1643,8 @@
      "health": {
       "cooldown_hours": 0,
       "cooldown_until": null,
-      "last_at": "2026-12-28T02:46:57.627754+00:00",
-      "last_found": 1,
+      "last_at": "2026-12-28T03:16:24.014460+00:00",
+      "last_found": 5,
       "last_searched": 2,
       "last_staged": 0,
       "throttle_streak": 0
@@ -1660,17 +1658,17 @@
      "rights": "Wikimedia CC BY-SA metadata supporting only",
      "status": "active",
      "yield": {
-      "cycles": 16,
+      "cycles": 17,
       "errors": 0,
-      "found": 65,
-      "last_at": "2026-12-28T02:48:24.355883+00:00",
-      "last_score": 0.425,
-      "matched": 65,
-      "rejected": 65,
-      "score": 1.3372,
-      "searched": 32,
+      "found": 70,
+      "last_at": "2026-12-28T03:17:15.480415+00:00",
+      "last_score": 2.125,
+      "matched": 70,
+      "rejected": 70,
+      "score": 1.6523,
+      "searched": 34,
       "staged": 0,
-      "zero_streak": 16
+      "zero_streak": 17
      }
     },
     {
@@ -3827,7 +3825,7 @@
       "canonical": false,
       "city": "Cuenca",
       "domain": "youtube.com",
-      "relevance": 30,
+      "relevance": 32,
       "status": "staged_source_candidate",
       "via": "youtube_data_api"
      },
@@ -3866,6 +3864,18 @@
       "canonical": false,
       "city": "Cuenca",
       "domain": "findglocal.com",
+      "relevance": 3,
+      "status": "staged_source_candidate",
+      "via": "tavily_search"
+     },
+     {
+      "accessibility": "unknown_metadata_only",
+      "candidate_kinds": [
+       "same_family_more"
+      ],
+      "canonical": false,
+      "city": "Cuenca",
+      "domain": "publicaciones.uazuay.edu.ec",
       "relevance": 3,
       "status": "staged_source_candidate",
       "via": "tavily_search"
@@ -4061,18 +4071,6 @@
       "relevance": 2,
       "status": "staged_source_candidate",
       "via": "r-mendoza-ciudad-ckan-feed"
-     },
-     {
-      "accessibility": "unknown_metadata_only",
-      "candidate_kinds": [
-       "same_family_more"
-      ],
-      "canonical": false,
-      "city": "Cuenca",
-      "domain": "ecuasurfmradio.com",
-      "relevance": 1,
-      "status": "staged_source_candidate",
-      "via": "ecuasur-fm-radio"
      }
     ],
     "edges": [
@@ -4337,9 +4335,49 @@
       "to": "emis.com"
      },
      {
+      "from": "youtube_data_api",
+      "kind": "same_family_more",
+      "to": "youtube.com"
+     },
+     {
+      "from": "youtube_data_api",
+      "kind": "same_family_more",
+      "to": "youtube.com"
+     },
+     {
+      "from": "tavily_search",
+      "kind": "same_family_more",
+      "to": "nalelectricos.com.co"
+     },
+     {
+      "from": "tavily_search",
+      "kind": "same_family_more",
+      "to": "scribd.com"
+     },
+     {
+      "from": "tavily_search",
+      "kind": "same_family_more",
+      "to": "publicaciones.uazuay.edu.ec"
+     },
+     {
       "from": "exa_search",
       "kind": "same_family_more",
-      "to": "simbio.mma.gob.cl"
+      "to": "publicaciones.uazuay.edu.ec"
+     },
+     {
+      "from": "exa_search",
+      "kind": "same_family_more",
+      "to": "eltelegrafo.com.ec"
+     },
+     {
+      "from": "exa_search",
+      "kind": "same_family_more",
+      "to": "publicaciones.uazuay.edu.ec"
+     },
+     {
+      "from": "exa_search",
+      "kind": "same_family_more",
+      "to": "vufind.ucuenca.edu.ec"
      },
      {
       "from": "r-notimercio-feed",
@@ -4498,6 +4536,7 @@
      "es.wiktionary.org",
      "exa.ai",
      "linkedin.com",
+     "simbio.mma.gob.cl",
      "www.cirujanoplasticoencuenca.com",
      "www.cuencanews.es",
      "www.emis.com",
@@ -4524,12 +4563,12 @@
    },
    "unknown_leads": [
     {
-     "phrase": "revisión",
+     "phrase": "caso",
      "status": "unknown_lead_not_claimed",
-     "title_hits": 14
+     "title_hits": 15
     },
     {
-     "phrase": "caso",
+     "phrase": "revisión",
      "status": "unknown_lead_not_claimed",
      "title_hits": 14
     },
@@ -4539,12 +4578,17 @@
      "title_hits": 12
     },
     {
-     "phrase": "reporte",
+     "phrase": "estudio",
      "status": "unknown_lead_not_claimed",
      "title_hits": 11
     },
     {
-     "phrase": "estudio",
+     "phrase": "educación",
+     "status": "unknown_lead_not_claimed",
+     "title_hits": 11
+    },
+    {
+     "phrase": "reporte",
      "status": "unknown_lead_not_claimed",
      "title_hits": 10
     },
@@ -4554,14 +4598,14 @@
      "title_hits": 10
     },
     {
-     "phrase": "educación",
+     "phrase": "empresas",
      "status": "unknown_lead_not_claimed",
      "title_hits": 10
     },
     {
-     "phrase": "empresas",
+     "phrase": "sobre",
      "status": "unknown_lead_not_claimed",
-     "title_hits": 10
+     "title_hits": 9
     },
     {
      "phrase": "entre",
@@ -4574,12 +4618,12 @@
      "title_hits": 9
     },
     {
-     "phrase": "desde",
+     "phrase": "literatura",
      "status": "unknown_lead_not_claimed",
      "title_hits": 8
     },
     {
-     "phrase": "sobre",
+     "phrase": "desde",
      "status": "unknown_lead_not_claimed",
      "title_hits": 8
     },
@@ -4589,12 +4633,7 @@
      "title_hits": 8
     },
     {
-     "phrase": "desarrollo",
-     "status": "unknown_lead_not_claimed",
-     "title_hits": 7
-    },
-    {
-     "phrase": "análisis",
+     "phrase": "acequias",
      "status": "unknown_lead_not_claimed",
      "title_hits": 7
     },
@@ -4614,12 +4653,12 @@
      "title_hits": 6
     },
     {
-     "phrase": "literatura",
+     "phrase": "pacientes",
      "status": "unknown_lead_not_claimed",
      "title_hits": 6
     },
     {
-     "phrase": "pacientes",
+     "phrase": "artificial",
      "status": "unknown_lead_not_claimed",
      "title_hits": 6
     }
@@ -5519,12 +5558,38 @@
       "failure_reasons": {},
       "failures": 0,
       "found": 10,
-      "matched": 3,
+      "matched": 8,
+      "rejected": {
+       "blind_family_reserved": 2
+      },
+      "searched": 2,
+      "staged": 6,
+      "status": "ran"
+     },
+     {
+      "channel": "tavily_search",
+      "cost_usd": 0,
+      "failure_reasons": {},
+      "failures": 0,
+      "found": 10,
+      "matched": 6,
       "rejected": {
        "blind_family_reserved": 1
       },
       "searched": 2,
-      "staged": 2,
+      "staged": 5,
+      "status": "ran"
+     },
+     {
+      "channel": "youtube_data_api",
+      "cost_usd": 0,
+      "failure_reasons": {},
+      "failures": 0,
+      "found": 10,
+      "matched": 3,
+      "rejected": {},
+      "searched": 2,
+      "staged": 3,
       "status": "ran"
      },
      {
@@ -5532,11 +5597,23 @@
       "cost_usd": 0,
       "failure_reasons": {},
       "failures": 0,
-      "found": 2,
-      "matched": 2,
+      "found": 3,
+      "matched": 3,
       "rejected": {},
       "searched": 3,
-      "staged": 2,
+      "staged": 3,
+      "status": "ran"
+     },
+     {
+      "channel": "municipal_ckan",
+      "cost_usd": 0,
+      "failure_reasons": {},
+      "failures": 0,
+      "found": 1,
+      "matched": 1,
+      "rejected": {},
+      "searched": 4,
+      "staged": 1,
       "status": "ran"
      },
      {
@@ -5573,34 +5650,9 @@
       "found": 10,
       "matched": 0,
       "rejected": {
-       "no_title_match": 10
+       "city_not_in_title_lead_only": 6,
+       "no_title_match": 4
       },
-      "searched": 2,
-      "staged": 0,
-      "status": "ran"
-     },
-     {
-      "channel": "tavily_search",
-      "cost_usd": 0,
-      "failure_reasons": {},
-      "failures": 0,
-      "found": 10,
-      "matched": 1,
-      "rejected": {
-       "blind_family_reserved": 1
-      },
-      "searched": 2,
-      "staged": 0,
-      "status": "ran"
-     },
-     {
-      "channel": "youtube_data_api",
-      "cost_usd": 0,
-      "failure_reasons": {},
-      "failures": 0,
-      "found": 10,
-      "matched": 0,
-      "rejected": {},
       "searched": 2,
       "staged": 0,
       "status": "ran"
@@ -5610,11 +5662,11 @@
       "cost_usd": 0,
       "failure_reasons": {},
       "failures": 0,
-      "found": 7,
+      "found": 10,
       "matched": 0,
       "rejected": {
-       "no_title_match": 5,
-       "url_not_https": 2
+       "no_title_match": 6,
+       "url_not_https": 4
       },
       "searched": 2,
       "staged": 0,
@@ -5625,10 +5677,10 @@
       "cost_usd": 0,
       "failure_reasons": {},
       "failures": 0,
-      "found": 1,
-      "matched": 1,
+      "found": 5,
+      "matched": 5,
       "rejected": {
-       "blind_family_reserved": 1
+       "blind_family_reserved": 5
       },
       "searched": 2,
       "staged": 0,
@@ -5638,15 +5690,15 @@
       "channel": "common_crawl_index",
       "cost_usd": 0,
       "failure_reasons": {
-       "http_502": 1
+       "collinfo_URLError": 1
       },
       "failures": 1,
       "found": 0,
       "matched": 0,
       "rejected": {},
-      "searched": 1,
+      "searched": 0,
       "staged": 0,
-      "status": "ran"
+      "status": "blocked"
      },
      {
       "channel": "corpora_restricted",
@@ -5731,18 +5783,6 @@
       "status": "waiting_for_key_or_permission"
      },
      {
-      "channel": "municipal_ckan",
-      "cost_usd": 0,
-      "failure_reasons": {},
-      "failures": 0,
-      "found": 0,
-      "matched": 0,
-      "rejected": {},
-      "searched": 4,
-      "staged": 0,
-      "status": "ran"
-     },
-     {
       "channel": "open_source_asr",
       "cost_usd": 0,
       "failure_reasons": {
@@ -5803,9 +5843,9 @@
     "totals": {
      "cost_usd": 0,
      "failures": 10,
-     "found": 127,
-     "searched": 27,
-     "staged": 4
+     "found": 136,
+     "searched": 26,
+     "staged": 18
     }
    },
    "podcast_radio": {
@@ -6974,11 +7014,6 @@
      {
       "from": "r-ucacue-decisiongerencial-feed",
       "kind": "guest_or_author",
-      "to": "Moisés Hernández Matorel, Mayte López Meza"
-     },
-     {
-      "from": "r-ucacue-decisiongerencial-feed",
-      "kind": "guest_or_author",
       "to": "Humberto Lozano Vargas, Héctor Luis Romero Valbuena, Eddy Johanna Fajardo Ortiz"
      },
      {
@@ -7005,6 +7040,11 @@
       "from": "r-ucacue-decisiongerencial-feed",
       "kind": "guest_or_author",
       "to": "Vanessa Elizabeth Orellana Chuya, Juan Diego Ochoa Crespo"
+     },
+     {
+      "from": "r-ucacue-decisiongerencial-feed",
+      "kind": "guest_or_author",
+      "to": "Moisés Hernández Matorel, Mayte López Meza"
      },
      {
       "from": "LUNABIERTA Cuenca podcast",
@@ -7428,6 +7468,7 @@
      "es.wiktionary.org",
      "exa.ai",
      "linkedin.com",
+     "simbio.mma.gob.cl",
      "www.cirujanoplasticoencuenca.com",
      "www.cuencanews.es",
      "www.emis.com",
@@ -8368,13 +8409,13 @@
    "unknown_phrase_leads": [
     {
      "kind": "1-gram",
-     "phrase": "revisión",
+     "phrase": "caso",
      "status": "unknown_lead_not_claimed",
-     "title_hits": 14
+     "title_hits": 15
     },
     {
      "kind": "1-gram",
-     "phrase": "caso",
+     "phrase": "revisión",
      "status": "unknown_lead_not_claimed",
      "title_hits": 14
     },
@@ -8386,7 +8427,13 @@
     },
     {
      "kind": "1-gram",
-     "phrase": "reporte",
+     "phrase": "estudio",
+     "status": "unknown_lead_not_claimed",
+     "title_hits": 11
+    },
+    {
+     "kind": "1-gram",
+     "phrase": "educación",
      "status": "unknown_lead_not_claimed",
      "title_hits": 11
     },
@@ -8398,7 +8445,7 @@
     },
     {
      "kind": "1-gram",
-     "phrase": "estudio",
+     "phrase": "reporte",
      "status": "unknown_lead_not_claimed",
      "title_hits": 10
     },
@@ -8410,15 +8457,15 @@
     },
     {
      "kind": "1-gram",
-     "phrase": "educación",
+     "phrase": "empresas",
      "status": "unknown_lead_not_claimed",
      "title_hits": 10
     },
     {
      "kind": "1-gram",
-     "phrase": "empresas",
+     "phrase": "sobre",
      "status": "unknown_lead_not_claimed",
-     "title_hits": 10
+     "title_hits": 9
     },
     {
      "kind": "1-gram",
@@ -8434,13 +8481,13 @@
     },
     {
      "kind": "1-gram",
-     "phrase": "desde",
+     "phrase": "literatura",
      "status": "unknown_lead_not_claimed",
      "title_hits": 8
     },
     {
      "kind": "1-gram",
-     "phrase": "sobre",
+     "phrase": "desde",
      "status": "unknown_lead_not_claimed",
      "title_hits": 8
     },
@@ -8452,13 +8499,7 @@
     },
     {
      "kind": "1-gram",
-     "phrase": "desarrollo",
-     "status": "unknown_lead_not_claimed",
-     "title_hits": 7
-    },
-    {
-     "kind": "1-gram",
-     "phrase": "análisis",
+     "phrase": "acequias",
      "status": "unknown_lead_not_claimed",
      "title_hits": 7
     },
@@ -8494,12 +8535,6 @@
     },
     {
      "kind": "1-gram",
-     "phrase": "literatura",
-     "status": "unknown_lead_not_claimed",
-     "title_hits": 6
-    },
-    {
-     "kind": "1-gram",
      "phrase": "pacientes",
      "status": "unknown_lead_not_claimed",
      "title_hits": 6
@@ -8512,6 +8547,12 @@
     },
     {
      "kind": "1-gram",
+     "phrase": "análisis",
+     "status": "unknown_lead_not_claimed",
+     "title_hits": 6
+    },
+    {
+     "kind": "1-gram",
      "phrase": "desafíos",
      "status": "unknown_lead_not_claimed",
      "title_hits": 6
@@ -8519,551 +8560,44 @@
    ]
   },
   "last_cycle_counts": {
-   "accepted": 1,
+   "accepted": 9,
    "audiovisual_access_gaps": 6,
    "blocked": 18,
-   "candidates": 4,
-   "discovery_accepted": 1,
+   "candidates": 18,
+   "discovery_accepted": 9,
    "discovery_cost_per_useful": 0,
    "discovery_failures": 10,
-   "discovery_found": 127,
-   "discovery_matched": 7,
-   "discovery_new_sources": 1,
+   "discovery_found": 136,
+   "discovery_matched": 26,
+   "discovery_new_sources": 5,
    "discovery_recoveries": 11,
-   "discovery_searched": 27,
-   "discovery_staged": 4,
+   "discovery_searched": 26,
+   "discovery_staged": 18,
    "expansion_graph_nodes": 152,
    "expansion_local_candidates": 82,
    "expansion_podcast_candidates": 72,
    "expansion_reviewer_queued": 0,
    "expansion_transcript_tags": 0,
    "expansion_unknown_leads": 25,
-   "new_observations": 1,
+   "new_observations": 9,
    "production_use": false,
    "promotions": 0,
-   "rejected": 3,
+   "rejected": 9,
    "rejected_by_reason": {
-    "blind_family_reserved": 1,
-    "duplicate_id": 2
+    "blind_family_reserved": 2,
+    "duplicate_id": 7
    },
    "route_new": 0,
    "route_repeat": 87,
    "route_unique": 87,
    "scanned": 87,
-   "schedule_gap_alarm": true,
-   "schedule_gap_hours": 3.54,
-   "staged_total": 68,
+   "schedule_gap_alarm": false,
+   "schedule_gap_hours": 0.49,
+   "staged_total": 77,
    "yield_alarm": false
   },
-  "last_run_id": "57c252dd",
+  "last_run_id": "28ac9ce7",
   "next_targets": [
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "chazo",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 1,
-    "required_scope": "city",
-    "tier": "insufficient"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "cushqui",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 1,
-    "required_scope": "city",
-    "tier": "insufficient"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "chumal",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 1,
-    "required_scope": "city",
-    "tier": "insufficient"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "aguanta un cinco",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 2,
-    "required_scope": "city",
-    "tier": "candidate"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "chirisiqui",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 2,
-    "required_scope": "city",
-    "tier": "candidate"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "mote pillo",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 2,
-    "required_scope": "city",
-    "tier": "candidate"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "achachay",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 2,
-    "required_scope": "city",
-    "tier": "candidate"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "trucha",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 2,
-    "required_scope": "city",
-    "tier": "candidate"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "guambra",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 1,
-    "required_scope": "city",
-    "tier": "conflicting"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "rejunte",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 0,
-    "required_scope": "city",
-    "tier": "insufficient"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "topar",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 6,
-    "required_scope": "city",
-    "tier": "strongly-corroborated"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "zonda",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 6,
-    "required_scope": "city",
-    "tier": "strongly-corroborated"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "acequia",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 6,
-    "required_scope": "city",
-    "tier": "strongly-corroborated"
-   }
-  ],
-  "pipeline_health": {
-   "accepted_this_week": 4,
-   "canary_ok": false,
-   "earliest_red": "4 Inspect/transcript",
-   "level": "RED",
-   "registered": 339,
-   "staged": 68,
-   "stages": {
-    "1 Discover": "YELLOW",
-    "10 Benchmark": "RED",
-    "11 Product/API/reviewer": "RED",
-    "12 Weekly delta": "RED",
-    "2 Rights/access": "YELLOW",
-    "3 Fetch": "YELLOW",
-    "4 Inspect/transcript": "RED",
-    "5 Extract phrase/context": "YELLOW",
-    "6 Independence/family/blind": "YELLOW",
-    "7 Stage": "YELLOW",
-    "8 Integrate registry/queue": "YELLOW",
-    "9 Cross-reference/tiers": "YELLOW"
-   }
-  },
-  "queue_cursor": 396,
-  "route_allocation_next": {
-   "_order": [
-    "wiktionary_api",
-    "wikipedia_api",
-    "municipal_ckan",
-    "podcast_transcript_tags",
-    "internet_archive_search",
-    "gdelt_doc",
-    "openalex_works",
-    "apple_podcasts_search",
-    "crossref_works",
-    "common_crawl_index"
-   ],
-   "apple_podcasts_search": 2,
-   "common_crawl_index": 2,
-   "crossref_works": 2,
-   "gdelt_doc": 2,
-   "internet_archive_search": 2,
-   "municipal_ckan": 4,
-   "openalex_works": 2,
-   "podcast_transcript_tags": 2,
-   "wikipedia_api": 2,
-   "wiktionary_api": 3
-  },
-  "route_health": {
-   "apple_podcasts_search": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:47:22.046715+00:00",
-    "last_found": 10,
-    "last_searched": 2,
-    "last_staged": 0,
-    "throttle_streak": 0
-   },
-   "common_crawl_index": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:48:08.277135+00:00",
-    "last_found": 0,
-    "last_searched": 1,
-    "last_staged": 0,
-    "throttle_streak": 0
-   },
-   "crossref_works": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:47:39.156910+00:00",
-    "last_found": 10,
-    "last_searched": 2,
-    "last_staged": 0,
-    "throttle_streak": 0
-   },
-   "exa_quota_month": "2026-12",
-   "exa_quota_searches": 16,
-   "gdelt_doc": {
-    "cooldown_hours": 16.0,
-    "cooldown_until": "2026-12-28T05:57:24.558444+00:00",
-    "last_at": "2026-12-27T13:57:24.558444+00:00",
-    "last_found": 0,
-    "last_searched": 2,
-    "last_staged": 0,
-    "throttle_streak": 4
-   },
-   "internet_archive_search": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:47:16.015716+00:00",
-    "last_found": 0,
-    "last_searched": 2,
-    "last_staged": 0,
-    "throttle_streak": 0
-   },
-   "municipal_ckan": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:47:12.275522+00:00",
-    "last_found": 0,
-    "last_searched": 4,
-    "last_staged": 0,
-    "throttle_streak": 0
-   },
-   "openalex_works": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:47:19.563980+00:00",
-    "last_found": 7,
-    "last_searched": 2,
-    "last_staged": 0,
-    "throttle_streak": 0
-   },
-   "podcast_transcript_tags": {
-    "last_at": "2026-12-28T02:47:12.275566+00:00",
-    "last_found": 0,
-    "last_searched": 0,
-    "last_staged": 0
-   },
-   "tavily_quota_credits": 24,
-   "tavily_quota_month": "2026-12",
-   "wikipedia_api": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:46:57.627754+00:00",
-    "last_found": 1,
-    "last_searched": 2,
-    "last_staged": 0,
-    "throttle_streak": 0
-   },
-   "wiktionary_api": {
-    "cooldown_hours": 0,
-    "cooldown_until": null,
-    "last_at": "2026-12-28T02:46:55.368753+00:00",
-    "last_found": 2,
-    "last_searched": 3,
-    "last_staged": 2,
-    "throttle_streak": 0
-   },
-   "youtube_quota_date": "2026-12-28",
-   "youtube_quota_units": 200
-  },
-  "route_scores": {
-   "apple_podcasts_search": {
-    "cycles": 16,
-    "errors": 0,
-    "found": 160,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": -0.75,
-    "matched": 0,
-    "rejected": 160,
-    "score": -0.75,
-    "searched": 32,
-    "staged": 0,
-    "zero_streak": 16
-   },
-   "common_crawl_index": {
-    "cycles": 17,
-    "errors": 17,
-    "found": 0,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": -2.0,
-    "matched": 0,
-    "rejected": 0,
-    "score": -1.7022,
-    "searched": 11,
-    "staged": 0,
-    "zero_streak": 17
-   },
-   "crossref_works": {
-    "cycles": 16,
-    "errors": 0,
-    "found": 140,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": -0.75,
-    "matched": 0,
-    "rejected": 140,
-    "score": -0.75,
-    "searched": 28,
-    "staged": 0,
-    "zero_streak": 16
-   },
-   "gdelt_doc": {
-    "cycles": 17,
-    "errors": 18,
-    "found": 0,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": 0.0,
-    "matched": 0,
-    "rejected": 0,
-    "score": -0.029,
-    "searched": 6,
-    "staged": 0,
-    "zero_streak": 17
-   },
-   "internet_archive_search": {
-    "cycles": 17,
-    "errors": 0,
-    "found": 0,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": 0.0,
-    "matched": 0,
-    "rejected": 0,
-    "score": 0.0,
-    "searched": 34,
-    "staged": 0,
-    "zero_streak": 17
-   },
-   "municipal_ckan": {
-    "cycles": 17,
-    "errors": 2,
-    "found": 12,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": 0.0,
-    "matched": 12,
-    "rejected": 0,
-    "score": 0.5524,
-    "searched": 68,
-    "staged": 12,
-    "zero_streak": 1
-   },
-   "openalex_works": {
-    "cycles": 17,
-    "errors": 2,
-    "found": 138,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": -0.525,
-    "matched": 0,
-    "rejected": 138,
-    "score": -0.6467,
-    "searched": 31,
-    "staged": 0,
-    "zero_streak": 17
-   },
-   "podcast_transcript_tags": {
-    "cycles": 17,
-    "errors": 17,
-    "found": 0,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": 0.0,
-    "matched": 0,
-    "rejected": 0,
-    "score": 0.0,
-    "searched": 0,
-    "staged": 0,
-    "zero_streak": 17
-   },
-   "wikipedia_api": {
-    "cycles": 16,
-    "errors": 0,
-    "found": 65,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": 0.425,
-    "matched": 65,
-    "rejected": 65,
-    "score": 1.3372,
-    "searched": 32,
-    "staged": 0,
-    "zero_streak": 16
-   },
-   "wiktionary_api": {
-    "cycles": 17,
-    "errors": 0,
-    "found": 53,
-    "last_at": "2026-12-28T02:48:24.355883+00:00",
-    "last_score": 2.7333,
-    "matched": 53,
-    "rejected": 0,
-    "score": 3.8092,
-    "searched": 50,
-    "staged": 53,
-    "zero_streak": 0
-   }
-  },
-  "route_yield": {
-   "r-mendoza-ciudad-ckan-feed": {
-    "ledger_total": 20,
-    "new": 0,
-    "repeat": 20,
-    "route": "r-mendoza-ciudad-ckan-feed",
-    "unique": 20
-   },
-   "r-ucacue-decisiongerencial-feed": {
-    "ledger_total": 7,
-    "new": 0,
-    "repeat": 7,
-    "route": "r-ucacue-decisiongerencial-feed",
-    "unique": 7
-   },
-   "r-ucacue-killkana-feed": {
-    "ledger_total": 30,
-    "new": 0,
-    "repeat": 30,
-    "route": "r-ucacue-killkana-feed",
-    "unique": 30
-   },
-   "r-ucacue-oactiva-feed": {
-    "ledger_total": 30,
-    "new": 0,
-    "repeat": 30,
-    "route": "r-ucacue-oactiva-feed",
-    "unique": 30
-   }
-  },
-  "schedule_guard": {
-   "event": "schedule",
-   "gap_alarm": true,
-   "gap_alarm_hours": 2.0,
-   "gap_hours": 3.54,
-   "min_interval_min": 25,
-   "reason": "proceed",
-   "skip": false
-  },
-  "selected_targets": [
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "hacer vaca",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 3,
-    "required_scope": "city",
-    "tier": "source-corroborated"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "muco",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 3,
-    "required_scope": "city",
-    "tier": "source-corroborated"
-   },
-   {
-    "city": "Cuenca",
-    "country": "EC",
-    "expression": "la foca",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 3,
-    "required_scope": "city",
-    "tier": "source-corroborated"
-   },
    {
     "city": "Cuenca",
     "country": "EC",
@@ -9175,6 +8709,561 @@
    {
     "city": "Mendoza",
     "country": "AR",
+    "expression": "hacer el aguante",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 0,
+    "required_scope": "city",
+    "tier": "insufficient"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
+    "expression": "laburar",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 0,
+    "required_scope": "city",
+    "tier": "insufficient"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
+    "expression": "movida",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 0,
+    "required_scope": "city",
+    "tier": "insufficient"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
+    "expression": "pibes",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 0,
+    "required_scope": "city",
+    "tier": "insufficient"
+   }
+  ],
+  "pipeline_health": {
+   "accepted_this_week": 4,
+   "canary_ok": false,
+   "earliest_red": "4 Inspect/transcript",
+   "level": "RED",
+   "registered": 339,
+   "staged": 77,
+   "stages": {
+    "1 Discover": "YELLOW",
+    "10 Benchmark": "RED",
+    "11 Product/API/reviewer": "RED",
+    "12 Weekly delta": "RED",
+    "2 Rights/access": "YELLOW",
+    "3 Fetch": "YELLOW",
+    "4 Inspect/transcript": "RED",
+    "5 Extract phrase/context": "YELLOW",
+    "6 Independence/family/blind": "YELLOW",
+    "7 Stage": "YELLOW",
+    "8 Integrate registry/queue": "YELLOW",
+    "9 Cross-reference/tiers": "YELLOW"
+   }
+  },
+  "queue_cursor": 408,
+  "route_allocation_next": {
+   "_order": [
+    "wiktionary_api",
+    "wikipedia_api",
+    "municipal_ckan",
+    "podcast_transcript_tags",
+    "internet_archive_search",
+    "gdelt_doc",
+    "openalex_works",
+    "apple_podcasts_search",
+    "crossref_works",
+    "common_crawl_index"
+   ],
+   "apple_podcasts_search": 2,
+   "common_crawl_index": 2,
+   "crossref_works": 2,
+   "gdelt_doc": 2,
+   "internet_archive_search": 2,
+   "municipal_ckan": 4,
+   "openalex_works": 2,
+   "podcast_transcript_tags": 2,
+   "wikipedia_api": 2,
+   "wiktionary_api": 3
+  },
+  "route_health": {
+   "apple_podcasts_search": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:16:49.784504+00:00",
+    "last_found": 10,
+    "last_searched": 2,
+    "last_staged": 0,
+    "throttle_streak": 0
+   },
+   "common_crawl_index": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:17:03.362998+00:00",
+    "last_found": 0,
+    "last_searched": 0,
+    "last_staged": 0,
+    "throttle_streak": 0
+   },
+   "crossref_works": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:17:03.358185+00:00",
+    "last_found": 10,
+    "last_searched": 2,
+    "last_staged": 0,
+    "throttle_streak": 0
+   },
+   "exa_quota_month": "2026-12",
+   "exa_quota_searches": 18,
+   "gdelt_doc": {
+    "cooldown_hours": 16.0,
+    "cooldown_until": "2026-12-28T05:57:24.558444+00:00",
+    "last_at": "2026-12-27T13:57:24.558444+00:00",
+    "last_found": 0,
+    "last_searched": 2,
+    "last_staged": 0,
+    "throttle_streak": 4
+   },
+   "internet_archive_search": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:16:44.077340+00:00",
+    "last_found": 0,
+    "last_searched": 2,
+    "last_staged": 0,
+    "throttle_streak": 0
+   },
+   "municipal_ckan": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:16:40.142327+00:00",
+    "last_found": 1,
+    "last_searched": 4,
+    "last_staged": 1,
+    "throttle_streak": 0
+   },
+   "openalex_works": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:16:47.426580+00:00",
+    "last_found": 10,
+    "last_searched": 2,
+    "last_staged": 0,
+    "throttle_streak": 0
+   },
+   "podcast_transcript_tags": {
+    "last_at": "2026-12-28T03:16:40.142369+00:00",
+    "last_found": 0,
+    "last_searched": 0,
+    "last_staged": 0
+   },
+   "tavily_quota_credits": 26,
+   "tavily_quota_month": "2026-12",
+   "wikipedia_api": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:16:24.014460+00:00",
+    "last_found": 5,
+    "last_searched": 2,
+    "last_staged": 0,
+    "throttle_streak": 0
+   },
+   "wiktionary_api": {
+    "cooldown_hours": 0,
+    "cooldown_until": null,
+    "last_at": "2026-12-28T03:16:28.234963+00:00",
+    "last_found": 3,
+    "last_searched": 3,
+    "last_staged": 3,
+    "throttle_streak": 0
+   },
+   "youtube_quota_date": "2026-12-28",
+   "youtube_quota_units": 400
+  },
+  "route_scores": {
+   "apple_podcasts_search": {
+    "cycles": 17,
+    "errors": 0,
+    "found": 170,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": -0.75,
+    "matched": 0,
+    "rejected": 170,
+    "score": -0.75,
+    "searched": 34,
+    "staged": 0,
+    "zero_streak": 17
+   },
+   "common_crawl_index": {
+    "cycles": 18,
+    "errors": 18,
+    "found": 0,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": -2.0,
+    "matched": 0,
+    "rejected": 0,
+    "score": -1.8213,
+    "searched": 11,
+    "staged": 0,
+    "zero_streak": 18
+   },
+   "crossref_works": {
+    "cycles": 17,
+    "errors": 0,
+    "found": 150,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": -0.75,
+    "matched": 0,
+    "rejected": 150,
+    "score": -0.75,
+    "searched": 30,
+    "staged": 0,
+    "zero_streak": 17
+   },
+   "gdelt_doc": {
+    "cycles": 18,
+    "errors": 19,
+    "found": 0,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": 0.0,
+    "matched": 0,
+    "rejected": 0,
+    "score": -0.0174,
+    "searched": 6,
+    "staged": 0,
+    "zero_streak": 18
+   },
+   "internet_archive_search": {
+    "cycles": 18,
+    "errors": 0,
+    "found": 0,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": 0.0,
+    "matched": 0,
+    "rejected": 0,
+    "score": 0.0,
+    "searched": 36,
+    "staged": 0,
+    "zero_streak": 18
+   },
+   "municipal_ckan": {
+    "cycles": 18,
+    "errors": 2,
+    "found": 13,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": 1.025,
+    "matched": 13,
+    "rejected": 0,
+    "score": 0.7414,
+    "searched": 72,
+    "staged": 13,
+    "zero_streak": 0
+   },
+   "openalex_works": {
+    "cycles": 18,
+    "errors": 2,
+    "found": 148,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": -0.75,
+    "matched": 0,
+    "rejected": 148,
+    "score": -0.688,
+    "searched": 33,
+    "staged": 0,
+    "zero_streak": 18
+   },
+   "podcast_transcript_tags": {
+    "cycles": 18,
+    "errors": 18,
+    "found": 0,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": 0.0,
+    "matched": 0,
+    "rejected": 0,
+    "score": 0.0,
+    "searched": 0,
+    "staged": 0,
+    "zero_streak": 18
+   },
+   "wikipedia_api": {
+    "cycles": 17,
+    "errors": 0,
+    "found": 70,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": 2.125,
+    "matched": 70,
+    "rejected": 70,
+    "score": 1.6523,
+    "searched": 34,
+    "staged": 0,
+    "zero_streak": 17
+   },
+   "wiktionary_api": {
+    "cycles": 18,
+    "errors": 0,
+    "found": 56,
+    "last_at": "2026-12-28T03:17:15.480415+00:00",
+    "last_score": 4.1,
+    "matched": 56,
+    "rejected": 0,
+    "score": 3.9255,
+    "searched": 53,
+    "staged": 56,
+    "zero_streak": 0
+   }
+  },
+  "route_yield": {
+   "r-mendoza-ciudad-ckan-feed": {
+    "ledger_total": 20,
+    "new": 0,
+    "repeat": 20,
+    "route": "r-mendoza-ciudad-ckan-feed",
+    "unique": 20
+   },
+   "r-ucacue-decisiongerencial-feed": {
+    "ledger_total": 7,
+    "new": 0,
+    "repeat": 7,
+    "route": "r-ucacue-decisiongerencial-feed",
+    "unique": 7
+   },
+   "r-ucacue-killkana-feed": {
+    "ledger_total": 30,
+    "new": 0,
+    "repeat": 30,
+    "route": "r-ucacue-killkana-feed",
+    "unique": 30
+   },
+   "r-ucacue-oactiva-feed": {
+    "ledger_total": 30,
+    "new": 0,
+    "repeat": 30,
+    "route": "r-ucacue-oactiva-feed",
+    "unique": 30
+   }
+  },
+  "schedule_guard": {
+   "event": "schedule",
+   "gap_alarm": false,
+   "gap_alarm_hours": 2.0,
+   "gap_hours": 0.49,
+   "min_interval_min": 25,
+   "reason": "proceed",
+   "skip": false
+  },
+  "selected_targets": [
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "chazo",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 1,
+    "required_scope": "city",
+    "tier": "insufficient"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "cushqui",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 1,
+    "required_scope": "city",
+    "tier": "insufficient"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "chumal",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 1,
+    "required_scope": "city",
+    "tier": "insufficient"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "aguanta un cinco",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 2,
+    "required_scope": "city",
+    "tier": "candidate"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "chirisiqui",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 2,
+    "required_scope": "city",
+    "tier": "candidate"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "mote pillo",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 2,
+    "required_scope": "city",
+    "tier": "candidate"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "achachay",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 2,
+    "required_scope": "city",
+    "tier": "candidate"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "trucha",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 2,
+    "required_scope": "city",
+    "tier": "candidate"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "guambra",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 1,
+    "required_scope": "city",
+    "tier": "conflicting"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "hacer vaca",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 3,
+    "required_scope": "city",
+    "tier": "source-corroborated"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "muco",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 3,
+    "required_scope": "city",
+    "tier": "source-corroborated"
+   },
+   {
+    "city": "Cuenca",
+    "country": "EC",
+    "expression": "la foca",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 3,
+    "required_scope": "city",
+    "tier": "source-corroborated"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
+    "expression": "rejunte",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 0,
+    "required_scope": "city",
+    "tier": "insufficient"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
+    "expression": "topar",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 6,
+    "required_scope": "city",
+    "tier": "strongly-corroborated"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
+    "expression": "zonda",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 6,
+    "required_scope": "city",
+    "tier": "strongly-corroborated"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
+    "expression": "acequia",
+    "neighborhood": null,
+    "neighborhood_required": false,
+    "production_use": false,
+    "qualifying_for_tier": false,
+    "qualifying_strands": 6,
+    "required_scope": "city",
+    "tier": "strongly-corroborated"
+   },
+   {
+    "city": "Mendoza",
+    "country": "AR",
     "expression": "lomito",
     "neighborhood": null,
     "neighborhood_required": false,
@@ -9267,81 +9356,33 @@
     "qualifying_strands": 0,
     "required_scope": "city",
     "tier": "insufficient"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "hacer el aguante",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 0,
-    "required_scope": "city",
-    "tier": "insufficient"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "laburar",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 0,
-    "required_scope": "city",
-    "tier": "insufficient"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "movida",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 0,
-    "required_scope": "city",
-    "tier": "insufficient"
-   },
-   {
-    "city": "Mendoza",
-    "country": "AR",
-    "expression": "pibes",
-    "neighborhood": null,
-    "neighborhood_required": false,
-    "production_use": false,
-    "qualifying_for_tier": false,
-    "qualifying_strands": 0,
-    "required_scope": "city",
-    "tier": "insufficient"
    }
   ],
   "speaker_tracing": {
    "creators": 0,
    "duplicate_groups": 0,
-   "families": 23,
+   "families": 28,
    "independence": "unverified",
-   "missing_identity": 68,
+   "missing_identity": 77,
    "original_utterances": 0,
    "platforms": 0,
    "production_use": false,
    "scripts": 0,
    "shared_clusters": 0,
    "speakers": 0,
-   "staged_observations": 68,
+   "staged_observations": 77,
    "traceable_observations": 0
   },
   "weekly_delta": {
    "accuracy_change": null,
    "explanation": "Evidence change is not an accuracy score.",
    "from": "2026-12-23T21:26:35.012762+00:00",
-   "period_days": 4.22,
+   "period_days": 4.24,
    "staged_by_city_delta": {
-    "cuenca": 59,
+    "cuenca": 68,
     "mendoza": 4
    },
-   "staged_observations_delta": 63,
+   "staged_observations_delta": 72,
    "status": "insufficient_period_under_7_days",
    "tiers_delta": {
     "candidate": 0,
@@ -9350,7 +9391,7 @@
     "source-corroborated": 0,
     "strongly-corroborated": 0
    },
-   "to": "2026-12-28T02:48:24.356483+00:00"
+   "to": "2026-12-28T03:17:15.480979+00:00"
   },
   "weekly_snapshots": [
    {
@@ -10045,16 +10086,37 @@
      "source-corroborated": 11,
      "strongly-corroborated": 3
     }
+   },
+   {
+    "at": "2026-12-28T03:17:15.480979+00:00",
+    "matched_expressions": 0,
+    "production_use": false,
+    "sha256": "1470ab2b5f1479c2",
+    "staged_by_city": {
+     "cuenca": 71,
+     "mendoza": 6
+    },
+    "staged_contexts": {
+     "mention_or_list": 77
+    },
+    "staged_observations": 77,
+    "tiers": {
+     "candidate": 8,
+     "conflicting": 3,
+     "insufficient": 413,
+     "source-corroborated": 11,
+     "strongly-corroborated": 3
+    }
    }
   ],
   "yield": {
    "alarm": false,
    "alarm_cycles": 3,
-   "cycles": 24,
+   "cycles": 25,
    "recent_staged_new": [
-    3,
     8,
-    1
+    1,
+    9
    ]
   },
   "zero_yield": {
@@ -10072,15 +10134,15 @@
     "wikipedia_api"
    ],
    "zero_streaks": {
-    "apple_podcasts_search": 16,
-    "common_crawl_index": 17,
-    "crossref_works": 16,
-    "gdelt_doc": 17,
-    "internet_archive_search": 17,
-    "municipal_ckan": 1,
-    "openalex_works": 17,
-    "podcast_transcript_tags": 17,
-    "wikipedia_api": 16,
+    "apple_podcasts_search": 17,
+    "common_crawl_index": 18,
+    "crossref_works": 17,
+    "gdelt_doc": 18,
+    "internet_archive_search": 18,
+    "municipal_ckan": 0,
+    "openalex_works": 18,
+    "podcast_transcript_tags": 18,
+    "wikipedia_api": 17,
     "wiktionary_api": 0
    }
   }
@@ -10091,9 +10153,13 @@
   "es.wiktionary.org",
   "exa.ai",
   "linkedin.com",
+  "nalelectricos.com.co",
+  "publicaciones.uazuay.edu.ec",
   "simbio.mma.gob.cl",
+  "vufind.ucuenca.edu.ec",
   "www.cirujanoplasticoencuenca.com",
   "www.cuencanews.es",
+  "www.eltelegrafo.com.ec",
   "www.emis.com",
   "www.facebook.com",
   "www.fashionshops10.com",
@@ -10103,6 +10169,7 @@
   "www.linkedin.com",
   "www.metroecuador.com.ec",
   "www.radiofama-v.com",
+  "www.scribd.com",
   "www.slideshare.net",
   "www.threads.com",
   "www.transport10.com",
@@ -13232,6 +13299,438 @@
    "split": "research",
    "status": "staged_candidate",
    "url": "https://simbio.mma.gob.cl/Subsubcuencas/Details/09127"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "www.youtube.com",
+   "date": null,
+   "discovery_source": "youtube_data_api",
+   "excerpt_hash": "3c27e0237ae95de3",
+   "expression": "chazo",
+   "family": "youtube.com",
+   "id": "3c27e0237ae95de3",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "youtube_data_api:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "youtube_data_api",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://www.youtube.com/watch?v=rgfAKXdwoHg"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "www.youtube.com",
+   "date": null,
+   "discovery_source": "youtube_data_api",
+   "excerpt_hash": "a5430da88eff5937",
+   "expression": "chazo",
+   "family": "youtube.com",
+   "id": "a5430da88eff5937",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "youtube_data_api:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "youtube_data_api",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://www.youtube.com/watch?v=PEjoIUmUZBM"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "nalelectricos.com.co",
+   "date": null,
+   "discovery_source": "tavily_search",
+   "excerpt_hash": "5dc7bd5016b56a59",
+   "expression": "chazo",
+   "family": "nalelectricos.com.co",
+   "id": "5dc7bd5016b56a59",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "tavily_search:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "tavily_search",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://nalelectricos.com.co/producto/chazo-metalico-expan-rl-cuna-t-hem-multiuso-3-8-x-1-1-2-generico-paqx500"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "www.scribd.com",
+   "date": null,
+   "discovery_source": "tavily_search",
+   "excerpt_hash": "5f9da15d6d340732",
+   "expression": "chazo",
+   "family": "scribd.com",
+   "id": "5f9da15d6d340732",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "tavily_search:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "tavily_search",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://www.scribd.com/document/481949127/ficha-tecnica-chazo-cuna-pdf"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "publicaciones.uazuay.edu.ec",
+   "date": null,
+   "discovery_source": "tavily_search",
+   "excerpt_hash": "fa88a978aa6eef2a",
+   "expression": "chazo",
+   "family": "publicaciones.uazuay.edu.ec",
+   "id": "fa88a978aa6eef2a",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "tavily_search:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "tavily_search",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/book/213"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "publicaciones.uazuay.edu.ec",
+   "date": null,
+   "discovery_source": "exa_search",
+   "excerpt_hash": "414530d5f2797358",
+   "expression": "chazo",
+   "family": "publicaciones.uazuay.edu.ec",
+   "id": "414530d5f2797358",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "exa_search:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "exa_search",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://publicaciones.uazuay.edu.ec/flip/books/libro/uazuay-libro-213.pdf"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "www.eltelegrafo.com.ec",
+   "date": null,
+   "discovery_source": "exa_search",
+   "excerpt_hash": "63e35e328978b5b8",
+   "expression": "chazo",
+   "family": "eltelegrafo.com.ec",
+   "id": "63e35e328978b5b8",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "exa_search:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "exa_search",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://www.eltelegrafo.com.ec/noticias/regional/1/el-chazo-azuayo-apuntes-de-una-identidad-eludida"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "publicaciones.uazuay.edu.ec",
+   "date": null,
+   "discovery_source": "exa_search",
+   "excerpt_hash": "64636b895d29779d",
+   "expression": "chazo",
+   "family": "publicaciones.uazuay.edu.ec",
+   "id": "64636b895d29779d",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "exa_search:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "exa_search",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://publicaciones.uazuay.edu.ec/index.php/ceuazuay/catalog/book/213"
+  },
+  {
+   "city": "Cuenca",
+   "commercial_use": false,
+   "context": "mention_or_list",
+   "country": "EC",
+   "creator_family": "vufind.ucuenca.edu.ec",
+   "date": null,
+   "discovery_source": "exa_search",
+   "excerpt_hash": "957e8408f8fa4ea5",
+   "expression": "chazo",
+   "family": "vufind.ucuenca.edu.ec",
+   "id": "957e8408f8fa4ea5",
+   "independence_gate": "accepted_staged",
+   "lineage": {},
+   "locator": "exa_search:title_metadata",
+   "neighborhood": null,
+   "neighborhood_claim": "insufficient_coverage_no_claim",
+   "neighborhood_required": false,
+   "place": "Cuenca",
+   "production_use": false,
+   "qualifying_for_tier": false,
+   "required_scope": "city",
+   "rights": "aggregate-only",
+   "rights_decision": {
+    "aggregate_research_use": true,
+    "checked_by": "Takeshi",
+    "checked_on": "2026-12-25",
+    "commercial_use": false,
+    "consent_basis": "Credential adapter metadata only; platform terms; aggregate research.",
+    "expires_on": "2027-06-25",
+    "licence": "API metadata terms (see rights_ref)",
+    "production_use": false,
+    "restrictions": [
+     "attribution_required",
+     "aggregate_metadata_only",
+     "no_text_or_transcript_storage",
+     "production_use_false_until_commercial_scope_decision"
+    ],
+    "revoked": false,
+    "rights_ref": "https://github.com/arturouxd/write-local",
+    "status": "cleared_for_inspection"
+   },
+   "route": "exa_search",
+   "run_id": "28ac9ce7",
+   "split": "research",
+   "status": "staged_candidate",
+   "url": "https://vufind.ucuenca.edu.ec/vufind/Record/278/Details"
   }
  ],
  "pipeline_health_history": [
@@ -14034,6 +14533,31 @@
     "8 Integrate registry/queue": "YELLOW",
     "9 Cross-reference/tiers": "YELLOW"
    }
+  },
+  {
+   "accepted_this_week": 4,
+   "canary_ok": false,
+   "date": "2026-12-28T03:17:15.481251+00:00",
+   "earliest_red": "4 Inspect/transcript",
+   "level": "RED",
+   "records": 438,
+   "registered": 339,
+   "sources": 339,
+   "staged": 77,
+   "stages": {
+    "1 Discover": "YELLOW",
+    "10 Benchmark": "RED",
+    "11 Product/API/reviewer": "RED",
+    "12 Weekly delta": "RED",
+    "2 Rights/access": "YELLOW",
+    "3 Fetch": "YELLOW",
+    "4 Inspect/transcript": "RED",
+    "5 Extract phrase/context": "YELLOW",
+    "6 Independence/family/blind": "YELLOW",
+    "7 Stage": "YELLOW",
+    "8 Integrate registry/queue": "YELLOW",
+    "9 Cross-reference/tiers": "YELLOW"
+   }
   }
  ],
  "route_allocation": {
@@ -14064,7 +14588,7 @@
   "apple_podcasts_search": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:47:22.046715+00:00",
+   "last_at": "2026-12-28T03:16:49.784504+00:00",
    "last_found": 10,
    "last_searched": 2,
    "last_staged": 0,
@@ -14073,23 +14597,23 @@
   "common_crawl_index": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:48:08.277135+00:00",
+   "last_at": "2026-12-28T03:17:03.362998+00:00",
    "last_found": 0,
-   "last_searched": 1,
+   "last_searched": 0,
    "last_staged": 0,
    "throttle_streak": 0
   },
   "crossref_works": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:47:39.156910+00:00",
+   "last_at": "2026-12-28T03:17:03.358185+00:00",
    "last_found": 10,
    "last_searched": 2,
    "last_staged": 0,
    "throttle_streak": 0
   },
   "exa_quota_month": "2026-12",
-  "exa_quota_searches": 16,
+  "exa_quota_searches": 18,
   "gdelt_doc": {
    "cooldown_hours": 16.0,
    "cooldown_until": "2026-12-28T05:57:24.558444+00:00",
@@ -14102,7 +14626,7 @@
   "internet_archive_search": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:47:16.015716+00:00",
+   "last_at": "2026-12-28T03:16:44.077340+00:00",
    "last_found": 0,
    "last_searched": 2,
    "last_staged": 0,
@@ -14111,34 +14635,34 @@
   "municipal_ckan": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:47:12.275522+00:00",
-   "last_found": 0,
+   "last_at": "2026-12-28T03:16:40.142327+00:00",
+   "last_found": 1,
    "last_searched": 4,
-   "last_staged": 0,
+   "last_staged": 1,
    "throttle_streak": 0
   },
   "openalex_works": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:47:19.563980+00:00",
-   "last_found": 7,
+   "last_at": "2026-12-28T03:16:47.426580+00:00",
+   "last_found": 10,
    "last_searched": 2,
    "last_staged": 0,
    "throttle_streak": 0
   },
   "podcast_transcript_tags": {
-   "last_at": "2026-12-28T02:47:12.275566+00:00",
+   "last_at": "2026-12-28T03:16:40.142369+00:00",
    "last_found": 0,
    "last_searched": 0,
    "last_staged": 0
   },
-  "tavily_quota_credits": 24,
+  "tavily_quota_credits": 26,
   "tavily_quota_month": "2026-12",
   "wikipedia_api": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:46:57.627754+00:00",
-   "last_found": 1,
+   "last_at": "2026-12-28T03:16:24.014460+00:00",
+   "last_found": 5,
    "last_searched": 2,
    "last_staged": 0,
    "throttle_streak": 0
@@ -14146,14 +14670,14 @@
   "wiktionary_api": {
    "cooldown_hours": 0,
    "cooldown_until": null,
-   "last_at": "2026-12-28T02:46:55.368753+00:00",
-   "last_found": 2,
+   "last_at": "2026-12-28T03:16:28.234963+00:00",
+   "last_found": 3,
    "last_searched": 3,
-   "last_staged": 2,
+   "last_staged": 3,
    "throttle_streak": 0
   },
   "youtube_quota_date": "2026-12-28",
-  "youtube_quota_units": 200
+  "youtube_quota_units": 400
  },
  "route_ranking": [
   "wiktionary_api",
@@ -14169,133 +14693,133 @@
  ],
  "route_scores": {
   "apple_podcasts_search": {
-   "cycles": 16,
+   "cycles": 17,
    "errors": 0,
-   "found": 160,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
+   "found": 170,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
    "last_score": -0.75,
    "matched": 0,
-   "rejected": 160,
+   "rejected": 170,
    "score": -0.75,
-   "searched": 32,
-   "staged": 0,
-   "zero_streak": 16
-  },
-  "common_crawl_index": {
-   "cycles": 17,
-   "errors": 17,
-   "found": 0,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": -2.0,
-   "matched": 0,
-   "rejected": 0,
-   "score": -1.7022,
-   "searched": 11,
-   "staged": 0,
-   "zero_streak": 17
-  },
-  "crossref_works": {
-   "cycles": 16,
-   "errors": 0,
-   "found": 140,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": -0.75,
-   "matched": 0,
-   "rejected": 140,
-   "score": -0.75,
-   "searched": 28,
-   "staged": 0,
-   "zero_streak": 16
-  },
-  "gdelt_doc": {
-   "cycles": 17,
-   "errors": 18,
-   "found": 0,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": 0.0,
-   "matched": 0,
-   "rejected": 0,
-   "score": -0.029,
-   "searched": 6,
-   "staged": 0,
-   "zero_streak": 17
-  },
-  "internet_archive_search": {
-   "cycles": 17,
-   "errors": 0,
-   "found": 0,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": 0.0,
-   "matched": 0,
-   "rejected": 0,
-   "score": 0.0,
    "searched": 34,
    "staged": 0,
    "zero_streak": 17
   },
-  "municipal_ckan": {
-   "cycles": 17,
-   "errors": 2,
-   "found": 12,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": 0.0,
-   "matched": 12,
-   "rejected": 0,
-   "score": 0.5524,
-   "searched": 68,
-   "staged": 12,
-   "zero_streak": 1
-  },
-  "openalex_works": {
-   "cycles": 17,
-   "errors": 2,
-   "found": 138,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": -0.525,
+  "common_crawl_index": {
+   "cycles": 18,
+   "errors": 18,
+   "found": 0,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": -2.0,
    "matched": 0,
-   "rejected": 138,
-   "score": -0.6467,
-   "searched": 31,
+   "rejected": 0,
+   "score": -1.8213,
+   "searched": 11,
+   "staged": 0,
+   "zero_streak": 18
+  },
+  "crossref_works": {
+   "cycles": 17,
+   "errors": 0,
+   "found": 150,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": -0.75,
+   "matched": 0,
+   "rejected": 150,
+   "score": -0.75,
+   "searched": 30,
    "staged": 0,
    "zero_streak": 17
   },
-  "podcast_transcript_tags": {
-   "cycles": 17,
-   "errors": 17,
+  "gdelt_doc": {
+   "cycles": 18,
+   "errors": 19,
    "found": 0,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": 0.0,
+   "matched": 0,
+   "rejected": 0,
+   "score": -0.0174,
+   "searched": 6,
+   "staged": 0,
+   "zero_streak": 18
+  },
+  "internet_archive_search": {
+   "cycles": 18,
+   "errors": 0,
+   "found": 0,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": 0.0,
+   "matched": 0,
+   "rejected": 0,
+   "score": 0.0,
+   "searched": 36,
+   "staged": 0,
+   "zero_streak": 18
+  },
+  "municipal_ckan": {
+   "cycles": 18,
+   "errors": 2,
+   "found": 13,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": 1.025,
+   "matched": 13,
+   "rejected": 0,
+   "score": 0.7414,
+   "searched": 72,
+   "staged": 13,
+   "zero_streak": 0
+  },
+  "openalex_works": {
+   "cycles": 18,
+   "errors": 2,
+   "found": 148,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": -0.75,
+   "matched": 0,
+   "rejected": 148,
+   "score": -0.688,
+   "searched": 33,
+   "staged": 0,
+   "zero_streak": 18
+  },
+  "podcast_transcript_tags": {
+   "cycles": 18,
+   "errors": 18,
+   "found": 0,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
    "last_score": 0.0,
    "matched": 0,
    "rejected": 0,
    "score": 0.0,
    "searched": 0,
    "staged": 0,
-   "zero_streak": 17
+   "zero_streak": 18
   },
   "wikipedia_api": {
-   "cycles": 16,
-   "errors": 0,
-   "found": 65,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": 0.425,
-   "matched": 65,
-   "rejected": 65,
-   "score": 1.3372,
-   "searched": 32,
-   "staged": 0,
-   "zero_streak": 16
-  },
-  "wiktionary_api": {
    "cycles": 17,
    "errors": 0,
-   "found": 53,
-   "last_at": "2026-12-28T02:48:24.355883+00:00",
-   "last_score": 2.7333,
-   "matched": 53,
+   "found": 70,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": 2.125,
+   "matched": 70,
+   "rejected": 70,
+   "score": 1.6523,
+   "searched": 34,
+   "staged": 0,
+   "zero_streak": 17
+  },
+  "wiktionary_api": {
+   "cycles": 18,
+   "errors": 0,
+   "found": 56,
+   "last_at": "2026-12-28T03:17:15.480415+00:00",
+   "last_score": 4.1,
+   "matched": 56,
    "rejected": 0,
-   "score": 3.8092,
-   "searched": 50,
-   "staged": 53,
+   "score": 3.9255,
+   "searched": 53,
+   "staged": 56,
    "zero_streak": 0
   }
  },
@@ -21969,6 +22493,288 @@
    "run_id": "57c252dd",
    "scheduled": true,
    "workflow_run_id": "52211919888"
+  },
+  {
+   "activity": {
+    "after": 77,
+    "before": 68,
+    "cost_usd": null,
+    "counts": {
+     "feed_items_scanned": 87,
+     "other_skips": 25,
+     "permissions_blocked": 15
+    },
+    "new_observations": 9,
+    "production_use": false,
+    "status": "observations_staged"
+   },
+   "at": "2026-12-28T03:16:04.121285+00:00",
+   "evidence_loop": {
+    "counts": {
+     "accepted": 9,
+     "audiovisual_access_gaps": 6,
+     "blocked": 18,
+     "candidates": 18,
+     "discovery_accepted": 9,
+     "discovery_cost_per_useful": 0,
+     "discovery_failures": 10,
+     "discovery_found": 136,
+     "discovery_matched": 26,
+     "discovery_new_sources": 5,
+     "discovery_recoveries": 11,
+     "discovery_searched": 26,
+     "discovery_staged": 18,
+     "expansion_graph_nodes": 152,
+     "expansion_local_candidates": 82,
+     "expansion_podcast_candidates": 72,
+     "expansion_reviewer_queued": 0,
+     "expansion_transcript_tags": 0,
+     "expansion_unknown_leads": 25,
+     "new_observations": 9,
+     "production_use": false,
+     "promotions": 0,
+     "rejected": 9,
+     "rejected_by_reason": {
+      "blind_family_reserved": 2,
+      "duplicate_id": 7
+     },
+     "route_new": 0,
+     "route_repeat": 87,
+     "route_unique": 87,
+     "scanned": 87,
+     "schedule_gap_alarm": false,
+     "schedule_gap_hours": 0.49,
+     "staged_total": 77,
+     "yield_alarm": false
+    },
+    "cultural_assessed": 77,
+    "matched_expressions": 0,
+    "selected": [
+     "Cuenca/chazo",
+     "Cuenca/cushqui",
+     "Cuenca/chumal",
+     "Cuenca/aguanta un cinco",
+     "Cuenca/chirisiqui",
+     "Cuenca/mote pillo",
+     "Cuenca/achachay",
+     "Cuenca/trucha",
+     "Cuenca/guambra",
+     "Cuenca/hacer vaca",
+     "Cuenca/muco",
+     "Cuenca/la foca",
+     "Mendoza/rejunte",
+     "Mendoza/topar",
+     "Mendoza/zonda",
+     "Mendoza/acequia",
+     "Mendoza/lomito",
+     "Mendoza/choco",
+     "Mendoza/sopaipilla",
+     "Mendoza/chiflete",
+     "Mendoza/manso",
+     "Mendoza/pandito",
+     "Mendoza/cuyano",
+     "Mendoza/dónde topa"
+    ],
+    "speaker_tracing": {
+     "creators": 0,
+     "duplicate_groups": 0,
+     "families": 28,
+     "independence": "unverified",
+     "missing_identity": 77,
+     "original_utterances": 0,
+     "platforms": 0,
+     "production_use": false,
+     "scripts": 0,
+     "shared_clusters": 0,
+     "speakers": 0,
+     "staged_observations": 77,
+     "traceable_observations": 0
+    },
+    "weekly_delta_status": "insufficient_period_under_7_days"
+   },
+   "log": [
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "t-pandito-mendoza-1"
+    },
+    {
+     "result": "selected_24_of_37",
+     "target": "priority_queue"
+    },
+    {
+     "result": "restricted:rights_not_aggregate_only:transcript_access_gap",
+     "target": "tr-turismo-mendoza-pandito"
+    },
+    {
+     "result": "restricted:rights_not_aggregate_only:transcript_access_gap",
+     "target": "tr-youtube-cuenca-turismo"
+    },
+    {
+     "result": "restricted:rights_not_aggregate_only:transcript_access_gap",
+     "target": "tr-cuenca-concejo-acta-2026"
+    },
+    {
+     "result": "restricted:rights_not_aggregate_only:transcript_access_gap",
+     "target": "tr-mendoza-concejo-diario-2022"
+    },
+    {
+     "result": "restricted:rights_not_aggregate_only:transcript_access_gap",
+     "target": "tr-lunabierta-chendo"
+    },
+    {
+     "result": "restricted:rights_not_aggregate_only:transcript_access_gap",
+     "target": "tr-suprema-gara"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-notimercio-feed"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-uazuay-sitemap"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-losandes-sitemap"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-mdzol-sitemap"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-diariouno-sitemap"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-notimercio-sitemap"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-preseea-page"
+    },
+    {
+     "result": "rights_not_aggregate_only",
+     "target": "r-chilango-feed-blocked"
+    },
+    {
+     "result": "feed_items_30_scanned_30_staged_0",
+     "target": "r-ucacue-oactiva-feed"
+    },
+    {
+     "result": "feed_items_30_scanned_30_staged_0",
+     "target": "r-ucacue-killkana-feed"
+    },
+    {
+     "result": "feed_items_7_scanned_7_staged_0",
+     "target": "r-ucacue-decisiongerencial-feed"
+    },
+    {
+     "result": "robots_disallow:robots_unreachable:URLError",
+     "target": "r-daya-uazuay-feed"
+    },
+    {
+     "result": "robots_disallow:robots_unreachable:URLError",
+     "target": "r-udalaw-uazuay-feed"
+    },
+    {
+     "result": "robots_disallow:robots_unreachable:URLError",
+     "target": "r-cuenca-como-vamos-feed"
+    },
+    {
+     "result": "feed_items_20_scanned_20_staged_0",
+     "target": "r-mendoza-ciudad-ckan-feed"
+    },
+    {
+     "result": "discovery_searched_2_found_5_matched_5_staged_0_errors_0",
+     "target": "wikipedia_api"
+    },
+    {
+     "result": "discovery_searched_3_found_3_matched_3_staged_3_errors_0",
+     "target": "wiktionary_api"
+    },
+    {
+     "result": "discovery_searched_4_found_1_matched_1_staged_1_errors_0",
+     "target": "municipal_ckan"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "podcast_transcript_tags"
+    },
+    {
+     "result": "discovery_searched_2_found_0_matched_0_staged_0_errors_0",
+     "target": "internet_archive_search"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "gdelt_doc"
+    },
+    {
+     "result": "discovery_searched_2_found_10_matched_0_staged_0_errors_0",
+     "target": "openalex_works"
+    },
+    {
+     "result": "discovery_searched_2_found_10_matched_0_staged_0_errors_0",
+     "target": "apple_podcasts_search"
+    },
+    {
+     "result": "discovery_searched_2_found_10_matched_0_staged_0_errors_0",
+     "target": "crossref_works"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "common_crawl_index"
+    },
+    {
+     "result": "discovery_searched_2_found_10_matched_3_staged_3_errors_0",
+     "target": "youtube_data_api"
+    },
+    {
+     "result": "discovery_searched_2_found_10_matched_6_staged_5_errors_0",
+     "target": "tavily_search"
+    },
+    {
+     "result": "discovery_searched_2_found_10_matched_8_staged_6_errors_0",
+     "target": "exa_search"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "instagram_graph"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "facebook_graph"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "tiktok_api"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "reddit_api"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "movies_tv_licensed"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "corpora_restricted"
+    },
+    {
+     "result": "discovery_searched_0_found_0_matched_0_staged_0_errors_1",
+     "target": "open_source_asr"
+    },
+    {
+     "result": "podcast_candidates_72_local_candidates_82_transcript_tags_0_unknown_leads_25_reviewer_queued_0",
+     "target": "discovery_expansion"
+    }
+   ],
+   "production_use": false,
+   "promotions": 0,
+   "run_id": "28ac9ce7",
+   "scheduled": true,
+   "workflow_run_id": "52215500332"
   }
  ],
  "schema_version": 1,
@@ -21982,15 +22788,19 @@
    "104b5ff6e9572f9c": "2026-12-28T02:48:11.922690+00:00",
    "26bb316d66022ef3": "2026-12-27T22:51:56.151888+00:00",
    "2dc53f563de35d8a": "2026-12-27T20:19:25.743963+00:00",
+   "414530d5f2797358": "2026-12-28T03:17:05.566696+00:00",
    "44c8e36edea5f855": "2026-12-27T05:31:44.010779+00:00",
    "4a7650b20a2d8171": "2026-12-27T20:19:25.743963+00:00",
    "6032dc709d43db0d": "2026-12-27T20:19:25.743963+00:00",
+   "63e35e328978b5b8": "2026-12-28T03:17:05.566696+00:00",
+   "64636b895d29779d": "2026-12-28T03:17:05.566696+00:00",
    "6f020fdb78db66cf": "2026-12-27T20:19:25.743963+00:00",
    "717173a6ea277957": "2026-12-27T22:51:56.151888+00:00",
    "780b3239f87f0bc2": "2026-12-27T20:19:25.743963+00:00",
    "84211001b6148662": "2026-12-27T20:19:25.743963+00:00",
    "85dcd832a1185b53": "2026-12-28T02:48:11.922690+00:00",
    "88e23be8f1630f43": "2026-12-27T20:19:25.743963+00:00",
+   "957e8408f8fa4ea5": "2026-12-28T03:17:05.566696+00:00",
    "9bdcbe60068e3b02": "2026-12-27T20:19:25.743963+00:00",
    "afba21e773f4e592": "2026-12-27T20:19:25.743963+00:00",
    "b0a06789ecb03ed3": "2026-12-27T05:31:44.010779+00:00",
@@ -22113,6 +22923,8 @@
    "2bd6820cc5d828f8": "2026-12-27T05:31:44.010776+00:00",
    "5313b3b322c9b439": "2026-12-27T20:19:25.743957+00:00",
    "5ab196f5694410f4": "2026-12-27T20:19:25.743957+00:00",
+   "5dc7bd5016b56a59": "2026-12-28T03:17:05.566690+00:00",
+   "5f9da15d6d340732": "2026-12-28T03:17:05.566690+00:00",
    "5fe5a1ce8c1014b0": "2026-12-27T05:31:44.010776+00:00",
    "9d4a376bcd5aa1be": "2026-12-27T22:51:56.151883+00:00",
    "9ef3fdbf2fc510a3": "2026-12-27T22:51:56.151883+00:00",
@@ -22123,8 +22935,10 @@
    "e38cf8e3fbbb0334": "2026-12-27T05:31:44.010776+00:00",
    "ed91266630e9b218": "2026-12-27T05:31:44.010776+00:00",
    "ee08f50ec0c5a345": "2026-12-27T20:19:25.743957+00:00",
+   "f0dbaf321b80dc39": "2026-12-28T03:17:05.566690+00:00",
    "f5d1d9dc43c22b7a": "2026-12-27T22:51:56.151883+00:00",
    "f85718c5709ff499": "2026-12-27T20:19:25.743957+00:00",
+   "fa88a978aa6eef2a": "2026-12-28T03:17:05.566690+00:00",
    "fc6e117e7a759e0d": "2026-12-27T22:51:56.151883+00:00"
   },
   "tiktok_api": {},
@@ -22154,6 +22968,7 @@
    "3125bb4fcf9de7fe": "2026-12-27T05:31:44.010771+00:00",
    "369614e436d29468": "2026-12-27T20:19:25.743951+00:00",
    "379456caf5fa91d6": "2026-12-26T21:03:21.740485+00:00",
+   "3c27e0237ae95de3": "2026-12-28T03:17:05.566686+00:00",
    "3f8e665d7520749a": "2026-12-27T21:14:03.864685+00:00",
    "43ffa933a5012603": "2026-12-26T21:03:21.740485+00:00",
    "4ad55a190951f6b2": "2026-12-27T22:51:56.151877+00:00",
@@ -22165,6 +22980,7 @@
    "8543d0967ffd96de": "2026-12-26T21:03:21.740485+00:00",
    "8af0c6ded818a487": "2026-12-27T05:31:44.010771+00:00",
    "9de7a01294c9f204": "2026-12-26T21:03:21.740485+00:00",
+   "a5430da88eff5937": "2026-12-28T03:17:05.566686+00:00",
    "b0ae5e14d12ceb7d": "2026-12-27T20:19:25.743951+00:00",
    "b96a5d034a2d6273": "2026-12-27T21:14:03.864685+00:00",
    "bc13b6a80ca60a97": "2026-12-27T13:01:42.772018+00:00",
@@ -22322,6 +23138,12 @@
    "candidates": 4,
    "discovery_staged": 4,
    "staged_new": 1
+  },
+  {
+   "at": "2026-12-28T03:17:15.481226+00:00",
+   "candidates": 18,
+   "discovery_staged": 18,
+   "staged_new": 9
   }
  ]
 }
