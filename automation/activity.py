@@ -64,6 +64,12 @@ def record(run, before, after, counts=None, delta=None, health=None):
                           "Excluded from observation and usable counts.", file=report)
                 elif watch.get("error"):
                     print("Source queue unavailable: " + watch["error"], file=report)
+                audio = counts.get("listening", {})
+                if "feeds" in audio:
+                    print(f"Listening: {audio['opportunities']} access leads, "
+                          f"{len(audio['feeds'])} configured feeds, {audio['new_episodes']} episodes, "
+                          f"{audio['new_signals']} new research signals. No city claims. "
+                          f"Feed status {audio['feeds']}", file=report)
                 if "speech_context" in counts:
                     ctx = counts["speech_context"]
                     print(f"Historical speech comparisons: {ctx['matched_documents']} documents, "

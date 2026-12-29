@@ -1,0 +1,14 @@
+{
+  "opportunities": [
+    {"city":"Cuenca","source":"Radio UDA","url":"https://radiouda.uazuay.edu.ec/","next":"Ask for a recurring transcript feed of cleared interviews. Exclude music and scripted shows."},
+    {"city":"Mendoza","source":"Buen Día Latinos","url":"https://buendialatinos.com.ar/","next":"Confirm archive access and standing permission for interviews. Exclude listener calls without clearance."},
+    {"source":"Openly licensed conversation archives","next":"Verify item rights, dates, city evidence and feed scope."},
+    {"source":"YouTube creators","next":"Request creator-provided transcripts with permission. Keep API discovery separate."},
+    {"source":"Meta and TikTok","next":"Seek permitted creator or research access. Personal feeds do not provide general coverage."},
+    {"source":"Community forums","next":"Identify licensed discussion archives with location evidence."},
+    {"source":"Local businesses","next":"Seek opt-in public-facing writing without customer data."},
+    {"source":"Universities","next":"Check spoken corpora for permitted aggregate analysis and speaker consent."},
+    {"source":"Voluntary contributions","next":"Design private opt-in intake, withdrawal and separate link suggestions."}
+  ],
+  "approved_feeds": []
+}
