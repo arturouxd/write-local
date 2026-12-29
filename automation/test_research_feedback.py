@@ -112,6 +112,25 @@ class Feedback(unittest.TestCase):
                 self.assertEqual(state["evidence_loop"]["learning"]["research_candidates"],0)
                 self.assertEqual(state["runs"][-1]["promotions"],0)
 
+    def test_idle_feed_preserves_prior_conflict(self):
+        import contextlib, io, os, sys, tempfile, engine
+        from unittest.mock import patch
+        captured = []
+        def search(rows, *args, **kwargs):
+            captured.extend(rows)
+            return [], []
+        with tempfile.TemporaryDirectory() as td, patch.object(sys, "argv",
+                ["engine","--state",td+"/s","--targets",td+"/none","--transcript-targets",td+"/none"]), \
+             patch.dict(os.environ, {"WRITE_LOCAL_DISABLE_DISCOVERY":"0","GITHUB_STEP_SUMMARY":"","GITHUB_EVENT_NAME":"push"}), \
+             patch.object(engine, "load_routes", return_value=[]), \
+             patch.object(engine, "load_records", return_value=[dict(RECORD,tier="candidate")]), \
+             patch.object(engine.speech_context, "SOURCES", []), \
+             patch.object(engine.listening, "cycle", return_value=({"new_episodes":0},{("cuenca","chendo"):"resolve_conflict"})), \
+             patch.object(engine,"search_discovery",side_effect=search), \
+             patch("socket.socket.connect",side_effect=AssertionError("offline")), contextlib.redirect_stdout(io.StringIO()):
+            engine.main()
+        self.assertEqual(captured[0]["research_goal"],"resolve_conflict")
+
 
 class ContextTests(unittest.TestCase):
     def setUp(self):
