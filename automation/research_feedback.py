@@ -142,6 +142,8 @@ def probe(route, row, attempts):
         return ""
     # Periodic unmodified searches preserve exploration.
     goal = row["research_goal"]
+    if goal == "verify_open_terms":
+        return ('entrevista "CC BY"', 'transcripción "CC0"', 'radio "licencia abierta"', "")[attempts % 4]
     if goal == "seek_irrigation_context":
         return ("riego vecinos", "barrio limpieza", "")[attempts % 3]
     if goal == "seek_local_conversation":

@@ -1,5 +1,5 @@
 """Permission-scoped RSS monitoring. All signals are research prompts only."""
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from hashlib import sha256
@@ -104,13 +104,18 @@ def cycle(state, records, run, config=None, read=download, asr=transcribe):
     ledger = state.setdefault("listening_history", {})
     stats = dict(opportunities=len(cfg["opportunities"]), feeds={}, new_episodes=0,
                  new_signals=0, production_use=False)
+    stats["verify_open_terms"] = sum(x.get("queue") == "verify_open_terms" for x in cfg["opportunities"])
+    stats["waiting_access"] = stats["opportunities"] - stats["verify_open_terms"]
     goals = {}
     if not cfg["approved_feeds"]:
         return stats, goals
-    for t in cfg["approved_feeds"]:
+    retry = state.setdefault("listening_retry", {})
+    now = datetime.now(timezone.utc)
+    # Known working feeds before retries. No permission-dependent item is fetched.
+    for t in sorted(cfg["approved_feeds"], key=lambda x: binding(x) in retry):
         uid = t.get("id","unknown")
         try:
-            if not allowed(t):
+            if t.get("requires_payment") or t.get("waiting_permission") or not allowed(t):
                 stats["feeds"][uid] = "restricted"
                 continue
             saved = ledger.setdefault(binding(t), {})
@@ -127,6 +132,11 @@ def cycle(state, records, run, config=None, read=download, asr=transcribe):
                             goals[k] = "resolve_conflict"
                         else:
                             goals.setdefault(k, "seek_local_conversation")
+            stamp = binding(t)
+            if retry.get(stamp, "") > now.isoformat():
+                stats["feeds"][uid] = "cooldown"
+                continue
+            retry.pop(stamp, None)
             raw = checked(t["url"], t, read).decode("utf-8-sig")
             if "<!DOCTYPE" in raw or "<!ENTITY" in raw:
                 raise ValueError("doctype")
@@ -149,7 +159,15 @@ def cycle(state, records, run, config=None, read=download, asr=transcribe):
                 published = parsedate_to_datetime(item.findtext("pubDate"))
                 if not published.tzinfo or published > datetime.now(timezone.utc):
                     raise ValueError("date")
-                mode, cues = inspect(item, t, read, asr)
+                try:
+                    mode, cues = inspect(item, t, read, asr)
+                except Exception:
+                    # Try the next episode on the following cycle. If there is
+                    # no alternative, back off before checking this feed again.
+                    if len(items) > 1:
+                        stats["feeds"][uid] = "rotate_episode"
+                        break
+                    raise
                 # Syndication or a changed GUID must not inflate the research delta.
                 digest = sha256(json.dumps([norm(text) for _, text in cues]).encode()).hexdigest()
                 if any(old.get("content_digest") == digest for old in saved.values()):
@@ -172,6 +190,7 @@ def cycle(state, records, run, config=None, read=download, asr=transcribe):
                 stats["feeds"][uid] = mode
                 break
         except Exception as exc:
+            retry[binding(t)] = (now + timedelta(hours=6)).isoformat()
             stats["feeds"][uid] = "blocked_"+type(exc).__name__
     return stats, goals
 
@@ -179,3 +198,9 @@ def cycle(state, records, run, config=None, read=download, asr=transcribe):
 def steer(rows, goals):
     return [dict(r, research_goal=goals[key(r)]) if key(r) in goals and
             r.get("research_goal") in (None,"seek_authorized_context") else r for r in rows]
+
+
+def prioritize_open(rows):
+    """Prefer reusable discovery without overriding conflict or corroboration goals."""
+    return [dict(r, research_goal="verify_open_terms")
+            if r.get("research_goal") in (None,"seek_authorized_context") else r for r in rows]

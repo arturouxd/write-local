@@ -242,7 +242,7 @@ def main():
     seen = seen_keys(state.get('observations', []))
     route_yield = {}
     feed_titles = []
-    for route in load_routes():
+    for route in sorted(load_routes(), key=lambda r: not vet(r, set())[0]):
         route_stats = {}
         try:
             obs, reason = inspect_route(route, exprs, seen,
@@ -271,6 +271,9 @@ def main():
         allocation = route_allocate(state, cycle=cursor)
         guided = source_watch.steer_unresolved(feedback.steer(exprs, prior), state)
         guided = speech_context.steer(guided, comparisons_active)
+        # Use existing discovery slots when no feed is delivering episodes.
+        if not listening_report.get("new_episodes"):
+            guided = listening.prioritize_open(guided)
         disc_obs, disc_stats = search_discovery(
             listening.steer(guided, listening_goals), seen,
             cursor=cursor, route_health=route_health,

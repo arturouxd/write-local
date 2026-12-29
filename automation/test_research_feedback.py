@@ -101,13 +101,13 @@ class Feedback(unittest.TestCase):
                 state=engine.load_state(f)
                 self.assertEqual(len(state["observations"]),1)
                 self.assertEqual(state["evidence_loop"]["learning"]["research_candidates"],1)
-                self.assertEqual(calls,["chendo Cuenca Ecuador","chendo Cuenca Ecuador testimonio"])
+                self.assertEqual(calls,['chendo Cuenca Ecuador entrevista "CC BY"',"chendo Cuenca Ecuador testimonio"])
                 self.assertEqual(state["runs"][-1]["evidence_loop"]["counts"]["context_queries"],1)
                 t.write_text(json.dumps([dict(TARGET,rights_decision=dict(TARGET["rights_decision"],revoked=True))]))
                 fetch.reset_mock()
                 engine.main()
                 fetch.assert_not_called()
-                self.assertEqual(calls[-1],"chendo Cuenca Ecuador")
+                self.assertEqual(calls[-1],'chendo Cuenca Ecuador transcripción "CC0"')
                 state=engine.load_state(f)
                 self.assertEqual(state["evidence_loop"]["learning"]["research_candidates"],0)
                 self.assertEqual(state["runs"][-1]["promotions"],0)
@@ -257,3 +257,24 @@ class Listening(unittest.TestCase):
         r,_=self.cycle(lambda data:[(9,"es chendo pues")])
         self.assertEqual(r["new_signals"],1)
         self.assertEqual(r["feeds"][self.t["id"]],"asr_first_120s")
+
+    def test_cooldown_and_immediate_alternative(self):
+        slow = dict(self.t, id="slow", url="https://example.org/bad")
+        self.cfg["approved_feeds"] = [slow,dict(self.t,id="paid",requires_payment=True),
+                                     dict(self.t,id="wait",waiting_permission=True),self.t]
+        r,_ = self.cycle()
+        self.assertEqual(r["new_episodes"],1)
+        self.assertEqual(self.calls.count(self.t["url"]),1)
+        self.calls.clear()
+        r,_ = self.cycle()
+        self.assertEqual(r["feeds"]["slow"],"cooldown")
+        self.assertNotIn(slow["url"],self.calls)
+        self.assertEqual(r["feeds"]["paid"],"restricted")
+        self.assertEqual(r["feeds"]["wait"],"restricted")
+
+    def test_open_discovery_is_not_authorization(self):
+        from research_feedback import probe
+        rows = self.l.prioritize_open(self.rows+[dict(self.rows[0],research_goal="resolve_conflict")])
+        self.assertIn("CC BY",probe("exa_search",rows[0],0))
+        self.assertEqual(rows[1]["research_goal"],"resolve_conflict")
+        self.assertNotIn("rights_decision",rows[0])
