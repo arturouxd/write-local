@@ -104,15 +104,11 @@ def snapshot(repo=REPO, now=None, state=None):
     last_batch = max((b.get("date") for b in ledger.get("batches", []) if b.get("date")),
                      default=None)
     stages = [
-        stage("1 Discover", max(disc_searched, 1) if disc else 15067,
-              disc_staged if disc else (len(loop.get("selected_targets", [])) or 24),
-              "2026-12-25" if disc else "2026-12-23",
-              (f"v102 executed discovery: searched {disc_searched} queries "
-               f"(GDELT+Common Crawl), found {disc_found}, staged {disc_staged}. "
-               f"Queue selects 24/cycle from 15,067 generated plans."
-               if disc else
-               "15,067 query plans generated; queries never executed (pre-v102 state). Queue selects 24/cycle."),
-              "automation/discovery_search.py; evidence_loop priority_queue"),
+        stage("1 Discover", max(disc_found, int(disc.get("accepted", 0)), 1),
+              int(disc.get("accepted", 0)), disc.get("at"),
+              f"Queries {disc_searched}, results {disc_found}, pre-gate {disc_staged}, "
+              f"new leads {disc.get('accepted', 0)}. Planned searches never count.",
+              "automation/discovery_search.py; evidence_loop gate"),
         stage("2 Rights/access", len(routes), len(cleared), "2026-12-23",
               f"{len(cleared)}/{len(routes)} routes cleared, {cleared_families} families, Mendoza cleared {mendoza_cleared}. Uncleared = zero requests.",
               "automation/routes.json"),
@@ -162,7 +158,7 @@ def snapshot(repo=REPO, now=None, state=None):
             "accepted_this_week": accepted_this_week(ledger, now),
             "pure_holdout": pure, "live_state_readable": bool(loop),
             "discovery": {"searched": disc_searched, "found": disc_found,
-                          "staged": disc_staged},
+                          "staged": disc_staged, "accepted": int(disc.get("accepted", 0))},
             "yield_alarm": bool((loop.get("yield") or {}).get("alarm")),
             "schedule_gap_hours": (loop.get("schedule_guard") or {}).get("gap_hours"),
             "schedule_gap_alarm": bool((loop.get("schedule_guard") or {}).get("gap_alarm")),

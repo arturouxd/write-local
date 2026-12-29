@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Route yield learning (v103): score free routes by evidence yield,
+"""Route yield learning (v103): score free routes by accepted discovery leads,
 spend next cycle query budget on best routes, keep exploration floor,
 alarm on zero yield. Deterministic, persisted in automation state."""
 ROUTES = ["gdelt_doc", "common_crawl_index", "municipal_ckan",
@@ -12,23 +12,24 @@ BASE_BUDGET = {"gdelt_doc": 2, "common_crawl_index": 3,
                "wiktionary_api": 2, "apple_podcasts_search": 2,
                "crossref_works": 2, "wikipedia_api": 2}
 ZERO_ALARM_CYCLES = 3
+# These providers have separate hard quota guards. Track without reallocating.
+FIXED = ("youtube_data_api", "tavily_search", "exa_search")
 
 def score_route(stats):
     searched = max(1, int(stats.get("searched", 0)))
-    rejected = sum((stats.get("rejected") or {}).values())
     errors = sum(v for k, v in (stats.get("errors") or {}).items()
                  if k not in ("cooldown_skip", "no_cleared_podcast_rss_route"))
-    raw = (int(stats.get("staged", 0)) * 3.0
-           + int(stats.get("matched", 0)) * 1.0
-           + int(stats.get("found", 0)) * 0.1
-           - rejected * 0.25 - errors * 2.0)
+    # Accepted leads measure discovery only. Old callers lack gate counts.
+    raw = int(stats.get("accepted", stats.get("staged", 0))) * 3.0 - errors * 2.0
     return round(raw / searched, 4)
 
 def update_scores(state, all_stats, at=None):
     scores = state.setdefault("route_scores", {})
     for st in all_stats or []:
         route = st.get("route")
-        if route not in ROUTES:
+        if route not in ROUTES and route not in FIXED:
+            continue
+        if not st.get("searched") and not st.get("staged"):
             continue
         entry = scores.setdefault(route, {"cycles": 0, "searched": 0,
             "found": 0, "matched": 0, "staged": 0, "rejected": 0,
@@ -42,7 +43,9 @@ def update_scores(state, all_stats, at=None):
         # exponential moving average: recent yield weighs more
         entry["score"] = round(0.6 * entry["score"] + 0.4 * entry["last_score"], 4) \
             if entry["cycles"] > 1 else entry["last_score"]
-        entry["zero_streak"] = entry["zero_streak"] + 1 if int(st.get("staged", 0)) == 0 else 0
+        accepted = int(st.get("accepted", st.get("staged", 0)))
+        entry["accepted"] = entry.get("accepted", 0) + accepted
+        entry["zero_streak"] = entry["zero_streak"] + 1 if not accepted else 0
         entry["last_at"] = at
     return scores
 
@@ -53,7 +56,7 @@ def allocate(state, cycle=0):
     alloc = dict(BASE_BUDGET)
     ranked = sorted(ROUTES, key=lambda r: scores.get(r, {}).get("score", 0.0),
                     reverse=True)
-    if scores:
+    if scores.get(ranked[0], {}).get("score", 0) > 0:
         best, worst = ranked[0], ranked[-1]
         alloc[best] = alloc[best] + 1
         if worst != best:
@@ -65,9 +68,9 @@ def allocate(state, cycle=0):
 
 def zero_yield_alarm(state):
     scores = state.get("route_scores", {})
-    active = [r for r in ROUTES if scores.get(r, {}).get("cycles", 0) >= ZERO_ALARM_CYCLES]
+    active = [r for r in ROUTES + list(FIXED) if scores.get(r, {}).get("cycles", 0) >= ZERO_ALARM_CYCLES]
     alarm = bool(active) and all(scores[r]["zero_streak"] >= ZERO_ALARM_CYCLES
                                  for r in active)
     return {"alarm": alarm, "routes_checked": active,
             "zero_streaks": {r: scores.get(r, {}).get("zero_streak", 0)
-                             for r in ROUTES}}
+                             for r in ROUTES + list(FIXED)}}
