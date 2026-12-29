@@ -64,6 +64,11 @@ def record(run, before, after, counts=None, delta=None, health=None):
                           "Excluded from observation and usable counts.", file=report)
                 elif watch.get("error"):
                     print("Source queue unavailable: " + watch["error"], file=report)
+                if "speech_context" in counts:
+                    ctx = counts["speech_context"]
+                    print(f"Historical speech comparisons: {ctx['matched_documents']} documents, "
+                          f"{ctx['occurrences']} occurrences. Excluded from city evidence. "
+                          f"Source status {ctx['status']}", file=report)
                 if "context_queries" in counts:
                     print(f"Context searches this run {counts['context_queries']}. "
                           f"Authorized transcript targets {counts['authorized_targets']}. "

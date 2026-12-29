@@ -63,7 +63,7 @@ class Feedback(unittest.TestCase):
         for _ in range(2):
             search_adapter("youtube_data_api",queue,set(),env={"YOUTUBE_API_KEY":"fixture"},
                            fetch_fn=fake,quota_state=state)
-        self.assertEqual(calls,["chendo Cuenca entrevista","chendo Cuenca conversación"])
+        self.assertEqual(calls,["chendo Cuenca Ecuador entrevista","chendo Cuenca Ecuador conversación"])
         self.assertEqual(state["youtube_quota_units"],200)
 
     def test_conflicting_cues_survive_dedupe(self):
@@ -93,6 +93,7 @@ class Feedback(unittest.TestCase):
                 patch.object(engine,"load_records",return_value=[dict(RECORD,tier="candidate")]), \
                 patch.object(engine,"fetch",return_value="[00:03] Oye eso es chendo pues.") as fetch, \
                 patch.object(engine,"search_discovery",side_effect=discovery), \
+                patch.object(engine.speech_context, "SOURCES", []), \
                 patch("socket.socket.connect",side_effect=AssertionError("no external access")), \
                 contextlib.redirect_stdout(io.StringIO()):
                 engine.main()
@@ -100,13 +101,85 @@ class Feedback(unittest.TestCase):
                 state=engine.load_state(f)
                 self.assertEqual(len(state["observations"]),1)
                 self.assertEqual(state["evidence_loop"]["learning"]["research_candidates"],1)
-                self.assertEqual(calls,["chendo Cuenca","chendo Cuenca testimonio"])
+                self.assertEqual(calls,["chendo Cuenca Ecuador","chendo Cuenca Ecuador testimonio"])
                 self.assertEqual(state["runs"][-1]["evidence_loop"]["counts"]["context_queries"],1)
                 t.write_text(json.dumps([dict(TARGET,rights_decision=dict(TARGET["rights_decision"],revoked=True))]))
                 fetch.reset_mock()
                 engine.main()
                 fetch.assert_not_called()
-                self.assertEqual(calls[-1],"chendo Cuenca")
+                self.assertEqual(calls[-1],"chendo Cuenca Ecuador")
                 state=engine.load_state(f)
                 self.assertEqual(state["evidence_loop"]["learning"]["research_candidates"],0)
                 self.assertEqual(state["runs"][-1]["promotions"],0)
+
+
+class ContextTests(unittest.TestCase):
+    def setUp(self):
+        import speech_context as ctx
+        from unittest.mock import patch
+        from datetime import date
+        clock = patch.object(ctx, "date", wraps=date)
+        clock.start().today.return_value = date(2026, 12, 29)
+        self.addCleanup(clock.stop)
+        self.ctx = ctx
+        self.calls = []
+        self.pages = {}
+        for t, line in zip(ctx.SOURCES, ['Los pibes saludan. Dijo “pibes”.', 'Los de “Acequia” trabajan en el canal público “Acequia”.']):
+            self.pages[t["url"]] = (f'<p>Palabras de la Presidenta {t["speaker"]} Mendoza {t["marker"]}</p>'
+                                     f'<p>{line}</p><a href="{ctx.LICENSE}">CC</a>')
+
+    def read(self, url):
+        self.calls.append(url)
+        return "User-agent: *\nAllow: /" if url.endswith("/robots.txt") else self.pages[url]
+
+    def test_separate_history_and_search(self):
+        from research_feedback import probe
+        state = {"observations": []}
+        active, report = self.ctx.refresh(state, "one", self.read)
+        self.assertEqual(report["occurrences"], 4)
+        self.assertEqual(state["observations"], [])
+        self.assertNotIn("saludan", str(state))
+        self.assertEqual([h["cue"] for h in active["mendoza","pibes"]],
+                         ["unresolved_usage", "inside_quotation"])
+        before = copy.deepcopy(state)
+        self.ctx.refresh(state, "two", self.read)
+        self.assertEqual(state, before)
+        self.assertEqual(len(self.calls), 4)
+        rows = self.ctx.steer([dict(city="Mendoza", expression=x) for x in ("acequia","pibes")], active)
+        self.assertEqual([probe("youtube_data_api", r, 0) for r in rows], ["riego vecinos","radio barrial"])
+        for goal in ("resolve_conflict", "seek_independent_origin", "check_context"):
+            r = dict(rows[0], research_goal=goal)
+            self.assertEqual(self.ctx.steer([r], active), [r])
+
+    def test_revocation_holdout_and_recheck(self):
+        t = self.ctx.SOURCES[0]
+        state = {}
+        self.ctx.refresh(state, "one", self.read, [t])
+        self.calls.clear()
+        for r in (dict(t, holdout=True), dict(t, rights_decision=dict(t["rights_decision"], revoked=True)),
+                  dict(t, rights_decision=dict(t["rights_decision"], review_on="2026-12-28")),
+                  dict(t, url="https://example.org/a",caption_url="https://example.org/a")):
+            self.assertFalse(self.ctx.refresh(state, "two", self.read, [r])[0])
+        self.assertFalse(self.calls)
+        entry = next(iter(state["speech_comparisons"].values()))
+        entry["retry_on"] = "2026-12-28"
+        self.pages[t["url"]] = self.pages[t["url"]].replace(self.ctx.LICENSE,"")
+        self.assertFalse(self.ctx.refresh(state,"three",self.read,[t])[0])
+        self.assertEqual(len(entry["versions"]),1)
+        self.assertEqual(entry["status"],"license_unconfirmed")
+
+    def test_robots_identity_and_errors(self):
+        t = self.ctx.SOURCES[0]
+        for fetch in (lambda url: "User-agent: *\nDisallow: /", lambda url: 1/0):
+            self.assertFalse(self.ctx.refresh({},"one",fetch,[t])[0])
+        self.pages[t["url"]] = self.pages[t["url"]].replace("Mendoza","CABA")
+        self.assertFalse(self.ctx.refresh({},"two",self.read,[t])[0])
+
+    def test_country_and_goal_reach_provider(self):
+        from adapters import _request
+        env = dict(YOUTUBE_API_KEY="x", TAVILY_API_KEY="x", EXA_API_KEY="x")
+        for city, country in (("Cuenca","Ecuador"),("Mendoza","Argentina")):
+            for provider in ("youtube_data_api","tavily_search","exa_search"):
+                url, _, body = _request(provider, dict(expression="x",city=city,probe="vecinos"),env)
+                q = json.loads(body)["query"] if body else parse_qs(urlsplit(url).query)["q"][0]
+                self.assertIn(city+" "+country+" vecinos", q)

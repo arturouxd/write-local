@@ -98,7 +98,8 @@ def _fetch(url, headers=None, data=None, timeout=30):
 def _request(adapter_id, row, env):
     """Real request shape per adapter. Returns (url, headers, data)."""
     suffix = (" " + row["probe"]) if row.get("probe") else ""
-    q = f"{row['expression']} {row['city']}" + suffix
+    place = {"Cuenca": "Cuenca Ecuador", "Mendoza": "Mendoza Argentina"}.get(row["city"], row["city"])
+    q = f"{row['expression']} {place}" + suffix
     if adapter_id == "youtube_data_api":
         return ("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(
             {"part": "snippet", "q": q, "type": "video", "maxResults": 5,
@@ -107,7 +108,7 @@ def _request(adapter_id, row, env):
         return ("https://api.tavily.com/search",
                 {"Authorization": "Bearer " + env["TAVILY_API_KEY"],
                  "Content-Type": "application/json"},
-                json.dumps({"query": f'"{row["expression"]}" {row["city"]}' + suffix,
+                json.dumps({"query": f'"{row["expression"]}" {place}' + suffix,
                             "search_depth": "basic", "max_results": 5}).encode())
     if adapter_id == "exa_search":
         return ("https://api.exa.ai/search",
