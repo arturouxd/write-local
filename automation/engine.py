@@ -34,6 +34,8 @@ from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
 import pipeline_health
 import research_feedback as feedback
 import source_watch
+import speech_context
+import listening
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -202,6 +204,14 @@ def main():
     # Re-evaluate saved observations before searching so revoked permissions
     # and changed conflict decisions cannot steer even one extra cycle.
     prior, _ = feedback.assess(state["observations"][:before], transcript_targets, records, run_id)
+    listening_report, listening_goals = {"status":"offline"}, {}
+    comparisons_active = {}
+    comparison_report = {"status": "offline", "matched_documents": 0, "occurrences": 0, "production_use": False}
+    if os.getenv("WRITE_LOCAL_DISABLE_DISCOVERY") != "1":
+        listening_report, listening_goals = listening.cycle(state, records, run_id)
+        comparisons_active, comparison_report = speech_context.refresh(state, run_id)
+    loop["listening"] = listening_report
+    loop["speech_context"] = comparison_report
     transcript_targets.sort(key=lambda t: (norm(t.get("expression")),
                                            norm(t.get("city"))) not in selected_keys)
     for t in transcript_targets:
@@ -232,7 +242,7 @@ def main():
     seen = seen_keys(state.get('observations', []))
     route_yield = {}
     feed_titles = []
-    for route in load_routes():
+    for route in sorted(load_routes(), key=lambda r: not vet(r, set())[0]):
         route_stats = {}
         try:
             obs, reason = inspect_route(route, exprs, seen,
@@ -259,8 +269,14 @@ def main():
             raise RuntimeError("discovery_disabled_by_env")
         route_health = state.setdefault("route_health", {})
         allocation = route_allocate(state, cycle=cursor)
+        guided = source_watch.steer_unresolved(feedback.steer(exprs, prior), state)
+        guided = listening.steer(guided, listening_goals)
+        guided = speech_context.steer(guided, comparisons_active)
+        # Use existing discovery slots when no feed is delivering episodes.
+        if not listening_report.get("new_episodes"):
+            guided = listening.prioritize_open(guided)
         disc_obs, disc_stats = search_discovery(
-            source_watch.steer_unresolved(feedback.steer(exprs, prior), state), seen,
+            guided, seen,
             cursor=cursor, route_health=route_health,
             allocation=allocation, routes=load_routes())
     except Exception as e:
@@ -391,6 +407,8 @@ def main():
                           len(state["observations"]))
     learning, backlog = feedback.assess(state["observations"], transcript_targets, records, run_id)
     loop["learning"] = learning
+    counts["listening"] = listening_report
+    counts["speech_context"] = comparison_report
     counts["source_watch"] = loop["source_watch"]
     counts["context_queries"] = sum(len(st.get("probes", [])) for st in disc_stats)
     counts["direct_inspections_total"] = learning["direct_inspections"]

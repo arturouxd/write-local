@@ -98,7 +98,8 @@ def _fetch(url, headers=None, data=None, timeout=30):
 def _request(adapter_id, row, env):
     """Real request shape per adapter. Returns (url, headers, data)."""
     suffix = (" " + row["probe"]) if row.get("probe") else ""
-    q = f"{row['expression']} {row['city']}" + suffix
+    place = {"Cuenca": "Cuenca Ecuador", "Mendoza": "Mendoza Argentina"}.get(row["city"], row["city"])
+    q = f"{row['expression']} {place}" + suffix
     if adapter_id == "youtube_data_api":
         return ("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(
             {"part": "snippet", "q": q, "type": "video", "maxResults": 5,
@@ -107,7 +108,7 @@ def _request(adapter_id, row, env):
         return ("https://api.tavily.com/search",
                 {"Authorization": "Bearer " + env["TAVILY_API_KEY"],
                  "Content-Type": "application/json"},
-                json.dumps({"query": f'"{row["expression"]}" {row["city"]}' + suffix,
+                json.dumps({"query": f'"{row["expression"]}" {place}' + suffix,
                             "search_depth": "basic", "max_results": 5}).encode())
     if adapter_id == "exa_search":
         return ("https://api.exa.ai/search",
@@ -240,7 +241,8 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
     attempts = (quota_state or {}).get("probe_attempts", {}).get(adapter_id, {}).copy()
     for row in rows:
         name = f"{row['city']}:{row['expression']}"
-        term = probe(adapter_id, row, attempts.get(name, 0))
+        attempt_key = name + ":open" if row.get("research_goal") == "verify_open_terms" else name
+        term = probe(adapter_id, row, attempts.get(attempt_key, 0))
         row = dict(row, probe=term)
         try:
             url, headers, data = _request(adapter_id, row, env)
@@ -249,7 +251,7 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
             continue
         stats["searched"] += 1
         if row.get("research_goal") and adapter_id in guards:
-            attempts[name] = attempts.get(name, 0) + 1
+            attempts[attempt_key] = attempts.get(attempt_key, 0) + 1
             if term:
                 stats.setdefault("probes", []).append({"target":name,"term":term,"goal":row["research_goal"]})
         stats["queries"].append(f"{row.get('city')}:{row.get('expression')}")
