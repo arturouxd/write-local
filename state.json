@@ -9142,12 +9142,12 @@
   },
   "schedule_guard": {
    "event": "schedule",
-   "gap_alarm": true,
+   "gap_alarm": false,
    "gap_alarm_hours": 2.0,
-   "gap_hours": 3.13,
+   "gap_hours": 0.3,
    "min_interval_min": 25,
-   "reason": "proceed",
-   "skip": false
+   "reason": "duplicate_scheduled_run_within_min_interval",
+   "skip": true
   },
   "selected_targets": [
    {
@@ -28136,6 +28136,20 @@
    "run_id": "c982150b",
    "scheduled": true,
    "workflow_run_id": "52450063202"
+  },
+  {
+   "at": "2026-12-29T04:55:31.904764+00:00",
+   "log": [
+    {
+     "result": "skipped_duplicate_scheduled_run",
+     "target": "schedule_guard"
+    }
+   ],
+   "production_use": false,
+   "promotions": 0,
+   "run_id": "f3d66e48",
+   "scheduled": true,
+   "workflow_run_id": "52452381887"
   }
  ],
  "schema_version": 1,
