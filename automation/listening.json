@@ -1,0 +1,54 @@
+{
+  "opportunities": [
+    {
+      "source": "Openly licensed conversation archives",
+      "next": "Verify item rights, dates, city evidence and feed scope.",
+      "queue": "verify_open_terms"
+    },
+    {
+      "source": "Community forums",
+      "next": "Identify licensed discussion archives with location evidence.",
+      "queue": "verify_open_terms"
+    },
+    {
+      "source": "Universities",
+      "next": "Check spoken corpora for permitted aggregate analysis and speaker consent.",
+      "queue": "verify_open_terms"
+    },
+    {
+      "city": "Cuenca",
+      "source": "Radio UDA",
+      "url": "https://radiouda.uazuay.edu.ec/",
+      "next": "Ask for a recurring transcript feed of cleared interviews. Exclude music and scripted shows.",
+      "queue": "waiting_access"
+    },
+    {
+      "city": "Mendoza",
+      "source": "Buen Día Latinos",
+      "url": "https://buendialatinos.com.ar/",
+      "next": "Confirm archive access and standing permission for interviews. Exclude listener calls without clearance.",
+      "queue": "waiting_access"
+    },
+    {
+      "source": "YouTube creators",
+      "next": "Request creator-provided transcripts with permission. Keep API discovery separate.",
+      "queue": "waiting_access"
+    },
+    {
+      "source": "Meta and TikTok",
+      "next": "Seek permitted creator or research access. Personal feeds do not provide general coverage.",
+      "queue": "waiting_access"
+    },
+    {
+      "source": "Local businesses",
+      "next": "Seek opt-in public-facing writing without customer data.",
+      "queue": "waiting_access"
+    },
+    {
+      "source": "Voluntary contributions",
+      "next": "Design private opt-in intake, withdrawal and separate link suggestions.",
+      "queue": "waiting_access"
+    }
+  ],
+  "approved_feeds": []
+}

@@ -241,7 +241,8 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
     attempts = (quota_state or {}).get("probe_attempts", {}).get(adapter_id, {}).copy()
     for row in rows:
         name = f"{row['city']}:{row['expression']}"
-        term = probe(adapter_id, row, attempts.get(name, 0))
+        attempt_key = name + ":open" if row.get("research_goal") == "verify_open_terms" else name
+        term = probe(adapter_id, row, attempts.get(attempt_key, 0))
         row = dict(row, probe=term)
         try:
             url, headers, data = _request(adapter_id, row, env)
@@ -250,7 +251,7 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
             continue
         stats["searched"] += 1
         if row.get("research_goal") and adapter_id in guards:
-            attempts[name] = attempts.get(name, 0) + 1
+            attempts[attempt_key] = attempts.get(attempt_key, 0) + 1
             if term:
                 stats.setdefault("probes", []).append({"target":name,"term":term,"goal":row["research_goal"]})
         stats["queries"].append(f"{row.get('city')}:{row.get('expression')}")
