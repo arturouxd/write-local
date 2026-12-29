@@ -33,22 +33,42 @@ def validate_observation(o, existing_keys=()):
     if not isinstance(o, dict): return False, "not_a_record"
     for k in REQUIRED_OBSERVATION:
         if not o.get(k): return False, f"missing_{k}"
+    from datetime import date
+    from policy import blind_reserved, family_key, rights_decision_ok
+    try:
+        observed = date.fromisoformat(str(o["date"]))
+    except ValueError:
+        return False, "invalid_date"
+    if observed > datetime.now(timezone.utc).date():
+        return False, "future_date"
+    if o.get("split", "research") != "research":
+        return False, "holdout_or_not_research"
+    if o.get("ai_output") or o.get("origin_type") in ("ai_output", "ai-generated", "synthetic_speech"):
+        return False, "ai_output_not_evidence"
+    rights = o.get("rights_decision")
+    if not isinstance(rights, dict):
+        return False, "rights_not_cleared"
+    if ("aggregate_metadata_only" in (rights.get("restrictions") or [])
+            or "metadata" in _norm(o["locator"])
+            or _norm(o.get("context")) in ("mention_or_list", "metadata", "")):
+        return False, "metadata_or_missing_context"
     if o.get("inspection_basis") != "direct":
         return False, "not_direct_inspection"
     if o.get("natural_use") is not True:
         return False, "natural_use_not_explicit_true"
-    if o.get("context") in ("mention", "list", "explanation", "teaching",
+    if _norm(o.get("context")) in ("mention", "list", "explanation", "teaching",
                             "quotation", "fiction", "advertising", "lyrics",
                             "counter_evidence"):
         return False, "context_not_natural_use"
-    if o.get("blind_reserved") or o.get("holdout"):
+    if (o.get("blind_reserved") or o.get("holdout")
+            or blind_reserved(family_key(o["creator_family"], o["url"]))
+            or (o.get("family") and blind_reserved(o["family"]))):
         return False, "blind_reserved"
     if o.get("ai_generated") or o.get("synthetic"):
         return False, "ai_output_not_evidence"
-    rights = o.get("rights_decision") or {}
-    if rights.get("status") not in ("cleared_for_inspection", "cleared"):
-        return False, "rights_not_cleared"
-    if rights.get("revoked"): return False, "rights_revoked"
+    ok, reason = rights_decision_ok(o)
+    if not ok:
+        return False, reason
     if observation_key(o) in set(existing_keys):
         return False, "duplicate"
     return True, "accepted"
@@ -108,3 +128,49 @@ def append_ledger(repo, entry):
     ledger["batches"].append(entry)
     path.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + "\n")
     return ledger
+
+
+def review_backlog(observations):
+    """Rebuild a research-only worklist. No content or URL copied, no writes.
+    A lead never authorizes a fetch. Recheck rights on every cycle.
+    """
+    from collections import Counter
+    from policy import blind_reserved, family_key, rights_decision_ok
+    reasons, cities = Counter(), Counter()
+    pending, passed, seen, inspected = [], [], set(), []
+    for row in observations:
+        identifier = row.get("id")
+        if not isinstance(identifier, str) or not identifier:
+            reasons["missing_id"] += 1
+            continue
+        if identifier in seen:
+            reasons["duplicate_id"] += 1
+            continue
+        seen.add(identifier)
+        family = row.get("family") or family_key(row.get("creator_family", ""), row.get("url", ""))
+        if (row.get("holdout") or row.get("blind_reserved") or blind_reserved(family)
+                or row.get("split", "research") != "research"):
+            reasons["reserved"] += 1
+            continue
+        if (row.get("ai_output") or row.get("ai_generated") or row.get("synthetic")
+                or row.get("origin_type") in ("ai_output", "ai-generated", "synthetic_speech")):
+            reasons["ai_output_not_evidence"] += 1
+            continue
+        ok, why = rights_decision_ok(row)
+        if not ok:
+            reasons[why] += 1
+            continue
+        ok, why = validate_observation(row)
+        if ok:
+            passed.append(identifier)
+        elif row.get("transcript_target_id") and row.get("inspection_basis") == "direct":
+            inspected.append(identifier)
+        elif row.get("context") == "mention_or_list" or row.get("inspection_basis") != "direct":
+            pending.append(identifier)
+            cities[row.get("city") or "unknown"] += 1
+        else:
+            reasons[why] += 1
+    return {"inspected_research_ids": inspected, "needs_direct_review": len(pending), "pending_ids": pending,
+            "target_cities": dict(cities), "passed_precheck": len(passed),
+            "precheck_ids": passed, "blocked": dict(reasons),
+            "production_use": False}

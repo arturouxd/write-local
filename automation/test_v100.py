@@ -11,7 +11,10 @@ GOOD_OBS = {"expression": "manso", "city": "Mendoza", "country": "Argentina",
             "date": "2026-12-20", "url": "https://example.org/ep1",
             "inspection_basis": "direct", "natural_use": True,
             "context": "possible_natural_use_needs_review",
-            "rights_decision": {"status": "cleared_for_inspection"}}
+            "rights_decision": {"status": "cleared_for_inspection", "revoked": False,
+                "checked_by": "test", "consent_basis": "test only",
+                "rights_ref": "https://example.org/rights", "aggregate_research_use": True,
+                "checked_on": "2026-12-20", "expires_on": "2099-12-31"}}
 GOOD_SRC = {"name": "Example Journal", "url": "https://example.org/feed",
             "city": "Mendoza", "country": "Argentina",
             "creator_family": "Example University", "licence": "CC BY 4.0",

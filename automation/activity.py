@@ -57,6 +57,24 @@ def record(run, before, after, counts=None, delta=None, health=None):
                       f"accepted {counts['accepted']}, rejected {counts['rejected']} "
                       f"{counts['rejected_by_reason']}, new {counts['new_observations']}.", file=report)
             if counts and "discovery_searched" in counts:
+                watch = counts.get("source_watch", {})
+                if "new_urls" in watch:
+                    print(f"Source discovery: {watch['new_urls']} new URL leads "
+                          f"({watch['new_by_provider']}), {watch['pending_urls']} pending review. "
+                          "Excluded from observation and usable counts.", file=report)
+                elif watch.get("error"):
+                    print("Source queue unavailable: " + watch["error"], file=report)
+                if "context_queries" in counts:
+                    print(f"Context searches this run {counts['context_queries']}. "
+                          f"Authorized transcript targets {counts['authorized_targets']}. "
+                          f"Retained direct matches {counts['direct_inspections_total']}, "
+                          f"linked leads {counts['linked_leads_total']}, "
+                          f"research candidates {counts['research_candidates_total']}. "
+                          "All remain research-only.", file=report)
+                if "pending_direct_review" in counts:
+                    print(f"Awaiting direct review: {counts['pending_direct_review']}. "
+                          f"Passed preliminary checks: {counts['passed_precheck']}. "
+                          "Neither count establishes usable evidence.", file=report)
                 print(f"Discovery executed: searched {counts['discovery_searched']}, "
                       f"found {counts['discovery_found']}, matched {counts['discovery_matched']}, "
                       f"staged {counts['discovery_staged']}, accepted {counts['discovery_accepted']}. "
