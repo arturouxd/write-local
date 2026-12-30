@@ -97,7 +97,9 @@ def _fetch(url, headers=None, data=None, timeout=30):
 
 def _request(adapter_id, row, env):
     """Real request shape per adapter. Returns (url, headers, data)."""
-    q = f"{row['expression']} {row['city']}"
+    suffix = (" " + row["probe"]) if row.get("probe") else ""
+    place = {"Cuenca": "Cuenca Ecuador", "Mendoza": "Mendoza Argentina"}.get(row["city"], row["city"])
+    q = f"{row['expression']} {place}" + suffix
     if adapter_id == "youtube_data_api":
         return ("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(
             {"part": "snippet", "q": q, "type": "video", "maxResults": 5,
@@ -106,7 +108,7 @@ def _request(adapter_id, row, env):
         return ("https://api.tavily.com/search",
                 {"Authorization": "Bearer " + env["TAVILY_API_KEY"],
                  "Content-Type": "application/json"},
-                json.dumps({"query": f'"{row["expression"]}" {row["city"]}',
+                json.dumps({"query": f'"{row["expression"]}" {place}' + suffix,
                             "search_depth": "basic", "max_results": 5}).encode())
     if adapter_id == "exa_search":
         return ("https://api.exa.ai/search",
@@ -183,7 +185,21 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
         return [], stats
     fetch_fn = fetch_fn or _fetch
     staged = []
-    rows = [r for r in selected or [] if r.get("city") in ("Cuenca", "Mendoza")][:MAX_SEARCHES_PER_CYCLE]
+    # Keep separate recent-query histories within fixed provider quotas.
+    history = (quota_state or {}).get("recent_queries", {}).get(adapter_id, [])
+    cities = ["Cuenca", "Mendoza"]
+    if history and history[-1].startswith("Cuenca:"):
+        cities.reverse()
+    def recency(row):
+        key = f"{row['city']}:{row['expression']}"
+        return history.index(key) if key in history else -1
+    pools = [sorted((r for r in selected or [] if r.get("city") == city),
+                    key=recency) for city in cities]
+    rows = []
+    while any(pools) and len(rows) < MAX_SEARCHES_PER_CYCLE:
+        for pool in pools:
+            if pool and len(rows) < MAX_SEARCHES_PER_CYCLE:
+                rows.append(pool.pop(0))
     # Free-quota guards, persisted in route_health (quota_state):
     # YouTube daily units, Tavily monthly credits, Exa monthly lite
     # searches ($9 equivalent). Cap reached = zero further requests,
@@ -221,13 +237,23 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
         qs[used_key] = int(qs.get(used_key) or 0) + stats[stat_used]
         if quota_state is not None:
             quota_state.update(qs)
+    from research_feedback import probe
+    attempts = (quota_state or {}).get("probe_attempts", {}).get(adapter_id, {}).copy()
     for row in rows:
+        name = f"{row['city']}:{row['expression']}"
+        attempt_key = name + ":open" if row.get("research_goal") == "verify_open_terms" else name
+        term = probe(adapter_id, row, attempts.get(attempt_key, 0))
+        row = dict(row, probe=term)
         try:
             url, headers, data = _request(adapter_id, row, env)
         except Exception as e:
             stats["errors"]["request_" + type(e).__name__] = stats["errors"].get("request_" + type(e).__name__, 0) + 1
             continue
         stats["searched"] += 1
+        if row.get("research_goal") and adapter_id in guards:
+            attempts[attempt_key] = attempts.get(attempt_key, 0) + 1
+            if term:
+                stats.setdefault("probes", []).append({"target":name,"term":term,"goal":row["research_goal"]})
         stats["queries"].append(f"{row.get('city')}:{row.get('expression')}")
         try:
             payload = json.loads(fetch_fn(url, headers, data) or "{}")
@@ -241,6 +267,10 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
             if candidate_fn and vet_fn and item_url.startswith("https://"):
                 try:
                     cand = candidate_fn(adapter_id, row, title, item_url)
+                    if cand is None and adapter_id in guards:
+                        from source_watch import collect
+                        from discovery_search import ADAPTER_RIGHTS
+                        collect(stats, adapter_id, row, item_url, title, ADAPTER_RIGHTS)
                     if cand:
                         stats["matched"] += 1
                         stats["item_ids"].append(cand["id"])
@@ -250,6 +280,11 @@ def search_adapter(adapter_id, selected, seen, env=None, fetch_fn=None,
                     key = "candidate_" + type(e).__name__
                     stats["errors"][key] = stats["errors"].get(key, 0) + 1
                     continue
+    if quota_state is not None and stats["queries"]:
+        if attempts:
+            quota_state.setdefault("probe_attempts", {})[adapter_id] = attempts
+        recent = [q for q in history if q not in stats["queries"]]
+        quota_state.setdefault("recent_queries", {})[adapter_id] = (recent + stats["queries"])[-64:]
     return staged, stats
 
 def search_all_adapters(selected, seen, env=None, fetch_fn=None,

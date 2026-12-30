@@ -35,3 +35,13 @@ No secret values in this file. Keys/tokens live only in GitHub Secrets or provid
 - Paid APIs $0, paid subscriptions $0, automatic spending disabled.
 - Never paste keys in chat or screenshots.
 - El Nomad Google ecosystem/Drive is fine for projects/work; do not confuse building Write Local with building El Nomad web.
+
+## Conversation sources registered 2026-12-29 (no account, no key, no spend)
+
+- Mendoza Encuentro Educativo (UNCuyo journal) and Cuenca Revista Pucara
+  (Universidad de Cuenca) publisher transcript items are registered in
+  `automation/listening.json` as disabled conversation sources, READY FOR
+  REVIEW not LIVE. No account was opened, no key/token exists, no request
+  is made while disabled, and no outreach was sent. Rights/blockers are
+  recorded per source in listening.json; noncommercial licence scope stays
+  out of the user product until Arturo's commercial-scope decision.

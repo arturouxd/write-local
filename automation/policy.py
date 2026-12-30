@@ -17,8 +17,19 @@ ALIASES = {
     "q'gara": "qgara", "qgara": "qgara", "matador network": "matador",
     "el comercio": "el-comercio", "grupo el comercio": "el-comercio",
     "uncuyo.edu.ar": "universidad-nacional-de-cuyo",
+    "uncu.edu.ar": "universidad-nacional-de-cuyo",
     "stream.uncuyo.edu.ar": "universidad-nacional-de-cuyo",
     "radio u uncuyo mendoza podcasts": "universidad-nacional-de-cuyo",
+    "uncuyo": "universidad-nacional-de-cuyo",
+    "universidad nacional de cuyo": "universidad-nacional-de-cuyo",
+    "encuentro educativo uncuyo": "universidad-nacional-de-cuyo",
+    "encuentro educativo": "universidad-nacional-de-cuyo",
+    "ucuenca.edu.ec": "universidad-de-cuenca",
+    "universidad de cuenca": "universidad-de-cuenca",
+    "ucuenca": "universidad-de-cuenca",
+    "revista pucara universidad de cuenca": "universidad-de-cuenca",
+    "revista pucara": "universidad-de-cuenca",
+    "pucara": "universidad-de-cuenca",
 }
 MENTION_CUES = ("significa", "quiere decir", "palabra", "expresión", "expresion",
                 "modismo", "diccionario", "vocabulario", "jerga", "slang",
@@ -31,6 +42,11 @@ def norm(s):
 
 def family_key(name, url=""):
     n = norm(name)
+    # Journal/imprint names must not evade the university family (blind reserve).
+    if "uncuyo" in n or "universidad nacional de cuyo" in n:
+        return "universidad-nacional-de-cuyo"
+    if "universidad de cuenca" in n or "ucuenca" in n:
+        return "universidad-de-cuenca"
     if n in ALIASES: return ALIASES[n]
     host = re.sub(r"^www\.", "", (url.split("/")[2] if "://" in url else ""))
     if host in ALIASES: return ALIASES[host]

@@ -238,7 +238,15 @@ def cultural_assessment(staged):
     for o in staged or []:
         known = {}
         for dim in _DIMENSIONS:
-            value = next((o[f] for f in _FIELD[dim] if o.get(f)), None)
+            value = next((o[f] for f in _FIELD[dim]
+                          if o.get(f) and str(o[f]).casefold() not in
+                          ("unknown", "none", "null", "n/a", "not_recorded")), None)
+            if dim == "reception" and isinstance(o.get("reception"), dict):
+                rec = o["reception"]
+                # Pilot v0.1: only wording-directed or welcomed response in
+                # context counts; declined favor / unknown never evidences.
+                value = rec.get("response_type") if rec.get("response_type") in (
+                    "welcomed", "objection_to_wording") else None
             if dim == "risk" and o.get("context") == "counter_evidence":
                 value = value or "counter_evidence_flagged"
             if value and o.get("locator"):
@@ -250,6 +258,8 @@ def cultural_assessment(staged):
                 "high", "flagged", "offensive", "risky",
                 "counter_evidence_flagged"):
             appropriateness["unresolved_risk_flagged"] += 1
+        elif known.get("reception") == "objection_to_wording":
+            appropriateness["objection_recorded_for_this_recipient"] += 1
         elif all(d in known for d in ("audience", "relationship", "reception")):
             appropriateness["evidenced_for_this_context_only"] += 1
         else:

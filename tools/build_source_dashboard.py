@@ -341,6 +341,36 @@ def render(summary, registry):
             return f"<a href='{html.escape(s['url'], quote=True)}'>{name}</a>"
         return name
 
+    # Conversation counters come from the private pipeline's persisted
+    # state; this static page is a different surface rendering them.
+    conv = summary.get("conversation_learning") or {}
+    if conv.get("status") == "no_persisted_automation_state_in_this_checkout":
+        conv_html = ("<section><h2>Conversation learning</h2>"
+                     "<p>Unavailable: no persisted automation state in "
+                     "this checkout. No numbers are inferred.</p></section>")
+    elif conv:
+        unavailable = conv.get("data_availability") or {}
+        unavail_html = "".join(
+            f"<li>{esc(k)}: unavailable ({esc(v)})</li>"
+            for k, v in sorted(unavailable.items()))
+        conv_html = (
+            "<section><h2>Conversation learning (private pipeline counters, "
+            "rendered statically)</h2>"
+            f"<p>Sources discovered <b>{esc(conv.get('sources_discovered', 0))}</b> · "
+            f"conversations inspected <b>{esc(conv.get('conversations_inspected', 0))}</b> · "
+            f"linguistic observations <b>{esc(conv.get('linguistic_observations', 0))}</b> · "
+            f"known expressions observed <b>{esc(conv.get('known_expressions_observed', 0))}</b> · "
+            f"new expressions discovered <b>{esc(conv.get('new_expressions_discovered', 0))}</b> · "
+            f"audio minutes processed <b>{esc(conv.get('audio_minutes_processed', 0))}</b> · "
+            f"independent corroborations <b>{esc(conv.get('independent_corroborations', 0))}</b> · "
+            f"production-ready claims <b>{esc(conv.get('production_ready_claims', 0))}</b>.</p>"
+            + (f"<p>Unavailable data:</p><ul>{unavail_html}</ul>"
+               if unavail_html else "")
+            + "<p>Simulated observations are counted separately and never "
+              "enter these real counters.</p></section>")
+    else:
+        conv_html = ""
+
     trs = "".join(
         f"<tr><td>{esc((s.get('place') or {}).get('country', ''))}</td>"
         f"<td>{esc(city_of(s) or '—')}</td><td>{esc(fmt_of(s))}</td>"
@@ -384,6 +414,7 @@ validated expression are different things, and the numbers do not convert into e
 <b>Staged {summary.get('pipeline_flow',{}).get('staged',0)}</b> observations waiting integration ·
 <b>Accepted this week {summary.get('pipeline_flow',{}).get('accepted_this_week',0)}</b> from integration ledger.
 Staged is not knowledge; only accepted batches move registry/queue/tier numbers.</p></section>
+{conv_html}
 <h2>Where do we know it? Country → city</h2>
 <p class=sub>City is the smallest required proof scope. Depth is claimed only where evidence
 supports it. “City not specified” means the record is national or unplaced — it is shown, not
@@ -413,7 +444,24 @@ def main():
         trust = None
     try: ledger = load("integration-ledger.json")
     except Exception: ledger = {"batches": []}
-    summary = summarise(registry, queue, evidence, trust, ledger=ledger)
+    # Conversation counters from persisted automation state when present
+    # (automation-state branch checkout / local state); never simulated.
+    staged, conv = 0, None
+    for cand in (ROOT / "automation/state/state.json", ROOT / "state.json"):
+        try:
+            state = json.loads(cand.read_text())
+            staged = len(state.get("observations", []))
+            conv = (state.get("evidence_loop", {}).get("conversation_dashboard")
+                    or {"sources_discovered": len(state.get("conversation_registry", {})),
+                        "conversations_inspected": len(state.get("conversation_history", {})),
+                        "production_ready_claims": 0, "production_use": False})
+            break
+        except Exception:
+            continue
+    summary = summarise(registry, queue, evidence, trust, ledger=ledger, staged=staged)
+    summary["conversation_learning"] = conv or {
+        "status": "no_persisted_automation_state_in_this_checkout",
+        "production_ready_claims": 0, "production_use": False}
     _html = render(summary, registry)
     try:
         _conf = load("confidence.json")

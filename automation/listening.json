@@ -1,0 +1,252 @@
+{
+  "opportunities": [
+    {
+      "source": "Openly licensed conversation archives",
+      "next": "Verify item rights, dates, city evidence and feed scope.",
+      "queue": "verify_open_terms",
+      "category": "open_corpus",
+      "id": "opp-openly-licensed-conversation-archives",
+      "status": "VERIFY_LICENSE",
+      "waiting_permission": false
+    },
+    {
+      "source": "Community forums",
+      "next": "Identify licensed discussion archives with location evidence.",
+      "queue": "verify_open_terms",
+      "category": "community_media",
+      "id": "opp-community-forums",
+      "status": "VERIFY_LICENSE",
+      "waiting_permission": false
+    },
+    {
+      "source": "Universities",
+      "next": "Check spoken corpora for permitted aggregate analysis and speaker consent.",
+      "queue": "verify_open_terms",
+      "category": "university_repository",
+      "id": "opp-universities",
+      "status": "VERIFY_LICENSE",
+      "waiting_permission": false
+    },
+    {
+      "city": "Cuenca",
+      "source": "Radio UDA",
+      "url": "https://radiouda.uazuay.edu.ec/",
+      "next": "Ask for a recurring transcript feed of cleared interviews. Exclude music and scripted shows.",
+      "queue": "waiting_access",
+      "category": "local_radio",
+      "id": "opp-radio-uda",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true
+    },
+    {
+      "city": "Mendoza",
+      "source": "Buen Día Latinos",
+      "url": "https://buendialatinos.com.ar/",
+      "next": "Confirm archive access and standing permission for interviews. Exclude listener calls without clearance.",
+      "queue": "waiting_access",
+      "category": "local_radio",
+      "id": "opp-buen-dia-latinos",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true
+    },
+    {
+      "source": "YouTube creators",
+      "next": "Request creator-provided transcripts with permission. Keep API discovery separate.",
+      "queue": "waiting_access",
+      "category": "authorized_social",
+      "id": "opp-youtube-creators",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true
+    },
+    {
+      "source": "Meta and TikTok",
+      "next": "Seek permitted creator or research access. Personal feeds do not provide general coverage.",
+      "queue": "waiting_access",
+      "category": "authorized_social",
+      "id": "opp-meta-and-tiktok",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true
+    },
+    {
+      "source": "Local businesses",
+      "next": "Seek opt-in public-facing writing without customer data.",
+      "queue": "waiting_access",
+      "category": "community_media",
+      "id": "opp-local-businesses",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true
+    },
+    {
+      "source": "Voluntary contributions",
+      "next": "Design private opt-in intake, withdrawal and separate link suggestions.",
+      "queue": "waiting_access",
+      "category": "community_media",
+      "id": "opp-voluntary-contributions",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true
+    },
+    {
+      "id": "opp-cuenca-oral-history-cce-azuay",
+      "city": "Cuenca",
+      "category": "oral_history",
+      "source": "Casa de la Cultura Nucleo del Azuay oral-history archive",
+      "url": "https://archivo.cceazuay.gob.ec/",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true,
+      "next": "Best natural Cuenca conversation found 2026-12-29; no reuse licence, archive not custodian of originals. Permission required; no outreach without Arturo approval."
+    },
+    {
+      "id": "opp-mendoza-community-radio",
+      "city": "Mendoza",
+      "category": "community_media",
+      "source": "Mendoza community radio (La Mosquitera / Radio Cuyum)",
+      "status": "WAITING_PERMISSION",
+      "waiting_permission": true,
+      "next": "Natural local conversation, no explicit reuse licence found 2026-12-29. Permission required; no outreach without Arturo approval."
+    },
+    {
+      "id": "opp-cuenca-podcasts",
+      "city": "Cuenca",
+      "category": "podcast",
+      "source": "Cuenca podcasts",
+      "status": "VERIFY_LICENSE",
+      "next": "Repository records hold theses, not licensed episode audio/transcripts (2026-12-29)."
+    },
+    {
+      "id": "opp-mendoza-podcasts",
+      "city": "Mendoza",
+      "category": "podcast",
+      "source": "Mendoza podcasts",
+      "status": "VERIFY_LICENSE",
+      "next": "No clean authorized conversational podcast feed found 2026-12-29."
+    },
+    {
+      "id": "opp-open-corpora",
+      "category": "open_corpus",
+      "source": "Open linguistic corpora",
+      "status": "VERIFY_LICENSE",
+      "next": "No open city-specific conversational corpus for Cuenca/Mendoza found 2026-12-29."
+    },
+    {
+      "id": "opp-open-audiovisual",
+      "category": "open_audiovisual",
+      "source": "Openly licensed audiovisual",
+      "status": "VERIFY_LICENSE",
+      "next": "Check item-level licence; ND and generic CC footers are ineligible."
+    }
+  ],
+  "approved_feeds": [],
+  "conversation_sources": [
+    {
+      "id": "conv-mendoza-encuentro-educativo-prieto-castillo-2026",
+      "status": "BLIND_RESERVED",
+      "enabled": false,
+      "city": "Mendoza",
+      "country": "AR",
+      "geography_status": "unambiguous",
+      "city_evidence_ref": "https://revistas.uncu.edu.ar/ojs3/index.php/encuentroE/article/download/10727/9657/62928",
+      "city_evidence_note": "Encuentro Educativo V7 N2 Jul-Dec 2026, Mendoza (Argentina), Facultad de Filosofia y Letras, Universidad Nacional de Cuyo; interview Sep 2025 at UNCuyo Mendoza. Publisher transcript, desgrabacion credit Emilia Benedetti, edition Mariela Meljin.",
+      "creator_family": "Encuentro Educativo UNCuyo",
+      "url": "https://revistas.uncu.edu.ar/ojs3/index.php/encuentroE/article/download/10727/9657/62928",
+      "origin_type": "human_conversation",
+      "origin_id": "encuentro-educativo-10727",
+      "origin_checked": false,
+      "item_date": null,
+      "interview_date": "2025-09",
+      "published": "2026-12",
+      "register": "formal",
+      "speech_mode": "interview",
+      "formal_edited": true,
+      "rights_decision": {
+        "status": "cleared_for_inspection",
+        "revoked": false,
+        "aggregate_research_use": true,
+        "transcript_inspection": true,
+        "public_aggregate_metadata": true,
+        "participants_cleared": false,
+        "consent_basis": "Publisher transcript CC BY-NC 4.0 on article pages; noncommercial aggregate research only, no raw transcript storage, no production use",
+        "rights_ref": "https://revistas.uncu.edu.ar/ojs3/index.php/encuentroE/article/download/10727/9657/62928",
+        "checked_by": "write-local research 2026-12-29",
+        "checked_on": "2026-12-29",
+        "review_on": "2027-06-29",
+        "restrictions": [
+          "noncommercial_aggregate_research_only",
+          "formal_edited",
+          "no_raw_transcript_storage",
+          "no_production_use",
+          "attribution_required"
+        ]
+      },
+      "blockers": [
+        "not_enabled: Arturo/Minga review required before any live fetch",
+        "blind_family_determination: UNCuyo was previously treated as blind-reserved and not evaded; reviewer must decide whether journal-as-family is legitimate or this item stays in holdout",
+        "participants_cleared false until reviewer confirms publication consent scope",
+        "exact item_date unverified: interview Sep 2025, issue Dec 2026, no exact day recorded",
+        "formal edited register: weak evidence for everyday natural use even if inspected",
+        "no tracked Mendoza expression found in the Dec 2026 item on 2026-12-29 check, so direct inspection would honestly yield zero candidates today",
+        "publisher item is PDF; pdf_text_route_not_enabled in engine, no raw transcript storage",
+        "CC BY-NC noncommercial scope: stays out of user product until Arturo commercial-scope decision",
+        "no eligible podcast feed for Mendoza found in source research",
+        "canonical family is blind-reserved (alias fix 2026-12-29): do not activate; preserve for blind benchmark"
+      ],
+      "category": "university_repository",
+      "canonical_family": "universidad-nacional-de-cuyo",
+      "blind_reserved": true
+    },
+    {
+      "id": "conv-cuenca-pucara-encalada-conditional",
+      "status": "BLIND_RESERVED",
+      "enabled": false,
+      "city": "Cuenca",
+      "country": "EC",
+      "geography_status": "unverified",
+      "city_evidence_ref": "https://publicaciones.ucuenca.edu.ec/ojs/index.php/pucara/article/view/4157/4298",
+      "city_evidence_note": "Revista Pucara, Universidad de Cuenca; Los canaris y su lengua: entrevista a Oswaldo Encalada Vasquez. Article-level licence and date unverified on 2026-12-29; journal about page states CC BY-NC-SA 4.0 while its copyright notice also states CC BY-NC 4.0.",
+      "creator_family": "Revista Pucara Universidad de Cuenca",
+      "url": "https://publicaciones.ucuenca.edu.ec/ojs/index.php/pucara/article/view/4157/4298",
+      "origin_type": "human_conversation",
+      "origin_id": "pucara-4157",
+      "origin_checked": false,
+      "item_date": null,
+      "interview_date": null,
+      "published": null,
+      "register": "formal",
+      "speech_mode": "interview",
+      "formal_edited": true,
+      "rights_decision": {
+        "status": "conditional_unverified",
+        "revoked": false,
+        "aggregate_research_use": false,
+        "transcript_inspection": false,
+        "public_aggregate_metadata": false,
+        "participants_cleared": false,
+        "consent_basis": "Conditional only: journal-level CC BY-NC-SA 4.0 claim, article licence/date unverified, mention-heavy language interview",
+        "rights_ref": "https://publicaciones.ucuenca.edu.ec/ojs/index.php/pucara/about",
+        "checked_by": "write-local research 2026-12-29",
+        "checked_on": "2026-12-29",
+        "review_on": "2027-03-29",
+        "restrictions": [
+          "noncommercial_sharealike_aggregate_research_only",
+          "formal_edited",
+          "no_raw_transcript_storage",
+          "no_production_use",
+          "attribution_required"
+        ]
+      },
+      "blockers": [
+        "not_enabled: conditional source, Arturo/Minga review required",
+        "article licence unverified and journal licence statements conflict BY-NC-SA vs BY-NC",
+        "article date unverified",
+        "mention-heavy: language-about-language interview, mentions do not become natural-use evidence",
+        "blind_family_determination: Universidad de Cuenca was previously treated as blind-reserved and not evaded",
+        "participants, geography and origin unchecked",
+        "CC BY-NC-SA noncommercial/share-alike scope: stays out of user product until Arturo commercial-scope decision",
+        "no eligible podcast feed for Cuenca found in source research",
+        "canonical family is blind-reserved (alias fix 2026-12-29): do not activate; preserve for blind benchmark"
+      ],
+      "category": "university_repository",
+      "canonical_family": "universidad-de-cuenca",
+      "blind_reserved": true
+    }
+  ]
+}

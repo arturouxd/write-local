@@ -32,6 +32,11 @@ from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
     gate_observations, load_records, priority_queue, speaker_tracing,
     weekly_delta, weekly_snapshot)
 import pipeline_health
+import research_feedback as feedback
+import source_watch
+import speech_context
+import listening
+import conversation_learning as cl
 
 HERE = Path(__file__).resolve().parent
 UA = "WriteLocal-Research/1.0 (+https://github.com/arturouxd/write-local)"
@@ -189,7 +194,7 @@ def main():
     gate_rejected = {}
     for part in state.pop("_gate_rejected", []):
         for k, v in part.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
-    accepted_all = []
+    accepted_all = list(state["observations"][before:])
     log.append({"target": "priority_queue",
                 "result": f"selected_{len(queue['selected'])}_of_{queue['pool']}"})
     # Transcript pipeline: only public caption_url fetched; access gaps logged.
@@ -197,6 +202,29 @@ def main():
     seen = seen_keys(state.get('observations', []))
     transcript_targets = (json.loads(Path(a.transcript_targets).read_text())
                           if Path(a.transcript_targets).exists() else [])
+    # Re-evaluate saved observations before searching so revoked permissions
+    # and changed conflict decisions cannot steer even one extra cycle.
+    prior_targets = transcript_targets + listening.conversation_targets(
+        records, state["observations"][:before])
+    prior, _ = feedback.assess(state["observations"][:before], prior_targets, records, run_id)
+    listening_report, listening_goals = {"status":"offline"}, {}
+    comparisons_active = {}
+    comparison_report = {"status": "offline", "matched_documents": 0, "occurrences": 0, "production_use": False}
+    conversation_targets = []
+    if os.getenv("WRITE_LOCAL_DISABLE_DISCOVERY") != "1":
+        listening_before = len(state["observations"])
+        listening_report, listening_goals = listening.cycle(
+            state, records, run_id, read=listening.download)
+        conversation_targets = listening_report.pop("conversation_targets", [])
+        # Conversation observations are saved research evidence: count
+        # them in this cycle and let assess() judge them below.
+        accepted_all += state["observations"][listening_before:]
+        for uid, status in sorted(
+                listening_report.get("conversation_status", {}).items()):
+            log.append({"target": uid, "result": "conversation_" + status})
+        comparisons_active, comparison_report = speech_context.refresh(state, run_id)
+    loop["listening"] = listening_report
+    loop["speech_context"] = comparison_report
     transcript_targets.sort(key=lambda t: (norm(t.get("expression")),
                                            norm(t.get("city"))) not in selected_keys)
     for t in transcript_targets:
@@ -207,11 +235,15 @@ def main():
         if not t.get("caption_url"):
             log.append({"target": t["id"], "result": "transcript_access_gap:"
                         + str(t.get("access", "no_caption_url"))}); continue
+        if not feedback.authorize(t):
+            log.append({"target": t["id"], "result": "restricted:transcript_permission_required"})
+            continue
         try: text = fetch(t["caption_url"])
         except Exception as e:
             log.append({"target": t["id"],
                         "result": "transcript_blocked:" + type(e).__name__}); continue
         obs, reason = inspect_transcript(t, text, seen)
+        feedback.annotate(t, obs)
         for o in obs: o["run_id"] = run_id
         accepted, rejected = gate_observations(obs, state["observations"])
         state["observations"].extend(accepted); accepted_all += accepted
@@ -223,7 +255,7 @@ def main():
     seen = seen_keys(state.get('observations', []))
     route_yield = {}
     feed_titles = []
-    for route in load_routes():
+    for route in sorted(load_routes(), key=lambda r: not vet(r, set())[0]):
         route_stats = {}
         try:
             obs, reason = inspect_route(route, exprs, seen,
@@ -250,8 +282,51 @@ def main():
             raise RuntimeError("discovery_disabled_by_env")
         route_health = state.setdefault("route_health", {})
         allocation = route_allocate(state, cycle=cursor)
+        # Curiosity: queued findings from prior cycles execute now, even if
+        # expression was not queue-selected this cycle.
+        queued = [q for q in state.get("research_queue", []) if q.get("status") == "queued"]
+        if queued:
+            # Follow-ups dispatch only in a later cycle, at most four
+            # tasks, inside the same provider allocation the main
+            # discovery pass then shares (searched counts decrement it).
+            def _search(city, expression, action):
+                obs_q, stats_q = search_discovery(
+                    [dict(city=city, expression=expression, research_goal=action)],
+                    seen_keys(state.get("observations", [])),
+                    cursor=cursor, route_health=route_health,
+                    allocation=allocation, routes=load_routes())
+                acc_q, _rej = gate_observations(obs_q, state["observations"])
+                state["observations"].extend(acc_q)
+                attempted = responses = results = 0
+                for st in stats_q:
+                    searched = int(st.get("searched", 0) or 0)
+                    attempted += searched
+                    if searched and not st.get("errors"):
+                        responses += searched
+                    results += int(st.get("found", 0) or 0)
+                    route = st.get("route")
+                    if route in allocation and isinstance(
+                            allocation[route], int):
+                        allocation[route] = max(
+                            0, allocation[route] - searched)
+                if attempted and not responses:
+                    # Every provider attempt failed: stay queued with
+                    # cooldown instead of counting as executed.
+                    raise OSError("provider_failure_no_successful_response")
+                return dict(attempted=attempted, responses=responses,
+                            results=results)
+            quota = sum(v for v in allocation.values()
+                        if isinstance(v, int))
+            cl.curiosity_execute(state, run_id, _search, quota=quota)
+        guided = source_watch.steer_unresolved(feedback.steer(exprs, prior), state)
+        guided = listening.steer(guided, listening_goals)
+        guided = speech_context.steer(guided, comparisons_active)
+        # Use existing discovery slots when no feed is delivering episodes.
+        if not listening_report.get("new_episodes"):
+            guided = listening.prioritize_open(guided)
         disc_obs, disc_stats = search_discovery(
-            exprs, seen, cursor=cursor, route_health=route_health,
+            guided, seen,
+            cursor=cursor, route_health=route_health,
             allocation=allocation, routes=load_routes())
     except Exception as e:
         disc_obs, disc_stats = [], [{"route": "discovery_search",
@@ -264,6 +339,15 @@ def main():
     accepted, rejected = gate_observations(disc_obs, state["observations"])
     state["observations"].extend(accepted); accepted_all += accepted
     for k, v in rejected.items(): gate_rejected[k] = gate_rejected.get(k, 0) + v
+    try:
+        loop["source_watch"] = source_watch.update(state, disc_stats, run_id)
+    except Exception as exc:
+        # Secondary queue failure must not discard the main discovery cycle.
+        loop["source_watch"] = {"error":type(exc).__name__, "production_use":False}
+        log.append({"target":"source_watch","result":"source_watch_error:"+type(exc).__name__})
+    finally:
+        for stat in disc_stats:
+            stat.pop("_links", None)
     discovery_yield = {}
     for st in disc_stats:
         discovery_yield[st["route"]] = ledger_update(
@@ -302,6 +386,9 @@ def main():
     if intake_file.exists():
         try: submissions += json.loads(intake_file.read_text()) or []
         except Exception: pass
+    # v114 marked whole domains inspected on title hits. Retain that
+    # legacy list for audit, but never suppress sources on its authority.
+    inspected = state.get("directly_inspected_domains", [])
     expansion = {
         "podcast_radio": {k: v for k, v in pod_cands.items() if k != "candidates"},
         "podcast_radio_candidates": pod_cands["candidates"][:60],
@@ -314,7 +401,7 @@ def main():
             titles, [r["expression"] for r in records]),
         "source_graph": source_graph_crawl(
             pod_cands, local_cands, feed_edges=pod_graph.get("edges", []),
-            inspected=state.get("inspected_sources", [])),
+            inspected=inspected),
         "reviewer_intake": reviewer_intake(
             submissions, [r["expression"] for r in records]),
         "asr": asr_status(),
@@ -333,19 +420,22 @@ def main():
         "gap_model": gap_model(records, state["observations"], exprs),
         "unknown_leads": unknown_phrases(titles, [r["expression"] for r in records]),
         "source_expansion": source_expansion(state["observations"], load_routes(),
-            inspected=state.setdefault("inspected_sources", [])),
-        "metrics": discovery_metrics(disc_stats, len(accepted),
-            families_before, accepted),
+            inspected=inspected),
+        "metrics": discovery_metrics(disc_stats, len(accepted) + len(pod_accepted),
+            families_before, accepted + pod_accepted),
         "adapter_health": adapter_health(),
         "registry_connection": {k: v for k, v in connection_map().items() if k != "rows"},
         "channel_metrics": channel_metrics(disc_stats, adapter_health())}
-    state["inspected_sources"] = sorted(set(state.get("inspected_sources", [])) |
-        {str(o.get("url") or "").split("/")[2] for o in accepted if "://" in str(o.get("url") or "")})[-500:]
-    loop["discovery"] = {"stats": [{k: v for k, v in st.items()
+    from collections import Counter
+    by_route = Counter(o.get("route") for o in accepted + pod_accepted)
+    for st in disc_stats:
+        st["accepted"] = by_route[st["route"]]
+    rejected.update(pod_rejected)
+    loop["discovery"] = {"at": now(), "stats": [{k: v for k, v in st.items()
                                     if k not in ("item_ids", "titles")}
                                    for st in disc_stats],
                          "yield": discovery_yield,
-                         "accepted": len(accepted),
+                         "accepted": len(accepted) + len(pod_accepted),
                          "rejected_by_reason": dict(rejected)}
     loop["route_yield"] = route_yield
     # v103 yield learning: score routes, allocate next cycle, alarm zero.
@@ -364,6 +454,30 @@ def main():
     delta = weekly_delta(loop["weekly_snapshots"])
     counts = cycle_counts(log, accepted_all, gate_rejected, before,
                           len(state["observations"]))
+    learning, backlog = feedback.assess(
+        state["observations"], transcript_targets + conversation_targets, records, run_id)
+    loop["learning"] = learning
+    loop["assessment_trace"] = cl.record_assessment(
+        state, learning, run_id, state["observations"])
+    cl.curiosity_enqueue(state, cl.findings_from([], learning.get("decisions", [])), run_id)
+    loop["conversation_dashboard"] = cl.dashboard_counters(state, records)
+    counts["conversation_dashboard"] = loop["conversation_dashboard"]
+    counts["listening"] = listening_report
+    counts["speech_context"] = comparison_report
+    counts["source_watch"] = loop["source_watch"]
+    counts["context_queries"] = sum(len(st.get("probes", [])) for st in disc_stats)
+    counts["direct_inspections_total"] = learning["direct_inspections"]
+    counts["research_candidates_total"] = learning["research_candidates"]
+    counts["linked_leads_total"] = learning["linked_leads"]
+    counts["authorized_targets"] = learning["authorized_targets"]
+    counts["conversation_sources"] = listening_report.get("conversation_sources", 0)
+    counts["conversation_enabled"] = listening_report.get("conversation_enabled", 0)
+    counts["conversation_items"] = listening_report.get("conversation_items", 0)
+    counts["conversation_observations"] = listening_report.get(
+        "conversation_observations", 0)
+    loop["review_backlog"] = backlog
+    counts["pending_direct_review"] = backlog["needs_direct_review"]
+    counts["passed_precheck"] = backlog["passed_precheck"]
     counts["discovery_searched"] = sum(st["searched"] for st in disc_stats)
     counts["discovery_found"] = sum(st["found"] for st in disc_stats)
     counts["discovery_matched"] = sum(st["matched"] for st in disc_stats)
