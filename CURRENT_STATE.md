@@ -1,7 +1,7 @@
 # CURRENT_STATE — WRITE LOCAL
 
-State v1 | Updated 2026-12-30 10:32 PST by Takeshi | Stage: PRODUCE
-Canonical: this file for status; code at commit bba7876 (GitHub main).
+State v2 | Updated 2026-12-31 PST by Takeshi | Stage: PRODUCE
+Canonical: this file for status; code base 6f5c227 (GitHub main); audit-fix package not yet pushed.
 On conflict: code/commit wins for facts; flag mismatch, do not dig.
 Fresh-until: next commit or next work session, whichever first.
 Lead AI: Takeshi (state, code, commits, verification).
@@ -13,13 +13,17 @@ system can legally learn from. Next value is data access, not code.
 Done-condition: at least one eligible authorized conversation source
 cleared, with evidence ID, or a named blocker with owner and date.
 
-Changed: v1.1 autonomous conversation learning fixed after Minga
-review and pushed. Discovery yielding; learning still blocked.
-Verified: commit bba7876 live on GitHub, site 200, automation
-success — checked 2026-12-30. Minga tests 16/16, automation 246 OK.
-Pipeline: RED, earliest red Step 4 Inspect/transcript.
-Counts: staged 167 (mention/list), usable 0, authorized
-transcripts 0, approved feeds 0, cost $0.
+Changed: Minga Dec 31 audit B01-B10 fixed in package (not pushed):
+qualified-only localize prompt (0 included, honest), strict
+integration validator, meaning guard weekday/amount/negation,
+weekly_delta status, real last-movement timestamps, measured
+delta, 4 cron slots, zero-yield route backoff, title fixed.
+Verified: audit tests 8/8; automation 254 tests, 1 cron-expectation
+failure fixed after run (test_v99+audit 15/15). Not deployed live.
+Pipeline: RED, earliest red Step 4 Inspect/transcript; cause
+Stage 2 rights/access — zero authorized conversation sources.
+Counts: staged 194 (mention/list, Minga audit), usable 0,
+authorized transcripts 0, approved feeds 0, cost $0.
 
 Blockers: no eligible authorized conversation source — owner
 Takeshi/Arturo — unblocks when a source clears rights + eligibility.

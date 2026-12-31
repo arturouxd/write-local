@@ -11,7 +11,8 @@ data/integration-ledger.json for the pipeline canary.
 This module validates and records batches; it never invents evidence and
 never promotes usable production (benchmark gate stays closed).
 """
-import hashlib, json
+import hashlib, json, re
+from urllib.parse import urlparse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,6 +24,36 @@ REQUIRED_SOURCE = ("name", "url", "city", "country", "creator_family",
 def _norm(v):
     return " ".join(str(v or "").casefold().split())
 
+_KNOWN_COUNTRIES = {"ec","ecuador","ar","argentina","mx","mexico","au","australia",
+                    "es","spain","espana","co","colombia","pe","peru","cl","chile",
+                    "uy","uruguay","bo","bolivia","py","paraguay","ve","venezuela"}
+_CITY_COUNTRY = {"cuenca": {"ec","ecuador"}, "mendoza": {"ar","argentina"}}
+def _valid_url(u):
+    try:
+        x = urlparse(str(u or ""))
+    except Exception:
+        return False
+    host = (x.hostname or "")
+    return (x.scheme in ("http","https") and "." in host
+            and host.rsplit(".",1)[-1].isalpha() and len(host.rsplit(".",1)[-1]) >= 2
+            and host not in ("localhost",) and not x.username
+            and " " not in str(u) and isinstance(u, str))
+def _valid_date(v):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v or "")):
+        return None
+    from datetime import date
+    try:
+        return date.fromisoformat(str(v))
+    except ValueError:
+        return None
+def _geography_ok(city, country):
+    c, k = _norm(city), _norm(country)
+    if not c or c in ("unknown","tbd","none","n/a") or k not in _KNOWN_COUNTRIES:
+        return False
+    allowed = _CITY_COUNTRY.get(c)
+    return allowed is None or k in allowed
+
+
 def observation_key(o):
     raw = "|".join(_norm(o.get(k)) for k in
                    ("expression", "city", "creator_family", "locator", "url"))
@@ -32,12 +63,14 @@ def validate_observation(o, existing_keys=()):
     """Return (ok, reason). Explicit natural use is mandatory."""
     if not isinstance(o, dict): return False, "not_a_record"
     for k in REQUIRED_OBSERVATION:
-        if not o.get(k): return False, f"missing_{k}"
-    from datetime import date
+        if not isinstance(o.get(k), str) or not o[k].strip(): return False, f"missing_{k}"
     from policy import blind_reserved, family_key, rights_decision_ok
-    try:
-        observed = date.fromisoformat(str(o["date"]))
-    except ValueError:
+    if not _valid_url(o["url"]):
+        return False, "invalid_url"
+    if not _geography_ok(o["city"], o["country"]):
+        return False, "unverified_geography"
+    observed = _valid_date(o["date"])
+    if observed is None:
         return False, "invalid_date"
     if observed > datetime.now(timezone.utc).date():
         return False, "future_date"
@@ -76,8 +109,25 @@ def validate_observation(o, existing_keys=()):
 def validate_source(s, existing_urls=()):
     if not isinstance(s, dict): return False, "not_a_record"
     for k in REQUIRED_SOURCE:
-        if not s.get(k): return False, f"missing_{k}"
+        if not isinstance(s.get(k), str) or not s[k].strip(): return False, f"missing_{k}"
     if s.get("blind_reserved") or s.get("holdout"):
+        return False, "blind_reserved"
+    if not _valid_url(s["url"]) or not _valid_url(s["rights_ref"]):
+        return False, "invalid_url"
+    if not str(s["rights_ref"]).startswith("https://"):
+        return False, "rights_ref_not_https"
+    if not _geography_ok(s["city"], s["country"]):
+        return False, "unverified_geography"
+    lic = _norm(s["licence"])
+    if lic in ("unknown","unverified","pending","none","tbd","n/a") or "unverified" in lic:
+        return False, "licence_unverified"
+    checked = _valid_date(s["checked_on"])
+    if checked is None:
+        return False, "invalid_checked_on"
+    if checked > datetime.now(timezone.utc).date():
+        return False, "checked_on_future"
+    from policy import blind_reserved, family_key
+    if blind_reserved(family_key(s["creator_family"], s["url"])):
         return False, "blind_reserved"
     if _norm(s.get("url")).rstrip("/") in {_norm(u).rstrip("/") for u in existing_urls}:
         return False, "duplicate_url"
@@ -108,8 +158,9 @@ def run_batch(batch, existing_keys=(), existing_urls=()):
         "date": batch.get("date") or datetime.now(timezone.utc).date().isoformat(),
         "new_sources_accepted": len(accepted_src),
         "observations_integrated": len(accepted_obs),
-        "tier_or_dashboard_delta": int(batch.get("tier_or_dashboard_delta", 0))
-                                   if (accepted_obs or accepted_src) else 0,
+        # B07: measured here from accepted observations; a caller-
+        # supplied delta is never trusted or copied.
+        "tier_or_dashboard_delta": len(accepted_obs),
         "duplicates": rejected.get("duplicate", 0) + rejected.get("duplicate_url", 0),
         "rejected_by_reason": rejected,
         "accepted_observation_ids": [o["id"] for o in accepted_obs],

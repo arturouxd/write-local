@@ -520,8 +520,11 @@ CROSSREF_RIGHTS=_provider_rights("https://api.crossref.org/","Crossref metadata 
 WIKI_RIGHTS=_provider_rights("https://es.wikipedia.org/","Wikimedia API CC BY-SA; title/metadata only, supporting mention only.")
 ADAPTER_RIGHTS=_provider_rights("https://github.com/arturouxd/write-local","Credential adapter metadata only; platform terms; aggregate research.")
 def _pick(selected, max_queries):
+    if max_queries is None or int(max_queries) <= 0:
+        return []
+    # Preserve queue rotation order; alphabetical re-sort repeated the
+    # same minima every cycle (B09).
     rows=[i for i in selected or [] if i.get("city") in ("Cuenca","Mendoza")]
-    rows.sort(key=lambda i:(i["city"],i["expression"]))
     picked=[]; per=Counter()
     for r in rows:
         if per[r["city"]]>=max(1,(max_queries+1)//2): continue
@@ -645,7 +648,7 @@ def search_discovery(selected, seen, cursor=0, fetch_fn=None,
             stats["errors"]["cooldown_skip"] = 1
             all_stats.append(stats)
             continue
-        if int(allocation.get(route, 1)) <= 0 and route in ("gdelt_doc", "common_crawl_index"):
+        if route in allocation and int(allocation.get(route, 1)) <= 0:
             stats = _finish(_new_stats(route))
             stats["errors"]["allocation_zero_exploration_next"] = 1
             all_stats.append(stats)

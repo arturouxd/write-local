@@ -11,8 +11,12 @@ on:
   # prevents overlap, observation IDs are content hashes so replays
   # add no duplicates.
   schedule:
+    # B08: GitHub drops scheduled slots (13h+ gaps observed); four
+    # slots/hour raise fire chance, min-interval guard dedupes.
     - cron: "7 * * * *"
+    - cron: "22 * * * *"
     - cron: "37 * * * *"
+    - cron: "52 * * * *"
   # A push to main touching automation/learning/workflow starts a real
   # evidence-loop run immediately (this is why v98 had no run: pushes
   # never triggered this workflow before). The automation-state branch

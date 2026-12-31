@@ -61,6 +61,12 @@ def allocate(state, cycle=0):
         alloc[best] = alloc[best] + 1
         if worst != best:
             alloc[worst] = max(1, alloc[worst] - 1)
+    # B09: a route with >=10 cycles and zero accepted leads stops
+    # repeating every cycle; one exploration probe every 10th cycle.
+    for r in ROUTES:
+        e = scores.get(r, {})
+        if e.get("cycles", 0) >= 10 and e.get("accepted", 0) == 0:
+            alloc[r] = 1 if cycle % 10 == 0 else 0
     alloc["_order"] = ranked
     state["route_allocation"] = alloc
     state["route_ranking"] = ranked

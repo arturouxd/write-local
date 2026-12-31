@@ -24,8 +24,8 @@ class TestV99MomentumSchedule(unittest.TestCase):
         # because GitHub dropped most single hourly slots.
         cron_lines = [l.strip() for l in self.text.splitlines()
                       if l.strip().startswith("- cron:")]
-        self.assertEqual(cron_lines, ['- cron: "7 * * * *"',
-                                      '- cron: "37 * * * *"'])
+        self.assertEqual(cron_lines, ['- cron: "7 * * * *"', '- cron: "22 * * * *"',
+                                      '- cron: "37 * * * *"', '- cron: "52 * * * *"'])
         self.assertIn("TEMPORARY momentum schedule", self.text)
         self.assertIn("revert", self.text.lower())
 

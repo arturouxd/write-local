@@ -247,6 +247,91 @@ def _recurrence_preserved(source, localized):
     return True
 
 
+def _meaning_guard(source, localized):
+    """B03 (Minga audit): deterministic meaning checks that actually
+    fail on weekday swap, reversed amounts, and negation moved to a
+    different day/amount. Guard only; not independent verification."""
+    import re as _re, unicodedata as _ud
+    def fold(t):
+        return _ud.normalize("NFKD", str(t or "").lower()).encode("ascii", "ignore").decode()
+    src, loc = fold(source), fold(localized)
+    day_map = {"monday":"lunes","tuesday":"martes","wednesday":"miercoles",
+               "thursday":"jueves","friday":"viernes","saturday":"sabado",
+               "sunday":"domingo"}
+    def days(t, en):
+        out = set()
+        for e, es in day_map.items():
+            if _re.search(r"\b" + (e if en else es) + r"s?\b", t):
+                out.add(e)
+        return out
+    weekday_ok = days(src, True) == days(loc, False) or (
+        not days(src, True) and days(src, False) == days(loc, False))
+    nums = lambda t: _re.findall(r"\d+(?:[.,]\d+)?", t)
+    numbers_ok = nums(src) == nums(loc)  # order matters: reversed amounts fail
+    neg_re = r"\b(no|not|never|nunca|jamas|sin)\b"
+    def neg_anchors(t, en):
+        anchors = set()
+        toks = _re.findall(r"[a-z]+|\d+(?:[.,]\d+)?", t)
+        inv = {v: k for k, v in day_map.items()}
+        for i, tok in enumerate(toks):
+            if _re.fullmatch(r"no|not|never|nunca|jamas|sin", tok):
+                for nxt in toks[i+1:i+5]:
+                    if nxt in day_map: anchors.add(day_map[nxt] if en else nxt)
+                    elif nxt in inv: anchors.add(nxt)
+                    elif _re.fullmatch(r"\d+(?:[.,]\d+)?", nxt): anchors.add("num:"+nxt)
+        return anchors
+    neg_src = bool(_re.search(neg_re, src)); neg_loc = bool(_re.search(neg_re, loc))
+    negation_ok = (neg_src == neg_loc
+                   and neg_anchors(src, True) == neg_anchors(loc, False))
+    recurrence_ok = _recurrence_preserved(source, localized)
+    return {"numbers_preserved": numbers_ok,
+            "weekday_preserved": weekday_ok,
+            "negation_source": neg_src, "negation_localized": neg_loc,
+            "negation_preserved": negation_ok,
+            "recurrence_preserved": recurrence_ok,
+            "ok": bool(numbers_ok and weekday_ok and negation_ok and recurrence_ok),
+            "note": "deterministic guard only; meaning preview is same-AI back-translation, not independent verification"}
+
+
+def _qualified_local_forms(country, city, budget=3000):
+    """B01/B04 (Minga audit 2026-12-31): only production-qualified
+    evidence may enter the localize prompt. A record qualifies only
+    when usable_in_production is True AND the benchmark gate has
+    passed AND it is not draft/warning/conflicting. Today usable=0,
+    so this honestly returns []. Whole compact records only, never a
+    sliced JSON fragment; count returned = records actually included.
+    """
+    try:
+        conf = json.load(open(os.path.join(os.path.dirname(__file__),
+                                           "data", "confidence.json"),
+                              encoding="utf-8"))
+    except Exception:
+        return [], 0
+    if str(conf.get("benchmark_gate", "")).lower() not in ("passed", "pass"):
+        return [], int(conf.get("total_records") or 0)
+    included, used = [], 0
+    for r in conf.get("records") or []:
+        if r.get("usable_in_production") is not True:
+            continue
+        if r.get("conflict_gate") or r.get("tier") == "conflicting":
+            continue
+        place = r.get("place") or {}
+        if place.get("country") != country:
+            continue
+        if city and place.get("city") not in (city, None):
+            continue
+        compact = {"term": r.get("expression"), "sense": r.get("sense"),
+                   "city": place.get("city"), "tier": r.get("tier")}
+        blob = json.dumps(compact, ensure_ascii=False)
+        if used + len(blob) + 2 > budget:
+            continue
+        included.append(compact); used += len(blob) + 2
+    # Exact-city evidence first.
+    included.sort(key=lambda x: 0 if x.get("city") == city else 1)
+    return included, int(conf.get("total_records") or 0)
+
+
+
 def localize(args):
     """AI localize via Groq free tier. Key from env only, never in code."""
     key = os.environ.get("GROQ_API_KEY")
@@ -262,14 +347,14 @@ def localize(args):
     city_original, city = city, _place["city"]
     hood, purpose = args.get("neighborhood") or "", args.get("purpose") or ""
     tone = args.get("tone") if args.get("tone") in ("casual", "formal") else "casual"
-    forms = tool_list_local_forms({"country": country, "city": city, "limit": 30})
+    forms_included, forms_total = _qualified_local_forms(country, city)
     prompt = (f"Localize this text for {country} {city}, audience register {register}, tone {tone} "
               f"City is the smallest required proof scope. "
               + (f"Optional neighborhood context given by the user: {hood}. Treat it as context only; do not claim neighborhood-specific wording or evidence. " if hood else "No neighborhood is required. ")
               + f"({'like chatting with a friend' if tone == 'casual' else 'formal content standards'}), writing type {purpose}. "
               f"Sound from the place, not translated. Capture context, cultural nuance, idiomatic expressions and specific local terminology where they naturally belong; never force slang or stuff idioms to sound local. "
-              f"Local forms data: {json.dumps(forms, ensure_ascii=False)[:3000]} "
-              "Preserve recurrence exactly: one named day (on Saturday) is not every such day (los sabados), and the reverse. " "Return JSON only with keys localized, choices, meaning_preview. choices explain ONLY local words that appear exactly in localized; each choice term must be copied from localized, and its explanation must not claim or quote any phrase that is not in localized. Never attribute wording to local ads, reviewers or sources unless that wording is in localized. If no local word was used, return choices as an empty list. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
+              f"Qualified local evidence (production-ready only): {json.dumps(forms_included, ensure_ascii=False)} " + ("No qualified local evidence exists yet; use neutral natural wording and do not force local slang. " if not forms_included else "")
+              + "Preserve recurrence exactly: one named day (on Saturday) is not every such day (los sabados), and the reverse. " "Return JSON only with keys localized, choices, meaning_preview. choices explain ONLY local words that appear exactly in localized; each choice term must be copied from localized, and its explanation must not claim or quote any phrase that is not in localized. Never attribute wording to local ads, reviewers or sources unless that wording is in localized. If no local word was used, return choices as an empty list. meaning_preview is a faithful back-translation of localized into the original language of the text, so a non-speaker can verify meaning. Text: " + text)
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps({"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
             "messages": [{"role": "user", "content": prompt}],
@@ -297,14 +382,7 @@ def localize(args):
                 f"purpose {purpose}" if purpose else ""] if x],
             "note": ("Localized for this city, audience, tone and purpose. " if city else "Localized at country scope only; city proof is insufficient. ") + "Neighborhood, if given, is optional context only; without exact evidence, neighborhood coverage is insufficient and no neighborhood claim is made."}
         result["check"]["capture"] = _cap
-    import re as _re
-    _nums = lambda t: sorted(_re.findall(r"\d+(?:[.,]\d+)?", t or ""))
-    _neg = lambda t: bool(_re.search(r"\b(no|not|never|cancel\w*|sin|nunca|jamás)\b", (t or "").lower()))
-    result["meaning_guard"] = {
-        "numbers_preserved": _nums(text) == _nums(result.get("localized", "")),
-        "negation_source": _neg(text), "negation_localized": _neg(result.get("localized", "")),
-        "recurrence_preserved": _recurrence_preserved(text, result.get("localized", "")),
-        "note": "deterministic guard only; meaning preview is same-AI back-translation, not independent verification"}
+    result["meaning_guard"] = _meaning_guard(text, result.get("localized", ""))
     result["place"] = {"country": country, "city": city, "city_original": city_original,
                        "place_id": _place["id"], "neighborhood": hood,
                        "required_scope": "city",
@@ -313,7 +391,7 @@ def localize(args):
                        "neighborhood_required": False,
                        "neighborhood_status": ("optional_context_insufficient_evidence_no_claim" if hood else "optional_not_provided"),
                        "purpose": purpose, "tone": tone, "register": register}
-    result["evidence"] = {"local_forms_considered": forms.get("returned", 0) if isinstance(forms, dict) else 0, "local_forms_total": forms.get("total", 0) if isinstance(forms, dict) else 0, "source": "Write Local sourced database, reviewer + quorum counts in data/trust.json"}
+    result["evidence"] = {"local_forms_considered": len(forms_included), "local_forms_total": forms_total, "qualified_included": len(forms_included), "source": "production-qualified records only (usable_in_production + benchmark passed); draft/unqualified records never enter the prompt"}
     return result
 
 

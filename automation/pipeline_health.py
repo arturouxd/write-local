@@ -99,6 +99,11 @@ def snapshot(repo=REPO, now=None, state=None):
     disc_found = sum(st.get("found", 0) for st in disc.get("stats", []))
     disc_staged = sum(st.get("staged", 0) for st in disc.get("stats", []))
     staged = len((state or {}).get("observations", [])) if isinstance(state, dict) else 0
+    # B06: last_movement from actual execution timestamps only; unknown
+    # stays None, never a hardcoded date.
+    _runs = (state or {}).get("runs", []) if isinstance(state, dict) else []
+    run_at = (_runs[-1].get("at") if _runs and isinstance(_runs[-1], dict) else None)
+    weekly_at = (loop.get("weekly_delta") or {}).get("to")
     canary = canary_from_ledger(ledger, now)
     integrated = canary["observation_integrated"] + canary["new_source_accepted"]
     last_batch = max((b.get("date") for b in ledger.get("batches", []) if b.get("date")),
@@ -109,38 +114,38 @@ def snapshot(repo=REPO, now=None, state=None):
               f"Queries {disc_searched}, results {disc_found}, pre-gate {disc_staged}, "
               f"new leads {disc.get('accepted', 0)}. Planned searches never count.",
               "automation/discovery_search.py; evidence_loop gate"),
-        stage("2 Rights/access", len(routes), len(cleared), "2026-12-23",
+        stage("2 Rights/access", len(routes), len(cleared), run_at,
               f"{len(cleared)}/{len(routes)} routes cleared, {cleared_families} families, Mendoza cleared {mendoza_cleared}. Uncleared = zero requests.",
               "automation/routes.json"),
         stage("3 Fetch", len(cleared), int(counts.get("candidates", 0)),
-              "2026-12-23", f"Last cycle candidates {counts.get('candidates', 0)}, scanned {counts.get('scanned', 'unread')}, blocked {counts.get('blocked', 'unread')}.",
+              run_at, f"Last cycle candidates {counts.get('candidates', 0)}, scanned {counts.get('scanned', 'unread')}, blocked {counts.get('blocked', 'unread')}.",
               "automation-state evidence_loop counts"),
-        stage("4 Inspect/transcript", checked, transcript_basis, "2026-12-21",
+        stage("4 Inspect/transcript", checked, transcript_basis, run_at,
               f"{checked} checked, transcript-basis {transcript_basis}, pending {pending}, captions {caption_urls}/{len(targets)}.",
               "data/sources-registry.json; automation/transcript-targets.json"),
-        stage("5 Extract phrase/context", len(queue), corroborated, "2026-12-21",
+        stage("5 Extract phrase/context", len(queue), corroborated, run_at,
               "Records exist; cultural/speaker proof thin. Extraction is not corroboration.",
               "data/candidate-queue.json"),
         stage("6 Independence/family/blind", staged, int(counts.get("accepted", 0)),
-              "2026-12-23", "Gate blocks duplicates/blind/rights/AI; accepted must be >0 to flow.",
+              run_at, "Gate blocks duplicates/blind/rights/AI; accepted must be >0 to flow.",
               "automation/evidence_loop.py gate"),
-        stage("7 Stage", staged, staged, "2026-12-23",
+        stage("7 Stage", staged, staged, run_at,
               f"{staged} staged observations in automation state; staging is not integration.",
               "automation-state observations"),
         stage("8 Integrate registry/queue", staged + pending, integrated, last_batch,
               "Accepted batches only move registry/queue. No accepted batch = headline frozen.",
               "data/integration-ledger.json"),
-        stage("9 Cross-reference/tiers", len(queue), corroborated, "2026-12-21",
+        stage("9 Cross-reference/tiers", len(queue), corroborated, run_at,
               f"Tiers {tiers}; usable {conf.get('usable_in_production', 0)}.",
               "data/confidence.json"),
         stage("10 Benchmark", THRESHOLDS["benchmark_pure_holdout_needed"], pure, None,
               f"Pure holdout {pure}/20 (10 Cuenca + 10 Mendoza). Gate not passed, usable 0.",
               "data/benchmark-pack.json"),
-        stage("11 Product/API/reviewer", 40, 0, "2026-12-23",
+        stage("11 Product/API/reviewer", 40, 0, run_at,
               "Product/doors live; reviewer-validated 0.",
               "grade exam 40; dashboard validation"),
-        stage("12 Weekly delta", 7, 1 if (loop.get("weekly_delta") or {}).get("status") == "ok" else 0,
-              None, f"Weekly delta status {(loop.get('weekly_delta') or {}).get('status', 'unread')}.",
+        stage("12 Weekly delta", 7, 1 if (loop.get("weekly_delta") or {}).get("status") in ("ok", "weekly_delta") else 0,
+              weekly_at, f"Weekly delta status {(loop.get('weekly_delta') or {}).get('status', 'unread')}.",
               "evidence_loop weekly snapshot/delta"),
     ]
     history = []
