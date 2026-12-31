@@ -62,7 +62,7 @@ jobs:
             echo "automation-state branch absent: first run, fresh state"
           fi
       - name: Test automation + transcript pipeline
-        run: cd automation && GITHUB_STEP_SUMMARY="" WRITE_LOCAL_DISABLE_DISCOVERY=1 python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes test_v85_bugs test_city_scope test_v92_bugs test_activity test_v97 test_v98 test_v99 test_v100 test_v102 test_v103 test_v104 test_v105 test_v106 test_v107 test_v108 test_v109 test_v111 test_v113 test_v114 test_outcomes test_research_feedback test_conversation test_conversation_learning test_minga_review test_v11_boundaries test_source_watch
+        run: cd automation && GITHUB_STEP_SUMMARY="" WRITE_LOCAL_DISABLE_DISCOVERY=1 python3 -m unittest test_engine test_transcript test_discovery test_fetch_routes test_v85_bugs test_city_scope test_v92_bugs test_activity test_v97 test_v98 test_v99 test_v100 test_v102 test_v103 test_v104 test_v105 test_v106 test_v107 test_v108 test_v109 test_v111 test_v113 test_v114 test_outcomes test_research_feedback test_conversation test_conversation_learning test_minga_review test_v11_boundaries test_source_watch test_youtube_pilot test_youtube_mission
       - name: Test learning audit (offline, no outputs published)
         run: python3 -B -m unittest discover -s learning_audit
       - name: Run one staged cycle (no canonical writes, no promotions)

@@ -1,7 +1,7 @@
 # CURRENT_STATE — WRITE LOCAL
 
-State v2 | Updated 2026-12-31 PST by Takeshi | Stage: PRODUCE
-Canonical: this file for status; code base 6f5c227 (GitHub main); audit-fix package not yet pushed.
+State v4 | Updated 2026-12-31 PST by Takeshi | Stage: PRODUCE
+Canonical: this file for status; code base 996f0b6 (GitHub main, audit fixes pushed+deployed); YouTube mission package not yet pushed.
 On conflict: code/commit wins for facts; flag mismatch, do not dig.
 Fresh-until: next commit or next work session, whichever first.
 Lead AI: Takeshi (state, code, commits, verification).
@@ -13,13 +13,18 @@ system can legally learn from. Next value is data access, not code.
 Done-condition: at least one eligible authorized conversation source
 cleared, with evidence ID, or a named blocker with owner and date.
 
-Changed: Minga Dec 31 audit B01-B10 fixed in package (not pushed):
+Changed: YouTube pilot built (not pushed): conversation discovery
+Cuenca/Mendoza 10 searches/6h batch, dashboard counters, owner-submission route, CC + videoTrainability screening,
+persistent rights registry in state, 7-day withdrawal recheck,
+learning_eligible always False until delivery/commercial clarified;
+application draft ready, NOT submitted. Prior: audit B01-B10 pushed
+996f0b6, verified live.
 qualified-only localize prompt (0 included, honest), strict
 integration validator, meaning guard weekday/amount/negation,
 weekly_delta status, real last-movement timestamps, measured
 delta, 4 cron slots, zero-yield route backoff, title fixed.
-Verified: audit tests 8/8; automation 254 tests, 1 cron-expectation
-failure fixed after run (test_v99+audit 15/15). Not deployed live.
+Verified: automation 270/270 incl. youtube mission 6/6; live
+trainability check Morfi lead vRQPUfhSsOQ = None (not authorized).
 Pipeline: RED, earliest red Step 4 Inspect/transcript; cause
 Stage 2 rights/access — zero authorized conversation sources.
 Counts: staged 194 (mention/list, Minga audit), usable 0,

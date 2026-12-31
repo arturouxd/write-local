@@ -34,6 +34,8 @@ from evidence_loop import (city_comparisons, cultural_assessment, cycle_counts,
 import pipeline_health
 import research_feedback as feedback
 import source_watch
+import youtube_pilot
+import owner_submissions
 import speech_context
 import listening
 import conversation_learning as cl
@@ -443,6 +445,27 @@ def main():
     loop["route_scores"] = state.get("route_scores", {})
     loop["route_allocation_next"] = route_allocate(state, cycle=cursor + 1)
     loop["route_health"] = state.get("route_health", {})
+    # YouTube pilot: conversation discovery + CC/trainability rights
+    # screening into persistent registry. Metadata only, never eligible
+    # for learning until delivery/commercial rights clarified.
+    try:
+        if os.getenv("WRITE_LOCAL_DISABLE_DISCOVERY") == "1":
+            raise RuntimeError("discovery_disabled_by_env")
+        state.setdefault("youtube_ops", {})["_now"] = now()
+        loop["youtube_pilot"] = youtube_pilot.run_pilot(state, cursor=cursor)
+        loop["owner_submissions"] = owner_submissions.ingest(
+            state, owner_submissions.load_manifest(),
+            now()[:10])
+        loop["youtube_dashboard"] = youtube_pilot.dashboard(state)
+    except Exception as e:
+        loop["youtube_pilot"] = {"route": "youtube_pilot", "searched": 0,
+            "errors": {"crash_" + type(e).__name__: 1}, "cost": 0}
+    counts_yt = loop["youtube_pilot"]
+    log.append({"target": "youtube_pilot",
+                "result": (f"youtube_searched_{counts_yt.get('searched',0)}"
+                           f"_new_{counts_yt.get('new_candidates',0)}"
+                           f"_pending_delivery_{counts_yt.get('pending_delivery',0)}"
+                           f"_eligible_0")})
     loop["zero_yield"] = zero_yield_alarm(state)
     # Connected audit skills run on real canonical+staged data each cycle.
     comparisons = city_comparisons(records, state["observations"])
