@@ -8,7 +8,7 @@ GOOD = {"owner_name": "Creadora", "owner_contact_ref": "c1",
         "source_ref": "own-recording-1", "city": "Cuenca",
         "country": "Ecuador",
         "consent": {"commercial_linguistic_use": True,
-                    "speakers_consented": True,
+                    "speakers_consented": True, "scope": "commercial_linguistic_use",
                     "granted_on": "2026-12-31", "expires_on": None},
         "transcript_text": "A: ¿Qué tal?\nB: Todo bien, ñaño."}
 
@@ -40,9 +40,9 @@ class Mission(unittest.TestCase):
 
     def test_owner_ingest_and_replay_no_dup(self):
         st = {}
-        s1 = ingest(st, [GOOD], "2026-12-31")
+        s1 = ingest(st, [GOOD], "2026-12-31", private=True)
         n = len(st["observations"])
-        s2 = ingest(st, [GOOD], "2026-12-31")
+        s2 = ingest(st, [GOOD], "2026-12-31", private=True)
         self.assertEqual(s1["processed"], 1)
         self.assertEqual(len(st["observations"]), n)
         self.assertFalse(st["observations"][0]["production_ready"])

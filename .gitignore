@@ -3,3 +3,7 @@ __pycache__/
 automation/state/
 learning_audit/private/
 learning_audit/*.local.json
+
+# YT01: owner submissions are private, never commit
+private-submissions/
+*.private.json

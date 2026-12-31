@@ -453,9 +453,17 @@ def main():
             raise RuntimeError("discovery_disabled_by_env")
         state.setdefault("youtube_ops", {})["_now"] = now()
         loop["youtube_pilot"] = youtube_pilot.run_pilot(state, cursor=cursor)
+        # YT08: connect local ASR (listening.transcribe) to owner audio;
+        # honest waiting_asr when no local model is configured.
+        def _owner_asr(path):
+            if not Path(os.environ.get("ASR_MODEL_PATH", "")).is_file():
+                raise FileNotFoundError("asr_model_not_configured")
+            cues = listening.transcribe(Path(path).read_bytes())
+            return "\n".join(t for _, t in cues)
+        _entries, _private = owner_submissions.load_manifest()
         loop["owner_submissions"] = owner_submissions.ingest(
-            state, owner_submissions.load_manifest(),
-            now()[:10])
+            state, _entries, now()[:10], transcribe_fn=_owner_asr,
+            private=_private)
         loop["youtube_dashboard"] = youtube_pilot.dashboard(state)
     except Exception as e:
         loop["youtube_pilot"] = {"route": "youtube_pilot", "searched": 0,

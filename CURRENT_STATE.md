@@ -1,7 +1,7 @@
 # CURRENT_STATE — WRITE LOCAL
 
-State v4 | Updated 2026-12-31 PST by Takeshi | Stage: PRODUCE
-Canonical: this file for status; code base 996f0b6 (GitHub main, audit fixes pushed+deployed); YouTube mission package not yet pushed.
+State v5 | Updated 2026-12-31 PST by Takeshi | Stage: PRODUCE
+Canonical: this file for status; code base 17d0447 (GitHub main, YouTube mission pushed, live: 97 candidates/79 channels/7 CC/0 eligible); YT01-YT08 fix package not yet pushed.
 On conflict: code/commit wins for facts; flag mismatch, do not dig.
 Fresh-until: next commit or next work session, whichever first.
 Lead AI: Takeshi (state, code, commits, verification).
@@ -13,7 +13,7 @@ system can legally learn from. Next value is data access, not code.
 Done-condition: at least one eligible authorized conversation source
 cleared, with evidence ID, or a named blocker with owner and date.
 
-Changed: YouTube pilot built (not pushed): conversation discovery
+Changed: YT01-YT08+retention fixed (not pushed): private owner manifest only (public repo/state hold hashes, no raw text/contact), withdrawal/expiry downgrades staged obs, all-search-fail = discovery_failed (no fake success), consent scope+date validation, recheck revalidates licence+privacy, query expansion+pagination+order/window rotation, dashboard fetches live automation-state counters, ASR connected via listening.transcribe (waiting_asr if no model), 30-day metadata purge/removed-video deletion. Prior: YouTube mission live 17d0447. conversation discovery
 Cuenca/Mendoza 10 searches/6h batch, dashboard counters, owner-submission route, CC + videoTrainability screening,
 persistent rights registry in state, 7-day withdrawal recheck,
 learning_eligible always False until delivery/commercial clarified;
@@ -23,7 +23,7 @@ qualified-only localize prompt (0 included, honest), strict
 integration validator, meaning guard weekday/amount/negation,
 weekly_delta status, real last-movement timestamps, measured
 delta, 4 cron slots, zero-yield route backoff, title fixed.
-Verified: automation 270/270 incl. youtube mission 6/6; live
+Verified: automation 271/271 incl. test_yt_fixes 9/9; live YouTube 97/79/7/0 (Minga verified); live
 trainability check Morfi lead vRQPUfhSsOQ = None (not authorized).
 Pipeline: RED, earliest red Step 4 Inspect/transcript; cause
 Stage 2 rights/access — zero authorized conversation sources.

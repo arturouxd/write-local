@@ -34,7 +34,16 @@ validated expression are different things, and the numbers do not convert into e
 <b>Staged 0</b> observations waiting integration ·
 <b>Accepted this week 4</b> from integration ledger.
 Staged is not knowledge; only accepted batches move registry/queue/tier numbers.</p></section>
-<section><h2>YouTube integration</h2><p>Discovery + authorization screening live in automation after push; counters below are the last published snapshot, live counters persist in automation state (youtube_dashboard). Candidates discovered <b>0</b> · pending delivery <b>0</b> · authorized content received <b>0</b> · processed <b>0</b> · qualified <b>0</b>. Blocker: delivery + commercial-database rights unclarified with YouTube; trainability/CC alone never authorizes download or learning. Owner-submission route is the fully-authorized path today.</p></section>
+<section><h2>YouTube integration</h2><p id=yt-counters>Loading live counters from automation state…</p><p>Blocker: delivery + commercial-database rights unclarified with YouTube; trainability/CC alone never authorizes download or learning. Owner-submission route (private manifest only) is the fully-authorized path today.</p></section>
+<script>
+fetch("https://raw.githubusercontent.com/arturouxd/write-local/automation-state/state.json")
+ .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(st=>{const d=((st.evidence_loop||{}).youtube_dashboard)||null;
+   const el=document.getElementById("yt-counters");
+   if(!d){el.textContent="Live counters unavailable in automation state yet — not zero, unknown.";return;}
+   el.innerHTML="Status <b>"+(d.integration_status||"unknown")+"</b> · candidates discovered <b>"+d.candidates_discovered+"</b> · channels <b>"+d.channels_discovered+"</b> · pending delivery <b>"+d.pending_delivery+"</b> · authorized received <b>"+d.authorized_content_received+"</b> · processed <b>"+d.content_processed+"</b> · qualified <b>"+d.observations_qualified+"</b> · learning eligible <b>"+d.learning_eligible+"</b> · last success "+(d.last_successful_execution||"never")+" · next batch after "+(d.next_search_batch_after||"unknown");})
+ .catch(e=>{document.getElementById("yt-counters").textContent="Live counters unavailable ("+e.message+") — unknown, not zero.";});
+</script>
 <h2>Where do we know it? Country → city</h2>
 <p class=sub>City is the smallest required proof scope. Depth is claimed only where evidence
 supports it. “City not specified” means the record is national or unplaced — it is shown, not
