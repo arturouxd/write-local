@@ -24947,10 +24947,10 @@
    "event": "schedule",
    "gap_alarm": false,
    "gap_alarm_hours": 2.0,
-   "gap_hours": 0.85,
+   "gap_hours": 0.24,
    "min_interval_min": 25,
-   "reason": "proceed",
-   "skip": false
+   "reason": "duplicate_scheduled_run_within_min_interval",
+   "skip": true
   },
   "selected_targets": [
    {
@@ -61669,6 +61669,20 @@
    "run_id": "594d742d",
    "scheduled": true,
    "workflow_run_id": "53139603257"
+  },
+  {
+   "at": "2027-01-01T12:53:21.297197+00:00",
+   "log": [
+    {
+     "result": "skipped_duplicate_scheduled_run",
+     "target": "schedule_guard"
+    }
+   ],
+   "production_use": false,
+   "promotions": 0,
+   "run_id": "799c5bd8",
+   "scheduled": true,
+   "workflow_run_id": "53141202568"
   }
  ],
  "schema_version": 1,
