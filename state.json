@@ -25110,7 +25110,7 @@
    "event": "schedule",
    "gap_alarm": false,
    "gap_alarm_hours": 2.0,
-   "gap_hours": 0.17,
+   "gap_hours": 0.32,
    "min_interval_min": 25,
    "reason": "duplicate_scheduled_run_within_min_interval",
    "skip": true
@@ -66024,6 +66024,20 @@
    "run_id": "b40a736e",
    "scheduled": true,
    "workflow_run_id": "53323847686"
+  },
+  {
+   "at": "2027-01-02T16:40:20.653698+00:00",
+   "log": [
+    {
+     "result": "skipped_duplicate_scheduled_run",
+     "target": "schedule_guard"
+    }
+   ],
+   "production_use": false,
+   "promotions": 0,
+   "run_id": "1f5cebb7",
+   "scheduled": true,
+   "workflow_run_id": "53326207400"
   }
  ],
  "schema_version": 1,
